@@ -166,3 +166,13 @@
   construction-derived checks.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 3, item 4: Shape diversity test
+
+- Added a five-seed shape-signature test. General problems must produce at
+  least two non-similar primary triangle signatures; unique problems get
+  stable signatures across seeds.
+- Marked fixed right-triangle, square, orthocenter, ray, and whiteboard
+  examples as `shape: unique`.
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
