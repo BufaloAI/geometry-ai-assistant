@@ -284,7 +284,7 @@ def _ray_point(
     length: float,
     tolerance: float,
 ) -> Point:
-    normalized, origin_x, origin_y, scale = _normalize((start, direction_point))
+    normalized, _, _, _ = _normalize((start, direction_point))
     direction = (
         normalized[1][0] - normalized[0][0],
         normalized[1][1] - normalized[0][1],

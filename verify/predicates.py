@@ -419,6 +419,115 @@ class EqualAngle(Predicate):
         )
 
 
+class LengthIs(Predicate):
+    name = "length_is"
+    arity = 3
+
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
+        normalized, scale = _normalize(args[:2], predicate=self.name)
+        a, b = normalized
+        length = _distance(a, b)
+        if scale <= 0.0 or length <= tolerance:
+            _raise_degenerate(
+                self.name,
+                args,
+                f"points {_label(args[0])} and {_label(args[1])} coincide",
+                length,
+                tolerance,
+            )
+        target = args[2]
+        if (
+            not isinstance(target, (int, float))
+            or isinstance(target, bool)
+            or not math.isfinite(target)
+            or target < 0
+        ):
+            raise PredicateArgumentError(
+                self.name, "two points and a finite nonnegative target length", args
+            )
+        normalized_target = float(target) / scale
+        measured = abs(length - normalized_target)
+        verdict = measured <= tolerance
+        return PredicateEvaluation(
+            verdict,
+            f"normalized length {length:.6g} differs from target "
+            f"{normalized_target:.6g} by {measured:.6g} "
+            f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
+class AngleIs(Predicate):
+    name = "angle_is"
+    arity = 4
+
+    def _check_arguments(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> None:
+        if not math.isfinite(tolerance) or tolerance <= 0:
+            raise PredicateArgumentError(
+                self.name, "a finite positive tolerance", (tolerance,)
+            )
+        if len(args) != self.arity:
+            raise PredicateArgumentError(
+                self.name,
+                "three points and one angle in degrees",
+                args,
+            )
+        degrees = args[3]
+        if (
+            not isinstance(degrees, (int, float))
+            or isinstance(degrees, bool)
+            or not math.isfinite(degrees)
+            or not 0 <= degrees <= 180
+        ):
+            raise PredicateArgumentError(
+                self.name,
+                "three points and an angle in [0, 180] degrees",
+                args,
+            )
+
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
+        points, _ = _normalize(args[:3], predicate=self.name)
+        first, vertex, third = (
+            Point("A", *points[0]),
+            Point("B", *points[1]),
+            Point("C", *points[2]),
+        )
+        first_ray = (first.x - vertex.x, first.y - vertex.y)
+        third_ray = (third.x - vertex.x, third.y - vertex.y)
+        first_length, third_length = math.hypot(*first_ray), math.hypot(*third_ray)
+        for length, index in ((first_length, 0), (third_length, 2)):
+            if length <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[index])} and {_label(args[1])} "
+                    "define a zero-length ray",
+                    length,
+                    tolerance,
+                )
+        cross = first_ray[0] * third_ray[1] - first_ray[1] * third_ray[0]
+        dot = first_ray[0] * third_ray[0] + first_ray[1] * third_ray[1]
+        angle = math.atan2(abs(cross), dot)
+        target = math.radians(float(args[3]))
+        measured = abs(angle - target)
+        verdict = measured <= tolerance
+        return PredicateEvaluation(
+            verdict,
+            f"angle {math.degrees(angle):.8g} degrees differs from target "
+            f"{float(args[3]):.8g} degrees by {measured:.6g} radians "
+            f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
 class Tangent(Predicate):
     name = "tangent"
     arity = 2
@@ -479,6 +588,8 @@ PREDICATES: dict[str, Predicate] = {
         Perpendicular(),
         EqualLength(),
         EqualAngle(),
+        LengthIs(),
+        AngleIs(),
         Tangent(),
     )
 }
@@ -541,6 +652,35 @@ def eq_angle(
     """Compare the smaller angles ABC and DEF in radians."""
     return PREDICATES["eq_angle"].check(
         a, b, c, d, e, f, tolerance=tolerance, verbose=verbose
+    )
+
+
+def length_is(
+    a: PointLike,
+    b: PointLike,
+    value: float,
+    tolerance: float = DEFAULT_TOLERANCE,
+    *,
+    verbose: bool = False,
+) -> bool:
+    """Test whether segment AB has the requested scale-relative length."""
+    return PREDICATES["length_is"].check(
+        a, b, value, tolerance=tolerance, verbose=verbose
+    )
+
+
+def angle_is(
+    a: PointLike,
+    b: PointLike,
+    c: PointLike,
+    degrees: float,
+    tolerance: float = DEFAULT_TOLERANCE,
+    *,
+    verbose: bool = False,
+) -> bool:
+    """Test whether angle ABC equals the requested value in degrees."""
+    return PREDICATES["angle_is"].check(
+        a, b, c, degrees, tolerance=tolerance, verbose=verbose
     )
 
 

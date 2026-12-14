@@ -88,6 +88,8 @@ as classes and through the compatibility functions in
 - `perp(a, b, c, d)`
 - `eq_len(a, b, c, d)`
 - `eq_angle(a, b, c, d, e, f)`
+- `length_is(a, b, value)` for a target segment length
+- `angle_is(a, b, c, degrees)` for a target angle in degrees
 - `tangent(circle, line)`
 
 Point-based predicates accept `(x, y)` tuples or named `Point` objects;
@@ -96,6 +98,9 @@ Point-based predicates accept `(x, y)` tuples or named `Point` objects;
 scale. The `PREDICATES` registry exposes each predicate's `check()` and
 `describe()` methods. Module loggers provide debug computations, info
 verdicts, and warnings for near-tolerance comparisons.
+`length_is` compares length relative to the tested segment's figure scale;
+`angle_is` compares the angle in radians to the degree target converted to
+radians.
 
 ## Requirements and setup
 

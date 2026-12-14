@@ -25,7 +25,12 @@ class Claim:
     """A parsed predicate name and its referenced object identifiers."""
 
     predicate: str
-    object_names: tuple[str, ...]
+    arguments: tuple[str | float, ...]
+
+    @property
+    def object_names(self) -> tuple[str, ...]:
+        """Return point and object references in claim argument order."""
+        return tuple(value for value in self.arguments if isinstance(value, str))
 
 
 @dataclass(frozen=True)
@@ -93,20 +98,45 @@ def parse_claim(source: str) -> Claim:
             f"unknown predicate {predicate_name!r}",
             f"use one of: {', '.join(sorted(PREDICATES))}",
         )
-    if not all(isinstance(argument, ast.Name) for argument in expression.args):
+    arguments: list[str | float] = []
+    numeric_indices = (
+        {"length_is": {2}, "angle_is": {3}}.get(predicate_name, set())
+    )
+    for index, argument in enumerate(expression.args):
+        if isinstance(argument, ast.Name) and index not in numeric_indices:
+            arguments.append(argument.id)
+            continue
+        if (
+            index in numeric_indices
+            and isinstance(argument, ast.Constant)
+            and not isinstance(argument.value, bool)
+            and isinstance(argument.value, (int, float))
+        ):
+            arguments.append(float(argument.value))
+            continue
+        if (
+            index in numeric_indices
+            and isinstance(argument, ast.UnaryOp)
+            and isinstance(argument.op, (ast.UAdd, ast.USub))
+            and isinstance(argument.operand, ast.Constant)
+            and not isinstance(argument.operand.value, bool)
+            and isinstance(argument.operand.value, (int, float))
+        ):
+            sign = -1.0 if isinstance(argument.op, ast.USub) else 1.0
+            arguments.append(sign * float(argument.operand.value))
+            continue
         raise ParseError(
             source,
             source.strip(),
-            "claim arguments must be object names",
-            "use identifiers such as A, B, and C",
+            "claim arguments must be object names, with numeric target values "
+            "for length_is and angle_is",
+            "use named points and a numeric final target where required",
         )
 
-    names = tuple(
-        argument.id for argument in expression.args if isinstance(argument, ast.Name)
-    )
+    argument_tuple = tuple(arguments)
     minimum_arity = _MIN_CLAIM_ARITY.get(predicate_name, predicate.arity)
-    if len(names) < minimum_arity or (
-        predicate_name != "concyclic" and len(names) != minimum_arity
+    if len(argument_tuple) < minimum_arity or (
+        predicate_name not in ("concyclic",) and len(argument_tuple) != minimum_arity
     ):
         quantity = (
             f"at least {minimum_arity}"
@@ -116,10 +146,25 @@ def parse_claim(source: str) -> Claim:
         raise ParseError(
             source,
             source.strip(),
-            f"{predicate_name}() requires {quantity} object names, got {len(names)}",
+            f"{predicate_name}() requires {quantity} arguments, "
+            f"got {len(argument_tuple)}",
             "check the predicate's point and object order",
         )
-    return Claim(predicate_name, names)
+    if predicate_name == "length_is" and argument_tuple[2] < 0:
+        raise ParseError(
+            source,
+            source.strip(),
+            "length_is() target length must be nonnegative",
+            "provide a nonnegative target length",
+        )
+    if predicate_name == "angle_is" and not 0 <= argument_tuple[3] <= 180:
+        raise ParseError(
+            source,
+            source.strip(),
+            "angle_is() target must be in [0, 180] degrees",
+            "provide a target angle between 0 and 180 degrees",
+        )
+    return Claim(predicate_name, argument_tuple)
 
 
 def _resolve_claim_arguments(
@@ -138,6 +183,39 @@ def _resolve_claim_arguments(
                 f"claim references unknown object {name!r}",
                 "define every referenced object in the construction program",
             ) from error
+
+    if claim.predicate in ("length_is", "angle_is"):
+        point_count = 2 if claim.predicate == "length_is" else 3
+        resolved: list[object] = []
+        for argument in claim.arguments:
+            if isinstance(argument, float):
+                resolved.append(argument)
+            else:
+                try:
+                    value = objects[argument]
+                except KeyError as error:
+                    raise ParseError(
+                        source,
+                        source.strip(),
+                        f"claim references unknown object {argument!r}",
+                        "define every referenced object in the construction program",
+                    ) from error
+                if not isinstance(value, Point):
+                    raise ParseError(
+                        source,
+                        source.strip(),
+                        f"predicate {claim.predicate!r} expects point {argument!r}, "
+                        "got a circle",
+                        "reference a named point for this predicate",
+                    )
+                resolved.append(value)
+        if len(resolved) != point_count + 1:
+            raise PredicateArgumentError(
+                claim.predicate,
+                f"{point_count} points followed by a numeric target",
+                tuple(resolved),
+            )
+        return tuple(resolved)
 
     if claim.predicate == "tangent":
         circle, start, end = resolved

@@ -10,3 +10,14 @@
 - Added new tests without modifying existing tests. `uv run pytest -q`
   passed (99 tests); `uv run ruff check .` passed.
 - No unresolved questions for this item.
+
+## 2026-12-14 — Task 2: Goal predicates
+
+- Added the `length_is` and `angle_is` predicates and registered wrappers,
+  normalized residual reporting, and use as numeric-target claims.
+- Length targets use the segment's normalized figure scale. Angle targets
+  are expressed in degrees and compared in radians using the existing default
+  angular tolerance. Invalid targets and degenerate points are rejected.
+- Added new tests without modifying previous tests. Item validation still
+  pending.
+- No unresolved questions for this item.
