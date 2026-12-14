@@ -116,10 +116,9 @@ when no root or multiple roots satisfy the givens.
 `problems/*.json` stores a construction program, givens, goal, frozen-schema
 steps, and an expected answer. `tests/test_problem_files.py` validates every
 problem's steps and goal on 20 seeded instances. The right-triangle incenter
-problem is currently included. The whiteboard problem is not encoded yet:
-the supplied statement does not specify the incidences/locations of E, F,
-and D or which angle is α, so a coordinate model would require unsupported
-assumptions.
+and whiteboard 40-degree-bisector problems are included. The whiteboard
+figure's right-angle mark is superseded by the 80-degree text in the stored
+metadata.
 
 ## Sabotage check
 
@@ -133,6 +132,15 @@ uv run python -m scripts.sabotage --n 20 --seed 7
 The report shows accepted perturbations divided by attempts, overall and by
 category. This is a sampled false-accept rate for the current problem set,
 not a proof that untested claims or geometries are safe.
+
+For the 22-problem set at `--n 20 --seed 7`:
+
+| Mutation category | Accepted | Attempts | False-accept rate |
+|---|---:|---:|---:|
+| Point swaps | 7 | 128 | 5.47% |
+| Angle-vertex changes | 6 | 74 | 8.11% |
+| Predicate swaps | 4 | 95 | 4.21% |
+| Overall | 17 | 297 | 5.72% |
 
 ## Geometry primitives and predicates
 

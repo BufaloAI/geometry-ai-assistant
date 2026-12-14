@@ -124,3 +124,15 @@
   numeric length and angle targets.
 - `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 2, item 6: Full sabotage rerun
+
+- Reran `uv run python -m scripts.sabotage --n 20 --seed 7` over all 22
+  JSON problems.
+- Overall: 17 false accepts out of 297 attempts (5.72%).
+- By category: point swaps 7/128 (5.47%), angle-vertex changes 6/74
+  (8.11%), and predicate swaps 4/95 (4.21%).
+- Updated README with the measured table and removed the stale note that the
+  whiteboard problem was not encoded.
+- `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
