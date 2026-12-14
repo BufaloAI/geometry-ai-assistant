@@ -157,3 +157,12 @@
   problems.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
 - UNCERTAIN: tangent construction details remain subject to item 3 validation.
+
+## 2026-12-14 — Autonomous run 3, item 3: Tangent equal segments
+
+- Reworked tangent problems so T is an external point at twice the circle
+  radius and A/B are generated tangent-ray points perpendicular to OA/OB.
+- Kept the equal-segment claim and radius-tangent relation as seeded
+  construction-derived checks.
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
