@@ -187,3 +187,17 @@ removing tautologies and truly-true mutants, STOP and report it.
    tautology detection: an angle compared with itself or its arm-reversed
    form, and identical argument tuples.
 3. Rerun sabotage. If any unadjudicated accept remains, STOP and list them.
+
+## Run 4.1 Backlog
+1. Fix tautology detection: an `eq_angle` or `eq_len` whose two sides are
+   identical, or arm-reversed, after mutation. Add unit tests using exactly
+   these cases: eq_angle(B,A,C,B,A,C), eq_angle(B,C,A,B,C,A),
+   eq_angle(D,A,B,B,A,D).
+2. Fill sabotage_adjudication.json with these entries (mutant, problem,
+   reason), and keep it human-authored:
+   - angle_is(B,A,C,50.0) in whiteboard_40deg_bisector: isosceles, A = C
+   - parallel(A,E,E,C), parallel(E,F,B,F): collinear segments,
+     direction-only parallel semantics (DECISIONS.md)
+   - angle_is(A,B,E,90.0) in the three Thales-type problems: B on the
+     circle with diameter AE (agent must check each program and say so)
+3. Rerun sabotage. Expect 0 unadjudicated. If not, STOP and list them.
