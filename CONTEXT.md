@@ -40,12 +40,24 @@ collinear, concyclic, parallel, perp, eq_len, eq_angle, tangent
   construction definitions as a checklist and for translating IMO-AG-30.
   Check the license before copying code; attribute anything reused.
 
-## Current task: refactor to object-oriented design with better, verbose error handling
+## Current task: claim verification over random instances
 
-Do not change behavior, the step schema, naming conventions, tolerance
-(1e-6) or the stdlib-only rule. All existing tests must keep passing
-unchanged. Work in small commits; run `pytest -q` and `ruff check .`
-after each.
+1. Define a program format with free points. Add a `free()` construction (or
+   `point(random)`), sampled from a seeded RNG in a fixed range
+   (document the figure scale in DECISIONS.md).
+2. Add constructions: foot(P, A, B), circumcenter, circumcircle, line
+   intersection, reflection, and angle bisector foot. Each rejects degenerate
+   inputs with the existing error classes.
+3. Add `verify/claims.py`: parse a claim string like `perp(A,D,B,C)` or
+   `eq_angle(B,A,D,D,A,C)` into a predicate call over named points.
+4. Add `verify_claim(program, claim, n=20, seed=...)` returning a result object:
+   `verified` (true only if true on all non-degenerate instances), counts of
+   passed, failed and skipped-degenerate instances, and the worst deviation.
+   Require at least 15 usable instances, otherwise report "inconclusive",
+   not "verified".
+5. Tests: known theorems must verify (midpoint/perpendicular bisector facts,
+   inscribed angles, Thales); deliberately false claims must fail, including
+   near-misses; fixed seeds give reproducible results.
 
 ### 1. Object-oriented structure
 - `geometry/primitives.py`: frozen dataclasses `Point`, `Segment`, `Line`,

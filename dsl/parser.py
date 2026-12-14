@@ -31,8 +31,17 @@ class ConstructionParser:
             "point": self._parse_point,
             "midpoint": self._parse_midpoint,
             "free_point": self._parse_free_point,
+            "free": self._parse_free_point,
             "foot": self._parse_foot,
             "circumcircle": self._parse_circumcircle,
+            "circumcenter": self._parse_circumcenter,
+            "intersection": self._parse_intersection,
+            "line_intersection": self._parse_intersection,
+            "reflection": self._parse_reflection,
+            "reflect": self._parse_reflection,
+            "angle_bisector_foot": self._parse_angle_bisector_foot,
+            "circle_point": self._parse_circle_point,
+            "antipode": self._parse_antipode,
         }
 
     def _error(
@@ -143,38 +152,55 @@ class ConstructionParser:
         self, call: ast.Call, source: str, construction: str
     ) -> tuple[ConstructionValue, ...]:
         if call.args or call.keywords:
+            operation = (
+                call.func.id if isinstance(call.func, ast.Name) else "free_point"
+            )
             raise self._error(
                 source,
                 construction,
-                f"free_point() takes no arguments, got {len(call.args) + len(call.keywords)}",
-                "write free_point() with empty parentheses",
+                f"{operation}() takes no arguments, "
+                f"got {len(call.args) + len(call.keywords)}",
+                f"write {operation}() with empty parentheses",
             )
         return ()
+
+    def _parse_named_points(
+        self,
+        call: ast.Call,
+        source: str,
+        construction: str,
+        operation: str,
+        count: int,
+        usage: str,
+    ) -> tuple[str, ...]:
+        names = self._point_names(call, source, construction, operation)
+        if len(names) != count:
+            raise self._error(
+                source,
+                construction,
+                f"{operation}() takes exactly {count} point names, got {len(names)}",
+                usage,
+            )
+        return names
 
     def _parse_foot(
         self, call: ast.Call, source: str, construction: str
     ) -> tuple[ConstructionValue, ...]:
-        names = self._point_names(call, source, construction, "foot")
-        if len(names) != 3:
-            raise self._error(
-                source,
-                construction,
-                f"foot() takes exactly three point names, got {len(names)}",
-                "use foot(P, A, B) to project P onto line AB",
-            )
-        return names
+        return self._parse_named_points(
+            call, source, construction, "foot", 3, "use foot(P, A, B)"
+        )
 
     def _parse_circumcircle(
         self, call: ast.Call, source: str, construction: str
     ) -> tuple[ConstructionValue, ...]:
-        names = self._point_names(call, source, construction, "circumcircle")
-        if len(names) != 3:
-            raise self._error(
-                source,
-                construction,
-                f"circumcircle() takes exactly three point names, got {len(names)}",
-                "provide three distinct non-collinear point names",
-            )
+        names = self._parse_named_points(
+            call,
+            source,
+            construction,
+            "circumcircle",
+            3,
+            "provide three distinct non-collinear point names",
+        )
         if len(set(names)) != 3:
             raise self._error(
                 source,
@@ -183,6 +209,86 @@ class ConstructionParser:
                 "provide three distinct point names",
             )
         return names
+
+    def _parse_circumcenter(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        names = self._parse_named_points(
+            call,
+            source,
+            construction,
+            "circumcenter",
+            3,
+            "provide three distinct non-collinear point names",
+        )
+        if len(set(names)) != 3:
+            raise self._error(
+                source,
+                construction,
+                f"circumcenter() received duplicate point names: {names!r}",
+                "provide three distinct point names",
+            )
+        return names
+
+    def _parse_intersection(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_named_points(
+            call,
+            source,
+            construction,
+            "intersection",
+            4,
+            "use intersection(A, B, C, D) for lines AB and CD",
+        )
+
+    def _parse_reflection(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_named_points(
+            call,
+            source,
+            construction,
+            "reflection",
+            3,
+            "use reflection(P, A, B) to reflect P across line AB",
+        )
+
+    def _parse_angle_bisector_foot(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_named_points(
+            call,
+            source,
+            construction,
+            "angle_bisector_foot",
+            3,
+            "use angle_bisector_foot(A, B, C) for the angle at B",
+        )
+
+    def _parse_circle_point(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_named_points(
+            call,
+            source,
+            construction,
+            "circle_point",
+            1,
+            "provide the name of a previously constructed circle",
+        )
+
+    def _parse_antipode(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_named_points(
+            call,
+            source,
+            construction,
+            "antipode",
+            2,
+            "use antipode(P, circle_name) for a point on the circle",
+        )
 
     def _parse_assignment(
         self, statement: ast.stmt, source: str, text: str
@@ -208,7 +314,7 @@ class ConstructionParser:
                 source,
                 text,
                 "construction must call one supported operation",
-                "use point(), midpoint(), free_point(), foot(), or circumcircle()",
+                "use a supported point, line, circle, or angle construction",
             )
         if statement.value.keywords and statement.value.func.id != "point":
             raise self._error(
@@ -224,7 +330,7 @@ class ConstructionParser:
                 source,
                 text,
                 f"unsupported construction operation {operation!r}",
-                "use point(), midpoint(), free_point(), foot(), or circumcircle()",
+                "use a supported point, line, circle, or angle construction",
             )
         arguments = parser(statement.value, source, text)
         result = Construction(statement.targets[0].id, operation, arguments)

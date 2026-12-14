@@ -20,25 +20,55 @@ synthetic problem generation, model fine-tuning, and a web UI.
 Each line assigns an operation result to a unique object name:
 
 ```text
-A = point(0, 0)
-B = point(4, 0)
-P = free_point()
+A = free()
+B = free()
+P = free()
 M = midpoint(A, B)
 H = foot(P, A, B)
+O = circumcenter(A, B, P)
 omega = circumcircle(A, B, P)
+R = reflection(P, A, B)
+X = intersection(A, B, P, R)
+T = angle_bisector_foot(A, P, B)
 ```
 
-The supported operations are `point(x, y)`, `free_point()`,
-`midpoint(A, B)`, `foot(P, A, B)`, and `circumcircle(A, B, C)`.
+The free-point range is `[-1, 1]` on each axis by default. Supported
+operations include `point(x, y)`, `free()` (`free_point()` is an alias),
+`midpoint(A, B)`, `foot(P, A, B)`, `circumcenter(A, B, C)`,
+`circumcircle(A, B, C)`, `intersection(A, B, C, D)`,
+`reflection(P, A, B)`, and `angle_bisector_foot(A, B, C)`.
+`circle_point(omega)` and `antipode(A, omega)` provide seeded circle samples
+and opposite points.
 The parser uses Python's AST only; it never executes the input.
 `evaluate_program(source, seed=...)` returns named `Point` and `Circle`
-objects, with repeatable random placement when a seed is supplied.
+objects with repeatable random placement.
 
 ```python
 from dsl.evaluate import evaluate_program
 
 figure = evaluate_program("A = point(0, 0)\nB = free_point()", seed=7)
 ```
+
+## Claim verification
+
+Claims are parsed without execution and checked on independently seeded
+instances. Degenerate instances are skipped; at least 15 usable instances
+must pass for a result to be verified.
+
+```python
+from verify.claims import verify_claim
+
+result = verify_claim(
+    "A = free()\nB = free()\nM = midpoint(A, B)",
+    "eq_len(A, M, M, B)",
+    n=20,
+    seed=7,
+)
+print(result.status, result.passed, result.failed, result.skipped_degenerate)
+```
+
+`result.status` is `verified`, `failed`, or `inconclusive`. The result also
+contains the worst normalized predicate deviation.
 
 ## Geometry primitives and predicates
 

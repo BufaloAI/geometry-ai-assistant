@@ -18,9 +18,21 @@
   too small to distinguish at the selected relative tolerance. Structured
   errors preserve `ValueError` compatibility and include measured values.
 - Parse multi-line programs with Python's AST, dispatch only allowlisted
-  construction operations, and never execute input. `free_point()` placement
-  uses a seeded standard-library random generator; the evaluator supports
-  `point`, `midpoint`, `free_point`, `foot`, and `circumcircle`.
+  construction operations, and never execute input. `free()` and the
+  compatibility alias `free_point()` use a seeded standard-library random
+  generator, sampling each coordinate uniformly from `[-1, 1]` by default.
+  This fixed unit-square range is the reference figure scale; an explicit
+  evaluator scale expands the range to `[-scale, scale]`.
+- Construction evaluation supports `point`, `midpoint`, `free`, `foot`,
+  `circumcenter`, `circumcircle`, line `intersection`, `reflection`,
+  `angle_bisector_foot`, plus `circle_point` and `antipode` for reproducible
+  random sampling and circle theorems. Constructions with undefined results
+  report `DegenerateGeometryError`.
+- Claims are parsed as allowlisted AST calls over named objects. Each random
+  instance receives a distinct seed derived from the caller seed. Degenerate
+  instances are skipped; a claim is verified only when it passes every usable
+  instance and at least 15 instances were usable. Fewer usable samples produce
+  an inconclusive result, never a verified one.
 - Keep production code standard-library-only. NumPy is not needed for the
   current primitives, parser, or verifier operations; add it only if a
   measured numerical need emerges.

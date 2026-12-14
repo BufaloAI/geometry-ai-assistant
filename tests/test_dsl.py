@@ -72,6 +72,16 @@ def test_free_point_placement_is_seeded() -> None:
     )
 
 
+def test_free_construction_uses_fixed_default_figure_range() -> None:
+    objects = evaluate_program(
+        "A = free()\nB = free()", seed=13
+    )
+    for point in objects.values():
+        assert isinstance(point, Point)
+        assert -1.0 <= point.x <= 1.0
+        assert -1.0 <= point.y <= 1.0
+
+
 def test_evaluate_circumcircle() -> None:
     result = evaluate_program(
         "A = point(1, 0)\n"

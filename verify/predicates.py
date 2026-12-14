@@ -15,10 +15,12 @@ DEFAULT_TOLERANCE = 1e-6
 
 
 @dataclass(frozen=True)
-class _Result:
+class PredicateEvaluation:
+    """Computed predicate verdict and its normalized residual."""
+
     verdict: bool
     explanation: str
-    measured: float
+    deviation: float
     threshold: float
 
 
@@ -92,7 +94,9 @@ class Predicate(ABC):
     arity: int
 
     @abstractmethod
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         """Compute a predicate result and its human-readable explanation."""
 
     def _check_arguments(
@@ -112,25 +116,27 @@ class Predicate(ABC):
 
     def _run(
         self, args: tuple[object, ...], tolerance: float, verbose: bool
-    ) -> _Result:
+    ) -> PredicateEvaluation:
         self._check_arguments(args, tolerance)
         logger.debug("%s inputs=%r tolerance=%g", self.name, args, tolerance)
         result = self._evaluate(args, tolerance)
         logger.debug(
             "%s measured=%g threshold=%g verdict=%s",
             self.name,
-            result.measured,
+            result.deviation,
             result.threshold,
             result.verdict,
         )
         if (
             result.threshold > 0
-            and result.threshold / 10 <= result.measured <= result.threshold * 10
+            and result.threshold / 10
+            <= result.deviation
+            <= result.threshold * 10
         ):
             logger.warning(
                 "%s result is near tolerance: measured=%g threshold=%g",
                 self.name,
-                result.measured,
+                result.deviation,
                 result.threshold,
             )
         logger.info("%s verdict=%s", self.name, result.verdict)
@@ -145,7 +151,16 @@ class Predicate(ABC):
         verbose: bool = False,
     ) -> bool:
         """Return whether the given geometry satisfies this predicate."""
-        return self._run(tuple(args), tolerance, verbose).verdict
+        return self.evaluate(*args, tolerance=tolerance, verbose=verbose).verdict
+
+    def evaluate(
+        self,
+        *args: object,
+        tolerance: float = DEFAULT_TOLERANCE,
+        verbose: bool = False,
+    ) -> PredicateEvaluation:
+        """Return the verdict together with its normalized deviation."""
+        return self._run(tuple(args), tolerance, verbose)
 
     def describe(
         self, *args: object, tolerance: float = DEFAULT_TOLERANCE
@@ -159,7 +174,9 @@ class Collinear(Predicate):
     name = "collinear"
     arity = 3
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         a, b, c = points
         pairs = ((0, 1, a, b), (0, 2, a, c), (1, 2, b, c))
@@ -177,7 +194,7 @@ class Collinear(Predicate):
         ac = (c[0] - a[0], c[1] - a[1])
         measured = abs(_cross(ab, ac))
         threshold = tolerance * math.hypot(*ab) * math.hypot(*ac)
-        return _Result(
+        return PredicateEvaluation(
             measured <= threshold,
             f"normalized cross product magnitude {measured:.6g} "
             f"{'is within' if measured <= threshold else 'exceeds'} "
@@ -199,7 +216,9 @@ class Concyclic(Predicate):
         if len(args) < self.arity:
             raise PredicateArgumentError(self.name, "at least three points", args)
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         for first in range(len(args)):
             for second in range(first + 1, len(args)):
@@ -237,7 +256,7 @@ class Concyclic(Predicate):
         deviations = tuple(abs(_distance(center, point) - radius) for point in points[3:])
         measured = max(deviations, default=0.0)
         verdict = measured <= tolerance
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"maximum normalized radial difference {measured:.6g} "
             f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
@@ -250,7 +269,9 @@ class Parallel(Predicate):
     name = "parallel"
     arity = 4
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         a, b, c, d = points
         ab = (b[0] - a[0], b[1] - a[1])
@@ -272,7 +293,7 @@ class Parallel(Predicate):
         measured = abs(_cross(ab, cd))
         threshold = tolerance * ab_length * cd_length
         verdict = measured <= threshold
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"normalized cross product magnitude {measured:.6g} "
             f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
@@ -285,7 +306,9 @@ class Perpendicular(Predicate):
     name = "perp"
     arity = 4
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         a, b, c, d = points
         ab = (b[0] - a[0], b[1] - a[1])
@@ -307,7 +330,7 @@ class Perpendicular(Predicate):
         measured = abs(_dot(ab, cd))
         threshold = tolerance * ab_length * cd_length
         verdict = measured <= threshold
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"normalized dot product magnitude {measured:.6g} "
             f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
@@ -320,7 +343,9 @@ class EqualLength(Predicate):
     name = "eq_len"
     arity = 4
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         a, b, c, d = points
         lengths = (_distance(a, b), _distance(c, d))
@@ -339,7 +364,7 @@ class EqualLength(Predicate):
                 )
         measured = abs(lengths[0] - lengths[1])
         verdict = measured <= tolerance
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"normalized length difference {measured:.6g} "
             f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
@@ -352,7 +377,9 @@ class EqualAngle(Predicate):
     name = "eq_angle"
     arity = 6
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         points, _ = _normalize(args, predicate=self.name)
         first_angle = Angle(
             Point("A", *points[0]), Point("B", *points[1]), Point("C", *points[2])
@@ -383,7 +410,7 @@ class EqualAngle(Predicate):
                 )
         measured = abs(first_angle - second_angle)
         verdict = measured <= tolerance
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"angles differ by {measured:.6g} radians "
             f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
@@ -396,7 +423,9 @@ class Tangent(Predicate):
     name = "tangent"
     arity = 2
 
-    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+    def _evaluate(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> PredicateEvaluation:
         circle, line = args
         if not isinstance(circle, Circle) or not isinstance(line, Line):
             raise PredicateArgumentError(
@@ -431,7 +460,7 @@ class Tangent(Predicate):
         distance = abs(_cross(line_vector, offset)) / line_length
         measured = abs(distance - radius)
         verdict = measured <= tolerance
-        return _Result(
+        return PredicateEvaluation(
             verdict,
             f"normalized center-to-line distance {distance:.6g} differs from "
             f"radius {radius:.6g} by {measured:.6g} "
