@@ -60,3 +60,16 @@
   that problem remains unresolved pending the missing diagram/incidences.
 - `uv run pytest -q` passed (143 tests); `uv run ruff check .` passed.
 - No unresolved implementation questions for the right-triangle problem.
+
+## 2026-12-14 — Task 6: Claim sabotage measurement
+
+- Added `scripts/sabotage.py` to verify baselines, generate point swaps,
+  angle-vertex changes, and predicate swaps, and report false-accept rates
+  overall and per category. Equivalent argument reorderings are excluded.
+- Added mutation/report tests and documented module invocation in README.
+- `uv run python -m scripts.sabotage --n 20 --seed 7` measured 0 accepted
+  perturbations out of 11 attempts (0.00%) on the current problem file.
+  There were no vertex-change attempts because the current formalized problem
+  contains no angle claim; the mutation generator has a focused unit test.
+- `uv run pytest -q` passed (145 tests); `uv run ruff check .` passed.
+- No unresolved implementation questions for the sabotage script.

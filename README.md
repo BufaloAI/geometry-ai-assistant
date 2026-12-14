@@ -121,6 +121,19 @@ the supplied statement does not specify the incidences/locations of E, F,
 and D or which angle is α, so a coordinate model would require unsupported
 assumptions.
 
+## Sabotage check
+
+Run deterministic point-swap, angle-vertex-change, and predicate-swap
+perturbations against verified problem claims:
+
+```bash
+uv run python -m scripts.sabotage --n 20 --seed 7
+```
+
+The report shows accepted perturbations divided by attempts, overall and by
+category. This is a sampled false-accept rate for the current problem set,
+not a proof that untested claims or geometries are safe.
+
 ## Geometry primitives and predicates
 
 `geometry.primitives` provides frozen `Point`, `Segment`, `Line`, `Circle`,
