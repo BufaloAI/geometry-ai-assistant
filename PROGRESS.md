@@ -147,3 +147,13 @@
 - Recorded raw and adjusted rates in README.
 - `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 3, item 2: Randomized theorem problems
+
+- Rebuilt the 20 theorem problems around free points and
+  rotate/ray-point constructions so instances vary while theorem relations
+  remain structurally guaranteed.
+- Added explicit `shape: general|unique` metadata to theorem and fixed-shape
+  problems.
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+- UNCERTAIN: tangent construction details remain subject to item 3 validation.
