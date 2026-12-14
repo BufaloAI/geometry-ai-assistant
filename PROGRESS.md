@@ -94,3 +94,12 @@
   goals and added a parameter-solver check for the new problem.
 - `uv run pytest -q` passed (146 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 2, item 3: Property tests
+
+- Added seeded property tests covering every registered predicate and every
+  JSON problem under translation, rotation, uniform scaling, and reflection.
+- Length targets scale with uniform scaling; angles and incidence relations
+  remain unchanged under the other Euclidean transformations.
+- `uv run pytest -q` passed (154 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
