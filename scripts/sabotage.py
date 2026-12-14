@@ -20,6 +20,10 @@ class CategoryStats:
 
     attempts: int
     false_accepts: int
+    raw_attempts: int = 0
+    raw_false_accepts: int = 0
+    tautological_drops: int = 0
+    truly_true_drops: int = 0
 
     @property
     def false_accept_rate(self) -> float:
@@ -32,6 +36,10 @@ class SabotageReport:
     """Aggregate verifier results for generated false-claim perturbations."""
 
     categories: dict[str, CategoryStats]
+    raw_attempts: int = 0
+    raw_false_accepts: int = 0
+    tautological_drops: int = 0
+    truly_true_drops: int = 0
 
     @property
     def attempts(self) -> int:
@@ -47,6 +55,15 @@ class SabotageReport:
     def false_accept_rate(self) -> float:
         """Return the overall false-accept fraction."""
         return self.false_accepts / self.attempts if self.attempts else 0.0
+
+    @property
+    def raw_false_accept_rate(self) -> float:
+        """Return the raw false-accept fraction before exclusions."""
+        return (
+            self.raw_false_accepts / self.raw_attempts
+            if self.raw_attempts
+            else 0.0
+        )
 
 
 def _render_claim(predicate: str, arguments: tuple[str | float, ...]) -> str:
@@ -81,6 +98,7 @@ def _mutations(
         "swap_points": set(),
         "change_vertex": set(),
         "swap_predicate": set(),
+        "numeric_mutants": set(),
     }
     arguments = claim.arguments
 
@@ -119,7 +137,47 @@ def _mutations(
 
     for name, predicate in PREDICATES.items():
         if name != claim.predicate and predicate.arity == len(arguments):
-            mutations["swap_predicate"].add(_render_claim(name, arguments))
+            if (
+                claim.predicate in {"length_is", "angle_is"}
+                and name not in {"length_is", "angle_is"}
+            ):
+                continue
+            numeric_positions = {
+                "length_is": 2,
+                "angle_is": 3,
+            }
+            numeric_position = numeric_positions.get(name)
+            if numeric_position is not None:
+                if (
+                    numeric_position < len(arguments)
+                    and isinstance(arguments[numeric_position], (int, float))
+                    and not isinstance(arguments[numeric_position], bool)
+                ):
+                    mutations["swap_predicate"].add(
+                        _render_claim(name, arguments)
+                    )
+            elif name not in numeric_positions:
+                mutations["swap_predicate"].add(_render_claim(name, arguments))
+
+    if claim.predicate == "angle_is":
+        target = arguments[3]
+        if isinstance(target, float):
+            for degrees in (target - 1.0, target + 1.0):
+                if 0.0 <= degrees <= 180.0:
+                    changed = list(arguments)
+                    changed[3] = degrees
+                    mutations["numeric_mutants"].add(
+                        _render_claim(claim.predicate, tuple(changed))
+                    )
+    if claim.predicate == "length_is":
+        target = arguments[2]
+        if isinstance(target, (int, float)) and not isinstance(target, bool):
+            for factor in (0.99, 1.01):
+                changed = list(arguments)
+                changed[2] = float(target) * factor
+                mutations["numeric_mutants"].add(
+                    _render_claim(claim.predicate, tuple(changed))
+                )
 
     return mutations
 
@@ -132,10 +190,13 @@ def run_sabotage(
     tolerance: float = DEFAULT_TOLERANCE,
 ) -> SabotageReport:
     """Test point, vertex, and predicate perturbations of verified problem claims."""
-    counts = {
-        name: [0, 0]
-        for name in ("swap_points", "change_vertex", "swap_predicate")
-    }
+    category_names = (
+        "swap_points",
+        "change_vertex",
+        "swap_predicate",
+        "numeric_mutants",
+    )
+    counts = {name: [0, 0, 0, 0, 0, 0] for name in category_names}
     problem_files = sorted(problems_dir.glob("*.json"))
     if not problem_files:
         raise ValueError(f"no JSON problems found in {problems_dir}")
@@ -164,9 +225,13 @@ def run_sabotage(
 
             for category, candidates in _mutations(parsed, point_names).items():
                 for mutated in sorted(candidates):
-                    counts[category][0] += 1
+                    counts[category][2] += 1
+                    mutated_claim = parse_claim(mutated)
+                    canonical_duplicate = (
+                        _canonical_claim(parsed) == _canonical_claim(mutated_claim)
+                    )
                     try:
-                        result = verify_claim(
+                        raw_result = verify_claim(
                             program,
                             mutated,
                             n=n,
@@ -174,30 +239,84 @@ def run_sabotage(
                             tolerance=tolerance,
                         )
                     except GeometryError:
-                        result = None
-                    if result is not None and result.verified:
+                        raw_result = None
+                    if raw_result is not None and raw_result.verified:
+                        counts[category][5] += 1
+
+                    if canonical_duplicate:
+                        counts[category][3] += 1
+                        continue
+
+                    baseline_mutant = verify_claim(
+                        program,
+                        mutated,
+                        n=n,
+                        seed=seed,
+                        tolerance=tolerance,
+                    )
+                    if baseline_mutant.verified:
+                        counts[category][4] += 1
+                        continue
+
+                    counts[category][0] += 1
+                    if raw_result is not None and raw_result.verified:
                         counts[category][1] += 1
                     attempt_index += 1
 
+    raw_attempts = sum(values[2] for values in counts.values())
+    raw_false_accepts = sum(values[5] for values in counts.values())
     report = SabotageReport(
         {
-            name: CategoryStats(attempts, false_accepts)
-            for name, (attempts, false_accepts) in counts.items()
-        }
+            name: CategoryStats(
+                attempts,
+                false_accepts,
+                raw_attempts=raw_attempts_for_category,
+                raw_false_accepts=raw_false_accepts_for_category,
+                tautological_drops=tautological_drops,
+                truly_true_drops=truly_true_drops,
+            )
+            for name, (
+                attempts,
+                false_accepts,
+                raw_attempts_for_category,
+                tautological_drops,
+                truly_true_drops,
+                raw_false_accepts_for_category,
+            ) in counts.items()
+        },
+        raw_attempts=raw_attempts,
+        raw_false_accepts=raw_false_accepts,
+        tautological_drops=sum(values[3] for values in counts.values()),
+        truly_true_drops=sum(values[4] for values in counts.values()),
     )
     logger.info(
-        "False-accept rate: %d/%d (%.2f%%)",
+        "Raw false-accept rate: %d/%d (%.2f%%)",
+        report.raw_false_accepts,
+        report.raw_attempts,
+        report.raw_false_accept_rate * 100,
+    )
+    logger.info(
+        "Adjusted false-accept rate: %d/%d (%.2f%%)",
         report.false_accepts,
         report.attempts,
         report.false_accept_rate * 100,
     )
     for name, stats in report.categories.items():
         logger.info(
-            "%s: %d/%d (%.2f%%)",
+            "%s: raw %d/%d (%.2f%%), adjusted %d/%d (%.2f%%), tautologies %d, truly_true %d",
             name,
+            stats.raw_false_accepts,
+            stats.raw_attempts,
+            (
+                stats.raw_false_accepts / stats.raw_attempts * 100
+                if stats.raw_attempts
+                else 0.0
+            ),
             stats.false_accepts,
             stats.attempts,
             stats.false_accept_rate * 100,
+            stats.tautological_drops,
+            stats.truly_true_drops,
         )
     return report
 

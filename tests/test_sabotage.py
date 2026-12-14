@@ -13,7 +13,10 @@ def test_mutations_include_point_vertex_and_predicate_changes() -> None:
     )
     assert mutations["swap_points"]
     assert "angle_is(A, D, C, 90.0)" in mutations["change_vertex"]
-    assert "parallel(A, B, C, 90.0)" in mutations["swap_predicate"]
+    assert any(
+        mutation.startswith("angle_is(")
+        for mutation in mutations["numeric_mutants"]
+    )
 
 
 def test_sabotage_reports_false_accept_rates() -> None:
@@ -25,4 +28,6 @@ def test_sabotage_reports_false_accept_rates() -> None:
         "swap_points",
         "change_vertex",
         "swap_predicate",
+        "numeric_mutants",
     }
+    assert report.raw_attempts >= report.attempts

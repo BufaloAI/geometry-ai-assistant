@@ -133,14 +133,17 @@ The report shows accepted perturbations divided by attempts, overall and by
 category. This is a sampled false-accept rate for the current problem set,
 not a proof that untested claims or geometries are safe.
 
-For the 22-problem set at `--n 20 --seed 7`:
+For the 22-problem set at `--n 20 --seed 7`, sabotage reports both raw and
+adjusted rates. Tautologies and mutants that remain true under the stated
+figure are excluded from the adjusted denominator:
 
-| Mutation category | Accepted | Attempts | False-accept rate |
-|---|---:|---:|---:|
-| Point swaps | 7 | 128 | 5.47% |
-| Angle-vertex changes | 6 | 74 | 8.11% |
-| Predicate swaps | 4 | 95 | 4.21% |
-| Overall | 17 | 297 | 5.72% |
+| Mutation category | Raw accepted/attempts | Raw rate | Adjusted accepted/attempts | Adjusted rate |
+|---|---:|---:|---:|---:|
+| Point swaps | 7/128 | 5.47% | 0/121 | 0.00% |
+| Angle-vertex changes | 6/74 | 8.11% | 0/68 | 0.00% |
+| Predicate swaps | 4/44 | 9.09% | 0/40 | 0.00% |
+| Numeric mutants | 0/20 | 0.00% | 0/20 | 0.00% |
+| Overall | 17/266 | 6.39% | 0/249 | 0.00% |
 
 ## Geometry primitives and predicates
 

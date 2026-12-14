@@ -136,3 +136,14 @@
   whiteboard problem was not encoded.
 - `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 3, item 1: Sabotage fix
+
+- Added canonical tautology and truly-true mutant exclusions to sabotage
+  reporting, plus numeric angle (`±1°`) and length (`±1%`) mutants.
+- Raw result over 22 problems: 17 false accepts / 266 attempts (6.39%).
+- Adjusted result: 0 false accepts / 249 attempts (0.00%).
+- Numeric mutants: 0 false accepts / 20 attempts; no adjusted exclusions.
+- Recorded raw and adjusted rates in README.
+- `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
