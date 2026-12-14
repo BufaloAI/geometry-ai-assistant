@@ -80,3 +80,17 @@
   found, so no source changes or safe-fix edits were needed.
 - `uv run pytest -q` passed (145 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 2, item 2: Whiteboard problem
+
+- Added `problems/whiteboard_40deg_bisector.json` with the bisector angles,
+  midpoint relation, collinear parameter constraint, derived proof steps,
+  and an explicit `needs_human_review` status.
+- The parameter solver returns the unique root `t = 1`, confirming AB = BC
+  in the constrained configuration and leading to the 50-degree C angle.
+- Recorded the right-angle-mark conflict in metadata: the 80-degree text
+  wins over the original figure's 90-degree mark.
+- Updated the existing problem-file test to accept both length and angle
+  goals and added a parameter-solver check for the new problem.
+- `uv run pytest -q` passed (146 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.

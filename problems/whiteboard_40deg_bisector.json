@@ -1,0 +1,123 @@
+{
+  "id": "whiteboard_40deg_bisector",
+  "name": "Whiteboard 40-degree bisector",
+  "review_status": "needs_human_review",
+  "program": "A = point(0.173648177667, 0.984807753012)\nB = point(0, 0)\nC = point(1, 0)\nR = point(0.766044443119, 0.642787609687)\nD = divide(B, C, 1, 2)\nE = intersection(A, C, B, R)\nF = midpoint(B, E)",
+  "parameter_solver": "param t in [0.5, 1.5]\nB = point(0, 0)\nC = point(1, 0)\nD = divide(B, C, 1, 2)\nA = point(t * 0.173648177667, t * 0.984807753012)\nR = point(0.766044443119, 0.642787609687)\nE = intersection(A, C, B, R)\nF = midpoint(B, E)\ngiven:\ncollinear(A, F, D)",
+  "metadata": {
+    "angle_ratio": "angle ABE = angle CBE = 40 degrees",
+    "midpoint_condition": "F is the midpoint of BE, so 2|EF| = |EB|",
+    "division_condition": "D divides BC in the ratio BD:DC = 1:2",
+    "right_angle_mark": "The original figure's right-angle mark at B conflicts with the 80-degree angle text; the text wins.",
+    "parameter": "t = |AB| / |BC|",
+    "parameter_result": "t = 1, hence AB = BC"
+  },
+  "givens": [
+    "angle_is(A, B, E, 40)",
+    "angle_is(E, B, C, 40)",
+    "eq_len(E, F, B, F)",
+    "collinear(A, F, D)"
+  ],
+  "goal": "angle_is(B, C, A, 50)",
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "given",
+      "claim": "angle_is(A, B, E, 40)",
+      "why": "BE bisects B",
+      "uses": [],
+      "draw": [
+        {
+          "op": "mark_equal_angle",
+          "objs": ["ABE", "EBC"]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "given",
+      "claim": "angle_is(E, B, C, 40)",
+      "why": "BE bisects B",
+      "uses": [],
+      "draw": []
+    },
+    {
+      "id": "s3",
+      "kind": "given",
+      "claim": "eq_len(E, F, B, F)",
+      "why": "F is the midpoint of BE",
+      "uses": [],
+      "draw": [
+        {
+          "op": "mark_equal_len",
+          "objs": ["EF", "FB"]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "given",
+      "claim": "collinear(A, F, D)",
+      "why": "The construction has F on AD",
+      "uses": [],
+      "draw": []
+    },
+    {
+      "id": "s5",
+      "kind": "derived",
+      "claim": "eq_len(A, E, E, C)",
+      "why": "Menelaus on triangle BEC gives E as the midpoint of AC",
+      "uses": ["s1", "s2", "s3", "s4"],
+      "draw": [
+        {
+          "op": "mark_equal_len",
+          "objs": ["AE", "EC"]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "derived",
+      "claim": "eq_len(A, B, B, C)",
+      "why": "The parameter constraint gives AB = BC",
+      "uses": ["s5"],
+      "draw": [
+        {
+          "op": "mark_equal_len",
+          "objs": ["AB", "BC"]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "derived",
+      "claim": "eq_angle(B, A, C, B, C, A)",
+      "why": "Equal sides AB and BC give equal base angles",
+      "uses": ["s6"],
+      "draw": [
+        {
+          "op": "mark_equal_angle",
+          "objs": ["BAC", "BCA"]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "derived",
+      "claim": "angle_is(B, C, A, 50)",
+      "why": "The isosceles triangle has the requested alpha angle",
+      "uses": ["s7"],
+      "draw": [
+        {
+          "op": "highlight",
+          "objs": ["BC", "CA"]
+        }
+      ]
+    }
+  ],
+  "expected_answer": {
+    "expression": "alpha = 50 degrees",
+    "value": 50,
+    "unit": "angle"
+  }
+}
