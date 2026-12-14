@@ -1,117 +1,579 @@
-"""Tolerance-aware numeric implementations of the v0 geometry predicates."""
+"""Scale-normalized geometry predicates with structured diagnostics."""
 
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+import logging
 import math
+from typing import TypeAlias
 
-Point = tuple[float, float]
+from errors import DegenerateGeometryError, PredicateArgumentError
+from geometry.primitives import Angle, Circle, Line, Point
+
+logger = logging.getLogger(__name__)
+PointLike: TypeAlias = Point | tuple[float, float]
+DEFAULT_TOLERANCE = 1e-6
 
 
-def collinear(a: Point, b: Point, c: Point, tolerance: float = 1e-6) -> bool:
-    """Test whether the oriented area (B-A) x (C-A) is zero."""
-    ab_x, ab_y = b[0] - a[0], b[1] - a[1]
-    ac_x, ac_y = c[0] - a[0], c[1] - a[1]
-    bc_length = math.hypot(c[0] - b[0], c[1] - b[1])
-    ab_length, ac_length = math.hypot(ab_x, ab_y), math.hypot(ac_x, ac_y)
-    if min(ab_length, ac_length, bc_length) <= tolerance:
-        raise ValueError("collinearity is undefined for coincident points")
-    return abs(ab_x * ac_y - ab_y * ac_x) <= tolerance * ab_length * ac_length
+@dataclass(frozen=True)
+class _Result:
+    verdict: bool
+    explanation: str
+    measured: float
+    threshold: float
+
+
+def _coordinates(point: object, predicate: str, arguments: tuple[object, ...]) -> tuple[float, float]:
+    if isinstance(point, Point):
+        x, y = point.x, point.y
+    elif (
+        isinstance(point, tuple)
+        and len(point) == 2
+        and all(isinstance(value, (int, float)) and not isinstance(value, bool) for value in point)
+    ):
+        x, y = float(point[0]), float(point[1])
+    else:
+        raise PredicateArgumentError(predicate, "points or (x, y) coordinate tuples", arguments)
+    if not math.isfinite(x) or not math.isfinite(y):
+        raise PredicateArgumentError(predicate, "finite point coordinates", arguments)
+    return float(x), float(y)
+
+
+def _label(point: object) -> str:
+    if isinstance(point, Point):
+        return point.name
+    return repr(point)
+
+
+def _normalize(
+    points: tuple[object, ...], extra_scale: float = 0.0, predicate: str = "geometry"
+) -> tuple[tuple[tuple[float, float], ...], float]:
+    coordinates = tuple(_coordinates(point, predicate, points) for point in points)
+    min_x = min(point[0] for point in coordinates)
+    max_x = max(point[0] for point in coordinates)
+    min_y = min(point[1] for point in coordinates)
+    max_y = max(point[1] for point in coordinates)
+    scale = max(max_x - min_x, max_y - min_y, extra_scale)
+    if scale <= 0.0:
+        return tuple((0.0, 0.0) for _ in coordinates), 0.0
+    return (
+        tuple(((x - min_x) / scale, (y - min_y) / scale) for x, y in coordinates),
+        scale,
+    )
+
+
+def _distance(first: tuple[float, float], second: tuple[float, float]) -> float:
+    return math.hypot(second[0] - first[0], second[1] - first[1])
+
+
+def _cross(
+    first: tuple[float, float], second: tuple[float, float]
+) -> float:
+    return first[0] * second[1] - first[1] * second[0]
+
+
+def _dot(first: tuple[float, float], second: tuple[float, float]) -> float:
+    return first[0] * second[0] + first[1] * second[1]
+
+
+def _raise_degenerate(
+    predicate: str,
+    arguments: tuple[object, ...],
+    reason: str,
+    measured: float,
+    tolerance: float,
+) -> None:
+    raise DegenerateGeometryError(predicate, arguments, reason, measured, tolerance)
+
+
+class Predicate(ABC):
+    """Abstract implementation shared by all named geometry predicates."""
+
+    name: str
+    arity: int
+
+    @abstractmethod
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        """Compute a predicate result and its human-readable explanation."""
+
+    def _check_arguments(
+        self, args: tuple[object, ...], tolerance: float
+    ) -> None:
+        if not math.isfinite(tolerance) or tolerance <= 0:
+            raise PredicateArgumentError(
+                self.name, "a finite positive tolerance", (tolerance,)
+            )
+        if len(args) != self.arity:
+            expected = (
+                "at least three points"
+                if self.name == "concyclic"
+                else f"exactly {self.arity} arguments"
+            )
+            raise PredicateArgumentError(self.name, expected, args)
+
+    def _run(
+        self, args: tuple[object, ...], tolerance: float, verbose: bool
+    ) -> _Result:
+        self._check_arguments(args, tolerance)
+        logger.debug("%s inputs=%r tolerance=%g", self.name, args, tolerance)
+        result = self._evaluate(args, tolerance)
+        logger.debug(
+            "%s measured=%g threshold=%g verdict=%s",
+            self.name,
+            result.measured,
+            result.threshold,
+            result.verdict,
+        )
+        if (
+            result.threshold > 0
+            and result.threshold / 10 <= result.measured <= result.threshold * 10
+        ):
+            logger.warning(
+                "%s result is near tolerance: measured=%g threshold=%g",
+                self.name,
+                result.measured,
+                result.threshold,
+            )
+        logger.info("%s verdict=%s", self.name, result.verdict)
+        if verbose:
+            logger.debug("%s", result.explanation)
+        return result
+
+    def check(
+        self,
+        *args: object,
+        tolerance: float = DEFAULT_TOLERANCE,
+        verbose: bool = False,
+    ) -> bool:
+        """Return whether the given geometry satisfies this predicate."""
+        return self._run(tuple(args), tolerance, verbose).verdict
+
+    def describe(
+        self, *args: object, tolerance: float = DEFAULT_TOLERANCE
+    ) -> str:
+        """Return a short account of the computation and its outcome."""
+        result = self._run(tuple(args), tolerance, False)
+        return f"{self.name}: {result.explanation} Result: {result.verdict}."
+
+
+class Collinear(Predicate):
+    name = "collinear"
+    arity = 3
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        a, b, c = points
+        pairs = ((0, 1, a, b), (0, 2, a, c), (1, 2, b, c))
+        for first, second, p, q in pairs:
+            distance = _distance(p, q)
+            if distance <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[first])} and {_label(args[second])} coincide",
+                    distance,
+                    tolerance,
+                )
+        ab = (b[0] - a[0], b[1] - a[1])
+        ac = (c[0] - a[0], c[1] - a[1])
+        measured = abs(_cross(ab, ac))
+        threshold = tolerance * math.hypot(*ab) * math.hypot(*ac)
+        return _Result(
+            measured <= threshold,
+            f"normalized cross product magnitude {measured:.6g} "
+            f"{'is within' if measured <= threshold else 'exceeds'} "
+            f"tolerance {threshold:.6g}.",
+            measured,
+            threshold,
+        )
+
+
+class Concyclic(Predicate):
+    name = "concyclic"
+    arity = 3
+
+    def _check_arguments(self, args: tuple[object, ...], tolerance: float) -> None:
+        if not math.isfinite(tolerance) or tolerance <= 0:
+            raise PredicateArgumentError(
+                self.name, "a finite positive tolerance", (tolerance,)
+            )
+        if len(args) < self.arity:
+            raise PredicateArgumentError(self.name, "at least three points", args)
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        for first in range(len(args)):
+            for second in range(first + 1, len(args)):
+                distance = _distance(points[first], points[second])
+                if distance <= tolerance:
+                    _raise_degenerate(
+                        self.name,
+                        args,
+                        f"points {_label(args[first])} and {_label(args[second])} coincide",
+                        distance,
+                        tolerance,
+                    )
+
+        a, b, c = points[:3]
+        ab = (b[0] - a[0], b[1] - a[1])
+        ac = (c[0] - a[0], c[1] - a[1])
+        cross = _cross(ab, ac)
+        threshold = tolerance * math.hypot(*ab) * math.hypot(*ac)
+        if abs(cross) <= threshold:
+            _raise_degenerate(
+                self.name,
+                args,
+                f"points {_label(args[0])}, {_label(args[1])}, and "
+                f"{_label(args[2])} are collinear",
+                abs(cross),
+                threshold,
+            )
+
+        ab_squared, ac_squared = _dot(ab, ab), _dot(ac, ac)
+        center = (
+            a[0] + (ab_squared * ac[1] - ac_squared * ab[1]) / (2 * cross),
+            a[1] + (ab[0] * ac_squared - ac[0] * ab_squared) / (2 * cross),
+        )
+        radius = _distance(center, a)
+        deviations = tuple(abs(_distance(center, point) - radius) for point in points[3:])
+        measured = max(deviations, default=0.0)
+        verdict = measured <= tolerance
+        return _Result(
+            verdict,
+            f"maximum normalized radial difference {measured:.6g} "
+            f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
+class Parallel(Predicate):
+    name = "parallel"
+    arity = 4
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        a, b, c, d = points
+        ab = (b[0] - a[0], b[1] - a[1])
+        cd = (d[0] - c[0], d[1] - c[1])
+        ab_length, cd_length = math.hypot(*ab), math.hypot(*cd)
+        for length, first, second in (
+            (ab_length, 0, 1),
+            (cd_length, 2, 3),
+        ):
+            if length <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[first])} and {_label(args[second])} "
+                    "define a zero-length line",
+                    length,
+                    tolerance,
+                )
+        measured = abs(_cross(ab, cd))
+        threshold = tolerance * ab_length * cd_length
+        verdict = measured <= threshold
+        return _Result(
+            verdict,
+            f"normalized cross product magnitude {measured:.6g} "
+            f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
+            measured,
+            threshold,
+        )
+
+
+class Perpendicular(Predicate):
+    name = "perp"
+    arity = 4
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        a, b, c, d = points
+        ab = (b[0] - a[0], b[1] - a[1])
+        cd = (d[0] - c[0], d[1] - c[1])
+        ab_length, cd_length = math.hypot(*ab), math.hypot(*cd)
+        for length, first, second in (
+            (ab_length, 0, 1),
+            (cd_length, 2, 3),
+        ):
+            if length <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[first])} and {_label(args[second])} "
+                    "define a zero-length line",
+                    length,
+                    tolerance,
+                )
+        measured = abs(_dot(ab, cd))
+        threshold = tolerance * ab_length * cd_length
+        verdict = measured <= threshold
+        return _Result(
+            verdict,
+            f"normalized dot product magnitude {measured:.6g} "
+            f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
+            measured,
+            threshold,
+        )
+
+
+class EqualLength(Predicate):
+    name = "eq_len"
+    arity = 4
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        a, b, c, d = points
+        lengths = (_distance(a, b), _distance(c, d))
+        for length, first, second in (
+            (lengths[0], 0, 1),
+            (lengths[1], 2, 3),
+        ):
+            if length <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[first])} and {_label(args[second])} "
+                    "define a zero-length segment",
+                    length,
+                    tolerance,
+                )
+        measured = abs(lengths[0] - lengths[1])
+        verdict = measured <= tolerance
+        return _Result(
+            verdict,
+            f"normalized length difference {measured:.6g} "
+            f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
+class EqualAngle(Predicate):
+    name = "eq_angle"
+    arity = 6
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        points, _ = _normalize(args, predicate=self.name)
+        first_angle = Angle(
+            Point("A", *points[0]), Point("B", *points[1]), Point("C", *points[2])
+        ).measure()
+        second_angle = Angle(
+            Point("D", *points[3]), Point("E", *points[4]), Point("F", *points[5])
+        ).measure()
+        for index_pair in ((0, 1), (2, 1), (3, 4), (5, 4)):
+            distance = _distance(points[index_pair[0]], points[index_pair[1]])
+            if distance <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"points {_label(args[index_pair[0]])} and "
+                    f"{_label(args[index_pair[1]])} define a zero-length ray",
+                    distance,
+                    tolerance,
+                )
+        for first, third in ((0, 2), (3, 5)):
+            distance = _distance(points[first], points[third])
+            if distance <= tolerance:
+                _raise_degenerate(
+                    self.name,
+                    args,
+                    f"ray endpoints {_label(args[first])} and {_label(args[third])} coincide",
+                    distance,
+                    tolerance,
+                )
+        measured = abs(first_angle - second_angle)
+        verdict = measured <= tolerance
+        return _Result(
+            verdict,
+            f"angles differ by {measured:.6g} radians "
+            f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
+class Tangent(Predicate):
+    name = "tangent"
+    arity = 2
+
+    def _evaluate(self, args: tuple[object, ...], tolerance: float) -> _Result:
+        circle, line = args
+        if not isinstance(circle, Circle) or not isinstance(line, Line):
+            raise PredicateArgumentError(
+                self.name, "(Circle, Line)", args
+            )
+        points, scale = _normalize(
+            (circle.center, line.start, line.end),
+            extra_scale=circle.radius,
+            predicate=self.name,
+        )
+        center, start, end = points
+        line_vector = (end[0] - start[0], end[1] - start[1])
+        line_length = math.hypot(*line_vector)
+        radius = circle.radius / scale if scale else 0.0
+        if line_length <= tolerance:
+            _raise_degenerate(
+                self.name,
+                args,
+                f"line through {line.start.name} and {line.end.name} has zero length",
+                line_length,
+                tolerance,
+            )
+        if radius <= tolerance:
+            _raise_degenerate(
+                self.name,
+                args,
+                f"circle centered at {circle.center.name} has near-zero radius",
+                radius,
+                tolerance,
+            )
+        offset = (start[0] - center[0], start[1] - center[1])
+        distance = abs(_cross(line_vector, offset)) / line_length
+        measured = abs(distance - radius)
+        verdict = measured <= tolerance
+        return _Result(
+            verdict,
+            f"normalized center-to-line distance {distance:.6g} differs from "
+            f"radius {radius:.6g} by {measured:.6g} "
+            f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
+            measured,
+            tolerance,
+        )
+
+
+PREDICATES: dict[str, Predicate] = {
+    predicate.name: predicate
+    for predicate in (
+        Collinear(),
+        Concyclic(),
+        Parallel(),
+        Perpendicular(),
+        EqualLength(),
+        EqualAngle(),
+        Tangent(),
+    )
+}
+
+
+def collinear(
+    a: PointLike, b: PointLike, c: PointLike, tolerance: float = DEFAULT_TOLERANCE,
+    *, verbose: bool = False,
+) -> bool:
+    """Compatibility wrapper for :class:`Collinear`."""
+    return PREDICATES["collinear"].check(a, b, c, tolerance=tolerance, verbose=verbose)
 
 
 def concyclic(
-    a: Point, b: Point, c: Point, d: Point, tolerance: float = 1e-6
+    *points: PointLike | float,
+    tolerance: float = DEFAULT_TOLERANCE,
+    verbose: bool = False,
 ) -> bool:
-    """Find the circle through A, B, C; test D's radial distance against it."""
-    ab_x, ab_y = b[0] - a[0], b[1] - a[1]
-    ac_x, ac_y = c[0] - a[0], c[1] - a[1]
-    ab_length, ac_length = math.hypot(ab_x, ab_y), math.hypot(ac_x, ac_y)
-    cross = ab_x * ac_y - ab_y * ac_x
-    if (
-        ab_length <= tolerance
-        or ac_length <= tolerance
-        or math.hypot(c[0] - b[0], c[1] - b[1]) <= tolerance
-        or math.hypot(d[0] - a[0], d[1] - a[1]) <= tolerance
-        or math.hypot(d[0] - b[0], d[1] - b[1]) <= tolerance
-        or math.hypot(d[0] - c[0], d[1] - c[1]) <= tolerance
-        or abs(cross) <= tolerance * ab_length * ac_length
-    ):
-        raise ValueError("three distinct non-collinear points are required")
-
-    ab_squared, ac_squared = ab_x**2 + ab_y**2, ac_x**2 + ac_y**2
-    center_x = a[0] + (ab_squared * ac_y - ac_squared * ab_y) / (2 * cross)
-    center_y = a[1] + (ab_x * ac_squared - ac_x * ab_squared) / (2 * cross)
-    radius = math.hypot(center_x - a[0], center_y - a[1])
-    d_radius = math.hypot(center_x - d[0], center_y - d[1])
-    return abs(radius - d_radius) <= tolerance * max(1.0, radius, d_radius)
+    """Return whether three or more points lie on one circle."""
+    if len(points) == 5 and isinstance(points[-1], (int, float)):
+        if tolerance != DEFAULT_TOLERANCE:
+            raise PredicateArgumentError(
+                "concyclic", "one tolerance value", (points[-1], tolerance)
+            )
+        tolerance = float(points[-1])
+        points = points[:-1]
+    return PREDICATES["concyclic"].check(
+        *points, tolerance=tolerance, verbose=verbose
+    )
 
 
 def parallel(
-    a: Point, b: Point, c: Point, d: Point, tolerance: float = 1e-6
+    a: PointLike, b: PointLike, c: PointLike, d: PointLike,
+    tolerance: float = DEFAULT_TOLERANCE, *, verbose: bool = False,
 ) -> bool:
-    """Test whether the normalized cross product of AB and CD is zero."""
-    ab_x, ab_y = b[0] - a[0], b[1] - a[1]
-    cd_x, cd_y = d[0] - c[0], d[1] - c[1]
-    ab_length, cd_length = math.hypot(ab_x, ab_y), math.hypot(cd_x, cd_y)
-    if ab_length <= tolerance or cd_length <= tolerance:
-        raise ValueError("parallelism is undefined for a zero-length line")
-    return abs(ab_x * cd_y - ab_y * cd_x) <= tolerance * ab_length * cd_length
+    """Compatibility wrapper for :class:`Parallel`."""
+    return PREDICATES["parallel"].check(a, b, c, d, tolerance=tolerance, verbose=verbose)
 
 
-def perp(a: Point, b: Point, c: Point, d: Point, tolerance: float = 1e-6) -> bool:
-    """Test whether the normalized dot product of AB and CD is zero."""
-    ab_x, ab_y = b[0] - a[0], b[1] - a[1]
-    cd_x, cd_y = d[0] - c[0], d[1] - c[1]
-    ab_length, cd_length = math.hypot(ab_x, ab_y), math.hypot(cd_x, cd_y)
-    if ab_length <= tolerance or cd_length <= tolerance:
-        raise ValueError("perpendicularity is undefined for a zero-length line")
-    return abs(ab_x * cd_x + ab_y * cd_y) <= tolerance * ab_length * cd_length
+def perp(
+    a: PointLike, b: PointLike, c: PointLike, d: PointLike,
+    tolerance: float = DEFAULT_TOLERANCE, *, verbose: bool = False,
+) -> bool:
+    """Compatibility wrapper for :class:`Perpendicular`."""
+    return PREDICATES["perp"].check(a, b, c, d, tolerance=tolerance, verbose=verbose)
 
 
-def eq_len(a: Point, b: Point, c: Point, d: Point, tolerance: float = 1e-6) -> bool:
-    """Compare AB and CD lengths using a scale-aware absolute difference."""
-    ab_length = math.hypot(b[0] - a[0], b[1] - a[1])
-    cd_length = math.hypot(d[0] - c[0], d[1] - c[1])
-    if ab_length <= tolerance or cd_length <= tolerance:
-        raise ValueError("equal-length comparison requires nonzero segments")
-    return abs(ab_length - cd_length) <= tolerance * max(1.0, ab_length, cd_length)
+def eq_len(
+    a: PointLike, b: PointLike, c: PointLike, d: PointLike,
+    tolerance: float = DEFAULT_TOLERANCE, *, verbose: bool = False,
+) -> bool:
+    """Compatibility wrapper for :class:`EqualLength`."""
+    return PREDICATES["eq_len"].check(a, b, c, d, tolerance=tolerance, verbose=verbose)
 
 
 def eq_angle(
-    a: Point,
-    b: Point,
-    c: Point,
-    d: Point,
-    e: Point,
-    f: Point,
-    tolerance: float = 1e-6,
+    a: PointLike, b: PointLike, c: PointLike, d: PointLike, e: PointLike,
+    f: PointLike, tolerance: float = DEFAULT_TOLERANCE, *, verbose: bool = False,
 ) -> bool:
-    """Compare the cosines of the smaller angles ABC and DEF."""
-    ba_x, ba_y = a[0] - b[0], a[1] - b[1]
-    bc_x, bc_y = c[0] - b[0], c[1] - b[1]
-    ed_x, ed_y = d[0] - e[0], d[1] - e[1]
-    ef_x, ef_y = f[0] - e[0], f[1] - e[1]
-    ba_length, bc_length = math.hypot(ba_x, ba_y), math.hypot(bc_x, bc_y)
-    ed_length, ef_length = math.hypot(ed_x, ed_y), math.hypot(ef_x, ef_y)
-    if min(ba_length, bc_length, ed_length, ef_length) <= tolerance:
-        raise ValueError("angle comparison requires nonzero rays")
-    if math.hypot(a[0] - c[0], a[1] - c[1]) <= tolerance or math.hypot(
-        d[0] - f[0], d[1] - f[1]
-    ) <= tolerance:
-        raise ValueError("angle comparison requires distinct ray endpoints")
-    first_cosine = (ba_x * bc_x + ba_y * bc_y) / (ba_length * bc_length)
-    second_cosine = (ed_x * ef_x + ed_y * ef_y) / (ed_length * ef_length)
-    return abs(first_cosine - second_cosine) <= tolerance
+    """Compare the smaller angles ABC and DEF in radians."""
+    return PREDICATES["eq_angle"].check(
+        a, b, c, d, e, f, tolerance=tolerance, verbose=verbose
+    )
 
 
 def tangent(
-    center: Point,
-    radius: float,
-    a: Point,
-    b: Point,
-    tolerance: float = 1e-6,
+    circle: Circle | PointLike,
+    line: Line | float,
+    *legacy_args: PointLike | float,
+    tolerance: float = DEFAULT_TOLERANCE,
+    verbose: bool = False,
 ) -> bool:
-    """Test whether the center-to-line distance equals the circle radius."""
-    line_x, line_y = b[0] - a[0], b[1] - a[1]
-    line_length = math.hypot(line_x, line_y)
-    if line_length <= tolerance or radius <= tolerance:
-        raise ValueError("tangency requires a line and a positive-radius circle")
-    distance = abs(line_x * (a[1] - center[1]) - line_y * (a[0] - center[0])) / line_length
-    return abs(distance - radius) <= tolerance * max(1.0, distance, radius)
+    """Test tangency using ``(Circle, Line)`` or the legacy four-value form."""
+    if isinstance(circle, Circle) and isinstance(line, Line):
+        if len(legacy_args) == 1 and isinstance(legacy_args[0], (int, float)):
+            if tolerance != DEFAULT_TOLERANCE:
+                raise PredicateArgumentError(
+                    "tangent", "one tolerance value", (legacy_args[0], tolerance)
+                )
+            tolerance = float(legacy_args[0])
+        elif legacy_args:
+            raise PredicateArgumentError(
+                "tangent", "(Circle, Line) without extra arguments", legacy_args
+            )
+        circle_object, line_object = circle, line
+    else:
+        supplied = (line, *legacy_args)
+        if len(supplied) == 4 and isinstance(supplied[-1], (int, float)):
+            if tolerance != DEFAULT_TOLERANCE:
+                raise PredicateArgumentError(
+                    "tangent", "one tolerance value", (supplied[-1], tolerance)
+                )
+            tolerance = float(supplied[-1])
+            supplied = supplied[:-1]
+        if (
+            not isinstance(line, (int, float))
+            or len(supplied) != 3
+            or not isinstance(circle, (Point, tuple))
+        ):
+            raise PredicateArgumentError(
+                "tangent",
+                "(Circle, Line) or (center, radius, line-start, line-end)",
+                (circle, line, *legacy_args),
+            )
+        center_x, center_y = _coordinates(circle, "tangent", (circle, *supplied))
+        radius = float(line)
+        if not math.isfinite(radius) or radius <= 0:
+            _raise_degenerate(
+                "tangent",
+                (circle, *supplied),
+                "circle radius must be positive",
+                radius,
+                tolerance,
+            )
+        start_x, start_y = _coordinates(supplied[1], "tangent", supplied)
+        end_x, end_y = _coordinates(supplied[2], "tangent", supplied)
+        center_name = circle.name if isinstance(circle, Point) else "O"
+        start_name = supplied[1].name if isinstance(supplied[1], Point) else "A"
+        end_name = supplied[2].name if isinstance(supplied[2], Point) else "B"
+        circle_object = Circle(Point(center_name, center_x, center_y), radius)
+        line_object = Line(
+            Point(start_name, start_x, start_y),
+            Point(end_name, end_x, end_y),
+        )
+    return PREDICATES["tangent"].check(
+        circle_object, line_object, tolerance=tolerance, verbose=verbose
+    )

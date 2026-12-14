@@ -15,7 +15,8 @@ and a student pilot study; deadline-driven, so favor simple and working.
 - tests/: pytest
 
 ## Hard rules
-- Python 3.12, uv, numpy. No float `==`; use tolerances (default 1e-6).
+- Python 3.12, uv, stdlib-only for now. No float `==`; use tolerances
+  (default 1e-6).
 - A claim is verified only if true on N=20 random non-degenerate instances.
 - Reject degenerate instances (coincident points, parallel lines when a
   intersection is needed, near-zero denominators).
@@ -39,9 +40,62 @@ collinear, concyclic, parallel, perp, eq_len, eq_angle, tangent
   construction definitions as a checklist and for translating IMO-AG-30.
   Check the license before copying code; attribute anything reused.
 
-## Current task
-Implement the construction DSL parser for point() and midpoint() declarations
-and add audited numeric implementations of the v0 predicates with tests.
+## Current task: refactor to object-oriented design with better, verbose error handling
 
-## Definition of done
-Tests pass, ruff clean, no new dependencies without asking.
+Do not change behavior, the step schema, naming conventions, tolerance
+(1e-6) or the stdlib-only rule. All existing tests must keep passing
+unchanged. Work in small commits; run `pytest -q` and `ruff check .`
+after each.
+
+### 1. Object-oriented structure
+- `geometry/primitives.py`: frozen dataclasses `Point`, `Segment`, `Line`,
+  `Circle`, `Angle` (vertex in the middle). Points keep stable string names
+  (A, B, C...). Move distance, cross, dot helpers into these classes.
+- `verify/predicates.py`: an abstract base class `Predicate` with
+  `name`, `arity`, `check(*args, tolerance) -> bool`, and a
+  `describe(*args) -> str` method. One subclass per predicate
+  (Collinear, Concyclic, Parallel, Perpendicular, EqualLength, EqualAngle,
+  Tangent). Add a `PREDICATES` registry dict keyed by name.
+- Keep the existing function names (`collinear(a, b, c)`, ...) as thin
+  wrappers around the classes so current tests and imports still work.
+- `dsl/parser.py`: a `ConstructionParser` class with one method per
+  operation (`_parse_point`, `_parse_midpoint`) so adding new operations
+  means adding one method and one registry entry. Keep `parse_construction`
+  as a wrapper. Keep AST-only parsing; never execute input.
+
+### 2. Error handling
+- Create `errors.py` with a hierarchy that subclasses ValueError so existing
+  `pytest.raises(ValueError)` tests still pass:
+  `GeometryError(ValueError)` -> `ParseError`, `DegenerateGeometryError`,
+  `PredicateArgumentError`.
+- `ParseError` carries: the source string, the failing construction, the
+  reason, and a hint for the fix (e.g. "midpoint() takes exactly two
+  point names, got 1").
+- `DegenerateGeometryError` carries: predicate name, the argument values,
+  the specific degeneracy (e.g. "points B and C coincide"), the measured
+  value and the tolerance it failed against.
+- Messages must be specific and actionable, not generic ("invalid
+  construction syntax" is not acceptable).
+- Never swallow exceptions; chain with `raise ... from error`.
+
+### 3. Verbosity
+- Use the stdlib `logging` module (logger per module). DEBUG: inputs, computed
+  quantities, tolerance comparisons. INFO: predicate verdicts. WARNING:
+  near-tolerance results (within 10x of the threshold). No bare `print`.
+- Add an optional `verbose: bool` / `explain()` path that returns a short
+  human-readable account of what a predicate computed and why it passed or
+  failed. We will reuse this later for step explanations in the UI.
+
+### 4. Tests (add, do not remove)
+- For each error class: one test asserting the exception type and that the
+  message includes the offending value.
+- A test that near-tolerance results emit the warning.
+- Parametrized tests for each degenerate case checking the specific message.
+
+### 5. Housekeeping
+- Add `.gitignore` (`__pycache__/`, `.venv/`, `.pytest_cache/`, `.ruff_cache/`)
+  and `git rm --cached` the committed `.pyc` files.
+- Add `pyproject.toml` with Python 3.12, pytest and ruff pinned.
+- Update README and DECISIONS.md with the new structure and why.
+
+Definition of done: tests pass, ruff clean, no new dependencies.
