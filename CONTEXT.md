@@ -120,27 +120,40 @@ Only add tests. Stdlib only. Commit after each numbered item, with
 
 Definition of done: tests pass, ruff clean, no new dependencies.
 
-## Autonomous mode (Not Now)
-Work through the backlog in order. After each item: run tests and ruff,
-commit with a clear message, and append a dated entry to PROGRESS.md
-(what changed, what was decided, what is uncertain).
+## Autonomous mode (run 2)
+Work on this branch only. Complete the backlog in order. After each item:
+run `pytest -q` and `ruff check .`, commit with a clear message, and append a
+dated entry to PROGRESS.md (changes, decisions, anything UNCERTAIN).
 
-Never: weaken or delete existing tests, loosen tolerances, edit the frozen
-schema, add dependencies, or touch files outside this repo. If a test fails
-and the fix would change a predicate's meaning, STOP and write the question
-in PROGRESS.md instead of guessing. After 3 failed attempts at one item,
-skip it and note why.
+Never: edit or delete existing tests, loosen tolerances, change the frozen
+step schema, add dependencies, touch files outside the repo, or set any
+problem's `review_status` to anything but "needs_human_review".
+If a fix would change a predicate's or construction's meaning, STOP and write
+the question in PROGRESS.md. After 3 failed attempts at one item, skip it and
+say why. Stop after item 6 or after 3 consecutive skips.
+Do not invent geometry that a problem statement doesn't give; record the gap.
 
 Backlog:
-1. Task list above (items 1-6)
-2. SVG renderer: draw points, lines, circles, and the draw ops (tick marks,
-   angle arcs, parallel arrows, right-angle squares), stable object ids in
-   the SVG for click-to-highlight
-3. Add 20 more problems to problems/ across: triangle centers, inscribed
-   angles, similar triangles, tangents (mark each as "needs review")
-4. Synthetic generator: random constructions, discover true facts, emit
-   verified step lists, with seeded, reproducible splits (no problem-family
-   overlap between train/val/test)
-5. README and DECISIONS.md updated for everything above
-
-Stop condition: backlog finished, or 3 consecutive skipped items.
+1. Lint: fix remaining ruff errors with safe fixes only.
+2. Problem "whiteboard_40deg_bisector": triangle ABC, E on AC, D on BC,
+   F = AD ∩ BE. Givens: ∠ABE = ∠CBE = 40°, F is the midpoint of BE
+   (2|EF| = |EB|), |DC| = 2|BD|, α = ∠C. Goal: angle_is(B, C, A, 50).
+   Use the parameter solver on t = |AB|/|BC| with given collinear(A, F, D);
+   expect AB = BC. Record in metadata that the original figure's right-angle
+   mark at B conflicts with the text (80° vs 90°); the text wins.
+   Steps: BE bisects B (given); Menelaus on triangle BEC gives E = midpoint
+   of AC (derived); AB = BC (derived); ∠A = ∠C (derived); α = 50° (derived).
+3. Property tests: every predicate and every problem in problems/ is
+   invariant under translation, rotation, uniform scaling, and reflection of
+   the figure (seeded, tolerance-aware).
+4. SVG renderer (render/svg.py): points, segments, circles, labels, and the
+   draw ops (mark_parallel, mark_equal_len, mark_equal_angle, mark_right,
+   highlight, add_line, add_point). Stable ids (`pt-A`, `seg-AB`, `ang-ABC`),
+   deterministic output, scale-normalized viewBox. Tests: valid XML, ids
+   present, identical output for identical input.
+5. Add 20 problems to problems/ from classic theorems (inscribed angles,
+   triangle centers, similar triangles, tangents, Thales, Menelaus/Ceva
+   basics). Write them in your own words, not copied from books. Every one
+   must fully verify and have `review_status: needs_human_review`.
+6. Rerun the sabotage script over all problems; record attempts, accepted
+   count, and false-accept rate per category in PROGRESS.md and README.
