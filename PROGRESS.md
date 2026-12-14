@@ -33,4 +33,15 @@
   the convenience solver requires exactly one.
 - Added tests for unique, multiple, absent, shared-constraint, angle, and
   invalid-expression cases without changing earlier tests.
+- `uv run pytest -q` passed (135 tests); `uv run ruff check .` passed.
+- No unresolved questions for this item.
+
+## 2026-12-14 — Task 4: Step validation
+
+- Added `verify/steps.py` to validate the frozen fields, unique IDs,
+  backwards-only `uses` links, supported draw ops, given-claim membership,
+  and every parseable claim through the random-instance verifier.
+- Feedback includes per-step validity, failed/passed/skipped instance counts,
+  worst deviation, and actionable error text.
+- Added step-validation tests without modifying existing tests.
 - Item validation pending.

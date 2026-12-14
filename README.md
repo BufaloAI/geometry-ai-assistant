@@ -75,6 +75,24 @@ print(result.status, result.passed, result.failed, result.skipped_degenerate)
 `result.status` is `verified`, `failed`, or `inconclusive`. The result also
 contains the worst normalized predicate deviation.
 
+## Proof-step validation
+
+`validate_steps(program, steps, givens)` enforces the frozen step object
+fields, unique IDs, backward-only `uses` references, supported draw operations,
+and given membership. Every parseable claim is checked over random instances.
+The result contains per-step passed, failed, and skipped counts and the
+worst predicate deviation.
+
+```python
+from verify.steps import validate_steps
+
+validation = validate_steps(program, steps, givens)
+if not validation.valid:
+    for step in validation.steps:
+        if not step.valid:
+            print(step.step_id, step.errors, step.failing_instances)
+```
+
 ## Parameter constraints
 
 One parameter can be varied over a closed numeric interval. Put construction
