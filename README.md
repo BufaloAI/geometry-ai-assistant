@@ -12,8 +12,8 @@ numerically, and eventually draw each step on a figure.
 - Seeded random free-point placement and evaluation of common constructions
 - pytest coverage for valid, invalid, degenerate, and near-tolerance cases
 
-Planned components include SVG rendering, random-instance step validation,
-synthetic problem generation, model fine-tuning, and a web UI.
+Planned components include SVG rendering, synthetic problem generation,
+model fine-tuning, and a web UI.
 
 ## Construction DSL
 
@@ -111,6 +111,16 @@ length_is(A, B, 1)
 `solve_parameter(source)` returns a unique root or raises `ParameterSolveError`
 when no root or multiple roots satisfy the givens.
 
+## Verified problem files
+
+`problems/*.json` stores a construction program, givens, goal, frozen-schema
+steps, and an expected answer. `tests/test_problem_files.py` validates every
+problem's steps and goal on 20 seeded instances. The right-triangle incenter
+problem is currently included. The whiteboard problem is not encoded yet:
+the supplied statement does not specify the incidences/locations of E, F,
+and D or which angle is α, so a coordinate model would require unsupported
+assumptions.
+
 ## Geometry primitives and predicates
 
 `geometry.primitives` provides frozen `Point`, `Segment`, `Line`, `Circle`,
@@ -159,7 +169,8 @@ uv run ruff check .
 ```text
 geometry/  Immutable geometric primitives
 dsl/       Safe construction parser and evaluator
-verify/    Numeric predicates and future step validation
+verify/    Numeric predicates, claim verification, and step validation
+problems/  JSON problem definitions verified by tests
 tests/     pytest coverage
 CONTEXT.md Project rules and current task
 DECISIONS.md Numerical and parser design rationale

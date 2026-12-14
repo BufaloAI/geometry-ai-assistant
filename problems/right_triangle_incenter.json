@@ -1,0 +1,60 @@
+{
+  "id": "right_triangle_incenter",
+  "name": "Incenter distance in a 3-4-5 right triangle",
+  "program": "A = free()\nQ = free()\nB = ray_point(A, Q, 0, 4)\nC = ray_point(A, Q, 90, 3)\nD = incenter(A, B, C)",
+  "givens": [
+    "length_is(A, B, 4)",
+    "length_is(A, C, 3)",
+    "perp(B, A, A, C)"
+  ],
+  "goal": "length_is(D, B, 3.1622776601683795)",
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "given",
+      "claim": "length_is(A, B, 4)",
+      "why": "Given",
+      "uses": [],
+      "draw": []
+    },
+    {
+      "id": "s2",
+      "kind": "given",
+      "claim": "length_is(A, C, 3)",
+      "why": "Given",
+      "uses": [],
+      "draw": []
+    },
+    {
+      "id": "s3",
+      "kind": "given",
+      "claim": "perp(B, A, A, C)",
+      "why": "The triangle is right-angled at A",
+      "uses": [],
+      "draw": [
+        {
+          "op": "mark_right",
+          "objs": ["BA", "AC"]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "derived",
+      "claim": "length_is(D, B, 3.1622776601683795)",
+      "why": "The incenter-to-vertex distance is sqrt(10)",
+      "uses": ["s1", "s2", "s3"],
+      "draw": [
+        {
+          "op": "highlight",
+          "objs": ["DB"]
+        }
+      ]
+    }
+  ],
+  "expected_answer": {
+    "expression": "sqrt(10)",
+    "value": 3.1622776601683795,
+    "unit": "length"
+  }
+}

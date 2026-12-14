@@ -44,4 +44,19 @@
 - Feedback includes per-step validity, failed/passed/skipped instance counts,
   worst deviation, and actionable error text.
 - Added step-validation tests without modifying existing tests.
-- Item validation pending.
+- `uv run pytest -q` passed (141 tests); `uv run ruff check .` passed.
+- Pylance reported no diagnostics.
+- No unresolved questions for this item.
+
+## 2026-12-14 — Task 5: JSON problem set (partial)
+
+- Added `problems/right_triangle_incenter.json` with a randomized construction,
+  explicit givens, frozen-schema steps, the `sqrt(10)` target, and expected
+  answer metadata. Added a test that fully validates every JSON problem file
+  and checks that each final proof claim matches its goal.
+- The whiteboard statement supplies two angle equalities and two length
+  ratios, but omits point incidences/locations for E, F, and D and does not
+  identify the angle α in terms of points. No geometry model was invented;
+  that problem remains unresolved pending the missing diagram/incidences.
+- `uv run pytest -q` passed (143 tests); `uv run ruff check .` passed.
+- No unresolved implementation questions for the right-triangle problem.
