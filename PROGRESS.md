@@ -197,3 +197,25 @@
 - Updated README with the final measurements.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 4: Shape and adjudication fixes
+
+- Relabeled shape metadata honestly: only `right_triangle_incenter.json` and
+  `whiteboard_40deg_bisector.json` remain `unique`; all other problems are
+  `general`.
+- Rebuilt fixed inscribed, square, Thales, orthocenter, and ray constructions
+  with free-point or circle/antipode constructions so the diversity test
+  verifies real variation.
+- Replaced verifier-based truly-true exclusion with
+  `sabotage_adjudication.json`. The file starts empty; only listed human
+  adjudications are excluded.
+- Added structural tautology detection for identical arguments and angle-arm
+  reversals.
+- `uv run python -m scripts.sabotage --n 20 --seed 7` found 9 unadjudicated
+  accepts out of 142 adjusted attempts (6.34%). It stopped per Run 4 rules.
+- Unadjudicated accepted mutants:
+  - `change_vertex: angle_is(A, B, E, 90.0)`
+  - `swap_points: angle_is(B, A, C, 50.0)`
+  - `swap_points: eq_angle(B, A, C, B, A, C)`
+  - `swap_points: eq_angle(B, C, A, B, C, A)`
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.

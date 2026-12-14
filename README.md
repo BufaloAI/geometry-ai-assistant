@@ -139,11 +139,18 @@ figure are excluded from the adjusted denominator:
 
 | Mutation category | Raw accepted/attempts | Raw rate | Adjusted accepted/attempts | Adjusted rate |
 |---|---:|---:|---:|---:|
-| Point swaps | 3/120 | 2.50% | 0/117 | 0.00% |
-| Angle-vertex changes | 8/72 | 11.11% | 0/64 | 0.00% |
-| Predicate swaps | 4/63 | 6.35% | 0/59 | 0.00% |
-| Numeric mutants | 0/18 | 0.00% | 0/18 | 0.00% |
-| Overall | 15/273 | 5.49% | 0/258 | 0.00% |
+| Point swaps | 3/88 | 3.41% | 3/88 | 3.41% |
+| Angle-vertex changes | 6/48 | 12.50% | 6/48 | 12.50% |
+| Predicate swaps | 2/75 | 2.67% | 0/0 | 0.00% |
+| Numeric mutants | 0/24 | 0.00% | 0/6 | 0.00% |
+| Overall | 11/235 | 4.68% | 9/142 | 6.34% |
+
+The current Run 4 rerun is stopped because unadjudicated accepts remain:
+
+- `change_vertex: angle_is(A, B, E, 90.0)`
+- `swap_points: angle_is(B, A, C, 50.0)`
+- `swap_points: eq_angle(B, A, C, B, A, C)`
+- `swap_points: eq_angle(B, C, A, B, C, A)`
 
 ## Geometry primitives and predicates
 

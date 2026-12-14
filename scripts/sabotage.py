@@ -24,6 +24,7 @@ class CategoryStats:
     raw_false_accepts: int = 0
     tautological_drops: int = 0
     truly_true_drops: int = 0
+    adjudicated_drops: int = 0
 
     @property
     def false_accept_rate(self) -> float:
@@ -40,6 +41,8 @@ class SabotageReport:
     raw_false_accepts: int = 0
     tautological_drops: int = 0
     truly_true_drops: int = 0
+    adjudicated_drops: int = 0
+    unadjudicated_accepts: tuple[str, ...] = ()
 
     @property
     def attempts(self) -> int:
@@ -89,6 +92,41 @@ def _canonical_claim(claim: Claim) -> tuple[object, ...]:
     if claim.predicate == "tangent":
         return claim.predicate, arguments[0], tuple(sorted(arguments[1:]))
     return claim.predicate, arguments
+
+
+def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
+    """Detect exact duplicates and angle-arm reversals without figure evaluation."""
+    if original.arguments == mutant.arguments:
+        return True
+    if original.predicate != mutant.predicate:
+        return False
+    if original.predicate == "angle_is":
+        return (
+            original.arguments[1] == mutant.arguments[1]
+            and tuple(sorted((original.arguments[0], original.arguments[2])))
+            == tuple(sorted((mutant.arguments[0], mutant.arguments[2])))
+        )
+    if original.predicate == "eq_angle":
+        first_original = (
+            original.arguments[1],
+            tuple(sorted((original.arguments[0], original.arguments[2]))),
+        )
+        second_original = (
+            original.arguments[4],
+            tuple(sorted((original.arguments[3], original.arguments[5]))),
+        )
+        first_mutant = (
+            mutant.arguments[1],
+            tuple(sorted((mutant.arguments[0], mutant.arguments[2]))),
+        )
+        second_mutant = (
+            mutant.arguments[4],
+            tuple(sorted((mutant.arguments[3], mutant.arguments[5]))),
+        )
+        return tuple(sorted((first_original, second_original))) == tuple(
+            sorted((first_mutant, second_mutant))
+        )
+    return _canonical_claim(original) == _canonical_claim(mutant)
 
 
 def _mutations(
@@ -200,6 +238,19 @@ def run_sabotage(
     problem_files = sorted(problems_dir.glob("*.json"))
     if not problem_files:
         raise ValueError(f"no JSON problems found in {problems_dir}")
+    adjudication_path = problems_dir.parent / "sabotage_adjudication.json"
+    adjudicated_mutants: set[str] = set()
+    if adjudication_path.exists():
+        adjudication = json.loads(adjudication_path.read_text(encoding="utf-8"))
+        entries = adjudication.get("adjudicated", adjudication)
+        if not isinstance(entries, list):
+            raise ValueError("sabotage_adjudication.json must contain a JSON list")
+        adjudicated_mutants = {
+            entry["mutant"]
+            for entry in entries
+            if isinstance(entry, dict) and isinstance(entry.get("mutant"), str)
+        }
+    unadjudicated_accepts: list[str] = []
 
     attempt_index = 0
     for path in problem_files:
@@ -227,9 +278,7 @@ def run_sabotage(
                 for mutated in sorted(candidates):
                     counts[category][2] += 1
                     mutated_claim = parse_claim(mutated)
-                    canonical_duplicate = (
-                        _canonical_claim(parsed) == _canonical_claim(mutated_claim)
-                    )
+                    tautology = _is_structural_tautology(parsed, mutated_claim)
                     try:
                         raw_result = verify_claim(
                             program,
@@ -243,24 +292,18 @@ def run_sabotage(
                     if raw_result is not None and raw_result.verified:
                         counts[category][5] += 1
 
-                    if canonical_duplicate:
+                    if tautology:
                         counts[category][3] += 1
                         continue
 
-                    baseline_mutant = verify_claim(
-                        program,
-                        mutated,
-                        n=n,
-                        seed=seed,
-                        tolerance=tolerance,
-                    )
-                    if baseline_mutant.verified:
+                    if mutated in adjudicated_mutants:
                         counts[category][4] += 1
                         continue
 
                     counts[category][0] += 1
                     if raw_result is not None and raw_result.verified:
                         counts[category][1] += 1
+                        unadjudicated_accepts.append(f"{category}: {mutated}")
                     attempt_index += 1
 
     raw_attempts = sum(values[2] for values in counts.values())
@@ -273,21 +316,24 @@ def run_sabotage(
                 raw_attempts=raw_attempts_for_category,
                 raw_false_accepts=raw_false_accepts_for_category,
                 tautological_drops=tautological_drops,
-                truly_true_drops=truly_true_drops,
+                truly_true_drops=0,
+                adjudicated_drops=adjudicated_drops,
             )
             for name, (
                 attempts,
                 false_accepts,
                 raw_attempts_for_category,
                 tautological_drops,
-                truly_true_drops,
+                adjudicated_drops,
                 raw_false_accepts_for_category,
             ) in counts.items()
         },
         raw_attempts=raw_attempts,
         raw_false_accepts=raw_false_accepts,
         tautological_drops=sum(values[3] for values in counts.values()),
-        truly_true_drops=sum(values[4] for values in counts.values()),
+        truly_true_drops=0,
+        adjudicated_drops=sum(values[4] for values in counts.values()),
+        unadjudicated_accepts=tuple(sorted(set(unadjudicated_accepts))),
     )
     logger.info(
         "Raw false-accept rate: %d/%d (%.2f%%)",
@@ -303,7 +349,7 @@ def run_sabotage(
     )
     for name, stats in report.categories.items():
         logger.info(
-            "%s: raw %d/%d (%.2f%%), adjusted %d/%d (%.2f%%), tautologies %d, truly_true %d",
+            "%s: raw %d/%d (%.2f%%), adjusted %d/%d (%.2f%%), tautologies %d, adjudicated %d",
             name,
             stats.raw_false_accepts,
             stats.raw_attempts,
@@ -316,8 +362,10 @@ def run_sabotage(
             stats.attempts,
             stats.false_accept_rate * 100,
             stats.tautological_drops,
-            stats.truly_true_drops,
+            stats.adjudicated_drops,
         )
+    for mutant in report.unadjudicated_accepts:
+        logger.warning("Unadjudicated accept: %s", mutant)
     return report
 
 
