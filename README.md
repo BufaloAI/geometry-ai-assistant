@@ -139,11 +139,11 @@ figure are excluded from the adjusted denominator:
 
 | Mutation category | Raw accepted/attempts | Raw rate | Adjusted accepted/attempts | Adjusted rate |
 |---|---:|---:|---:|---:|
-| Point swaps | 7/128 | 5.47% | 0/121 | 0.00% |
-| Angle-vertex changes | 6/74 | 8.11% | 0/68 | 0.00% |
-| Predicate swaps | 4/44 | 9.09% | 0/40 | 0.00% |
-| Numeric mutants | 0/20 | 0.00% | 0/20 | 0.00% |
-| Overall | 17/266 | 6.39% | 0/249 | 0.00% |
+| Point swaps | 3/120 | 2.50% | 0/117 | 0.00% |
+| Angle-vertex changes | 8/72 | 11.11% | 0/64 | 0.00% |
+| Predicate swaps | 4/63 | 6.35% | 0/59 | 0.00% |
+| Numeric mutants | 0/18 | 0.00% | 0/18 | 0.00% |
+| Overall | 15/273 | 5.49% | 0/258 | 0.00% |
 
 ## Geometry primitives and predicates
 

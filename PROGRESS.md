@@ -185,3 +185,15 @@
   the decision.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 3, item 6: Final randomized sabotage rerun
+
+- Reran sabotage across all randomized problems at `--n 20 --seed 7`.
+- Raw result: 15 false accepts / 273 attempts (5.49%).
+- Adjusted result: 0 false accepts / 258 attempts (0.00%).
+- Point swaps 3/120 raw and 0/117 adjusted; angle-vertex changes 8/72 raw
+  and 0/64 adjusted; predicate swaps 4/63 raw and 0/59 adjusted; numeric
+  mutants 0/18 raw and adjusted.
+- Updated README with the final measurements.
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
