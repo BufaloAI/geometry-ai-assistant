@@ -103,3 +103,12 @@
   remain unchanged under the other Euclidean transformations.
 - `uv run pytest -q` passed (154 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 2, item 4: SVG renderer
+
+- Added `render/svg.py` and package exports for deterministic SVG output.
+- Rendered points, segments, circles, labels, scale-normalized viewBox values,
+  stable element IDs, and all frozen draw operations.
+- Added XML-validity, stable-output, ID-presence, and draw-op tests.
+- `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.
