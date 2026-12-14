@@ -39,6 +39,11 @@ operations include `point(x, y)`, `free()` (`free_point()` is an alias),
 `reflection(P, A, B)`, and `angle_bisector_foot(A, B, C)`.
 `circle_point(omega)` and `antipode(A, omega)` provide seeded circle samples
 and opposite points.
+Also supported are `rotate(P, O, degrees)`, `ray_point(A, B, degrees, length)`,
+`divide(A, B, m, n)` (internal division with `AP:PB = m:n`), and the triangle
+centers `incenter(A, B, C)`, `orthocenter(A, B, C)`, and
+`centroid(A, B, C)`. Degenerate directions, ratios, or triangles are rejected
+with structured geometry errors.
 The parser uses Python's AST only; it never executes the input.
 `evaluate_program(source, seed=...)` returns named `Point` and `Circle`
 objects with repeatable random placement.

@@ -35,11 +35,17 @@ class ConstructionParser:
             "foot": self._parse_foot,
             "circumcircle": self._parse_circumcircle,
             "circumcenter": self._parse_circumcenter,
+            "incenter": self._parse_incenter,
+            "orthocenter": self._parse_orthocenter,
+            "centroid": self._parse_centroid,
             "intersection": self._parse_intersection,
             "line_intersection": self._parse_intersection,
             "reflection": self._parse_reflection,
             "reflect": self._parse_reflection,
             "angle_bisector_foot": self._parse_angle_bisector_foot,
+            "rotate": self._parse_rotate,
+            "ray_point": self._parse_ray_point,
+            "divide": self._parse_divide,
             "circle_point": self._parse_circle_point,
             "antipode": self._parse_antipode,
         }
@@ -183,6 +189,41 @@ class ConstructionParser:
             )
         return names
 
+    def _parse_finite_number(
+        self,
+        node: ast.expr,
+        source: str,
+        construction: str,
+        operation: str,
+        argument: str,
+    ) -> float:
+        sign = 1.0
+        literal = node
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            literal = node.operand
+            if isinstance(node.op, ast.USub):
+                sign = -1.0
+        if (
+            not isinstance(literal, ast.Constant)
+            or isinstance(literal.value, bool)
+            or not isinstance(literal.value, (int, float))
+        ):
+            raise self._error(
+                source,
+                construction,
+                f"{operation}() {argument} must be a numeric literal",
+                "use a finite integer or decimal literal",
+            )
+        value = sign * float(literal.value)
+        if not math.isfinite(value):
+            raise self._error(
+                source,
+                construction,
+                f"{operation}() {argument} must be finite, got {value!r}",
+                "use a finite numeric value",
+            )
+        return value
+
     def _parse_foot(
         self, call: ast.Call, source: str, construction: str
     ) -> tuple[ConstructionValue, ...]:
@@ -230,6 +271,41 @@ class ConstructionParser:
             )
         return names
 
+    def _parse_triangle_center(
+        self, call: ast.Call, source: str, construction: str, operation: str
+    ) -> tuple[ConstructionValue, ...]:
+        names = self._parse_named_points(
+            call,
+            source,
+            construction,
+            operation,
+            3,
+            f"use {operation}(A, B, C) with distinct non-collinear points",
+        )
+        if len(set(names)) != 3:
+            raise self._error(
+                source,
+                construction,
+                f"{operation}() requires three distinct point names, got {names!r}",
+                "provide three distinct point names",
+            )
+        return names
+
+    def _parse_incenter(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_triangle_center(call, source, construction, "incenter")
+
+    def _parse_orthocenter(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_triangle_center(call, source, construction, "orthocenter")
+
+    def _parse_centroid(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        return self._parse_triangle_center(call, source, construction, "centroid")
+
     def _parse_intersection(
         self, call: ast.Call, source: str, construction: str
     ) -> tuple[ConstructionValue, ...]:
@@ -265,6 +341,107 @@ class ConstructionParser:
             3,
             "use angle_bisector_foot(A, B, C) for the angle at B",
         )
+
+    def _parse_rotate(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        if len(call.args) != 3:
+            raise self._error(
+                source,
+                construction,
+                f"rotate() takes a point, center, and degrees, got {len(call.args)} arguments",
+                "use rotate(P, O, 90)",
+            )
+        if not all(isinstance(argument, ast.Name) for argument in call.args[:2]):
+            raise self._error(
+                source,
+                construction,
+                "rotate() first two arguments must be point names",
+                "use rotate(P, O, degrees)",
+            )
+        point_names = tuple(
+            argument.id
+            for argument in call.args[:2]
+            if isinstance(argument, ast.Name)
+        )
+        degrees = self._parse_finite_number(
+            call.args[2], source, construction, "rotate", "degrees"
+        )
+        return (*point_names, degrees)
+
+    def _parse_ray_point(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        if len(call.args) != 4:
+            raise self._error(
+                source,
+                construction,
+                f"ray_point() takes two points, degrees, and length, got {len(call.args)} arguments",
+                "use ray_point(A, B, 30, 2)",
+            )
+        if not all(isinstance(argument, ast.Name) for argument in call.args[:2]):
+            raise self._error(
+                source,
+                construction,
+                "ray_point() first two arguments must be point names",
+                "use ray_point(A, B, degrees, length)",
+            )
+        point_names = tuple(
+            argument.id
+            for argument in call.args[:2]
+            if isinstance(argument, ast.Name)
+        )
+        degrees = self._parse_finite_number(
+            call.args[2], source, construction, "ray_point", "degrees"
+        )
+        length = self._parse_finite_number(
+            call.args[3], source, construction, "ray_point", "length"
+        )
+        if length <= 0.0:
+            raise self._error(
+                source,
+                construction,
+                f"ray_point() length must be positive, got {length}",
+                "use a finite positive length",
+            )
+        return (*point_names, degrees, length)
+
+    def _parse_divide(
+        self, call: ast.Call, source: str, construction: str
+    ) -> tuple[ConstructionValue, ...]:
+        if len(call.args) != 4:
+            raise self._error(
+                source,
+                construction,
+                f"divide() takes two points and two ratio parts, got {len(call.args)} arguments",
+                "use divide(A, B, m, n) with positive m and n",
+            )
+        if not all(isinstance(argument, ast.Name) for argument in call.args[:2]):
+            raise self._error(
+                source,
+                construction,
+                "divide() first two arguments must be point names",
+                "use divide(A, B, m, n)",
+            )
+        point_names = tuple(
+            argument.id
+            for argument in call.args[:2]
+            if isinstance(argument, ast.Name)
+        )
+        m = self._parse_finite_number(
+            call.args[2], source, construction, "divide", "first ratio part"
+        )
+        n = self._parse_finite_number(
+            call.args[3], source, construction, "divide", "second ratio part"
+        )
+        if m <= 0.0 or n <= 0.0:
+            raise self._error(
+                source,
+                construction,
+                f"divide() ratio parts must be positive, got m={m}, n={n}",
+                "use positive ratio parts, for example divide(A, B, 1, 2)",
+            )
+        return (*point_names, m, n)
 
     def _parse_circle_point(
         self, call: ast.Call, source: str, construction: str

@@ -159,6 +159,205 @@ def _circumcircle(
     return Circle(center, center.distance_to(points[0]))
 
 
+def _validate_triangle(
+    points: tuple[Point, Point, Point],
+    operation: str,
+    tolerance: float,
+) -> tuple[tuple[tuple[float, float], ...], float, float, float]:
+    normalized, origin_x, origin_y, scale = _normalize(points)
+    if scale <= 0.0:
+        raise DegenerateGeometryError(
+            operation, points, "all three triangle points coincide", 0.0, tolerance
+        )
+    for first in range(3):
+        for second in range(first + 1, 3):
+            distance = math.dist(normalized[first], normalized[second])
+            if distance <= tolerance:
+                raise DegenerateGeometryError(
+                    operation,
+                    points,
+                    f"points {points[first].name} and {points[second].name} coincide",
+                    distance,
+                    tolerance,
+                )
+    a, b, c = normalized
+    ab = (b[0] - a[0], b[1] - a[1])
+    ac = (c[0] - a[0], c[1] - a[1])
+    cross = abs(ab[0] * ac[1] - ab[1] * ac[0])
+    threshold = tolerance * math.hypot(*ab) * math.hypot(*ac)
+    if cross <= threshold:
+        raise DegenerateGeometryError(
+            operation,
+            points,
+            "triangle points are collinear or nearly collinear",
+            cross,
+            threshold,
+        )
+    return normalized, origin_x, origin_y, scale
+
+
+def _incenter(
+    name: str,
+    points: tuple[Point, Point, Point],
+    tolerance: float,
+) -> Point:
+    normalized, origin_x, origin_y, scale = _validate_triangle(
+        points, "incenter", tolerance
+    )
+    a, b, c = normalized
+    side_a = math.dist(b, c)
+    side_b = math.dist(a, c)
+    side_c = math.dist(a, b)
+    perimeter = side_a + side_b + side_c
+    center = (
+        (side_a * a[0] + side_b * b[0] + side_c * c[0]) / perimeter,
+        (side_a * a[1] + side_b * b[1] + side_c * c[1]) / perimeter,
+    )
+    return _restore_point(name, center, origin_x, origin_y, scale)
+
+
+def _orthocenter(
+    name: str,
+    points: tuple[Point, Point, Point],
+    tolerance: float,
+) -> Point:
+    normalized, origin_x, origin_y, scale = _validate_triangle(
+        points, "orthocenter", tolerance
+    )
+    a, b, c = normalized
+    ab = (b[0] - a[0], b[1] - a[1])
+    ac = (c[0] - a[0], c[1] - a[1])
+    cross = ab[0] * ac[1] - ab[1] * ac[0]
+    ab_squared = ab[0] ** 2 + ab[1] ** 2
+    ac_squared = ac[0] ** 2 + ac[1] ** 2
+    center_x = a[0] + (ab_squared * ac[1] - ac_squared * ab[1]) / (2 * cross)
+    center_y = a[1] + (ab[0] * ac_squared - ac[0] * ab_squared) / (2 * cross)
+    orthocenter = (
+        a[0] + b[0] + c[0] - 2 * center_x,
+        a[1] + b[1] + c[1] - 2 * center_y,
+    )
+    return _restore_point(name, orthocenter, origin_x, origin_y, scale)
+
+
+def _centroid(
+    name: str,
+    points: tuple[Point, Point, Point],
+    tolerance: float,
+) -> Point:
+    normalized, origin_x, origin_y, scale = _validate_triangle(
+        points, "centroid", tolerance
+    )
+    center = (
+        sum(point[0] for point in normalized) / 3,
+        sum(point[1] for point in normalized) / 3,
+    )
+    return _restore_point(name, center, origin_x, origin_y, scale)
+
+
+def _rotate(
+    name: str, point: Point, center: Point, degrees: float, tolerance: float
+) -> Point:
+    normalized, origin_x, origin_y, scale = _normalize((point, center))
+    radius = math.dist(normalized[0], normalized[1])
+    if radius <= tolerance:
+        raise DegenerateGeometryError(
+            "rotate",
+            (point, center, degrees),
+            f"point {point.name} coincides with rotation center {center.name}",
+            radius,
+            tolerance,
+        )
+    angle = math.radians(degrees)
+    dx, dy = normalized[0][0] - normalized[1][0], normalized[0][1] - normalized[1][1]
+    rotated = (
+        normalized[1][0] + dx * math.cos(angle) - dy * math.sin(angle),
+        normalized[1][1] + dx * math.sin(angle) + dy * math.cos(angle),
+    )
+    return _restore_point(name, rotated, origin_x, origin_y, scale)
+
+
+def _ray_point(
+    name: str,
+    start: Point,
+    direction_point: Point,
+    degrees: float,
+    length: float,
+    tolerance: float,
+) -> Point:
+    normalized, origin_x, origin_y, scale = _normalize((start, direction_point))
+    direction = (
+        normalized[1][0] - normalized[0][0],
+        normalized[1][1] - normalized[0][1],
+    )
+    direction_length = math.hypot(*direction)
+    if direction_length <= tolerance:
+        raise DegenerateGeometryError(
+            "ray_point",
+            (start, direction_point, degrees, length),
+            f"ray direction points {start.name} and {direction_point.name} coincide",
+            direction_length,
+            tolerance,
+        )
+    if not math.isfinite(length) or length <= 0:
+        raise DegenerateGeometryError(
+            "ray_point",
+            (start, direction_point, degrees, length),
+            "ray length must be finite and positive",
+            length,
+            tolerance,
+        )
+    ux, uy = direction[0] / direction_length, direction[1] / direction_length
+    angle = math.radians(degrees)
+    rotated = (
+        ux * math.cos(angle) - uy * math.sin(angle),
+        ux * math.sin(angle) + uy * math.cos(angle),
+    )
+    # Work in world coordinates after normalizing the direction to avoid
+    # introducing a scale-dependent change to the requested ray length.
+    return Point(
+        name,
+        start.x + length * rotated[0],
+        start.y + length * rotated[1],
+    )
+
+
+def _divide(
+    name: str,
+    first: Point,
+    second: Point,
+    m: float,
+    n: float,
+    tolerance: float,
+) -> Point:
+    normalized, origin_x, origin_y, scale = _normalize((first, second))
+    distance = math.dist(*normalized)
+    if distance <= tolerance:
+        raise DegenerateGeometryError(
+            "divide",
+            (first, second, m, n),
+            f"segment endpoints {first.name} and {second.name} coincide",
+            distance,
+            tolerance,
+        )
+    if not math.isfinite(m) or not math.isfinite(n) or m <= 0 or n <= 0:
+        raise DegenerateGeometryError(
+            "divide",
+            (first, second, m, n),
+            "both ratio parts must be finite and positive",
+            min(m, n),
+            tolerance,
+        )
+    part_scale = max(m, n)
+    scaled_m, scaled_n = m / part_scale, n / part_scale
+    fraction = scaled_m / (scaled_m + scaled_n)
+    a, b = normalized
+    point = (
+        a[0] + fraction * (b[0] - a[0]),
+        a[1] + fraction * (b[1] - a[1]),
+    )
+    return _restore_point(name, point, origin_x, origin_y, scale)
+
+
 def _line_intersection(
     name: str,
     points: tuple[Point, Point, Point, Point],
@@ -357,6 +556,34 @@ def evaluate_program(
                 (first.x + second.x) / 2,
                 (first.y + second.y) / 2,
             )
+        elif operation in ("rotate", "ray_point"):
+            first = _resolve_point(arguments[0], objects, source, construction)
+            second = _resolve_point(arguments[1], objects, source, construction)
+            degrees = float(arguments[2])
+            if operation == "rotate":
+                result = _rotate(
+                    construction.name, first, second, degrees, tolerance
+                )
+            else:
+                result = _ray_point(
+                    construction.name,
+                    first,
+                    second,
+                    degrees,
+                    float(arguments[3]),
+                    tolerance,
+                )
+        elif operation == "divide":
+            first = _resolve_point(arguments[0], objects, source, construction)
+            second = _resolve_point(arguments[1], objects, source, construction)
+            result = _divide(
+                construction.name,
+                first,
+                second,
+                float(arguments[2]),
+                float(arguments[3]),
+                tolerance,
+            )
         elif operation == "foot":
             point, start, end = (
                 _resolve_point(argument, objects, source, construction)
@@ -373,6 +600,18 @@ def evaluate_program(
                 result = _circumcenter(construction.name, triangle, tolerance)
             else:
                 result = _circumcircle(construction.name, triangle, tolerance)
+        elif operation in ("incenter", "orthocenter", "centroid"):
+            points = tuple(
+                _resolve_point(argument, objects, source, construction)
+                for argument in arguments
+            )
+            triangle = (points[0], points[1], points[2])
+            if operation == "incenter":
+                result = _incenter(construction.name, triangle, tolerance)
+            elif operation == "orthocenter":
+                result = _orthocenter(construction.name, triangle, tolerance)
+            else:
+                result = _centroid(construction.name, triangle, tolerance)
         elif operation in ("intersection", "line_intersection"):
             points = tuple(
                 _resolve_point(argument, objects, source, construction)

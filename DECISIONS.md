@@ -28,6 +28,12 @@
   `angle_bisector_foot`, plus `circle_point` and `antipode` for reproducible
   random sampling and circle theorems. Constructions with undefined results
   report `DegenerateGeometryError`.
+- Triangle centers and directed constructions (`rotate`, `ray_point`, and
+  `divide`) use the same normalized-coordinate geometry checks. `divide(A,
+  B, m, n)` is an internal division with positive parts and
+  `AP:PB = m:n`; `ray_point(A, B, degrees, length)` rotates direction AB
+  counterclockwise and places the result at the requested positive distance
+  from A. Incenter, orthocenter, and centroid reject degenerate triangles.
 - Claims are parsed as allowlisted AST calls over named objects. Each random
   instance receives a distinct seed derived from the caller seed. Degenerate
   instances are skipped; a claim is verified only when it passes every usable
