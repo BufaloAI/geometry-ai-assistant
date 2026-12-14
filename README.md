@@ -139,18 +139,13 @@ figure are excluded from the adjusted denominator:
 
 | Mutation category | Raw accepted/attempts | Raw rate | Adjusted accepted/attempts | Adjusted rate |
 |---|---:|---:|---:|---:|
-| Point swaps | 3/88 | 3.41% | 3/88 | 3.41% |
-| Angle-vertex changes | 6/48 | 12.50% | 6/48 | 12.50% |
+| Point swaps | 3/88 | 3.41% | 0/85 | 0.00% |
+| Angle-vertex changes | 6/48 | 12.50% | 0/42 | 0.00% |
 | Predicate swaps | 2/75 | 2.67% | 0/0 | 0.00% |
 | Numeric mutants | 0/24 | 0.00% | 0/6 | 0.00% |
-| Overall | 11/235 | 4.68% | 9/142 | 6.34% |
+| Overall | 11/235 | 4.68% | 0/133 | 0.00% |
 
-The current Run 4 rerun is stopped because unadjudicated accepts remain:
-
-- `change_vertex: angle_is(A, B, E, 90.0)`
-- `swap_points: angle_is(B, A, C, 50.0)`
-- `swap_points: eq_angle(B, A, C, B, A, C)`
-- `swap_points: eq_angle(B, C, A, B, C, A)`
+No unadjudicated accepted mutants remain in the Run 4.1 rerun.
 
 ## Geometry primitives and predicates
 

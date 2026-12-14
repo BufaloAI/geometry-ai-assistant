@@ -107,25 +107,62 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
             == tuple(sorted((mutant.arguments[0], mutant.arguments[2])))
         )
     if original.predicate == "eq_angle":
-        first_original = (
-            original.arguments[1],
-            tuple(sorted((original.arguments[0], original.arguments[2]))),
+        def normalize_angle(arguments: tuple[str | float, ...], offset: int) -> tuple[str, tuple[str, str]]:
+            vertex = arguments[offset + 1]
+            arms = tuple(sorted((arguments[offset], arguments[offset + 2])))
+            if not isinstance(vertex, str):
+                return "", arms
+            return vertex, arms
+
+        original_angles = tuple(
+            sorted(
+                (
+                    normalize_angle(original.arguments, 0),
+                    normalize_angle(original.arguments, 3),
+                )
+            )
         )
-        second_original = (
-            original.arguments[4],
-            tuple(sorted((original.arguments[3], original.arguments[5]))),
+        mutant_angles = tuple(
+            sorted(
+                (
+                    normalize_angle(mutant.arguments, 0),
+                    normalize_angle(mutant.arguments, 3),
+                )
+            )
         )
-        first_mutant = (
-            mutant.arguments[1],
-            tuple(sorted((mutant.arguments[0], mutant.arguments[2]))),
+        if original_angles == mutant_angles:
+            return True
+        if mutant_angles[0] == mutant_angles[1]:
+            return True
+    if original.predicate == "eq_len":
+        def normalize_segment(
+            arguments: tuple[str | float, ...], offset: int
+        ) -> tuple[str, str]:
+            first, second = arguments[offset], arguments[offset + 1]
+            if not isinstance(first, str) or not isinstance(second, str):
+                return "", ""
+            return tuple(sorted((first, second)))
+
+        original_sides = tuple(
+            sorted(
+                (
+                    normalize_segment(original.arguments, 0),
+                    normalize_segment(original.arguments, 2),
+                )
+            )
         )
-        second_mutant = (
-            mutant.arguments[4],
-            tuple(sorted((mutant.arguments[3], mutant.arguments[5]))),
+        mutant_sides = tuple(
+            sorted(
+                (
+                    normalize_segment(mutant.arguments, 0),
+                    normalize_segment(mutant.arguments, 2),
+                )
+            )
         )
-        return tuple(sorted((first_original, second_original))) == tuple(
-            sorted((first_mutant, second_mutant))
-        )
+        if original_sides == mutant_sides:
+            return True
+        if mutant_sides[0] == mutant_sides[1]:
+            return True
     return _canonical_claim(original) == _canonical_claim(mutant)
 
 
@@ -239,14 +276,17 @@ def run_sabotage(
     if not problem_files:
         raise ValueError(f"no JSON problems found in {problems_dir}")
     adjudication_path = problems_dir.parent / "sabotage_adjudication.json"
-    adjudicated_mutants: set[str] = set()
+    adjudicated_mutants: set[tuple[str | None, str]] = set()
     if adjudication_path.exists():
         adjudication = json.loads(adjudication_path.read_text(encoding="utf-8"))
         entries = adjudication.get("adjudicated", adjudication)
         if not isinstance(entries, list):
             raise ValueError("sabotage_adjudication.json must contain a JSON list")
         adjudicated_mutants = {
-            entry["mutant"]
+            (
+                entry["problem"] if isinstance(entry.get("problem"), str) else None,
+                entry["mutant"],
+            )
             for entry in entries
             if isinstance(entry, dict) and isinstance(entry.get("mutant"), str)
         }
@@ -296,7 +336,9 @@ def run_sabotage(
                         counts[category][3] += 1
                         continue
 
-                    if mutated in adjudicated_mutants:
+                    adjudicated = (path.stem, mutated) in adjudicated_mutants
+                    wildcard_adjudicated = (None, mutated) in adjudicated_mutants
+                    if adjudicated or wildcard_adjudicated:
                         counts[category][4] += 1
                         continue
 

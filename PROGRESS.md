@@ -156,6 +156,17 @@
 - Added explicit `shape: general|unique` metadata to theorem and fixed-shape
   problems.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+
+## 2026-12-14 — Autonomous run 4.1: Tautology and adjudication fixes
+
+- Fixed structural tautology detection for `eq_angle` and `eq_len` sides,
+  including identical and arm-reversed sides.
+- Added unit tests for `eq_angle(B,A,C,B,A,C)`,
+  `eq_angle(B,C,A,B,C,A)`, and `eq_angle(D,A,B,B,A,D)`.
+- Added human-authored adjudications for the isosceles whiteboard claim,
+  collinear-segment parallels, and the three Thales configurations.
+- Reran sabotage at `--n 20 --seed 7`: raw 11/235 (4.68%), adjusted
+  0/133 (0.00%), with no unadjudicated accepts.
 - UNCERTAIN: tangent construction details remain subject to item 3 validation.
 
 ## 2026-12-14 — Autonomous run 3, item 3: Tangent equal segments

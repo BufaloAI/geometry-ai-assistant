@@ -48,3 +48,41 @@ def test_structural_tautologies_include_identical_and_reversed_angles() -> None:
         original,
         parse_claim("angle_is(C, B, A, 90)"),
     )
+
+
+def test_exact_eq_angle_tautologies_are_structural() -> None:
+    for source in (
+        "eq_angle(B,A,C,B,A,C)",
+        "eq_angle(B,C,A,B,C,A)",
+        "eq_angle(D,A,B,B,A,D)",
+    ):
+        claim = parse_claim(source)
+        assert _is_structural_tautology(claim, claim)
+
+    assert _is_structural_tautology(
+        parse_claim("eq_angle(B,A,C,B,A,C)"),
+        parse_claim("eq_angle(C,A,B,C,A,B)"),
+    )
+    assert _is_structural_tautology(
+        parse_claim("eq_angle(D,A,B,B,A,D)"),
+        parse_claim("eq_angle(B,A,D,D,A,B)"),
+    )
+    assert _is_structural_tautology(
+        parse_claim("eq_angle(A,B,C,D,E,F)"),
+        parse_claim("eq_angle(B,A,C,B,A,C)"),
+    )
+    assert _is_structural_tautology(
+        parse_claim("eq_angle(A,B,C,D,E,F)"),
+        parse_claim("eq_angle(B,C,A,B,C,A)"),
+    )
+    assert _is_structural_tautology(
+        parse_claim("eq_angle(A,B,C,D,E,F)"),
+        parse_claim("eq_angle(D,A,B,B,A,D)"),
+    )
+
+
+def test_exact_eq_len_tautologies_are_structural() -> None:
+    assert _is_structural_tautology(
+        parse_claim("eq_len(A,B,A,B)"),
+        parse_claim("eq_len(B,A,B,A)"),
+    )
