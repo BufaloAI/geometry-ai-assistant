@@ -174,3 +174,16 @@ removing tautologies and truly-true mutants, STOP and report it.
    similarity transform per instance.
 5. Decide `parallel` for collinear lines (document it); add tests either way.
 6. Rerun sabotage and record the adjusted rate.
+
+## Run 4 backlog
+1. Relabel `shape` honestly: only problems whose givens fix the shape up to
+   similarity (the two whiteboard problems, the 3-4-5 incenter) may be
+   `unique`. Inscribed-angle, square, Thales, orthocenter, and ray problems
+   must be `general` and built from free points so the diversity test
+   passes for real. Do not edit the test to make this pass.
+2. Replace the verifier-based "truly true" exclusion with a file
+   `sabotage_adjudication.json` of human-reviewed mutants (mutant, reason).
+   Unlisted accepted mutants count as false accepts. Add structural
+   tautology detection: an angle compared with itself or its arm-reversed
+   form, and identical argument tuples.
+3. Rerun sabotage. If any unadjudicated accept remains, STOP and list them.
