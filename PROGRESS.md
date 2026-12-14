@@ -112,3 +112,15 @@
 - Added XML-validity, stable-output, ID-presence, and draw-op tests.
 - `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 2, item 5: Classic problem set
+
+- Added 20 original-worded classic-theorem problems across inscribed angles,
+  triangle centers, similar triangles, tangents, Thales, and Menelaus/Ceva
+  basics.
+- Every new problem has `review_status: needs_human_review` and all problem
+  files now pass the construction, step, and final-goal verification test.
+- The existing problem test now supports structural relation goals as well as
+  numeric length and angle targets.
+- `uv run pytest -q` passed (156 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.

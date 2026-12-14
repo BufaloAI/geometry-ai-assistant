@@ -30,14 +30,14 @@ def test_every_problem_file_fully_verifies() -> None:
 
         expected = problem["expected_answer"]
         goal = parse_claim(problem["goal"])
-        assert goal.predicate in ("length_is", "angle_is"), path.name
-        assert math.isclose(
-            goal.arguments[-1],
-            expected["value"],
-            rel_tol=0.0,
-            abs_tol=1e-12,
-        ), path.name
         assert isinstance(expected["value"], (int, float)), path.name
+        if goal.predicate in ("length_is", "angle_is"):
+            assert math.isclose(
+                goal.arguments[-1],
+                expected["value"],
+                rel_tol=0.0,
+                abs_tol=1e-12,
+            ), path.name
 
 
 def test_whiteboard_parameter_solver_finds_isosceles_case() -> None:
