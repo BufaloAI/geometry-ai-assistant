@@ -64,3 +64,7 @@ class PredicateArgumentError(GeometryError):
             f"{predicate} expects {expected}; received "
             f"{len(actual)} argument(s): {actual!r}"
         )
+
+
+class ParameterSolveError(GeometryError):
+    """A parameter constraint system could not produce exactly one solution."""

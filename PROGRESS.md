@@ -18,6 +18,19 @@
 - Length targets use the segment's normalized figure scale. Angle targets
   are expressed in degrees and compared in radians using the existing default
   angular tolerance. Invalid targets and degenerate points are rejected.
-- Added new tests without modifying previous tests. Item validation still
-  pending.
+- Added new tests without modifying previous tests. `uv run pytest -q`
+  passed (122 tests); `uv run ruff check .` passed.
 - No unresolved questions for this item.
+
+## 2026-12-14 — Task 3: Parameter solver
+
+- Added a restricted parameter-program format, AST-safe arithmetic
+  substitution in point coordinates, signed residuals for predicate roots,
+  sampled interval scans with bisection, and explicit zero/multiple-root
+  errors.
+- Free points use the same seed at every candidate parameter, making the
+  residual function deterministic. The all-roots API returns the root values;
+  the convenience solver requires exactly one.
+- Added tests for unique, multiple, absent, shared-constraint, angle, and
+  invalid-expression cases without changing earlier tests.
+- Item validation pending.

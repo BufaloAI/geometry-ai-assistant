@@ -34,6 +34,14 @@
   `AP:PB = m:n`; `ray_point(A, B, degrees, length)` rotates direction AB
   counterclockwise and places the result at the requested positive distance
   from A. Incenter, orthocenter, and centroid reject degenerate triangles.
+- Parameter programs declare one `param t in [lo, hi]`, followed by ordinary
+  construction assignments and a `given:` block with equality predicates.
+  `t` is allowed only in numeric `point()` coordinates and restricted
+  arithmetic (`+`, `-`, `*`, `/`). Each root-search evaluation reuses the
+  supplied random seed so free points remain fixed while `t` varies. A
+  256-interval scan brackets sign changes for bisection; the all-roots API
+  returns every distinct root found, and the unique-root API reports none or
+  multiple roots explicitly.
 - Claims are parsed as allowlisted AST calls over named objects. Each random
   instance receives a distinct seed derived from the caller seed. Degenerate
   instances are skipped; a claim is verified only when it passes every usable

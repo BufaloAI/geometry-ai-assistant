@@ -22,6 +22,7 @@ class PredicateEvaluation:
     explanation: str
     deviation: float
     threshold: float
+    residual: float = 0.0
 
 
 def _coordinates(point: object, predicate: str, arguments: tuple[object, ...]) -> tuple[float, float]:
@@ -201,6 +202,7 @@ class Collinear(Predicate):
             f"tolerance {threshold:.6g}.",
             measured,
             threshold,
+            _cross(ab, ac) / (math.hypot(*ab) * math.hypot(*ac)),
         )
 
 
@@ -256,12 +258,19 @@ class Concyclic(Predicate):
         deviations = tuple(abs(_distance(center, point) - radius) for point in points[3:])
         measured = max(deviations, default=0.0)
         verdict = measured <= tolerance
+        signed_deviations = tuple(
+            _distance(center, point) - radius for point in points[3:]
+        )
+        residual = (
+            max(signed_deviations, key=abs) if signed_deviations else 0.0
+        )
         return PredicateEvaluation(
             verdict,
             f"maximum normalized radial difference {measured:.6g} "
             f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            residual,
         )
 
 
@@ -299,6 +308,7 @@ class Parallel(Predicate):
             f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
             measured,
             threshold,
+            _cross(ab, cd) / (ab_length * cd_length),
         )
 
 
@@ -336,6 +346,7 @@ class Perpendicular(Predicate):
             f"{'is within' if verdict else 'exceeds'} tolerance {threshold:.6g}.",
             measured,
             threshold,
+            _dot(ab, cd) / (ab_length * cd_length),
         )
 
 
@@ -370,6 +381,7 @@ class EqualLength(Predicate):
             f"{'is within' if verdict else 'exceeds'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            lengths[0] - lengths[1],
         )
 
 
@@ -416,6 +428,7 @@ class EqualAngle(Predicate):
             f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            first_angle - second_angle,
         )
 
 
@@ -457,6 +470,7 @@ class LengthIs(Predicate):
             f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            length - normalized_target,
         )
 
 
@@ -525,6 +539,7 @@ class AngleIs(Predicate):
             f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            angle - target,
         )
 
 
@@ -576,6 +591,7 @@ class Tangent(Predicate):
             f"{'within' if verdict else 'outside'} tolerance {tolerance:.6g}.",
             measured,
             tolerance,
+            distance - radius,
         )
 
 

@@ -75,6 +75,24 @@ print(result.status, result.passed, result.failed, result.skipped_degenerate)
 `result.status` is `verified`, `failed`, or `inconclusive`. The result also
 contains the worst normalized predicate deviation.
 
+## Parameter constraints
+
+One parameter can be varied over a closed numeric interval. Put construction
+assignments after the declaration and equality constraints in a `given:`
+block. The parameter may appear in point-coordinate arithmetic.
+
+```text
+param t in [-2, -0.5]
+A = point(t, 0)
+B = point(0, 0)
+given:
+length_is(A, B, 1)
+```
+
+`find_parameter_roots(source)` returns roots found in the interval.
+`solve_parameter(source)` returns a unique root or raises `ParameterSolveError`
+when no root or multiple roots satisfy the givens.
+
 ## Geometry primitives and predicates
 
 `geometry.primitives` provides frozen `Point`, `Segment`, `Line`, `Circle`,
