@@ -40,24 +40,32 @@ collinear, concyclic, parallel, perp, eq_len, eq_angle, tangent
   construction definitions as a checklist and for translating IMO-AG-30.
   Check the license before copying code; attribute anything reused.
 
-## Current task: claim verification over random instances
+## Current task: constraint-based problem builder, step validator, problem set
 
-1. Define a program format with free points. Add a `free()` construction (or
-   `point(random)`), sampled from a seeded RNG in a fixed range
-   (document the figure scale in DECISIONS.md).
-2. Add constructions: foot(P, A, B), circumcenter, circumcircle, line
-   intersection, reflection, and angle bisector foot. Each rejects degenerate
-   inputs with the existing error classes.
-3. Add `verify/claims.py`: parse a claim string like `perp(A,D,B,C)` or
-   `eq_angle(B,A,D,D,A,C)` into a predicate call over named points.
-4. Add `verify_claim(program, claim, n=20, seed=...)` returning a result object:
-   `verified` (true only if true on all non-degenerate instances), counts of
-   passed, failed and skipped-degenerate instances, and the worst deviation.
-   Require at least 15 usable instances, otherwise report "inconclusive",
-   not "verified".
-5. Tests: known theorems must verify (midpoint/perpendicular bisector facts,
-   inscribed angles, Thales); deliberately false claims must fail, including
-   near-misses; fixed seeds give reproducible results.
+Rules: do not change the step schema, tolerance defaults, or existing tests.
+Only add tests. Stdlib only. Commit after each numbered item, with
+`pytest -q` and `ruff check .` passing.
+
+1. New constructions (each rejects degenerate input with the existing errors):
+   - `rotate(P, center, degrees)` and `ray_point(A, B, degrees, length)`
+   - `divide(A, B, m, n)`: point on AB with AP:PB = m:n
+   - `incenter(A, B, C)`, `orthocenter`, `centroid`
+2. New predicates: `length_is(A, B, value)` and `angle_is(A, B, C, degrees)`
+   (tolerance-aware, usable as goals).
+3. Parameter solver: a program may declare `param t in [lo, hi]` plus a
+   `given:` constraint list (e.g. `collinear(A, F, D)`). Solve with bisection
+   or secant (stdlib only), return all roots found, and raise a clear error
+   if none or several are found.
+4. `verify/steps.py`: validate a step list against the frozen schema (ids
+   unique, `uses` refer to earlier steps, every claim verified, `given` steps
+   match the problem's givens). Return per-step structured feedback:
+   step id, failing instances, worst deviation.
+5. `problems/` folder: encode these as JSON (program, givens, goal, steps, expected
+   answer): (a) the whiteboard triangle with ∠ABE=∠CBE=40°, 2|EF|=|EB|,
+   2|BD|=|DC|, answer α=50°; (b) right triangle AB=4, AC=3 with incenter D,
+   answer |DB|=√10. Add a test that every file in `problems/` fully verifies.
+6. `scripts/sabotage.py`: perturb true claims (swap points, change a vertex,
+   swap predicate) and report the false-accept rate. Add it to the README.
 
 ### 1. Object-oriented structure
 - `geometry/primitives.py`: frozen dataclasses `Point`, `Segment`, `Line`,
@@ -111,3 +119,28 @@ collinear, concyclic, parallel, perp, eq_len, eq_angle, tangent
 - Update README and DECISIONS.md with the new structure and why.
 
 Definition of done: tests pass, ruff clean, no new dependencies.
+
+## Autonomous mode (Not Now)
+Work through the backlog in order. After each item: run tests and ruff,
+commit with a clear message, and append a dated entry to PROGRESS.md
+(what changed, what was decided, what is uncertain).
+
+Never: weaken or delete existing tests, loosen tolerances, edit the frozen
+schema, add dependencies, or touch files outside this repo. If a test fails
+and the fix would change a predicate's meaning, STOP and write the question
+in PROGRESS.md instead of guessing. After 3 failed attempts at one item,
+skip it and note why.
+
+Backlog:
+1. Task list above (items 1-6)
+2. SVG renderer: draw points, lines, circles, and the draw ops (tick marks,
+   angle arcs, parallel arrows, right-angle squares), stable object ids in
+   the SVG for click-to-highlight
+3. Add 20 more problems to problems/ across: triangle centers, inscribed
+   angles, similar triangles, tangents (mark each as "needs review")
+4. Synthetic generator: random constructions, discover true facts, emit
+   verified step lists, with seeded, reproducible splits (no problem-family
+   overlap between train/val/test)
+5. README and DECISIONS.md updated for everything above
+
+Stop condition: backlog finished, or 3 consecutive skipped items.
