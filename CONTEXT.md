@@ -157,3 +157,20 @@ Backlog:
    must fully verify and have `review_status: needs_human_review`.
 6. Rerun the sabotage script over all problems; record attempts, accepted
    count, and false-accept rate per category in PROGRESS.md and README.
+
+## Run 3 backlog
+Same rules as run 2, plus: if the false-accept rate is above 0 after
+removing tautologies and truly-true mutants, STOP and report it.
+1. Sabotage fix: detect tautological mutants (same angle by arm symmetry,
+   identical sides) and drop them; report raw and adjusted rates. Add
+   numeric mutants (angle_is ±1°, length_is ±1%) to test tolerance.
+2. Randomize the 20 theorem problems: build each from free() points (or
+   rotate/ray_point with random angles) so the givens hold by construction
+   and shapes vary per instance. Avoid axis-aligned or symmetric figures.
+3. Fix tangent_equal_segments: T is an external point, A and B are tangent
+   points from T to the circle (use perp-to-radius constructions).
+4. Add a test: for each problem not flagged `"shape": "unique"`, five seeds
+   must give non-similar figures; unique-shape problems get a random
+   similarity transform per instance.
+5. Decide `parallel` for collinear lines (document it); add tests either way.
+6. Rerun sabotage and record the adjusted rate.
