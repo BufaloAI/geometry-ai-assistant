@@ -51,3 +51,6 @@
   current primitives, parser, or verifier operations; add it only if a
   measured numerical need emerges.
 - Keep the proof-step schema and stable object identifiers unchanged.
+- `parallel(A, B, C, D)` compares only the directions of lines AB and CD.
+  Collinear distinct lines therefore count as parallel because no incidence
+  or separation condition is part of the predicate.

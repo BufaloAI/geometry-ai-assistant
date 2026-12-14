@@ -176,3 +176,12 @@
   examples as `shape: unique`.
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
 - UNCERTAIN: none.
+
+## 2026-12-14 — Autonomous run 3, item 5: Parallel predicate semantics
+
+- Decided that `parallel(A,B,C,D)` is direction-only. Collinear distinct
+  line segments therefore satisfy it; zero-length lines remain degenerate.
+- Added tests for both collinear and separate parallel lines and documented
+  the decision.
+- `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+- UNCERTAIN: none.

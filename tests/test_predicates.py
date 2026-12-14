@@ -23,6 +23,11 @@ def test_collinear_true_and_false() -> None:
     assert not collinear((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
 
 
+def test_parallel_treats_collinear_lines_as_parallel_by_direction() -> None:
+    assert parallel((0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (3.0, 0.0))
+    assert parallel((0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0))
+
+
 def test_concyclic_true_and_false_with_more_than_four_points() -> None:
     assert concyclic(
         (1.0, 0.0),
