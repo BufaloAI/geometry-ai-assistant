@@ -147,6 +147,43 @@ figure are excluded from the adjusted denominator:
 
 No unadjudicated accepted mutants remain in the Run 4.1 rerun.
 
+## Synthetic data and scoring
+
+Generate 200 deterministic problems with seeded train/validation/test splits:
+
+```bash
+uv run python -m scripts.generate_synthetic --count 200 --seed 2026
+```
+
+The output is stored under `data/synthetic/` with a SHA-256 manifest.
+Export verified problem data as SFT JSONL and score generated rollouts:
+
+```bash
+uv run python -m scripts.export_sft problems data/synthetic --output data/sft.jsonl
+uv run python -m scripts.score_rollouts data/sft.jsonl --output data/rollout_scores.jsonl
+```
+
+`verify.reward.reward(program, steps, givens=..., goal=...)` returns a scalar
+reward from goal verification, step validity, draw validity, and penalties
+for unsupported derived claims.
+
+## Solve loop
+
+Run a geometry problem against an OpenAI-compatible chat-completions server:
+
+```bash
+OPENAI_BASE_URL=http://127.0.0.1:8000/v1 \
+OPENAI_MODEL=geometry-solver \
+uv run python -m scripts.solve_loop problems/centroid_midpoint_collinear.json \
+  --retry-cap 4 --n 20 --seed 7
+```
+
+The loop sends structured verifier feedback after invalid attempts, including
+step IDs, worst deviations, failing-instance counts, and replayed
+counterexample indices. It retries at most four times after the initial
+attempt and logs every attempt to `data/solve_attempts.jsonl`. The final
+status is `solved` or `unsolved`.
+
 ## Geometry primitives and predicates
 
 `geometry.primitives` provides frozen `Point`, `Segment`, `Line`, `Circle`,

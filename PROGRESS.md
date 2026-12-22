@@ -210,6 +210,18 @@
 - Added focused tests showing false or malformed steps receive lower rewards
   than valid steps.
 
+## 2026-12-22 — Autonomous run 9: Solve loop
+
+- Added an stdlib-only OpenAI-compatible chat-completions client configurable
+  by base URL, API key, model, and timeout.
+- Added retrying solve orchestration with four retries after the initial
+  attempt, structured step/deviation/counterexample feedback, JSONL logging,
+  and clear solved/unsolved outcomes.
+- Added integration tests for solved, retried, exhausted, and environment
+  configuration paths.
+- Documented the generator, SFT/export, rollout scoring, solve loop, and script
+  workflows in the main and folder READMEs.
+
 ## 2026-12-14 — Autonomous run 3, item 3: Tangent equal segments
 
 - Reworked tangent problems so T is an external point at twice the circle
