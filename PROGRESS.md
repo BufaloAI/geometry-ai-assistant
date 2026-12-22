@@ -201,6 +201,15 @@
 - The 200-claim sabotage gate produced 0 false accepts and 0 unadjudicated
   accepts across 880 adjusted/raw attempts.
 
+## 2026-12-22 — Autonomous run 8: Reward and export
+
+- Added `verify.reward.reward()` with goal verification, step-validity fraction,
+  draw-validity fraction, and unsupported-derived-claim penalties.
+- Added SFT JSONL export and rollout scoring scripts, exporting 222 verified
+  problem records and writing corresponding rollout reward JSONL.
+- Added focused tests showing false or malformed steps receive lower rewards
+  than valid steps.
+
 ## 2026-12-14 — Autonomous run 3, item 3: Tangent equal segments
 
 - Reworked tangent problems so T is an external point at twice the circle
