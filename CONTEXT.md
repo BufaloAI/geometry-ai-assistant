@@ -242,3 +242,22 @@ removing tautologies and truly-true mutants, STOP and report it.
 OpenAI-compatible client (configurable URL), structured failure feedback
 (step id, deviation, counterexample numbers), a retry cap of 4, clear
 "unsolved" status, logging of every attempt.
+
+## Run 10: multi-step, justified proofs (do not change the frozen schema)
+1. Rule library (verify/rules.py): theorems as premise patterns to conclusions
+   with a justification string, e.g. midpoint implies equal halves, equal
+   radii in a circle, perpendicular implies right angle, angle chase
+   (vertical, alternate, inscribed), Thales, angle-bisector facts. Each rule
+   must be verified numerically on random instances before it is accepted.
+2. Generator v2: forward-chain over verified facts using the rules to emit
+   proofs of 2-8 steps, each step with `uses` links, a rule name in `why`,
+   and draw ops. Include some `proposed` auxiliary constructions
+   (add_point/add_line) that the proof then uses.
+3. Reward: a one-step proof whose claim equals the goal and uses nothing
+   scores low. Steps must use earlier steps or givens. Add tests with the
+   centroid example above as a "trivial proof" fixture.
+4. At least 30 families, split by family into train/validation/test; the 22
+   hand-written problems are test-only and must NOT appear in sft.jsonl.
+   Update the manifest with counts and per-file hashes, and dedupe.
+5. Rerun sabotage on 200 generated claims. STOP on any unadjudicated accept.
+6. Write the proof-length histogram and trivial-proof rate to PROGRESS.md.
