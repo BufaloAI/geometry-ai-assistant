@@ -201,3 +201,44 @@ removing tautologies and truly-true mutants, STOP and report it.
    - angle_is(A,B,E,90.0) in the three Thales-type problems: B on the
      circle with diameter AE (agent must check each program and say so)
 3. Rerun sabotage. Expect 0 unadjudicated. If not, STOP and list them.
+
+## Run 5: sabotage correctness
+1. A mutant is a tautology only if the mutated claim is trivially true by
+   structure (identical or arm-reversed angle sides, same segment reversed).
+   Never classify by comparing argument tuples with the original claim.
+   swap_predicate and numeric mutants must never be tautologies by that rule.
+2. Add tests: swapping eq_len(A,B,C,D) to parallel(A,B,C,D) is counted as an
+   attempt; angle_is(...,51) is an attempt.
+3. Rerun. The attempt counts per category must be close to the raw counts
+   (raw 235). Any accepted mutant not in sabotage_adjudication.json is a
+   false accept: STOP and list them.
+4. Do not edit existing tests except to fix tautology cases; list every
+   test change in PROGRESS.md.
+
+## Run 6: spec format and parser scoring
+1. Define a JSON "problem spec" (objects, program, givens, goal) matching the
+   problems/ files, plus a loader with clear errors.
+2. scripts/score_parser.py: given gold specs and predicted specs, score
+   each by (a) parses, (b) predicted program builds a figure, (c) the gold
+   goal and given claims verify on the predicted figure. Do not score by
+   string match. Report per-problem failures.
+3. Add 5 fake "bad prediction" fixtures and tests for each failure mode.
+
+## Run 7: synthetic generator
+1. Random general constructions from free points, then discover true facts
+   (collinear, concyclic, perp, equal angles and lengths) with the verifier,
+   and emit step-schema proofs with draw ops.
+2. Seeded splits by problem family (no family in two splits) and a
+   manifest file with counts and hashes.
+3. Run the sabotage check on 200 generated claims. STOP if any accepted.
+
+## Run 8: reward and export
+1. reward(program, steps) -> score from goal verified, fraction of steps
+   verified, and draw-op validity. Penalize unsupported "derived" claims.
+2. Export SFT JSONL (problem to steps) and a rollout-scoring script.
+3. Tests that false steps score lower than true ones.
+
+## Run 9: solve loop
+OpenAI-compatible client (configurable URL), structured failure feedback
+(step id, deviation, counterexample numbers), a retry cap of 4, clear
+"unsolved" status, logging of every attempt.
