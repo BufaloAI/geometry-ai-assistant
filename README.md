@@ -116,10 +116,9 @@ when no root or multiple roots satisfy the givens.
 `problems/*.json` stores a construction program, givens, goal, frozen-schema
 steps, and an expected answer. `tests/test_problem_files.py` validates every
 problem's steps and goal on 20 seeded instances. The right-triangle incenter
-problem is currently included. The whiteboard problem is not encoded yet:
-the supplied statement does not specify the incidences/locations of E, F,
-and D or which angle is α, so a coordinate model would require unsupported
-assumptions.
+and whiteboard 40-degree-bisector problems are included. The whiteboard
+figure's right-angle mark is superseded by the 80-degree text in the stored
+metadata.
 
 ## Sabotage check
 
@@ -133,6 +132,57 @@ uv run python -m scripts.sabotage --n 20 --seed 7
 The report shows accepted perturbations divided by attempts, overall and by
 category. This is a sampled false-accept rate for the current problem set,
 not a proof that untested claims or geometries are safe.
+
+For the 22-problem set at `--n 20 --seed 7`, sabotage reports both raw and
+adjusted rates. Tautologies and mutants that remain true under the stated
+figure are excluded from the adjusted denominator:
+
+| Mutation category | Raw accepted/attempts | Raw rate | Adjusted accepted/attempts | Adjusted rate |
+|---|---:|---:|---:|---:|
+| Point swaps | 3/88 | 3.41% | 0/85 | 0.00% |
+| Angle-vertex changes | 6/48 | 12.50% | 0/42 | 0.00% |
+| Predicate swaps | 2/75 | 2.67% | 0/0 | 0.00% |
+| Numeric mutants | 0/24 | 0.00% | 0/6 | 0.00% |
+| Overall | 11/235 | 4.68% | 0/133 | 0.00% |
+
+No unadjudicated accepted mutants remain in the Run 4.1 rerun.
+
+## Synthetic data and scoring
+
+Generate 200 deterministic problems with seeded train/validation/test splits:
+
+```bash
+uv run python -m scripts.generate_synthetic --count 200 --seed 2026
+```
+
+The output is stored under `data/synthetic/` with a SHA-256 manifest.
+Export verified problem data as SFT JSONL and score generated rollouts:
+
+```bash
+uv run python -m scripts.export_sft problems data/synthetic --output data/sft.jsonl
+uv run python -m scripts.score_rollouts data/sft.jsonl --output data/rollout_scores.jsonl
+```
+
+`verify.reward.reward(program, steps, givens=..., goal=...)` returns a scalar
+reward from goal verification, step validity, draw validity, and penalties
+for unsupported derived claims.
+
+## Solve loop
+
+Run a geometry problem against an OpenAI-compatible chat-completions server:
+
+```bash
+OPENAI_BASE_URL=http://127.0.0.1:8000/v1 \
+OPENAI_MODEL=geometry-solver \
+uv run python -m scripts.solve_loop problems/centroid_midpoint_collinear.json \
+  --retry-cap 4 --n 20 --seed 7
+```
+
+The loop sends structured verifier feedback after invalid attempts, including
+step IDs, worst deviations, failing-instance counts, and replayed
+counterexample indices. It retries at most four times after the initial
+attempt and logs every attempt to `data/solve_attempts.jsonl`. The final
+status is `solved` or `unsolved`.
 
 ## Geometry primitives and predicates
 

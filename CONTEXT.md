@@ -120,27 +120,125 @@ Only add tests. Stdlib only. Commit after each numbered item, with
 
 Definition of done: tests pass, ruff clean, no new dependencies.
 
-## Autonomous mode (Not Now)
-Work through the backlog in order. After each item: run tests and ruff,
-commit with a clear message, and append a dated entry to PROGRESS.md
-(what changed, what was decided, what is uncertain).
+## Autonomous mode (run 2)
+Work on this branch only. Complete the backlog in order. After each item:
+run `pytest -q` and `ruff check .`, commit with a clear message, and append a
+dated entry to PROGRESS.md (changes, decisions, anything UNCERTAIN).
 
-Never: weaken or delete existing tests, loosen tolerances, edit the frozen
-schema, add dependencies, or touch files outside this repo. If a test fails
-and the fix would change a predicate's meaning, STOP and write the question
-in PROGRESS.md instead of guessing. After 3 failed attempts at one item,
-skip it and note why.
+Never: edit or delete existing tests, loosen tolerances, change the frozen
+step schema, add dependencies, touch files outside the repo, or set any
+problem's `review_status` to anything but "needs_human_review".
+If a fix would change a predicate's or construction's meaning, STOP and write
+the question in PROGRESS.md. After 3 failed attempts at one item, skip it and
+say why. Stop after item 6 or after 3 consecutive skips.
+Do not invent geometry that a problem statement doesn't give; record the gap.
 
 Backlog:
-1. Task list above (items 1-6)
-2. SVG renderer: draw points, lines, circles, and the draw ops (tick marks,
-   angle arcs, parallel arrows, right-angle squares), stable object ids in
-   the SVG for click-to-highlight
-3. Add 20 more problems to problems/ across: triangle centers, inscribed
-   angles, similar triangles, tangents (mark each as "needs review")
-4. Synthetic generator: random constructions, discover true facts, emit
-   verified step lists, with seeded, reproducible splits (no problem-family
-   overlap between train/val/test)
-5. README and DECISIONS.md updated for everything above
+1. Lint: fix remaining ruff errors with safe fixes only.
+2. Problem "whiteboard_40deg_bisector": triangle ABC, E on AC, D on BC,
+   F = AD ∩ BE. Givens: ∠ABE = ∠CBE = 40°, F is the midpoint of BE
+   (2|EF| = |EB|), |DC| = 2|BD|, α = ∠C. Goal: angle_is(B, C, A, 50).
+   Use the parameter solver on t = |AB|/|BC| with given collinear(A, F, D);
+   expect AB = BC. Record in metadata that the original figure's right-angle
+   mark at B conflicts with the text (80° vs 90°); the text wins.
+   Steps: BE bisects B (given); Menelaus on triangle BEC gives E = midpoint
+   of AC (derived); AB = BC (derived); ∠A = ∠C (derived); α = 50° (derived).
+3. Property tests: every predicate and every problem in problems/ is
+   invariant under translation, rotation, uniform scaling, and reflection of
+   the figure (seeded, tolerance-aware).
+4. SVG renderer (render/svg.py): points, segments, circles, labels, and the
+   draw ops (mark_parallel, mark_equal_len, mark_equal_angle, mark_right,
+   highlight, add_line, add_point). Stable ids (`pt-A`, `seg-AB`, `ang-ABC`),
+   deterministic output, scale-normalized viewBox. Tests: valid XML, ids
+   present, identical output for identical input.
+5. Add 20 problems to problems/ from classic theorems (inscribed angles,
+   triangle centers, similar triangles, tangents, Thales, Menelaus/Ceva
+   basics). Write them in your own words, not copied from books. Every one
+   must fully verify and have `review_status: needs_human_review`.
+6. Rerun the sabotage script over all problems; record attempts, accepted
+   count, and false-accept rate per category in PROGRESS.md and README.
 
-Stop condition: backlog finished, or 3 consecutive skipped items.
+## Run 3 backlog
+Same rules as run 2, plus: if the false-accept rate is above 0 after
+removing tautologies and truly-true mutants, STOP and report it.
+1. Sabotage fix: detect tautological mutants (same angle by arm symmetry,
+   identical sides) and drop them; report raw and adjusted rates. Add
+   numeric mutants (angle_is ±1°, length_is ±1%) to test tolerance.
+2. Randomize the 20 theorem problems: build each from free() points (or
+   rotate/ray_point with random angles) so the givens hold by construction
+   and shapes vary per instance. Avoid axis-aligned or symmetric figures.
+3. Fix tangent_equal_segments: T is an external point, A and B are tangent
+   points from T to the circle (use perp-to-radius constructions).
+4. Add a test: for each problem not flagged `"shape": "unique"`, five seeds
+   must give non-similar figures; unique-shape problems get a random
+   similarity transform per instance.
+5. Decide `parallel` for collinear lines (document it); add tests either way.
+6. Rerun sabotage and record the adjusted rate.
+
+## Run 4 backlog
+1. Relabel `shape` honestly: only problems whose givens fix the shape up to
+   similarity (the two whiteboard problems, the 3-4-5 incenter) may be
+   `unique`. Inscribed-angle, square, Thales, orthocenter, and ray problems
+   must be `general` and built from free points so the diversity test
+   passes for real. Do not edit the test to make this pass.
+2. Replace the verifier-based "truly true" exclusion with a file
+   `sabotage_adjudication.json` of human-reviewed mutants (mutant, reason).
+   Unlisted accepted mutants count as false accepts. Add structural
+   tautology detection: an angle compared with itself or its arm-reversed
+   form, and identical argument tuples.
+3. Rerun sabotage. If any unadjudicated accept remains, STOP and list them.
+
+## Run 4.1 Backlog
+1. Fix tautology detection: an `eq_angle` or `eq_len` whose two sides are
+   identical, or arm-reversed, after mutation. Add unit tests using exactly
+   these cases: eq_angle(B,A,C,B,A,C), eq_angle(B,C,A,B,C,A),
+   eq_angle(D,A,B,B,A,D).
+2. Fill sabotage_adjudication.json with these entries (mutant, problem,
+   reason), and keep it human-authored:
+   - angle_is(B,A,C,50.0) in whiteboard_40deg_bisector: isosceles, A = C
+   - parallel(A,E,E,C), parallel(E,F,B,F): collinear segments,
+     direction-only parallel semantics (DECISIONS.md)
+   - angle_is(A,B,E,90.0) in the three Thales-type problems: B on the
+     circle with diameter AE (agent must check each program and say so)
+3. Rerun sabotage. Expect 0 unadjudicated. If not, STOP and list them.
+
+## Run 5: sabotage correctness
+1. A mutant is a tautology only if the mutated claim is trivially true by
+   structure (identical or arm-reversed angle sides, same segment reversed).
+   Never classify by comparing argument tuples with the original claim.
+   swap_predicate and numeric mutants must never be tautologies by that rule.
+2. Add tests: swapping eq_len(A,B,C,D) to parallel(A,B,C,D) is counted as an
+   attempt; angle_is(...,51) is an attempt.
+3. Rerun. The attempt counts per category must be close to the raw counts
+   (raw 235). Any accepted mutant not in sabotage_adjudication.json is a
+   false accept: STOP and list them.
+4. Do not edit existing tests except to fix tautology cases; list every
+   test change in PROGRESS.md.
+
+## Run 6: spec format and parser scoring
+1. Define a JSON "problem spec" (objects, program, givens, goal) matching the
+   problems/ files, plus a loader with clear errors.
+2. scripts/score_parser.py: given gold specs and predicted specs, score
+   each by (a) parses, (b) predicted program builds a figure, (c) the gold
+   goal and given claims verify on the predicted figure. Do not score by
+   string match. Report per-problem failures.
+3. Add 5 fake "bad prediction" fixtures and tests for each failure mode.
+
+## Run 7: synthetic generator
+1. Random general constructions from free points, then discover true facts
+   (collinear, concyclic, perp, equal angles and lengths) with the verifier,
+   and emit step-schema proofs with draw ops.
+2. Seeded splits by problem family (no family in two splits) and a
+   manifest file with counts and hashes.
+3. Run the sabotage check on 200 generated claims. STOP if any accepted.
+
+## Run 8: reward and export
+1. reward(program, steps) -> score from goal verified, fraction of steps
+   verified, and draw-op validity. Penalize unsupported "derived" claims.
+2. Export SFT JSONL (problem to steps) and a rollout-scoring script.
+3. Tests that false steps score lower than true ones.
+
+## Run 9: solve loop
+OpenAI-compatible client (configurable URL), structured failure feedback
+(step id, deviation, counterexample numbers), a retry cap of 4, clear
+"unsolved" status, logging of every attempt.

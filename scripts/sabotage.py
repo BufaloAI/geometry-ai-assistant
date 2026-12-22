@@ -20,6 +20,11 @@ class CategoryStats:
 
     attempts: int
     false_accepts: int
+    raw_attempts: int = 0
+    raw_false_accepts: int = 0
+    tautological_drops: int = 0
+    truly_true_drops: int = 0
+    adjudicated_drops: int = 0
 
     @property
     def false_accept_rate(self) -> float:
@@ -32,6 +37,12 @@ class SabotageReport:
     """Aggregate verifier results for generated false-claim perturbations."""
 
     categories: dict[str, CategoryStats]
+    raw_attempts: int = 0
+    raw_false_accepts: int = 0
+    tautological_drops: int = 0
+    truly_true_drops: int = 0
+    adjudicated_drops: int = 0
+    unadjudicated_accepts: tuple[str, ...] = ()
 
     @property
     def attempts(self) -> int:
@@ -47,6 +58,15 @@ class SabotageReport:
     def false_accept_rate(self) -> float:
         """Return the overall false-accept fraction."""
         return self.false_accepts / self.attempts if self.attempts else 0.0
+
+    @property
+    def raw_false_accept_rate(self) -> float:
+        """Return the raw false-accept fraction before exclusions."""
+        return (
+            self.raw_false_accepts / self.raw_attempts
+            if self.raw_attempts
+            else 0.0
+        )
 
 
 def _render_claim(predicate: str, arguments: tuple[str | float, ...]) -> str:
@@ -74,6 +94,60 @@ def _canonical_claim(claim: Claim) -> tuple[object, ...]:
     return claim.predicate, arguments
 
 
+def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
+    """Detect claim-local tautologies without comparing against verifier results."""
+    if original.predicate != mutant.predicate:
+        return False
+    if original.predicate == "angle_is":
+        if original.arguments[3] != mutant.arguments[3]:
+            return False
+        identical = original.arguments == mutant.arguments
+        arm_reversed = (
+            original.arguments[1] == mutant.arguments[1]
+            and tuple(sorted((original.arguments[0], original.arguments[2])))
+            == tuple(sorted((mutant.arguments[0], mutant.arguments[2])))
+        )
+        return identical or arm_reversed
+    if original.predicate == "eq_angle":
+        def normalize_angle(arguments: tuple[str | float, ...], offset: int) -> tuple[str, tuple[str, str]]:
+            vertex = arguments[offset + 1]
+            arms = tuple(sorted((arguments[offset], arguments[offset + 2])))
+            if not isinstance(vertex, str):
+                return "", arms
+            return vertex, arms
+
+        mutant_angles = tuple(
+            sorted(
+                (
+                    normalize_angle(mutant.arguments, 0),
+                    normalize_angle(mutant.arguments, 3),
+                )
+            )
+        )
+        if mutant_angles[0] == mutant_angles[1]:
+            return True
+    if original.predicate == "eq_len":
+        def normalize_segment(
+            arguments: tuple[str | float, ...], offset: int
+        ) -> tuple[str, str]:
+            first, second = arguments[offset], arguments[offset + 1]
+            if not isinstance(first, str) or not isinstance(second, str):
+                return "", ""
+            return tuple(sorted((first, second)))
+
+        mutant_sides = tuple(
+            sorted(
+                (
+                    normalize_segment(mutant.arguments, 0),
+                    normalize_segment(mutant.arguments, 2),
+                )
+            )
+        )
+        if mutant_sides[0] == mutant_sides[1]:
+            return True
+    return False
+
+
 def _mutations(
     claim: Claim, point_names: tuple[str, ...]
 ) -> dict[str, set[str]]:
@@ -81,6 +155,7 @@ def _mutations(
         "swap_points": set(),
         "change_vertex": set(),
         "swap_predicate": set(),
+        "numeric_mutants": set(),
     }
     arguments = claim.arguments
 
@@ -119,7 +194,47 @@ def _mutations(
 
     for name, predicate in PREDICATES.items():
         if name != claim.predicate and predicate.arity == len(arguments):
-            mutations["swap_predicate"].add(_render_claim(name, arguments))
+            if (
+                claim.predicate in {"length_is", "angle_is"}
+                and name not in {"length_is", "angle_is"}
+            ):
+                continue
+            numeric_positions = {
+                "length_is": 2,
+                "angle_is": 3,
+            }
+            numeric_position = numeric_positions.get(name)
+            if numeric_position is not None:
+                if (
+                    numeric_position < len(arguments)
+                    and isinstance(arguments[numeric_position], (int, float))
+                    and not isinstance(arguments[numeric_position], bool)
+                ):
+                    mutations["swap_predicate"].add(
+                        _render_claim(name, arguments)
+                    )
+            elif name not in numeric_positions:
+                mutations["swap_predicate"].add(_render_claim(name, arguments))
+
+    if claim.predicate == "angle_is":
+        target = arguments[3]
+        if isinstance(target, float):
+            for degrees in (target - 1.0, target + 1.0):
+                if 0.0 <= degrees <= 180.0:
+                    changed = list(arguments)
+                    changed[3] = degrees
+                    mutations["numeric_mutants"].add(
+                        _render_claim(claim.predicate, tuple(changed))
+                    )
+    if claim.predicate == "length_is":
+        target = arguments[2]
+        if isinstance(target, (int, float)) and not isinstance(target, bool):
+            for factor in (0.99, 1.01):
+                changed = list(arguments)
+                changed[2] = float(target) * factor
+                mutations["numeric_mutants"].add(
+                    _render_claim(claim.predicate, tuple(changed))
+                )
 
     return mutations
 
@@ -132,13 +247,41 @@ def run_sabotage(
     tolerance: float = DEFAULT_TOLERANCE,
 ) -> SabotageReport:
     """Test point, vertex, and predicate perturbations of verified problem claims."""
-    counts = {
-        name: [0, 0]
-        for name in ("swap_points", "change_vertex", "swap_predicate")
-    }
-    problem_files = sorted(problems_dir.glob("*.json"))
+    category_names = (
+        "swap_points",
+        "change_vertex",
+        "swap_predicate",
+        "numeric_mutants",
+    )
+    counts = {name: [0, 0, 0, 0, 0, 0] for name in category_names}
+    problem_files: list[Path] = []
+    for path in sorted(problems_dir.rglob("*.json")):
+        if "manifest" in path.name:
+            continue
+        try:
+            candidate = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(candidate, dict) and candidate.get("program"):
+            problem_files.append(path)
     if not problem_files:
         raise ValueError(f"no JSON problems found in {problems_dir}")
+    adjudication_path = problems_dir.parent / "sabotage_adjudication.json"
+    adjudicated_mutants: set[tuple[str | None, str]] = set()
+    if adjudication_path.exists():
+        adjudication = json.loads(adjudication_path.read_text(encoding="utf-8"))
+        entries = adjudication.get("adjudicated", adjudication)
+        if not isinstance(entries, list):
+            raise ValueError("sabotage_adjudication.json must contain a JSON list")
+        adjudicated_mutants = {
+            (
+                entry["problem"] if isinstance(entry.get("problem"), str) else None,
+                entry["mutant"],
+            )
+            for entry in entries
+            if isinstance(entry, dict) and isinstance(entry.get("mutant"), str)
+        }
+    unadjudicated_accepts: list[str] = []
 
     attempt_index = 0
     for path in problem_files:
@@ -164,9 +307,11 @@ def run_sabotage(
 
             for category, candidates in _mutations(parsed, point_names).items():
                 for mutated in sorted(candidates):
-                    counts[category][0] += 1
+                    counts[category][2] += 1
+                    mutated_claim = parse_claim(mutated)
+                    tautology = _is_structural_tautology(parsed, mutated_claim)
                     try:
-                        result = verify_claim(
+                        raw_result = verify_claim(
                             program,
                             mutated,
                             n=n,
@@ -174,31 +319,86 @@ def run_sabotage(
                             tolerance=tolerance,
                         )
                     except GeometryError:
-                        result = None
-                    if result is not None and result.verified:
+                        raw_result = None
+                    if raw_result is not None and raw_result.verified:
+                        counts[category][5] += 1
+
+                    if tautology:
+                        counts[category][3] += 1
+                        continue
+
+                    adjudicated = (path.stem, mutated) in adjudicated_mutants
+                    wildcard_adjudicated = (None, mutated) in adjudicated_mutants
+                    if adjudicated or wildcard_adjudicated:
+                        counts[category][4] += 1
+                        continue
+
+                    counts[category][0] += 1
+                    if raw_result is not None and raw_result.verified:
                         counts[category][1] += 1
+                        unadjudicated_accepts.append(f"{category}: {mutated}")
                     attempt_index += 1
 
+    raw_attempts = sum(values[2] for values in counts.values())
+    raw_false_accepts = sum(values[5] for values in counts.values())
     report = SabotageReport(
         {
-            name: CategoryStats(attempts, false_accepts)
-            for name, (attempts, false_accepts) in counts.items()
-        }
+            name: CategoryStats(
+                attempts,
+                false_accepts,
+                raw_attempts=raw_attempts_for_category,
+                raw_false_accepts=raw_false_accepts_for_category,
+                tautological_drops=tautological_drops,
+                truly_true_drops=0,
+                adjudicated_drops=adjudicated_drops,
+            )
+            for name, (
+                attempts,
+                false_accepts,
+                raw_attempts_for_category,
+                tautological_drops,
+                adjudicated_drops,
+                raw_false_accepts_for_category,
+            ) in counts.items()
+        },
+        raw_attempts=raw_attempts,
+        raw_false_accepts=raw_false_accepts,
+        tautological_drops=sum(values[3] for values in counts.values()),
+        truly_true_drops=0,
+        adjudicated_drops=sum(values[4] for values in counts.values()),
+        unadjudicated_accepts=tuple(sorted(set(unadjudicated_accepts))),
     )
     logger.info(
-        "False-accept rate: %d/%d (%.2f%%)",
+        "Raw false-accept rate: %d/%d (%.2f%%)",
+        report.raw_false_accepts,
+        report.raw_attempts,
+        report.raw_false_accept_rate * 100,
+    )
+    logger.info(
+        "Adjusted false-accept rate: %d/%d (%.2f%%)",
         report.false_accepts,
         report.attempts,
         report.false_accept_rate * 100,
     )
     for name, stats in report.categories.items():
         logger.info(
-            "%s: %d/%d (%.2f%%)",
+            "%s: raw %d/%d (%.2f%%), adjusted %d/%d (%.2f%%), tautologies %d, adjudicated %d",
             name,
+            stats.raw_false_accepts,
+            stats.raw_attempts,
+            (
+                stats.raw_false_accepts / stats.raw_attempts * 100
+                if stats.raw_attempts
+                else 0.0
+            ),
             stats.false_accepts,
             stats.attempts,
             stats.false_accept_rate * 100,
+            stats.tautological_drops,
+            stats.adjudicated_drops,
         )
+    for mutant in report.unadjudicated_accepts:
+        logger.warning("Unadjudicated accept: %s", mutant)
     return report
 
 

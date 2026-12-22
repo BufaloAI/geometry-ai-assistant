@@ -1,0 +1,88 @@
+import xml.etree.ElementTree as ET
+
+from geometry.primitives import Angle, Circle, Point, Segment
+from render.svg import render, render_svg
+
+
+def test_svg_renderer_produces_valid_deterministic_xml_with_stable_ids() -> None:
+    points = {
+        "A": Point("A", 0.0, 0.0),
+        "B": Point("B", 1.0, 0.0),
+        "C": Point("C", 1.0, 1.0),
+    }
+    segments = {
+        "AB": Segment(points["A"], points["B"]),
+        "BC": Segment(points["B"], points["C"]),
+        "AC": Segment(points["A"], points["C"]),
+    }
+    circles = {"O": Circle(Point("O", 0.5, 0.5), 0.5)}
+    angles = {"ABC": Angle(points["A"], points["B"], points["C"])}
+
+    first = render_svg(
+        points=points,
+        segments=segments,
+        circles=circles,
+        angles=angles,
+    )
+    second = render_svg(
+        points=points,
+        segments=segments,
+        circles=circles,
+        angles=angles,
+    )
+
+    root = ET.fromstring(first)
+    assert root.tag == "{http://www.w3.org/2000/svg}svg"
+    assert "viewBox" in root.attrib
+    assert first == second
+    assert 'id="pt-A"' in first
+    assert 'id="seg-AB"' in first
+    assert 'id="circle-O"' in first
+    assert 'id="label-C"' in first
+    assert render(points=points, segments=segments) == render_svg(
+        points=points, segments=segments
+    )
+
+
+def test_svg_renderer_draw_ops_emit_stable_mark_elements() -> None:
+    points = {
+        "A": Point("A", 0.0, 0.0),
+        "B": Point("B", 1.0, 0.0),
+        "C": Point("C", 1.0, 1.0),
+        "D": Point("D", 0.0, 1.0),
+    }
+    segments = {
+        "AB": Segment(points["A"], points["B"]),
+        "CD": Segment(points["C"], points["D"]),
+    }
+    draw_ops = [
+        {"op": "mark_parallel", "objs": ["AB", "CD"]},
+        {"op": "mark_equal_len", "objs": ["AB", "CD"]},
+        {"op": "mark_equal_angle", "objs": ["ABC", "BCD"]},
+        {"op": "mark_right", "objs": ["BA", "BC"]},
+        {"op": "highlight", "objs": ["A", "AB"]},
+        {"op": "add_line", "objs": ["A", "C"]},
+        {"op": "add_point", "objs": ["D"]},
+    ]
+
+    output = render_svg(
+        points=points,
+        segments=segments,
+        angles={
+            "ABC": Angle(points["A"], points["B"], points["C"]),
+            "BCD": Angle(points["B"], points["C"], points["D"]),
+        },
+        draw_ops=draw_ops,
+    )
+
+    ET.fromstring(output)
+    for marker in (
+        "mark-parallel-",
+        "mark-equal_len-",
+        "mark-equal_angle-",
+        "mark-right-",
+        "mark-highlight-",
+        "mark-add_line-",
+        "mark-add_point-",
+    ):
+        assert marker in output
