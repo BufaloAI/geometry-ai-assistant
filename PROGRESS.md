@@ -169,6 +169,38 @@
   0/133 (0.00%), with no unadjudicated accepts.
 - UNCERTAIN: tangent construction details remain subject to item 3 validation.
 
+## 2026-12-22 — Autonomous run 5: Sabotage correctness
+
+- Restricted structural tautology classification to claim-local structure:
+  identical or arm-reversed `angle_is` claims, identical sides in `eq_angle`,
+  and identical sides in `eq_len`.
+- Removed argument-tuple and canonical-claim comparisons from tautology
+  classification, ensuring predicate swaps and numeric mutants remain attempts.
+- Added tests for `eq_len(A,B,C,D)` to `parallel(A,B,C,D)` and
+  `angle_is(A,B,C,51)` mutations.
+
+## 2026-12-22 — Autonomous run 6: Problem specs and parser scoring
+
+- Added `scripts.problem_spec.ProblemSpec` and `load_problem_spec()` with
+  clear JSON, field, object, and claim validation; object names are derived
+  from construction programs when an existing problem file omits `objects`.
+- Added `scripts.score_parser` with semantic per-problem scoring:
+  predicted spec parsing, predicted figure construction, gold-goal verification,
+  and gold-given verification. Scoring uses `verify_claim` and never string
+  matches.
+- Added five bad-prediction fixtures and focused tests for missing fields,
+  invalid claims, unsupported constructions, and unverified gold claims.
+
+## 2026-12-22 — Autonomous run 7: Synthetic generator
+
+- Added a seeded synthetic generator with midpoint/collinear,
+  circumcircle/concyclic, foot/perpendicular, reflection/equal-length, and
+  rotation/equal-angle families.
+- Generated 200 verified synthetic claims with whole-family train/validation/test
+  splits and SHA-256 manifest entries under `data/synthetic/`.
+- The 200-claim sabotage gate produced 0 false accepts and 0 unadjudicated
+  accepts across 880 adjusted/raw attempts.
+
 ## 2026-12-14 — Autonomous run 3, item 3: Tangent equal segments
 
 - Reworked tangent problems so T is an external point at twice the circle

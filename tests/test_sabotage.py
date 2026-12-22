@@ -86,3 +86,27 @@ def test_exact_eq_len_tautologies_are_structural() -> None:
         parse_claim("eq_len(A,B,A,B)"),
         parse_claim("eq_len(B,A,B,A)"),
     )
+
+
+def test_predicate_swap_is_not_a_tautology() -> None:
+    assert not _is_structural_tautology(
+        parse_claim("eq_len(A,B,C,D)"),
+        parse_claim("parallel(A,B,C,D)"),
+    )
+    mutations = _mutations(
+        parse_claim("eq_len(A,B,C,D)"),
+        ("A", "B", "C", "D"),
+    )
+    assert "parallel(A, B, C, D)" in mutations["swap_predicate"]
+
+
+def test_numeric_mutant_is_not_a_tautology() -> None:
+    assert not _is_structural_tautology(
+        parse_claim("angle_is(A,B,C,50)"),
+        parse_claim("angle_is(A,B,C,51)"),
+    )
+    mutations = _mutations(
+        parse_claim("angle_is(A,B,C,50)"),
+        ("A", "B", "C"),
+    )
+    assert "angle_is(A, B, C, 51.0)" in mutations["numeric_mutants"]

@@ -95,17 +95,19 @@ def _canonical_claim(claim: Claim) -> tuple[object, ...]:
 
 
 def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
-    """Detect exact duplicates and angle-arm reversals without figure evaluation."""
-    if original.arguments == mutant.arguments:
-        return True
+    """Detect claim-local tautologies without comparing against verifier results."""
     if original.predicate != mutant.predicate:
         return False
     if original.predicate == "angle_is":
-        return (
+        if original.arguments[3] != mutant.arguments[3]:
+            return False
+        identical = original.arguments == mutant.arguments
+        arm_reversed = (
             original.arguments[1] == mutant.arguments[1]
             and tuple(sorted((original.arguments[0], original.arguments[2])))
             == tuple(sorted((mutant.arguments[0], mutant.arguments[2])))
         )
+        return identical or arm_reversed
     if original.predicate == "eq_angle":
         def normalize_angle(arguments: tuple[str | float, ...], offset: int) -> tuple[str, tuple[str, str]]:
             vertex = arguments[offset + 1]
@@ -114,14 +116,6 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
                 return "", arms
             return vertex, arms
 
-        original_angles = tuple(
-            sorted(
-                (
-                    normalize_angle(original.arguments, 0),
-                    normalize_angle(original.arguments, 3),
-                )
-            )
-        )
         mutant_angles = tuple(
             sorted(
                 (
@@ -130,8 +124,6 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
                 )
             )
         )
-        if original_angles == mutant_angles:
-            return True
         if mutant_angles[0] == mutant_angles[1]:
             return True
     if original.predicate == "eq_len":
@@ -143,14 +135,6 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
                 return "", ""
             return tuple(sorted((first, second)))
 
-        original_sides = tuple(
-            sorted(
-                (
-                    normalize_segment(original.arguments, 0),
-                    normalize_segment(original.arguments, 2),
-                )
-            )
-        )
         mutant_sides = tuple(
             sorted(
                 (
@@ -159,11 +143,9 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
                 )
             )
         )
-        if original_sides == mutant_sides:
-            return True
         if mutant_sides[0] == mutant_sides[1]:
             return True
-    return _canonical_claim(original) == _canonical_claim(mutant)
+    return False
 
 
 def _mutations(
@@ -272,7 +254,16 @@ def run_sabotage(
         "numeric_mutants",
     )
     counts = {name: [0, 0, 0, 0, 0, 0] for name in category_names}
-    problem_files = sorted(problems_dir.glob("*.json"))
+    problem_files: list[Path] = []
+    for path in sorted(problems_dir.rglob("*.json")):
+        if "manifest" in path.name:
+            continue
+        try:
+            candidate = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(candidate, dict) and candidate.get("program"):
+            problem_files.append(path)
     if not problem_files:
         raise ValueError(f"no JSON problems found in {problems_dir}")
     adjudication_path = problems_dir.parent / "sabotage_adjudication.json"
