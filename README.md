@@ -190,18 +190,17 @@ for unsupported derived claims.
 
 ## Local web harness
 
-Install the optional web dependencies and start the server:
+From the repository root, install the optional dependencies once, then start:
 
 ```bash
 uv sync --extra dev --extra web
 uv run --extra web python -m web_harness
 ```
 
-Open `http://127.0.0.1:8000`. The server binds to loopback by default and
-loads JSON problems from `problems/`; set `GEOMETRY_PROBLEMS_DIR` to use a
-different local directory. The page renders the figure and proof, lets you
-select steps or objects, and updates claim statuses while you drag free
-points. Constructed points cannot be dragged.
+Then open `http://127.0.0.1:8000`; press `Ctrl+C` to stop the server. It binds
+to localhost and loads problems from `problems/` by default. The page shows
+proofs and claim statuses, lets you inspect steps and objects, and updates
+when you drag free points.
 
 `POST /solve` uses a local mock that returns the selected problem's gold proof
 by default. To use an OpenAI-compatible endpoint instead, configure
