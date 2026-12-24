@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry proof harness</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.45 system-ui, sans-serif;
+      color: #17212b;
+      background: #f3f6f8;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: #16324f;
+      color: white;
+    }
+    header h1 { margin: 0 auto 0 0; font-size: 1.25rem; }
+    button, select {
+      min-height: 2.5rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      font: inherit;
+      background: white;
+      color: #17212b;
+    }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid #f2b84b;
+      outline-offset: 2px;
+    }
+    .logging-choice { max-width: 22rem; font-size: 0.85rem; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 1fr);
+      gap: 1rem;
+      padding: 1rem;
+    }
+    section {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid #cad4dd;
+      border-radius: 0.55rem;
+      background: white;
+    }
+    h2 { margin: 0 0 0.65rem; font-size: 1.05rem; }
+    #problem-title { margin: 0 0 0.4rem; font-weight: 650; }
+    #goal { margin: 0 0 0.8rem; }
+    #figure {
+      min-height: 18rem;
+      border: 1px solid #d5dde4;
+      border-radius: 0.35rem;
+      overflow: hidden;
+      touch-action: none;
+      background: #fff;
+    }
+    #figure svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+    #figure circle[id^="pt-"] { cursor: grab; }
+    #figure circle[id^="pt-"]:active { cursor: grabbing; }
+    #figure .is-highlighted { stroke: #f08c00 !important; stroke-width: 0.035 !important; }
+    #figure text.is-highlighted { fill: #b45309; font-weight: 700; }
+    .object-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .object-button { min-height: 2rem; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
+    .object-button[aria-pressed="true"] { outline: 2px solid #f08c00; }
+    #steps { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
+    .step {
+      display: block;
+      width: 100%;
+      min-height: 0;
+      padding: 0.65rem;
+      text-align: left;
+      border-left: 0.35rem solid #486581;
+      background: #f7f9fb;
+    }
+    .step[data-kind="construction"] { border-left-style: double; border-left-color: #7651a8; }
+    .step[data-kind="derived"] { border-left-color: #217a62; }
+    .step[data-kind="proposed"] { border-left-style: dashed; border-left-color: #a45b18; }
+    .step.is-selected { box-shadow: inset 0 0 0 2px #f08c00; }
+    .step.uses-object { background: #fff3d6; }
+    .kind-label {
+      display: inline-block;
+      min-width: 7rem;
+      margin-right: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.035em;
+    }
+    .step-text { display: block; margin-top: 0.3rem; overflow-wrap: anywhere; }
+    .status { font-weight: 750; }
+    .status-verified { color: #14532d; }
+    .status-broken { color: #991b1b; }
+    .status-inconclusive { color: #713f12; }
+    #object-uses { padding-left: 1.2rem; }
+    #solve-output { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #notice { min-height: 1.5rem; color: #8c2f00; }
+    @media (max-width: 850px) {
+      main { grid-template-columns: 1fr; }
+      header h1 { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Geometry proof harness</h1>
+    <label for="problem-select">Problem</label>
+    <select id="problem-select" aria-label="Select problem"></select>
+    <button id="solve-button" type="button">Solve with gold proof</button>
+    <label class="logging-choice">
+      <input id="logging-opt-in" type="checkbox">
+      Opt in to anonymous request logging (session ID, time, route, status only)
+    </label>
+  </header>
+  <main>
+    <section aria-labelledby="figure-heading">
+      <h2 id="figure-heading">Figure</h2>
+      <p id="problem-title"></p>
+      <p id="goal"></p>
+      <div id="figure" aria-label="Interactive geometry figure"></div>
+      <div id="objects" class="object-list" aria-label="Geometry objects"></div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Proof steps</h2>
+      <p id="goal-status"></p>
+      <ol id="steps"></ol>
+      <h2>Steps using selected object</h2>
+      <p id="object-uses-label">Select a point or object to find its steps.</p>
+      <ol id="object-uses"></ol>
+      <h2>Solver</h2>
+      <pre id="solve-output" aria-live="polite"></pre>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const problemSelect = document.getElementById("problem-select");
+    const figure = document.getElementById("figure");
+    const stepsList = document.getElementById("steps");
+    const objectList = document.getElementById("objects");
+    const notice = document.getElementById("notice");
+    const state = { problemId: null, seed: 2026, positions: {}, result: null };
+    let activeDrag = null;
+    let renderTimer = null;
+    let requestNumber = 0;
+    let activeController = null;
+
+    function requestHeaders() {
+      const headers = { "Content-Type": "application/json" };
+      if (document.getElementById("logging-opt-in").checked) {
+        headers["X-Geometry-Logging"] = "opt-in";
+      }
+      return headers;
+    }
+
+    async function requestJson(path, body) {
+      const response = await fetch(path, {
+        method: body === undefined ? "GET" : "POST",
+        headers: requestHeaders(),
+        body: body === undefined ? undefined : JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(typeof result.detail === "string" ? result.detail : "Request failed");
+      }
+      return result;
+    }
+
+    function setNotice(message) {
+      notice.textContent = message;
+    }
+
+    function appendText(parent, tag, className, value) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      node.textContent = value;
+      parent.appendChild(node);
+      return node;
+    }
+
+    function statusLabel(status) {
+      if (status === "verified") return "VERIFIED";
+      if (status === "broken") return "BROKEN";
+      return "INCONCLUSIVE";
+    }
+
+    function clearObjectHighlights() {
+      figure.querySelectorAll(".is-highlighted").forEach((item) => {
+        item.classList.remove("is-highlighted");
+      });
+      objectList.querySelectorAll('[aria-pressed="true"]').forEach((item) => {
+        item.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    function highlightObjects(names) {
+      clearObjectHighlights();
+      for (const name of names) {
+        for (const prefix of ["pt-", "label-"]) {
+          const element = document.getElementById(prefix + name);
+          if (element && figure.contains(element)) element.classList.add("is-highlighted");
+        }
+        const button = Array.from(objectList.children).find(
+          (item) => item.dataset.objectName === name
+        );
+        if (button) button.setAttribute("aria-pressed", "true");
+      }
+    }
+
+    function showStepsUsing(name) {
+      const usedBy = state.result.steps.filter((step) => step.objects.includes(name));
+      document.getElementById("object-uses-label").textContent =
+        usedBy.length ? `Steps using ${name}:` : `No proof steps use ${name}.`;
+      const list = document.getElementById("object-uses");
+      list.replaceChildren();
+      for (const step of usedBy) {
+        appendText(list, "li", "", `${step.id} (${step.display_kind}): ${step.claim}`);
+      }
+      highlightObjects([name]);
+      stepsList.querySelectorAll(".step").forEach((button) => {
+        const selected = usedBy.some((step) => step.id === button.dataset.stepId);
+        button.classList.remove("is-selected");
+        button.classList.toggle("uses-object", selected);
+      });
+    }
+
+    function renderResult(result) {
+      state.result = result;
+      figure.innerHTML = result.svg;
+      document.getElementById("problem-title").textContent = result.name;
+      document.getElementById("goal").textContent = `Goal: ${result.goal}`;
+      document.getElementById("object-uses-label").textContent =
+        "Select a point or object to find its steps.";
+      document.getElementById("object-uses").replaceChildren();
+      const goalStatus = document.getElementById("goal-status");
+      goalStatus.replaceChildren();
+      appendText(goalStatus, "strong", "status status-" + result.goal_status,
+        `Goal ${statusLabel(result.goal_status)}: ${result.goal}`);
+
+      stepsList.replaceChildren();
+      for (const step of result.steps) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "step";
+        button.dataset.kind = step.display_kind;
+        button.dataset.stepId = step.id;
+        appendText(button, "span", "kind-label",
+          `${step.display_kind.toUpperCase()} [${statusLabel(step.status)}]`);
+        appendText(button, "span", "step-text", `${step.id}: ${step.claim}`);
+        if (step.why) appendText(button, "span", "step-text", step.why);
+        button.addEventListener("click", () => {
+          stepsList.querySelectorAll(".step").forEach((otherButton) => {
+            otherButton.classList.toggle("is-selected", otherButton === button);
+          });
+          highlightObjects(step.objects);
+        });
+        item.appendChild(button);
+        stepsList.appendChild(item);
+      }
+
+      objectList.replaceChildren();
+      for (const object of result.objects) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "object-button";
+        button.dataset.objectName = object.name;
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = `${object.name} (${object.kind}${object.draggable ? ", free" : ""})`;
+        button.addEventListener("click", () => showStepsUsing(object.name));
+        objectList.appendChild(button);
+      }
+      setNotice("");
+    }
+
+    async function evaluateCurrent() {
+      if (!state.problemId) return;
+      const currentRequest = ++requestNumber;
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+      try {
+        const response = await fetch(
+          `/api/problems/${encodeURIComponent(state.problemId)}/evaluate`,
+          {
+            method: "POST",
+            headers: requestHeaders(),
+            body: JSON.stringify({
+              seed: state.seed,
+              positions: state.positions
+            }),
+            signal: activeController.signal
+          }
+        );
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(typeof result.detail === "string" ? result.detail : "Evaluation failed");
+        }
+        if (currentRequest === requestNumber) renderResult(result);
+      } catch (error) {
+        if (error.name !== "AbortError" && currentRequest === requestNumber) {
+          setNotice(error.message);
+        }
+      }
+    }
+
+    function scheduleEvaluation() {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(evaluateCurrent, 90);
+    }
+
+    function pointFromEvent(event) {
+      const svg = figure.querySelector("svg");
+      if (!svg || !svg.getScreenCTM()) return null;
+      const screenPoint = svg.createSVGPoint();
+      screenPoint.x = event.clientX;
+      screenPoint.y = event.clientY;
+      return screenPoint.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    figure.addEventListener("pointerdown", (event) => {
+      const target = event.target.closest('[id^="pt-"], [id^="label-"]');
+      if (!target || !state.result) return;
+      const name = target.id.startsWith("pt-")
+        ? target.id.slice(3)
+        : target.id.slice(6);
+      showStepsUsing(name);
+      if (!state.result.free_points.includes(name)) return;
+      activeDrag = name;
+      figure.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    figure.addEventListener("click", (event) => {
+      const target = event.target.closest('[id^="pt-"], [id^="label-"]');
+      if (!target || !state.result) return;
+      const name = target.id.startsWith("pt-")
+        ? target.id.slice(3)
+        : target.id.slice(6);
+      showStepsUsing(name);
+    });
+
+    figure.addEventListener("pointermove", (event) => {
+      if (!activeDrag) return;
+      const location = pointFromEvent(event);
+      if (!location) return;
+      state.positions[activeDrag] = { x: location.x, y: location.y };
+      scheduleEvaluation();
+    });
+
+    function finishDrag(event) {
+      if (!activeDrag) return;
+      activeDrag = null;
+      if (figure.hasPointerCapture(event.pointerId)) {
+        figure.releasePointerCapture(event.pointerId);
+      }
+      scheduleEvaluation();
+    }
+
+    figure.addEventListener("pointerup", finishDrag);
+    figure.addEventListener("pointercancel", finishDrag);
+
+    async function loadProblemList() {
+      const response = await requestJson("/api/problems");
+      problemSelect.replaceChildren();
+      for (const problem of response.problems) {
+        const option = document.createElement("option");
+        option.value = problem.id;
+        option.textContent = problem.name;
+        problemSelect.appendChild(option);
+      }
+      if (response.problems.length) {
+        state.problemId = response.problems[0].id;
+        problemSelect.value = state.problemId;
+        await evaluateCurrent();
+      } else {
+        setNotice("No problem JSON files were found in the configured problem directory.");
+      }
+    }
+
+    problemSelect.addEventListener("change", () => {
+      state.problemId = problemSelect.value;
+      state.positions = {};
+      activeDrag = null;
+      document.getElementById("solve-output").textContent = "";
+      evaluateCurrent();
+    });
+
+    document.getElementById("solve-button").addEventListener("click", async () => {
+      if (!state.problemId) return;
+      const output = document.getElementById("solve-output");
+      output.textContent = "Solving…";
+      try {
+        const result = await requestJson("/solve", {
+          problem_id: state.problemId,
+          retry_cap: 0,
+          n: 20,
+          seed: state.seed
+        });
+        output.textContent = `${result.status.toUpperCase()} (${result.mode})\n` +
+          JSON.stringify(result.final_steps, null, 2);
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    });
+
+    loadProblemList().catch((error) => setNotice(error.message));
+  </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 """Evaluate geometry programs using deterministic, seeded randomness."""
 
+from collections.abc import Mapping
 import logging
 import math
 import random
@@ -524,14 +525,57 @@ def evaluate_program(
     seed: int | None = None,
     scale: float = DEFAULT_FIGURE_SCALE,
     tolerance: float = DEFAULT_TOLERANCE,
+    free_point_overrides: Mapping[str, tuple[float, float]] | None = None,
 ) -> dict[str, ConstructedObject]:
-    """Evaluate constructions; free points are uniform in ``[-scale, scale]``."""
+    """Evaluate constructions with seeded free points and optional overrides."""
     if not math.isfinite(scale) or scale <= 0:
         raise ValueError(f"random placement scale must be finite and positive, got {scale}")
     if not math.isfinite(tolerance) or tolerance <= 0:
         raise ValueError(f"tolerance must be finite and positive, got {tolerance}")
 
     constructions = parse_program(source)
+    free_point_names = {
+        construction.name
+        for construction in constructions
+        if construction.operation in ("free", "free_point")
+    }
+    if free_point_overrides is None:
+        normalized_overrides: dict[str, tuple[float, float]] = {}
+    else:
+        if not isinstance(free_point_overrides, Mapping):
+            raise ValueError("free_point_overrides must be a mapping")
+        unknown_names = set(free_point_overrides) - free_point_names
+        if unknown_names:
+            names = ", ".join(sorted(repr(name) for name in unknown_names))
+            raise ValueError(
+                f"overrides are only allowed for free points; invalid names: {names}"
+            )
+        normalized_overrides = {}
+        for name, coordinates in free_point_overrides.items():
+            if (
+                not isinstance(coordinates, (tuple, list))
+                or len(coordinates) != 2
+                or any(
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    for value in coordinates
+                )
+            ):
+                raise ValueError(
+                    f"override for {name!r} must contain two finite coordinates"
+                )
+            try:
+                x, y = float(coordinates[0]), float(coordinates[1])
+            except OverflowError as error:
+                raise ValueError(
+                    f"override for {name!r} must contain two finite coordinates"
+                ) from error
+            if not math.isfinite(x) or not math.isfinite(y):
+                raise ValueError(
+                    f"override for {name!r} must contain two finite coordinates"
+                )
+            normalized_overrides[name] = (x, y)
+
     generator = random.Random(seed)
     objects: dict[str, ConstructedObject] = {}
     for construction in constructions:
@@ -541,10 +585,16 @@ def evaluate_program(
             x, y = arguments
             result: ConstructedObject = Point(construction.name, float(x), float(y))
         elif operation in ("free", "free_point"):
+            random_x = generator.uniform(-scale, scale)
+            random_y = generator.uniform(-scale, scale)
+            x, y = normalized_overrides.get(
+                construction.name,
+                (random_x, random_y),
+            )
             result = Point(
                 construction.name,
-                generator.uniform(-scale, scale),
-                generator.uniform(-scale, scale),
+                x,
+                y,
             )
         elif operation == "midpoint":
             first, second = (

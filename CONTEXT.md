@@ -297,3 +297,19 @@ OpenAI-compatible client (configurable URL), structured failure feedback
 6. `--baseline` renamed `--oracle` (gold-proof check). Add a real-model mode
    with a mock-server test.
 7. Rerun sabotage on 500 claims; STOP on any unadjudicated accept.
+
+## Run 13: web harness (develop against gold proofs; no model required)
+Allowed new dependencies: fastapi, uvicorn (nothing else without asking).
+1. Backend: load a problem file, evaluate its program with optional point
+   position overrides for free points, re-verify every claim on the moved
+   figure, return SVG (render/svg.py) plus per-claim status.
+2. Frontend: one static HTML file, vanilla JS, no build step. Step list
+   styled by kind (given / construction / derived / proposed) with a
+   non-color cue as well. Click step: highlight its objects. Click object:
+   show steps that use it. Drag free points: live update, claims show
+   verified or broken.
+3. POST /solve calls solve_loop against a configurable OpenAI-compatible
+   URL, defaulting to a mock that serves the gold proof.
+4. Logging: anonymous session id only, opt-in flag, log files in .gitignore,
+   no names or free text stored.
+5. Tests with a mock; localhost binding only by default; README with run steps.

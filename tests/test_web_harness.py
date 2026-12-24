@@ -1,0 +1,354 @@
+from collections.abc import Generator
+from contextlib import contextmanager
+from http.cookiejar import CookieJar
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import threading
+import time
+from urllib.error import HTTPError
+from urllib.request import (
+    HTTPCookieProcessor,
+    Request,
+    build_opener,
+)
+
+import pytest
+import uvicorn
+
+from web_harness.app import create_app
+
+
+_DRAG_STEPS = [
+    {
+        "id": "s1",
+        "kind": "given",
+        "source": "construction",
+        "claim": "collinear(A, M, B)",
+        "why": "M is constructed as the midpoint.",
+        "uses": [],
+        "draw": [],
+    },
+    {
+        "id": "s2",
+        "kind": "derived",
+        "claim": "eq_len(A, M, M, B)",
+        "why": "A midpoint bisects its segment.",
+        "uses": ["s1"],
+        "draw": [{"op": "mark_equal_len", "objs": ["AM", "MB"]}],
+    },
+    {
+        "id": "s3",
+        "kind": "derived",
+        "claim": "perp(A, M, A, B)",
+        "why": "Deliberately false sample claim.",
+        "uses": ["s1"],
+        "draw": [],
+    },
+]
+
+_GOLD_STEPS = [
+    {
+        "id": "s1",
+        "kind": "given",
+        "claim": "collinear(A, M, B)",
+        "why": "Given",
+        "uses": [],
+        "draw": [],
+    },
+    {
+        "id": "s2",
+        "kind": "derived",
+        "claim": "eq_len(A, M, M, B)",
+        "why": "M is the midpoint",
+        "uses": ["s1"],
+        "draw": [{"op": "mark_equal_len", "objs": ["AM", "MB"]}],
+    },
+]
+
+
+def _write_problem(
+    root: Path,
+    problem_id: str,
+    *,
+    steps: list[dict[str, object]],
+    free_points: bool,
+) -> None:
+    directory = root
+    directory.mkdir(parents=True, exist_ok=True)
+    if free_points:
+        program = "A = free()\nB = free()\nM = midpoint(A, B)"
+    else:
+        program = (
+            "A = point(0, 0)\n"
+            "B = point(2, 0)\n"
+            "M = midpoint(A, B)"
+        )
+    problem = {
+        "id": problem_id,
+        "name": f"Problem {problem_id}",
+        "program": program,
+        "givens": ["collinear(A, M, B)"],
+        "goal": "eq_len(A, M, M, B)",
+        "steps": steps,
+    }
+    (directory / f"{problem_id}.json").write_text(
+        json.dumps(problem),
+        encoding="utf-8",
+    )
+
+
+@contextmanager
+def _serve(app) -> Generator[tuple[str, uvicorn.Server], None, None]:
+    server = uvicorn.Server(
+        uvicorn.Config(
+            app,
+            host="127.0.0.1",
+            port=0,
+            log_level="critical",
+            access_log=False,
+        )
+    )
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 5
+    while not server.started and time.monotonic() < deadline:
+        time.sleep(0.01)
+    if not server.started:
+        server.should_exit = True
+        thread.join(timeout=5)
+        raise RuntimeError("test web server did not start")
+    sockets = server.servers
+    assert sockets
+    port = sockets[0].sockets[0].getsockname()[1]
+    try:
+        yield f"http://127.0.0.1:{port}", server
+    finally:
+        server.should_exit = True
+        thread.join(timeout=5)
+        assert not thread.is_alive()
+
+
+@contextmanager
+def _serve_model(
+    proof_steps: list[dict[str, object]],
+) -> Generator[tuple[str, list[dict[str, object]]], None, None]:
+    requests: list[dict[str, object]] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers["Content-Length"])
+            body = json.loads(self.rfile.read(length))
+            requests.append(
+                {
+                    "path": self.path,
+                    "authorization": self.headers.get("Authorization"),
+                    "body": body,
+                }
+            )
+            response_body = json.dumps(
+                {
+                    "choices": [
+                        {"message": {"content": json.dumps(proof_steps)}}
+                    ]
+                }
+            ).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(response_body)))
+            self.end_headers()
+            self.wfile.write(response_body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            _ = format, args
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        port = server.server_address[1]
+        yield f"http://127.0.0.1:{port}/v1", requests
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+        assert not thread.is_alive()
+
+
+def _post_json(url: str, payload: dict[str, object], headers=None):
+    request_headers = {"Content-Type": "application/json"}
+    if headers:
+        request_headers.update(headers)
+    request = Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=request_headers,
+        method="POST",
+    )
+    return build_opener().open(request, timeout=5)
+
+
+def test_evaluate_endpoint_reruns_claims_and_returns_svg(tmp_path: Path) -> None:
+    _write_problem(
+        tmp_path,
+        "drag",
+        steps=_DRAG_STEPS,
+        free_points=True,
+    )
+    app = create_app(tmp_path, model_base_url="mock://gold")
+    with _serve(app) as (base_url, _):
+        response = _post_json(
+            f"{base_url}/api/problems/drag/evaluate",
+            {
+                "seed": 7,
+                "positions": {
+                    "A": {"x": 0.0, "y": 1.0},
+                    "B": {"x": 2.0, "y": 0.0},
+                },
+            },
+        )
+        result = json.loads(response.read())
+
+    assert result["free_points"] == ["A", "B"]
+    assert result["positions"]["A"] == [0.0, 1.0]
+    assert result["goal_status"] == "verified"
+    assert result["svg"].startswith("<svg")
+    assert 'id="pt-A"' in result["svg"]
+    assert {step["id"]: step["status"] for step in result["steps"]} == {
+        "s1": "verified",
+        "s2": "verified",
+        "s3": "broken",
+    }
+
+
+def test_evaluate_endpoint_rejects_overrides_for_constructed_points(
+    tmp_path: Path,
+) -> None:
+    _write_problem(
+        tmp_path,
+        "fixed",
+        steps=_GOLD_STEPS,
+        free_points=False,
+    )
+    app = create_app(tmp_path, model_base_url="mock://gold")
+    with _serve(app) as (base_url, _):
+        with pytest.raises(HTTPError) as captured:
+            _post_json(
+                f"{base_url}/api/problems/fixed/evaluate",
+                {"positions": {"M": {"x": 10, "y": 10}}},
+            )
+        assert captured.value.code == 422
+        detail = json.loads(captured.value.read())
+    assert "Only free points may be moved" in detail["detail"]
+
+
+def test_solve_endpoint_defaults_to_gold_proof_mock(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _write_problem(
+        tmp_path,
+        "gold",
+        steps=_GOLD_STEPS,
+        free_points=False,
+    )
+    monkeypatch.delenv("GEOMETRY_MODEL_BASE_URL", raising=False)
+    app = create_app(tmp_path)
+    with _serve(app) as (base_url, _):
+        response = _post_json(
+            f"{base_url}/solve",
+            {"problem_id": "gold", "retry_cap": 0, "n": 20, "seed": 7},
+        )
+        result = json.loads(response.read())
+    assert result["mode"] == "mock"
+    assert result["status"] == "solved"
+    assert result["final_steps"] == _GOLD_STEPS
+
+
+def test_solve_endpoint_uses_configured_openai_compatible_client(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _write_problem(
+        tmp_path,
+        "remote",
+        steps=_GOLD_STEPS,
+        free_points=False,
+    )
+    monkeypatch.setenv("GEOMETRY_MODEL_NAME", "test-geometry-model")
+    monkeypatch.setenv("GEOMETRY_MODEL_API_KEY", "test-api-key")
+    with _serve_model(_GOLD_STEPS) as (model_url, model_requests):
+        app = create_app(tmp_path, model_base_url=model_url)
+        with _serve(app) as (base_url, _):
+            response = _post_json(
+                f"{base_url}/solve",
+                {"problem_id": "remote", "retry_cap": 0, "n": 20, "seed": 7},
+            )
+            result = json.loads(response.read())
+
+    assert result["mode"] == "model"
+    assert result["status"] == "solved"
+    assert result["final_steps"] == _GOLD_STEPS
+    assert len(model_requests) == 1
+    assert model_requests[0]["path"] == "/v1/chat/completions"
+    assert model_requests[0]["authorization"] == "Bearer test-api-key"
+    request_body = model_requests[0]["body"]
+    assert isinstance(request_body, dict)
+    assert request_body["model"] == "test-geometry-model"
+    assert isinstance(request_body["messages"], list)
+
+
+def test_anonymous_logging_is_opt_in_and_excludes_problem_content(
+    tmp_path: Path,
+) -> None:
+    _write_problem(
+        tmp_path,
+        "private",
+        steps=_GOLD_STEPS,
+        free_points=False,
+    )
+    log_path = tmp_path / "web_sessions.jsonl"
+    app = create_app(
+        tmp_path,
+        log_path=log_path,
+        model_base_url="mock://gold",
+    )
+    with _serve(app) as (base_url, _):
+        opener = build_opener(HTTPCookieProcessor(CookieJar()))
+        opener.open(
+            Request(
+                f"{base_url}/api/problems/private/evaluate",
+                data=b'{"seed":7,"positions":{}}',
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            ),
+            timeout=5,
+        ).read()
+        request = Request(
+            f"{base_url}/api/problems/private/evaluate",
+            data=b'{"seed":7,"positions":{}}',
+            headers={
+                "Content-Type": "application/json",
+                "X-Geometry-Logging": "opt-in",
+            },
+            method="POST",
+        )
+        opener.open(request, timeout=5).read()
+        opener.open(request, timeout=5).read()
+
+    records = [
+        json.loads(line)
+        for line in log_path.read_text(encoding="utf-8").splitlines()
+    ]
+    assert len(records) == 2
+    assert records[0]["session_id"] == records[1]["session_id"]
+    assert re.fullmatch(r"[0-9a-f]{32}", records[0]["session_id"])
+    assert all(
+        set(record) == {"session_id", "timestamp", "route", "status_code"}
+        and record["route"] == "/api/problems/{problem_id}/evaluate"
+        and record["status_code"] == 200
+        for record in records
+    )
+    assert "private" not in log_path.read_text(encoding="utf-8")
+    assert "collinear" not in log_path.read_text(encoding="utf-8")

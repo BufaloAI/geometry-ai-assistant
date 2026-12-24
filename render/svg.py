@@ -205,7 +205,7 @@ def render_svg(
         lines_out.append(
             f'    <text id="label-{escape(name)}" '
             f'x="{_fmt(point.x)}" y="{_fmt(point.y - view_span / 55)}" '
-            'font-size="16" text-anchor="middle">'
+            f'font-size="{_fmt(view_span / 36)}" text-anchor="middle">'
             f"{escape(name)}</text>"
         )
     lines_out.append("  </g>")

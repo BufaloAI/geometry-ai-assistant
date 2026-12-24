@@ -72,6 +72,42 @@ def test_free_point_placement_is_seeded() -> None:
     )
 
 
+def test_free_point_overrides_preserve_other_seeded_points() -> None:
+    source = "A = free()\nB = free()\nM = midpoint(A, B)"
+    original = evaluate_program(source, seed=7)
+    moved = evaluate_program(
+        source,
+        seed=7,
+        free_point_overrides={"A": (3.0, -2.0)},
+    )
+    assert (moved["A"].x, moved["A"].y) == pytest.approx((3.0, -2.0))
+    assert (moved["B"].x, moved["B"].y) == pytest.approx(
+        (original["B"].x, original["B"].y)
+    )
+    assert (moved["M"].x, moved["M"].y) == pytest.approx(
+        ((moved["A"].x + moved["B"].x) / 2, (moved["A"].y + moved["B"].y) / 2)
+    )
+
+
+@pytest.mark.parametrize(
+    ("source", "overrides", "error"),
+    [
+        ("A = point(0, 0)", {"A": (1.0, 2.0)}, "only allowed for free points"),
+        ("A = free()", {"B": (1.0, 2.0)}, "only allowed for free points"),
+        ("A = free()", {"A": (float("inf"), 0.0)}, "finite coordinates"),
+        ("A = free()", {"A": (10**10000, 0)}, "finite coordinates"),
+        ("A = free()", {"A": (True, 0.0)}, "finite coordinates"),
+    ],
+)
+def test_free_point_overrides_reject_invalid_targets_and_coordinates(
+    source: str,
+    overrides: dict[str, tuple[float, float]],
+    error: str,
+) -> None:
+    with pytest.raises(ValueError, match=error):
+        evaluate_program(source, free_point_overrides=overrides)
+
+
 def test_free_construction_uses_fixed_default_figure_range() -> None:
     objects = evaluate_program(
         "A = free()\nB = free()", seed=13
