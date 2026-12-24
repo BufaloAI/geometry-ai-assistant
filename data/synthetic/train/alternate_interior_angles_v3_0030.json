@@ -1,0 +1,90 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(R, D, S, R, Z, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(Z, H, D, S)"
+  ],
+  "goal": "eq_angle(R, D, S, R, Z, H)",
+  "id": "alternate_interior_angles_v3_0030",
+  "metadata": {
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3597,
+    "rule": "alternate_interior_angles",
+    "split": "train"
+  },
+  "name": "Synthetic alternate interior angles 30",
+  "objects": [
+    "H",
+    "Z",
+    "R",
+    "D",
+    "S"
+  ],
+  "program": "H = free()\nZ = free()\nR = free()\nD = midpoint(R, Z)\nS = midpoint(R, H)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(Z, H, D, S)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(R, D, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, S, H)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "H"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "eq_angle(R, D, S, R, Z, H)",
+      "draw": [
+        {
+          "objs": [
+            "RDS",
+            "RZH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    }
+  ]
+}

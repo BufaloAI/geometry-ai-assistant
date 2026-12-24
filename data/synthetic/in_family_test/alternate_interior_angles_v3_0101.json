@@ -1,0 +1,90 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(L, B, M, L, X, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(X, V, B, M)"
+  ],
+  "goal": "eq_angle(L, B, M, L, X, V)",
+  "id": "alternate_interior_angles_v3_0101",
+  "metadata": {
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3668,
+    "rule": "alternate_interior_angles",
+    "split": "in_family_test"
+  },
+  "name": "Synthetic alternate interior angles 101",
+  "objects": [
+    "X",
+    "V",
+    "L",
+    "M",
+    "B"
+  ],
+  "program": "X = free()\nV = free()\nL = free()\nM = midpoint(L, V)\nB = midpoint(L, X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(X, V, B, M)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(L, B, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, M, V)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "V"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "eq_angle(L, B, M, L, X, V)",
+      "draw": [
+        {
+          "objs": [
+            "LBM",
+            "LXV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    }
+  ]
+}

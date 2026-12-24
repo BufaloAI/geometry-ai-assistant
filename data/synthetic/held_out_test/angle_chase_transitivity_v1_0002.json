@@ -1,0 +1,75 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(G, F, C, V, P, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "eq_angle(G, F, C, A, K, N)",
+    "eq_angle(A, K, N, V, P, W)"
+  ],
+  "goal": "eq_angle(G, F, C, V, P, W)",
+  "id": "angle_chase_transitivity_v1_0002",
+  "metadata": {
+    "category": "synthetic",
+    "family": "angle_chase_transitivity_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5599,
+    "rule": "angle_chase_transitivity",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic angle chase transitivity 2",
+  "objects": [
+    "G",
+    "D",
+    "F",
+    "K",
+    "A",
+    "V",
+    "P",
+    "C",
+    "N",
+    "W"
+  ],
+  "program": "G = free()\nD = free()\nF = rotate(G, D, 31)\nK = rotate(F, D, 73)\nA = rotate(G, D, 73)\nV = rotate(G, D, 146)\nP = rotate(F, D, 146)\nC = rotate(G, D, 97)\nN = rotate(C, D, 73)\nW = rotate(C, D, 146)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_angle(G, F, C, A, K, N)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "eq_angle(A, K, N, V, P, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "eq_angle(G, F, C, V, P, W)",
+      "draw": [
+        {
+          "objs": [
+            "GFC",
+            "VPW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+    }
+  ]
+}

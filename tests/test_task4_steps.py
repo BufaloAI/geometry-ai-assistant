@@ -37,6 +37,69 @@ def test_valid_given_and_derived_steps_return_structured_feedback() -> None:
     assert result.steps[1].worst_deviation is not None
 
 
+def test_construction_given_uses_source_without_being_a_problem_given() -> None:
+    construction_fact = {
+        **VALID_STEPS[0],
+        "source": "construction",
+        "why": "M is constructed as the midpoint of AB",
+    }
+    result = validate_steps(
+        PROGRAM,
+        [construction_fact, VALID_STEPS[1]],
+        [],
+    )
+    assert result.valid
+
+
+def test_proposed_step_adds_an_auxiliary_line_used_by_a_later_step() -> None:
+    proposed = {
+        **VALID_STEPS[0],
+        "id": "s2",
+        "kind": "proposed",
+        "why": "Add the side line for the angle chase",
+        "uses": ["s1"],
+        "draw": [{"op": "add_line", "objs": ["A", "B"]}],
+    }
+    conclusion = {**VALID_STEPS[1], "id": "s3", "uses": ["s2"]}
+    result = validate_steps(
+        PROGRAM,
+        [VALID_STEPS[0], proposed, conclusion],
+        ["collinear(A, M, B)"],
+    )
+    assert result.valid
+
+
+def test_proposed_step_without_an_added_line_or_later_use_is_invalid() -> None:
+    proposed = {
+        **VALID_STEPS[0],
+        "kind": "proposed",
+        "draw": [],
+    }
+    result = validate_steps(
+        PROGRAM,
+        [proposed],
+        ["collinear(A, M, B)"],
+    )
+    assert not result.valid
+    errors = " ".join(result.steps[0].errors)
+    assert "must add an auxiliary" in errors
+    assert "used by a later step" in errors
+
+
+def test_source_field_is_reserved_for_construction_givens() -> None:
+    invalid = {
+        **VALID_STEPS[0],
+        "source": "problem",
+    }
+    result = validate_steps(
+        PROGRAM,
+        [invalid],
+        ["collinear(A, M, B)"],
+    )
+    assert not result.valid
+    assert "source is only valid" in " ".join(result.steps[0].errors)
+
+
 def test_given_claim_must_match_problem_givens() -> None:
     result = validate_steps(PROGRAM, VALID_STEPS[:1], ["eq_len(A, B, M, B)"])
     assert not result.valid

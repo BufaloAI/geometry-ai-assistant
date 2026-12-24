@@ -165,6 +165,7 @@ def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
     assert export_sft_jsonl(problem_dir, output) == 1
     record = json.loads(output.read_text(encoding="utf-8").splitlines()[0])
     assert record["prompt"]
+    assert "midpoint_equal_halves:" in record["prompt"]
     assert record["messages"][1]["role"] == "assistant"
 
     scored = score_rollout_record(record)

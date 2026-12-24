@@ -10,6 +10,7 @@ from verify.predicates import DEFAULT_TOLERANCE
 
 logger = logging.getLogger(__name__)
 _STEP_KEYS = {"id", "kind", "claim", "why", "uses", "draw"}
+_OPTIONAL_STEP_KEYS = {"source"}
 _STEP_KINDS = {"given", "derived", "proposed"}
 _DRAW_ARITIES: dict[str, tuple[int, int | None]] = {
     "mark_parallel": (2, 2),
@@ -137,7 +138,7 @@ def validate_steps(
         else:
             errors.append("id must be a non-empty string")
         missing = _STEP_KEYS - set(raw_step)
-        extra = set(raw_step) - _STEP_KEYS
+        extra = set(raw_step) - _STEP_KEYS - _OPTIONAL_STEP_KEYS
         if missing:
             errors.append(f"missing step fields: {', '.join(sorted(missing))}")
         if extra:
@@ -168,6 +169,46 @@ def validate_steps(
                         f"uses references {use!r}, which is not an earlier step"
                     )
 
+        source = raw_step.get("source")
+        if "source" in raw_step and (
+            kind != "given" or source != "construction"
+        ):
+            errors.append(
+                "source is only valid as 'construction' on a given step"
+            )
+        proposed_objects: set[str] = set()
+        if kind == "proposed":
+            draw = raw_step.get("draw")
+            if isinstance(draw, list):
+                for item in draw:
+                    if (
+                        isinstance(item, dict)
+                        and item.get("op") in {"add_point", "add_line"}
+                        and isinstance(item.get("objs"), list)
+                    ):
+                        proposed_objects.update(
+                            obj
+                            for obj in item["objs"]
+                            if isinstance(obj, str)
+                        )
+            if not proposed_objects:
+                errors.append(
+                    "proposed steps must add an auxiliary point or line"
+                )
+            later_uses_step = False
+            if isinstance(raw_id, str):
+                for later in steps[index + 1 :]:
+                    if not isinstance(later, dict):
+                        continue
+                    later_uses = later.get("uses")
+                    if isinstance(later_uses, list) and raw_id in later_uses:
+                        later_uses_step = True
+                        break
+            if not uses or not later_uses_step:
+                errors.append(
+                    "proposed steps must be supported and used by a later step"
+                )
+
         errors.extend(_validate_draw(raw_step.get("draw")))
         parsed_claim: Claim | None = None
         if isinstance(claim_source, str) and claim_source:
@@ -176,7 +217,41 @@ def validate_steps(
             except ParseError as error:
                 errors.append(str(error))
 
-        if kind == "given" and parsed_claim is not None:
+        if kind == "proposed" and parsed_claim is not None:
+            if not proposed_objects <= set(parsed_claim.object_names):
+                errors.append(
+                    "proposed claim must refer to its added auxiliary objects"
+                )
+            later_uses_objects = False
+            if isinstance(raw_id, str) and proposed_objects:
+                for later in steps[index + 1 :]:
+                    if not isinstance(later, dict):
+                        continue
+                    later_uses = later.get("uses")
+                    later_claim = later.get("claim")
+                    if (
+                        not isinstance(later_uses, list)
+                        or raw_id not in later_uses
+                        or not isinstance(later_claim, str)
+                    ):
+                        continue
+                    try:
+                        later_parsed = _canonical_claim(later_claim)
+                    except ParseError:
+                        continue
+                    if proposed_objects <= set(later_parsed.object_names):
+                        later_uses_objects = True
+                        break
+            if not later_uses_objects:
+                errors.append(
+                    "a later step must use the proposed auxiliary objects"
+                )
+
+        if (
+            kind == "given"
+            and source != "construction"
+            and parsed_claim is not None
+        ):
             if parsed_claim not in parsed_givens:
                 errors.append("given step claim does not match any problem given")
             errors.extend(given_parse_errors)

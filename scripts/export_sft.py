@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Iterable
 
+from verify.rules import relevant_rule_descriptions
+
 
 def _prompt(problem: dict[str, object]) -> str:
     givens = problem.get("givens", [])
@@ -14,15 +16,20 @@ def _prompt(problem: dict[str, object]) -> str:
         givens = []
     if not isinstance(objects, list):
         objects = []
+    metadata = problem.get("metadata")
+    rule_name = metadata.get("rule") if isinstance(metadata, dict) else None
+    rule_descriptions = relevant_rule_descriptions(rule_name)
     return "\n".join(
-        (
+        [
             "Solve this geometry problem.",
             f"Objects: {', '.join(str(item) for item in objects)}",
             f"Program:\n{problem['program']}",
             f"Givens: {', '.join(str(item) for item in givens) if givens else '(none)'}",
             f"Goal: {problem['goal']}",
+            "Relevant certified rules (name: one-line statement):",
+            *(f"- {description}" for description in rule_descriptions),
             "Return a JSON list of frozen proof steps.",
-        )
+        ]
     )
 
 
@@ -52,11 +59,12 @@ def _problem_files(
         ):
             continue
         split = next(
-            (parent.name for parent in path.parents if parent.name in {
-                "train",
-                "validation",
-                "test",
-            }),
+            (
+                parent.name
+                for parent in path.parents
+                if parent.name
+                in {"train", "in_family_test", "held_out_test"}
+            ),
             None,
         )
         if split in splits:
@@ -133,12 +141,12 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("data/sft.jsonl"))
     parser.add_argument(
         "--split",
-        choices=("train", "validation", "test", "all"),
+        choices=("train", "in_family_test", "held_out_test", "all"),
         default="train",
     )
     arguments = parser.parse_args()
     splits = (
-        ("train", "validation", "test")
+        ("train", "in_family_test", "held_out_test")
         if arguments.split == "all"
         else (arguments.split,)
     )
