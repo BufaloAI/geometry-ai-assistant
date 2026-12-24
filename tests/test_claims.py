@@ -3,7 +3,11 @@ import pytest
 from dsl.evaluate import evaluate_program
 from errors import DegenerateGeometryError, ParseError
 from geometry.primitives import Circle, Point
-from verify.claims import parse_claim, verify_claim
+from verify.claims import (
+    evaluate_claim_on_objects,
+    parse_claim,
+    verify_claim,
+)
 
 
 MIDPOINT_AND_PERPENDICULAR_BISECTOR = (
@@ -141,6 +145,21 @@ def test_false_near_miss_claim_fails() -> None:
     assert result.failed == 20
     assert result.worst_deviation is not None
     assert 1e-6 < result.worst_deviation < 1e-4
+
+
+def test_evaluate_claim_on_objects_uses_the_supplied_figure() -> None:
+    program = "A = point(0, 0)\nB = point(1, 1)\nC = point(2, 2)"
+    objects = evaluate_program(program)
+    verified = evaluate_claim_on_objects("collinear(A, B, C)", objects)
+    broken = evaluate_claim_on_objects(
+        "eq_len(A, B, B, C)",
+        {
+            **objects,
+            "C": evaluate_program("C = point(3, 3)")["C"],
+        },
+    )
+    assert verified.verdict
+    assert not broken.verdict
 
 
 def test_seeded_verification_is_reproducible() -> None:

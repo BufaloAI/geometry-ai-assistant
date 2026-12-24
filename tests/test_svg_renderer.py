@@ -86,3 +86,20 @@ def test_svg_renderer_draw_ops_emit_stable_mark_elements() -> None:
         "mark-add_point-",
     ):
         assert marker in output
+
+
+def test_svg_point_labels_scale_to_a_readable_viewport_size() -> None:
+    for scale in (1.0, 100.0):
+        output = render_svg(
+            points={
+                "A": Point("A", 0.0, 0.0),
+                "B": Point("B", scale, scale),
+            }
+        )
+        root = ET.fromstring(output)
+        view_span = float(root.attrib["viewBox"].split()[2])
+        label = root.find(".//{http://www.w3.org/2000/svg}text")
+        assert label is not None
+        font_size = float(label.attrib["font-size"])
+        rendered_size = font_size / view_span * int(root.attrib["width"])
+        assert 12 <= rendered_size <= 28

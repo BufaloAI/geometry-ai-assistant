@@ -188,6 +188,29 @@ handwritten problems and either test split are excluded.
 reward from goal verification, step validity, draw validity, and penalties
 for unsupported derived claims.
 
+## Local web harness
+
+Install the optional web dependencies and start the server:
+
+```bash
+uv sync --extra dev --extra web
+uv run --extra web python -m web_harness
+```
+
+Open `http://127.0.0.1:8000`. The server binds to loopback by default and
+loads JSON problems from `problems/`; set `GEOMETRY_PROBLEMS_DIR` to use a
+different local directory. The page renders the figure and proof, lets you
+select steps or objects, and updates claim statuses while you drag free
+points. Constructed points cannot be dragged.
+
+`POST /solve` uses a local mock that returns the selected problem's gold proof
+by default. To use an OpenAI-compatible endpoint instead, configure
+`GEOMETRY_MODEL_BASE_URL`, and optionally `GEOMETRY_MODEL_NAME` and
+`GEOMETRY_MODEL_API_KEY`. The page's anonymous-logging checkbox is off by
+default; opting in writes only a random session ID, timestamp, route template,
+and response status to `data/web_sessions.jsonl`. The log file is ignored by
+git; request bodies, problem names, claims, and other free text are not logged.
+
 ## Solve loop
 
 Run a geometry problem against an OpenAI-compatible chat-completions server:
@@ -256,6 +279,7 @@ dsl/       Safe construction parser and evaluator
 verify/    Numeric predicates, claim verification, and step validation
 problems/  JSON problem definitions verified by tests
 tests/     pytest coverage
+web_harness/ Local FastAPI proof viewer and solver UI
 CONTEXT.md Project rules and current task
 DECISIONS.md Numerical and parser design rationale
 ```

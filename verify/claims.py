@@ -1,6 +1,7 @@
 """Parse geometric claims and verify them across seeded random instances."""
 
 import ast
+from collections.abc import Mapping
 from dataclasses import dataclass
 import logging
 import random
@@ -249,6 +250,21 @@ def _evaluate_claim(
     arguments = _resolve_claim_arguments(claim, objects, source)
     predicate = PREDICATES[claim.predicate]
     return predicate.evaluate(*arguments, tolerance=tolerance)
+
+
+def evaluate_claim_on_objects(
+    claim: str,
+    objects: Mapping[str, ConstructedObject],
+    *,
+    tolerance: float = DEFAULT_TOLERANCE,
+) -> PredicateEvaluation:
+    """Evaluate one claim on an already constructed figure."""
+    return _evaluate_claim(
+        parse_claim(claim),
+        dict(objects),
+        claim,
+        tolerance,
+    )
 
 
 def verify_claim(
