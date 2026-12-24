@@ -305,3 +305,23 @@
   families; handwritten, validation, and test examples are excluded.
 - The `0.05` reward-boundary assertion uses tolerance; lower/upper reward
   bounds are tested in the separate commit `8680fa4`.
+
+## Run 11: Data scale, labels, and evaluation
+
+- Completed the provenance fallback for construction facts and added the
+  30-family training set, 30 held-out families, randomized point names and
+  dependency-safe construction order, rule-aware prompts, and two-split model
+  evaluation. Duplicate normalized examples now retry with a new instance
+  seed instead of reducing the requested dataset size.
+- Generated 3,600 unique examples: 3,000 train, 300 in-family test, and 300
+  held-out-family test across 60 families. All 3,600 manifest paths and SHA-256
+  hashes verified.
+- The 500-goal sabotage gate reported 1 raw accept among 4,413 candidates;
+  construction-based canonicalization removed that equivalent mutation.
+  There were 0 adjusted false accepts and 0 unadjudicated accepts. Provisional
+  accepts are confirmed over 200 instances before being reported.
+- Baseline evaluation verified 600/600 goals, 1,650/1,650 proof steps,
+  600/600 rule names, and 1,650/1,650 draws. Trivial-proof rate was 0%.
+- SFT export contains 2,998 deduplicated records, all from the training split.
+- `uv run pytest -q` passed (209 tests); Ruff passed; Pylance reported no
+  diagnostics for the modified Python modules.

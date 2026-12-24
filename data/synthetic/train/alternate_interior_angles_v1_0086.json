@@ -1,75 +1,78 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, P, Q, J, A, B)",
+    "expression": "eq_angle(P, R, G, P, S, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(A, B, P, Q)",
-    "collinear(J, Q, B)"
+    "parallel(S, N, R, G)"
   ],
-  "goal": "eq_angle(J, P, Q, J, A, B)",
+  "goal": "eq_angle(P, R, G, P, S, N)",
   "id": "alternate_interior_angles_v1_0086",
   "metadata": {
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2112,
-    "rule": "alternate_interior_angles"
+    "instance_seed": 3433,
+    "rule": "alternate_interior_angles",
+    "split": "train"
   },
   "name": "Synthetic alternate interior angles 86",
   "objects": [
-    "J",
-    "A",
-    "B",
     "P",
-    "Q"
+    "N",
+    "G",
+    "S",
+    "R"
   ],
-  "program": "J = free()\nA = free()\nB = free()\nP = midpoint(J, A)\nQ = midpoint(J, B)",
+  "program": "P = free()\nN = free()\nG = midpoint(P, N)\nS = free()\nR = midpoint(P, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(A, B, P, Q)",
+      "claim": "parallel(S, N, R, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
       "uses": [],
-      "why": "Verified construction fact."
+      "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(J, P, A)",
+      "claim": "collinear(P, R, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, G, N)",
       "draw": [
         {
           "objs": [
-            "P"
+            "P",
+            "N"
           ],
-          "op": "add_point"
+          "op": "add_line"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "proposed",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "collinear(J, Q, B)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "uses": [],
-      "why": "Verified construction fact."
-    },
-    {
-      "claim": "eq_angle(J, P, Q, J, A, B)",
+      "claim": "eq_angle(P, R, G, P, S, N)",
       "draw": [
         {
           "objs": [
-            "JPQ",
-            "JAB"
+            "PRG",
+            "PSN"
           ],
           "op": "mark_equal_angle"
         }

@@ -1,0 +1,90 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(H, L, A, H, W, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(W, J, L, A)"
+  ],
+  "goal": "eq_angle(H, L, A, H, W, J)",
+  "id": "alternate_interior_angles_v1_0004",
+  "metadata": {
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3351,
+    "rule": "alternate_interior_angles",
+    "split": "train"
+  },
+  "name": "Synthetic alternate interior angles 4",
+  "objects": [
+    "J",
+    "W",
+    "H",
+    "L",
+    "A"
+  ],
+  "program": "J = free()\nW = free()\nH = free()\nL = midpoint(H, W)\nA = midpoint(H, J)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(W, J, L, A)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(H, L, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, A, J)",
+      "draw": [
+        {
+          "objs": [
+            "H",
+            "J"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "eq_angle(H, L, A, H, W, J)",
+      "draw": [
+        {
+          "objs": [
+            "HLA",
+            "HWJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    }
+  ]
+}

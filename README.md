@@ -77,11 +77,12 @@ contains the worst normalized predicate deviation.
 
 ## Proof-step validation
 
-`validate_steps(program, steps, givens)` enforces the frozen step object
-fields, unique IDs, backward-only `uses` references, supported draw operations,
-and given membership. Every parseable claim is checked over random instances.
-The result contains per-step passed, failed, and skipped counts and the
-worst predicate deviation.
+`validate_steps(program, steps, givens)` enforces the frozen step fields,
+unique IDs, backward-only `uses` references, supported draw operations, and
+given membership. Construction facts use `kind: "given"` with
+`source: "construction"`; proposed steps must add an auxiliary point or line
+and be used by a later proof step. Every parseable claim is checked over
+random instances.
 
 ```python
 from verify.steps import validate_steps
@@ -149,22 +150,33 @@ No unadjudicated accepted mutants remain in the Run 4.1 rerun.
 
 ## Synthetic data and scoring
 
-Generate 200 deterministic problems with seeded train/validation/test splits:
+Generate 100 training examples per training family, plus in-family and
+held-out-family test examples:
 
 ```bash
-uv run python -m scripts.generate_synthetic --count 200 --seed 2026
+uv run python -m scripts.generate_synthetic \
+  --train-per-family 100 \
+  --in-family-test-per-family 10 \
+  --held-out-test-per-family 10 \
+  --seed 2026
 ```
 
-The output is stored under `data/synthetic/` with a SHA-256 manifest.
-Export verified problem data as SFT JSONL and score generated rollouts:
+The v3 generator covers the 30 existing families and 30 held-out families,
+randomizes point names and valid construction order, and writes a SHA-256
+manifest. Its command runs the sabotage gate on 500 seeded generated goals.
+Export training data and run baseline evaluation on both test splits:
 
 ```bash
 uv run python -m scripts.export_sft data/synthetic --split train --output data/sft.jsonl
 uv run python -m scripts.score_rollouts data/sft.jsonl --output data/rollout_scores.jsonl
+uv run python -m scripts.evaluate_model data/synthetic --baseline
 ```
 
-Only generated training-family problems are exported; handwritten problems
-and validation/test families are excluded.
+For a model endpoint, pass `--base-url`, `--model`, and optionally `--api-key`
+to `scripts.evaluate_model`. The report includes goal accuracy, verified-step
+fraction, trivial-proof rate, rule-name validity, and draw validity for the
+in-family and held-out-family tests. Only train-family examples are exported;
+handwritten problems and either test split are excluded.
 
 `verify.reward.reward(program, steps, givens=..., goal=...)` returns a scalar
 reward from goal verification, step validity, draw validity, and penalties

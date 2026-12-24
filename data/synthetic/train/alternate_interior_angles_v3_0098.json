@@ -1,75 +1,78 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, I, P, Y, G, Z)",
+    "expression": "eq_angle(Y, C, T, Y, G, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(G, Z, I, P)",
-    "collinear(Y, P, Z)"
+    "parallel(G, W, C, T)"
   ],
-  "goal": "eq_angle(Y, I, P, Y, G, Z)",
+  "goal": "eq_angle(Y, C, T, Y, G, W)",
   "id": "alternate_interior_angles_v3_0098",
   "metadata": {
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2124,
-    "rule": "alternate_interior_angles"
+    "instance_seed": 3665,
+    "rule": "alternate_interior_angles",
+    "split": "train"
   },
   "name": "Synthetic alternate interior angles 98",
   "objects": [
-    "Y",
     "G",
-    "Z",
-    "I",
-    "P"
+    "Y",
+    "W",
+    "C",
+    "T"
   ],
-  "program": "Y = free()\nG = free()\nZ = free()\nI = midpoint(Y, G)\nP = midpoint(Y, Z)",
+  "program": "G = free()\nY = free()\nW = free()\nC = midpoint(Y, G)\nT = midpoint(Y, W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(G, Z, I, P)",
+      "claim": "parallel(G, W, C, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
       "uses": [],
-      "why": "Verified construction fact."
+      "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(Y, I, G)",
+      "claim": "collinear(Y, C, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, T, W)",
       "draw": [
         {
           "objs": [
-            "I"
+            "Y",
+            "W"
           ],
-          "op": "add_point"
+          "op": "add_line"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "proposed",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "collinear(Y, P, Z)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "uses": [],
-      "why": "Verified construction fact."
-    },
-    {
-      "claim": "eq_angle(Y, I, P, Y, G, Z)",
+      "claim": "eq_angle(Y, C, T, Y, G, W)",
       "draw": [
         {
           "objs": [
-            "YIP",
-            "YGZ"
+            "YCT",
+            "YGW"
           ],
           "op": "mark_equal_angle"
         }

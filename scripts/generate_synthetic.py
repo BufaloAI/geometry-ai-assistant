@@ -9,6 +9,7 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+from dsl.parser import parse_construction
 from scripts.sabotage import run_sabotage
 from verify.rules import (
     RULES,
@@ -26,11 +27,12 @@ FAMILIES = tuple(
     for rule in RULES
     for variant in range(1, _VARIANTS_PER_RULE + 1)
 )
-_AUXILIARY_RULES = {
-    "vertical_angles",
-    "alternate_interior_angles",
-    "triangle_midsegment_parallel",
-}
+EXISTING_FAMILIES = tuple(
+    f"{rule.name}_v{variant}"
+    for rule in RULES[:10]
+    for variant in range(1, _VARIANTS_PER_RULE + 1)
+)
+NEW_FAMILIES = tuple(family for family in FAMILIES if family not in EXISTING_FAMILIES)
 
 
 @lru_cache(maxsize=1)
@@ -73,6 +75,36 @@ def _rename_symbols(text: str, *, seed: int) -> str:
         lambda match: replacements[match.group()],
         text,
     )
+
+
+def _randomize_construction_order(program: str, *, seed: int) -> str:
+    lines = program.splitlines()
+    constructions = [parse_construction(line) for line in lines]
+    indexes = {construction.name: index for index, construction in enumerate(constructions)}
+    dependencies = {
+        index: {
+            indexes[argument]
+            for argument in construction.arguments
+            if isinstance(argument, str) and argument in indexes
+        }
+        for index, construction in enumerate(constructions)
+    }
+    remaining = set(range(len(constructions)))
+    ordered: list[str] = []
+    generator = random.Random(seed)
+    while remaining:
+        available = [
+            index
+            for index in remaining
+            if not dependencies[index] & remaining
+        ]
+        if not available:
+            raise ValueError("construction program contains a dependency cycle")
+        generator.shuffle(available)
+        selected = available[0]
+        remaining.remove(selected)
+        ordered.append(lines[selected])
+    return "\n".join(ordered)
 
 
 def _draw_for_claim(claim: str) -> list[dict[str, object]]:
@@ -119,11 +151,11 @@ def _proposed_draw(claim: str) -> list[dict[str, object]]:
 
     parsed = parse_claim(claim)
     names = parsed.object_names
-    point_name = names[len(names) // 2] if names else "X"
-    if parsed.predicate in {"collinear", "concyclic"}:
-        return [{"op": "add_point", "objs": [point_name]}]
+    if parsed.predicate == "collinear" and len(names) >= 3:
+        return [{"op": "add_line", "objs": [names[0], names[-1]]}]
     if len(names) >= 2:
         return [{"op": "add_line", "objs": [names[0], names[-1]]}]
+    point_name = names[len(names) // 2] if names else "X"
     return [{"op": "add_point", "objs": [point_name]}]
 
 
@@ -136,18 +168,14 @@ def _problem_steps(
     seed: int,
 ) -> tuple[list[dict[str, object]], list[str], str]:
     rule = _certified_rules()[rule_name]
-    proposed_index = (
-        1
-        if rule_name in _AUXILIARY_RULES and len(premise_claims) > 1
-        else None
-    )
+    proposed_indexes = set(rule.auxiliary_premise_indexes)
     steps: list[dict[str, object]] = []
     givens: list[str] = []
     facts: list[RuleFact] = []
 
     for premise_index, claim in enumerate(premise_claims):
         step_id = f"s{premise_index + 1}"
-        if premise_index == proposed_index:
+        if premise_index in proposed_indexes:
             prior_ids = [fact.step_id for fact in facts]
             if not prior_ids:
                 raise RuntimeError("an auxiliary construction needs an earlier fact")
@@ -159,12 +187,22 @@ def _problem_steps(
                 "uses": prior_ids,
                 "draw": _proposed_draw(claim),
             }
+        elif rule.premise_sources[premise_index] == "construction":
+            step = {
+                "id": step_id,
+                "kind": "given",
+                "source": "construction",
+                "claim": claim,
+                "why": "Verified from the construction.",
+                "uses": [],
+                "draw": [],
+            }
         else:
             step = {
                 "id": step_id,
                 "kind": "given",
                 "claim": claim,
-                "why": "Verified construction fact.",
+                "why": "Given in the problem statement.",
                 "uses": [],
                 "draw": [],
             }
@@ -202,17 +240,21 @@ def generate_problem(
     *,
     seed: int,
     n: int = 20,
+    instance_seed: int | None = None,
 ) -> dict[str, object]:
     """Generate one multi-step proof in a certified theorem family."""
     rule, variant = _family_rule(family)
     _certified_rules()
-    instance_seed = seed + number
+    instance_seed = seed + number if instance_seed is None else instance_seed
     raw_program = rule.sample.program
     raw_premises = rule.sample.premises
     joined = "\n".join((raw_program, *raw_premises))
     renamed = _rename_symbols(joined, seed=instance_seed + variant * 1009)
     renamed_parts = renamed.splitlines()
-    program = "\n".join(renamed_parts[: len(raw_program.splitlines())])
+    program = _randomize_construction_order(
+        "\n".join(renamed_parts[: len(raw_program.splitlines())]),
+        seed=instance_seed + variant * 1013,
+    )
     premise_claims = tuple(
         renamed_parts[len(raw_program.splitlines()) :]
     )
@@ -272,50 +314,73 @@ def generate_problem(
     }
 
 
-def assign_splits(
-    families: tuple[str, ...],
-    *,
-    seed: int,
-) -> dict[str, str]:
-    """Assign each family wholly to one seeded split."""
-    shuffled = list(families)
-    random.Random(seed).shuffle(shuffled)
-    train_count = round(len(shuffled) * 0.6)
-    validation_count = round(len(shuffled) * 0.2)
-    assignments = (
-        ["train"] * train_count
-        + ["validation"] * validation_count
-        + ["test"] * (len(shuffled) - train_count - validation_count)
-    )
-    return dict(zip(shuffled, assignments, strict=True))
-
-
 def generate_synthetic_dataset(
-    count: int = 200,
+    train_per_family: int = 100,
     *,
+    in_family_test_per_family: int = 10,
+    held_out_test_per_family: int = 10,
     seed: int = 0,
     n: int = 20,
 ) -> tuple[list[dict[str, object]], dict[str, str]]:
-    """Generate a multi-family proof set with seeded whole-family splits."""
-    if isinstance(count, bool) or not isinstance(count, int) or count < len(FAMILIES):
-        raise ValueError(f"count must be at least {len(FAMILIES)}")
-    split_by_family = assign_splits(FAMILIES, seed=seed)
-    base_count, remainder = divmod(count, len(FAMILIES))
+    """Generate train, in-family test, and held-out-family test examples."""
+    for name, count in (
+        ("train_per_family", train_per_family),
+        ("in_family_test_per_family", in_family_test_per_family),
+        ("held_out_test_per_family", held_out_test_per_family),
+    ):
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            raise ValueError(f"{name} must be a non-negative integer")
+    if train_per_family == 0:
+        raise ValueError("train_per_family must be greater than zero")
+
+    family_roles = {
+        **dict.fromkeys(EXISTING_FAMILIES, "train"),
+        **dict.fromkeys(NEW_FAMILIES, "held_out_test"),
+    }
     problems: list[dict[str, object]] = []
-    number = 0
-    for family_index, family in enumerate(FAMILIES):
-        family_count = base_count + (1 if family_index < remainder else 0)
-        for family_number in range(family_count):
-            problems.append(
-                generate_problem(
-                    family,
-                    number,
-                    seed=seed,
-                    n=n,
-                )
+    fingerprints: set[bytes] = set()
+    next_instance_seed = seed
+
+    def generate_unique(
+        family: str,
+        family_number: int,
+        split: str,
+    ) -> dict[str, object]:
+        nonlocal next_instance_seed
+        for _ in range(1000):
+            problem = generate_problem(
+                family,
+                family_number,
+                seed=seed,
+                n=n,
+                instance_seed=next_instance_seed,
             )
-            number += 1
-    return problems, split_by_family
+            next_instance_seed += 1
+            problem["metadata"]["split"] = split
+            fingerprint = _canonical_problem_bytes(problem)
+            if fingerprint not in fingerprints:
+                fingerprints.add(fingerprint)
+                return problem
+        raise RuntimeError(
+            f"could not generate a unique example for {family!r}"
+        )
+
+    for family in EXISTING_FAMILIES:
+        family_instances = (
+            ("train", train_per_family),
+            ("in_family_test", in_family_test_per_family),
+        )
+        family_number = 0
+        for split, amount in family_instances:
+            for _ in range(amount):
+                problems.append(generate_unique(family, family_number, split))
+                family_number += 1
+    for family in NEW_FAMILIES:
+        for family_number in range(held_out_test_per_family):
+            problems.append(
+                generate_unique(family, family_number, "held_out_test")
+            )
+    return problems, family_roles
 
 
 def _canonical_problem_bytes(problem: dict[str, object]) -> bytes:
@@ -375,32 +440,38 @@ def _remove_previous_manifest_files(root: Path) -> None:
 def write_synthetic_dataset(
     output_dir: str | Path,
     *,
-    count: int = 200,
+    train_per_family: int = 100,
+    in_family_test_per_family: int = 10,
+    held_out_test_per_family: int = 10,
     seed: int = 0,
     n: int = 20,
 ) -> dict[str, object]:
-    """Write deduplicated family splits and a per-file hash manifest."""
-    problems, split_by_family = generate_synthetic_dataset(
-        count,
+    """Write deduplicated v3 splits and a per-file hash manifest."""
+    problems, family_roles = generate_synthetic_dataset(
+        train_per_family,
+        in_family_test_per_family=in_family_test_per_family,
+        held_out_test_per_family=held_out_test_per_family,
         seed=seed,
         n=n,
     )
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
     _remove_previous_manifest_files(root)
-    for split in ("train", "validation", "test"):
+    split_names = ("train", "in_family_test", "held_out_test")
+    for split in split_names:
         (root / split).mkdir(parents=True, exist_ok=True)
 
     entries: list[dict[str, object]] = []
-    counts = {"train": 0, "validation": 0, "test": 0}
+    counts = dict.fromkeys(split_names, 0)
     fingerprints: set[bytes] = set()
     for problem in problems:
         fingerprint = _canonical_problem_bytes(problem)
         if fingerprint in fingerprints:
             continue
         fingerprints.add(fingerprint)
-        family = str(problem["metadata"]["family"])
-        split = split_by_family[family]
+        metadata = problem["metadata"]
+        family = str(metadata["family"])
+        split = str(metadata["split"])
         counts[split] += 1
         problem_id = str(problem["id"])
         relative = Path(split) / f"{problem_id}.json"
@@ -420,17 +491,24 @@ def write_synthetic_dataset(
             }
         )
 
-    if len(entries) != count:
+    if len(entries) != len(problems):
         raise RuntimeError(
-            f"deduplication left {len(entries)} of {count} requested problems"
+            f"deduplication left {len(entries)} of {len(problems)} requested problems"
         )
 
     manifest = {
         "seed": seed,
         "count": len(entries),
         "counts": counts,
-        "family_count": len(split_by_family),
-        "families": split_by_family,
+        "family_count": len(family_roles),
+        "training_family_count": len(EXISTING_FAMILIES),
+        "held_out_family_count": len(NEW_FAMILIES),
+        "families": family_roles,
+        "instances_per_family": {
+            "train": train_per_family,
+            "in_family_test": in_family_test_per_family,
+            "held_out_test": held_out_test_per_family,
+        },
         "files": entries,
     }
     (root / "manifest.json").write_text(
@@ -443,15 +521,20 @@ def write_synthetic_dataset(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("data/synthetic"))
-    parser.add_argument("--count", type=int, default=200)
+    parser.add_argument("--train-per-family", type=int, default=100)
+    parser.add_argument("--in-family-test-per-family", type=int, default=10)
+    parser.add_argument("--held-out-test-per-family", type=int, default=10)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--n", type=int, default=20)
     parser.add_argument("--sabotage-n", type=int, default=20)
+    parser.add_argument("--sabotage-claims", type=int, default=500)
     arguments = parser.parse_args()
 
     manifest = write_synthetic_dataset(
         arguments.output_dir,
-        count=arguments.count,
+        train_per_family=arguments.train_per_family,
+        in_family_test_per_family=arguments.in_family_test_per_family,
+        held_out_test_per_family=arguments.held_out_test_per_family,
         seed=arguments.seed,
         n=arguments.n,
     )
@@ -460,13 +543,20 @@ def main() -> None:
         n=arguments.sabotage_n,
         seed=arguments.seed,
         goals_only=True,
+        max_claims=arguments.sabotage_claims,
     )
+    if report.claims_audited != arguments.sabotage_claims:
+        raise SystemExit(
+            "STOP: sabotage audit could not sample the requested number "
+            f"of claims ({report.claims_audited}/{arguments.sabotage_claims})"
+        )
     print(
         json.dumps(
             {
                 "count": manifest["count"],
                 "family_count": manifest["family_count"],
                 "counts": manifest["counts"],
+                "claims_audited": report.claims_audited,
                 "raw_attempts": report.raw_attempts,
                 "raw_false_accepts": report.raw_false_accepts,
                 "adjusted_attempts": report.attempts,

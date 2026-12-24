@@ -29,6 +29,8 @@ class Rule:
     justification: str
     construction_patterns: tuple[str, ...]
     sample: RuleSample
+    premise_sources: tuple[str, ...]
+    auxiliary_premise_indexes: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,7 @@ RULES: tuple[Rule, ...] = (
             ("collinear(A, M, B)",),
             "eq_len(A, M, M, B)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="equal_radii",
@@ -88,6 +91,7 @@ RULES: tuple[Rule, ...] = (
             ("concyclic(A, B, C, D)",),
             "eq_len(O, A, O, D)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="perpendicular_right_angle",
@@ -100,6 +104,7 @@ RULES: tuple[Rule, ...] = (
             ("perp(A, B, B, C)",),
             "angle_is(A, B, C, 90)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="vertical_angles",
@@ -116,6 +121,7 @@ RULES: tuple[Rule, ...] = (
             ("collinear(A, X, B)", "collinear(C, X, D)"),
             "eq_angle(A, X, C, B, X, D)",
         ),
+        premise_sources=("construction", "construction"),
     ),
     Rule(
         name="alternate_interior_angles",
@@ -143,6 +149,8 @@ RULES: tuple[Rule, ...] = (
             ),
             "eq_angle(A, D, E, A, B, C)",
         ),
+        premise_sources=("given", "construction", "construction"),
+        auxiliary_premise_indexes=(2,),
     ),
     Rule(
         name="inscribed_angles_same_chord",
@@ -162,6 +170,7 @@ RULES: tuple[Rule, ...] = (
             ("concyclic(A, B, C, D)",),
             "eq_angle(A, B, C, A, D, C)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="thales_diameter",
@@ -178,6 +187,7 @@ RULES: tuple[Rule, ...] = (
             ("concyclic(A, B, C, D)",),
             "angle_is(A, C, D, 90)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="angle_bisector_equal_angles",
@@ -191,6 +201,7 @@ RULES: tuple[Rule, ...] = (
             ("collinear(A, D, C)",),
             "eq_angle(A, B, D, C, B, D)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="reflection_equal_distances",
@@ -209,6 +220,7 @@ RULES: tuple[Rule, ...] = (
             ("collinear(B, E, C)",),
             "eq_len(B, A, B, D)",
         ),
+        premise_sources=("construction",),
     ),
     Rule(
         name="triangle_midsegment_parallel",
@@ -238,8 +250,278 @@ RULES: tuple[Rule, ...] = (
             ),
             "parallel(D, E, B, C)",
         ),
+        premise_sources=(
+            "construction",
+            "construction",
+            "construction",
+            "construction",
+        ),
+    ),
+    Rule(
+        name="tangent_radius_perpendicular",
+        premise_patterns=("tangent(R, A, T)",),
+        conclusion_pattern="perp(O, A, A, T)",
+        justification="A radius to a point of tangency is perpendicular to the tangent.",
+        construction_patterns=(
+            "O=free()",
+            "A=free()",
+            "B=rotate(A,O,47)",
+            "C=rotate(A,O,131)",
+            "R=circumcircle(A,B,C)",
+            "T=rotate(O,A,270)",
+        ),
+        sample=RuleSample(
+            "O = free()\nA = free()\nB = rotate(A, O, 47)\n"
+            "C = rotate(A, O, 131)\nR = circumcircle(A, B, C)\n"
+            "T = rotate(O, A, 270)",
+            ("tangent(R, A, T)",),
+            "perp(O, A, A, T)",
+        ),
+        premise_sources=("construction",),
+    ),
+    Rule(
+        name="tangent_chord_inscribed_angle",
+        premise_patterns=("tangent(R, A, T)", "concyclic(A, B, C)"),
+        conclusion_pattern="eq_angle(T, A, B, A, C, B)",
+        justification=(
+            "The tangent-chord angle equals the inscribed angle subtending "
+            "the same chord."
+        ),
+        construction_patterns=(
+            "O=free()",
+            "A=free()",
+            "B=rotate(A,O,47)",
+            "C=rotate(A,O,131)",
+            "R=circumcircle(A,B,C)",
+            "T=rotate(O,A,270)",
+        ),
+        sample=RuleSample(
+            "O = free()\nA = free()\nB = rotate(A, O, 47)\n"
+            "C = rotate(A, O, 131)\nR = circumcircle(A, B, C)\n"
+            "T = rotate(O, A, 270)",
+            ("tangent(R, A, T)", "concyclic(A, B, C)"),
+            "eq_angle(T, A, B, A, C, B)",
+        ),
+        premise_sources=("construction", "construction"),
+    ),
+    Rule(
+        name="similar_triangles_aa",
+        premise_patterns=(
+            "eq_angle(A, B, C, D, E, F)",
+            "eq_angle(B, C, A, E, F, D)",
+        ),
+        conclusion_pattern="eq_angle(C, A, B, F, D, E)",
+        justification=(
+            "Two pairs of equal corresponding angles imply the third "
+            "pair is equal."
+        ),
+        construction_patterns=(
+            "O=free()",
+            "A=free()",
+            "X=free()",
+            "B=rotate(A,O,47)",
+            "C=rotate(A,O,131)",
+            "D=reflection(A,O,X)",
+            "E=reflection(B,O,X)",
+            "F=reflection(C,O,X)",
+        ),
+        sample=RuleSample(
+            "O = free()\nA = free()\nX = free()\n"
+            "B = rotate(A, O, 47)\nC = rotate(A, O, 131)\n"
+            "D = reflection(A, O, X)\nE = reflection(B, O, X)\n"
+            "F = reflection(C, O, X)",
+            (
+                "eq_angle(A, B, C, D, E, F)",
+                "eq_angle(B, C, A, E, F, D)",
+            ),
+            "eq_angle(C, A, B, F, D, E)",
+        ),
+        premise_sources=("given", "given"),
+    ),
+    Rule(
+        name="ceva_medians_concurrent",
+        premise_patterns=(
+            "collinear(A, D, G)",
+            "collinear(B, E, G)",
+        ),
+        conclusion_pattern="collinear(C, F, G)",
+        justification="The three medians of a triangle concur at its centroid.",
+        construction_patterns=(
+            "D=midpoint(B,C)",
+            "E=midpoint(A,C)",
+            "F=midpoint(A,B)",
+            "G=centroid(A,B,C)",
+        ),
+        sample=RuleSample(
+            "A = free()\nB = free()\nC = free()\n"
+            "D = midpoint(B, C)\nE = midpoint(A, C)\n"
+            "F = midpoint(A, B)\nG = centroid(A, B, C)",
+            ("collinear(A, D, G)", "collinear(B, E, G)"),
+            "collinear(C, F, G)",
+        ),
+        premise_sources=("construction", "construction"),
+    ),
+    Rule(
+        name="ceva_altitudes_concurrent",
+        premise_patterns=(
+            "perp(A, H, B, C)",
+            "perp(B, H, A, C)",
+        ),
+        conclusion_pattern="perp(C, H, A, B)",
+        justification="The three altitudes of a triangle concur at its orthocenter.",
+        construction_patterns=("H=orthocenter(A,B,C)",),
+        sample=RuleSample(
+            "A = free()\nB = free()\nC = free()\n"
+            "H = orthocenter(A, B, C)",
+            ("perp(A, H, B, C)", "perp(B, H, A, C)"),
+            "perp(C, H, A, B)",
+        ),
+        premise_sources=("construction", "construction"),
+    ),
+    Rule(
+        name="menelaus_midpoint_special_case",
+        premise_patterns=(
+            "collinear(A, D, B)",
+            "eq_len(A, D, D, B)",
+            "collinear(A, E, C)",
+            "eq_len(A, E, E, C)",
+        ),
+        conclusion_pattern="parallel(D, E, B, C)",
+        justification=(
+            "The midpoint special case of Menelaus gives the triangle "
+            "midsegment parallel to the third side."
+        ),
+        construction_patterns=(
+            "D=midpoint(A,B)",
+            "E=midpoint(A,C)",
+        ),
+        sample=RuleSample(
+            "A = free()\nB = free()\nC = free()\n"
+            "D = midpoint(A, B)\nE = midpoint(A, C)",
+            (
+                "collinear(A, D, B)",
+                "eq_len(A, D, D, B)",
+                "collinear(A, E, C)",
+                "eq_len(A, E, E, C)",
+            ),
+            "parallel(D, E, B, C)",
+        ),
+        premise_sources=(
+            "construction",
+            "construction",
+            "construction",
+            "construction",
+        ),
+    ),
+    Rule(
+        name="cyclic_quadrilateral_closure",
+        premise_patterns=(
+            "concyclic(A, B, C)",
+            "concyclic(A, B, D)",
+        ),
+        conclusion_pattern="concyclic(A, B, C, D)",
+        justification=(
+            "A fourth point on the circle through three vertices completes "
+            "a cyclic quadrilateral."
+        ),
+        construction_patterns=(
+            "R=circumcircle(A,B,C)",
+            "D=circle_point(R)",
+        ),
+        sample=RuleSample(
+            "A = free()\nB = free()\nC = free()\n"
+            "R = circumcircle(A, B, C)\nD = circle_point(R)",
+            ("concyclic(A, B, C)", "concyclic(A, B, D)"),
+            "concyclic(A, B, C, D)",
+        ),
+        premise_sources=("construction", "construction"),
+    ),
+    Rule(
+        name="cyclic_quadrilateral_same_chord_angles",
+        premise_patterns=("concyclic(A, B, C, D)",),
+        conclusion_pattern="eq_angle(A, B, C, A, D, C)",
+        justification=(
+            "Angles in the same segment of a circle subtend the same chord."
+        ),
+        construction_patterns=(
+            "O=free()",
+            "A=free()",
+            "B=rotate(A,O,60)",
+            "C=rotate(A,O,180)",
+            "D=rotate(A,O,120)",
+        ),
+        sample=RuleSample(
+            "O = free()\nA = free()\nB = rotate(A, O, 60)\n"
+            "C = rotate(A, O, 180)\nD = rotate(A, O, 120)",
+            ("concyclic(A, B, C, D)",),
+            "eq_angle(A, B, C, A, D, C)",
+        ),
+        premise_sources=("construction",),
+    ),
+    Rule(
+        name="isosceles_base_angles",
+        premise_patterns=("eq_len(A, B, A, C)",),
+        conclusion_pattern="eq_angle(A, B, C, A, C, B)",
+        justification="Equal sides in a triangle subtend equal base angles.",
+        construction_patterns=("C=reflection(B,O,A)",),
+        sample=RuleSample(
+            "O = free()\nA = free()\nB = free()\n"
+            "C = reflection(B, O, A)",
+            ("eq_len(A, B, A, C)",),
+            "eq_angle(A, B, C, A, C, B)",
+        ),
+        premise_sources=("given",),
+    ),
+    Rule(
+        name="angle_chase_transitivity",
+        premise_patterns=(
+            "eq_angle(A, B, C, D, E, F)",
+            "eq_angle(D, E, F, G, H, I)",
+        ),
+        conclusion_pattern="eq_angle(A, B, C, G, H, I)",
+        justification="Equality of angles is transitive.",
+        construction_patterns=(
+            "O=free()",
+            "A=free()",
+            "B=rotate(A,O,31)",
+            "C=rotate(A,O,97)",
+            "D=rotate(A,O,73)",
+            "E=rotate(B,O,73)",
+            "F=rotate(C,O,73)",
+            "G=rotate(A,O,146)",
+            "H=rotate(B,O,146)",
+            "I=rotate(C,O,146)",
+        ),
+        sample=RuleSample(
+            "O = free()\nA = free()\nB = rotate(A, O, 31)\n"
+            "C = rotate(A, O, 97)\nD = rotate(A, O, 73)\n"
+            "E = rotate(B, O, 73)\nF = rotate(C, O, 73)\n"
+            "G = rotate(A, O, 146)\nH = rotate(B, O, 146)\n"
+            "I = rotate(C, O, 146)",
+            (
+                "eq_angle(A, B, C, D, E, F)",
+                "eq_angle(D, E, F, G, H, I)",
+            ),
+            "eq_angle(A, B, C, G, H, I)",
+        ),
+        premise_sources=("given", "given"),
     ),
 )
+
+
+def relevant_rule_descriptions(rule_name: object = None) -> tuple[str, ...]:
+    """Return one known rule statement, or the full library when unspecified."""
+    selected = (
+        tuple(rule for rule in RULES if rule.name == rule_name)
+        if isinstance(rule_name, str)
+        else ()
+    )
+    if not selected:
+        selected = RULES
+    return tuple(
+        f"{rule.name}: {' '.join(rule.justification.split())}"
+        for rule in selected
+    )
 
 
 def _unify_claim(
@@ -405,6 +687,15 @@ def verify_rule(
 ) -> RuleVerification:
     """Numerically test every premise and conclusion on shared random seeds."""
     failures: list[str] = []
+    if len(rule.premise_sources) != len(rule.premise_patterns):
+        failures.append("premise source count does not match premise pattern count")
+    if any(source not in {"given", "construction"} for source in rule.premise_sources):
+        failures.append("premise sources must be 'given' or 'construction'")
+    if any(
+        index < 0 or index >= len(rule.premise_patterns)
+        for index in rule.auxiliary_premise_indexes
+    ):
+        failures.append("auxiliary premise index is out of range")
     try:
         conclusion_pattern = parse_claim(rule.conclusion_pattern)
         premise_patterns = tuple(

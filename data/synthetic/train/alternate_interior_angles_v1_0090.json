@@ -1,75 +1,78 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(T, H, J, T, B, M)",
+    "expression": "eq_angle(W, F, L, W, I, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(B, M, H, J)",
-    "collinear(T, J, M)"
+    "parallel(I, V, F, L)"
   ],
-  "goal": "eq_angle(T, H, J, T, B, M)",
+  "goal": "eq_angle(W, F, L, W, I, V)",
   "id": "alternate_interior_angles_v1_0090",
   "metadata": {
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2116,
-    "rule": "alternate_interior_angles"
+    "instance_seed": 3437,
+    "rule": "alternate_interior_angles",
+    "split": "train"
   },
   "name": "Synthetic alternate interior angles 90",
   "objects": [
-    "T",
-    "B",
-    "M",
-    "H",
-    "J"
+    "W",
+    "V",
+    "I",
+    "L",
+    "F"
   ],
-  "program": "T = free()\nB = free()\nM = free()\nH = midpoint(T, B)\nJ = midpoint(T, M)",
+  "program": "W = free()\nV = free()\nI = free()\nL = midpoint(W, V)\nF = midpoint(W, I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(B, M, H, J)",
+      "claim": "parallel(I, V, F, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
       "uses": [],
-      "why": "Verified construction fact."
+      "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(T, H, B)",
+      "claim": "collinear(W, F, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, L, V)",
       "draw": [
         {
           "objs": [
-            "H"
+            "W",
+            "V"
           ],
-          "op": "add_point"
+          "op": "add_line"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "proposed",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "collinear(T, J, M)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "uses": [],
-      "why": "Verified construction fact."
-    },
-    {
-      "claim": "eq_angle(T, H, J, T, B, M)",
+      "claim": "eq_angle(W, F, L, W, I, V)",
       "draw": [
         {
           "objs": [
-            "THJ",
-            "TBM"
+            "WFL",
+            "WIV"
           ],
           "op": "mark_equal_angle"
         }

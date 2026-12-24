@@ -261,3 +261,21 @@ OpenAI-compatible client (configurable URL), structured failure feedback
    Update the manifest with counts and per-file hashes, and dedupe.
 5. Rerun sabotage on 200 generated claims. STOP on any unadjudicated accept.
 6. Write the proof-length histogram and trivial-proof rate to PROGRESS.md.
+
+## Run 11: data scale, honest labels, evaluation
+1. Fix step kinds: `proposed` only for added auxiliary points/lines the proof
+   uses; problem statement facts are `given`; construction facts get
+   their own kind (STOP and ask me before changing the frozen schema; if I
+   haven't answered, use kind "given" with a `source: "construction"` field
+   instead). Add tests.
+2. Generator v3: random point names and construction orderings, 30 existing
+   families + at least 30 new ones (angle chase, inscribed angles, tangent,
+   similar triangles, Ceva/Menelaus, cyclic quadrilaterals), 100+ instances
+   per train family. Splits: train, in-family test (new instances), and
+   held-out families. Handwritten problems stay test-only.
+3. Prompt includes the relevant rule library entries (name + one-line
+   statement), so held-out families are solvable in principle.
+4. scripts/evaluate_model.py: OpenAI-compatible endpoint, runs both tests,
+   reports goal accuracy, fraction of steps verified, trivial-proof rate,
+   rule-name validity, draw validity; baseline mode; mock-server test.
+5. Rerun sabotage on 500 generated claims; STOP on any unadjudicated accept.
