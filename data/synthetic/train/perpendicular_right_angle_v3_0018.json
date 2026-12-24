@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(N, S, T, 90.0)",
+    "expression": "angle_is(K, R, I, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(N, S, T, 90.0)",
+  "goal": "angle_is(K, R, I, 90.0)",
   "id": "perpendicular_right_angle_v3_0018",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2925,
+    "instance_seed": 2924,
+    "program_hash": "219bb0299d94fa55b563f7db940c987dc0eddb84e81eea53e1c6ef3dbb15ae6b",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 18",
   "objects": [
-    "N",
+    "J",
+    "V",
+    "G",
+    "F",
+    "P",
+    "X",
+    "K",
+    "T",
+    "H",
+    "B",
+    "E",
+    "L",
+    "O",
+    "W",
+    "U",
     "S",
-    "T"
+    "N",
+    "M",
+    "Z",
+    "Q",
+    "D",
+    "C",
+    "R",
+    "A",
+    "Y",
+    "I"
   ],
-  "program": "N = free()\nS = free()\nT = rotate(N, S, 90)",
+  "program": "J = free()\nV = free()\nG = free()\nF = free()\nP = free()\nX = free()\nK = free()\nT = midpoint(P, K)\nH = free()\nB = free()\nE = circumcenter(P, H, K)\nL = rotate(E, P, 270)\nO = free()\nW = reflection(K, P, H)\nU = midpoint(P, H)\nS = free()\nN = circumcircle(P, H, K)\nM = circle_point(N)\nZ = centroid(P, H, K)\nQ = free()\nD = midpoint(H, K)\nC = orthocenter(P, H, K)\nR = foot(K, P, H)\nA = rotate(Q, S, 90)\nY = angle_bisector_foot(P, H, K)\nI = rotate(K, R, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(N, S, S, T)",
+      "claim": "collinear(P, U, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,20 +61,131 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(N, S, T, 90.0)",
+      "claim": "eq_len(P, U, U, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, T, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, T, T, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, K, H, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(K, R, R, I)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, Y, K)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, K, W, H, W, K)",
       "draw": [
         {
           "objs": [
-            "NS",
-            "ST"
+            "HKW",
+            "HWK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(P, H, Y, K, H, Y)",
+      "draw": [
+        {
+          "objs": [
+            "PHY",
+            "KHY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(T, U, K, H)",
+      "draw": [
+        {
+          "objs": [
+            "TU",
+            "KH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(K, R, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "KR",
+            "RI"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s11",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s6"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }

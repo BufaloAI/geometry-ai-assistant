@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(P, W, P, L)",
+    "expression": "eq_len(Y, T, T, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(P, W, P, L)",
+  "goal": "eq_len(Y, T, T, L)",
   "id": "reflection_equal_distances_v3_0105",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4992,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4991,
+    "program_hash": "6b0b2a90ba546534b5d357e8b00d217e01592f5bdef82950dd2190b9d7f1d6aa",
+    "rule": "midpoint_equal_halves",
     "split": "in_family_test"
   },
-  "name": "Synthetic reflection equal distances 105",
+  "name": "Synthetic midpoint equal halves 105",
   "objects": [
-    "W",
-    "P",
-    "J",
+    "K",
+    "N",
     "L",
-    "A"
+    "S",
+    "U",
+    "R",
+    "V",
+    "G",
+    "J",
+    "P",
+    "Z",
+    "F",
+    "Q",
+    "X",
+    "D",
+    "O",
+    "H",
+    "M",
+    "I",
+    "B",
+    "Y",
+    "T",
+    "A",
+    "C",
+    "E",
+    "W"
   ],
-  "program": "W = free()\nP = free()\nJ = free()\nL = reflection(W, P, J)\nA = midpoint(P, J)",
+  "program": "K = free()\nN = free()\nL = free()\nS = free()\nU = free()\nR = free()\nV = free()\nG = free()\nJ = free()\nP = midpoint(K, N)\nZ = free()\nF = reflection(N, K, J)\nQ = foot(N, K, J)\nX = midpoint(J, N)\nD = angle_bisector_foot(K, J, N)\nO = orthocenter(K, J, N)\nH = circumcenter(K, J, N)\nM = free()\nI = circumcircle(K, J, N)\nB = free()\nY = free()\nT = midpoint(Y, L)\nA = rotate(H, K, 270)\nC = circle_point(I)\nE = reflection(R, Y, L)\nW = midpoint(K, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, A, J)",
+      "claim": "collinear(Y, T, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, W, P, L)",
+      "claim": "concyclic(K, J, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, J, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, D, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, J, N, C)",
       "draw": [
         {
           "objs": [
-            "PW",
-            "PL"
+            "K",
+            "J",
+            "N",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(K, J, D, N, J, D)",
+      "draw": [
+        {
+          "objs": [
+            "KJD",
+            "NJD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(Y, T, T, L)",
+      "draw": [
+        {
+          "objs": [
+            "YT",
+            "TL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

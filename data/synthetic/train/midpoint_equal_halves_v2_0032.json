@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, P, P, W)",
+    "expression": "eq_len(P, A, P, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, P, P, W)",
+  "goal": "eq_len(P, A, P, K)",
   "id": "midpoint_equal_halves_v2_0032",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2168,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "72ed0e2fbc528c2f637065ee61e15092dc124ede48fa1670a7fa3443ff0d95fe",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 32",
+  "name": "Synthetic reflection equal distances 32",
   "objects": [
     "W",
+    "Y",
+    "U",
+    "P",
+    "R",
+    "B",
+    "X",
+    "T",
+    "J",
     "V",
-    "P"
+    "N",
+    "Z",
+    "A",
+    "I",
+    "L",
+    "E",
+    "H",
+    "O",
+    "S",
+    "M",
+    "C",
+    "F",
+    "K",
+    "Q",
+    "D",
+    "G"
   ],
-  "program": "W = free()\nV = free()\nP = midpoint(V, W)",
+  "program": "W = free()\nY = free()\nU = free()\nP = free()\nR = free()\nB = free()\nX = free()\nT = free()\nJ = free()\nV = free()\nN = midpoint(P, U)\nZ = free()\nA = free()\nI = centroid(P, U, A)\nL = midpoint(P, A)\nE = midpoint(U, A)\nH = circumcircle(P, U, A)\nO = free()\nS = midpoint(V, W)\nM = orthocenter(P, U, A)\nC = circle_point(H)\nF = free()\nK = reflection(A, P, U)\nQ = foot(A, P, U)\nD = circumcenter(P, U, A)\nG = rotate(D, P, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, P, W)",
+      "claim": "collinear(P, N, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, P, P, W)",
+      "claim": "eq_len(P, N, N, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, L, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, L, L, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(N, L, U, A)",
       "draw": [
         {
           "objs": [
-            "VP",
-            "PW"
+            "NL",
+            "UA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(L, N, A, U)",
+      "draw": [
+        {
+          "objs": [
+            "LN",
+            "AU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(P, A, P, K)",
+      "draw": [
+        {
+          "objs": [
+            "PA",
+            "PK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

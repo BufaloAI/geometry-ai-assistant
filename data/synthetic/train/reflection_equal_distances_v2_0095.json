@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, H, S, T)",
+    "expression": "eq_len(B, C, B, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, H, S, T)",
+  "goal": "eq_len(B, C, B, J)",
   "id": "reflection_equal_distances_v2_0095",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4872,
+    "instance_seed": 4871,
+    "program_hash": "3cac491f625d6f080fc57d31e9d6cdf30f95b8bc68c2bca0207853115d9f61f4",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 95",
   "objects": [
-    "S",
-    "U",
-    "F",
+    "P",
+    "Q",
     "H",
-    "T"
+    "S",
+    "B",
+    "C",
+    "R",
+    "O",
+    "W",
+    "Y",
+    "N",
+    "U",
+    "T",
+    "Z",
+    "X",
+    "M",
+    "J",
+    "F",
+    "V",
+    "I",
+    "D",
+    "L",
+    "E",
+    "A",
+    "G",
+    "K"
   ],
-  "program": "S = free()\nU = free()\nF = midpoint(S, U)\nH = free()\nT = reflection(H, S, U)",
+  "program": "P = free()\nQ = free()\nH = free()\nS = free()\nB = free()\nC = free()\nR = free()\nO = midpoint(B, C)\nW = free()\nY = midpoint(W, C)\nN = midpoint(B, W)\nU = angle_bisector_foot(B, W, C)\nT = orthocenter(B, W, C)\nZ = circumcenter(B, W, C)\nX = free()\nM = centroid(B, W, C)\nJ = reflection(C, B, W)\nF = foot(C, B, W)\nV = rotate(C, F, 90)\nI = rotate(Z, B, 270)\nD = free()\nL = circumcircle(B, W, C)\nE = circle_point(L)\nA = free()\nG = midpoint(S, A)\nK = reflection(H, S, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, F, U)",
+      "claim": "collinear(S, G, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, H, S, T)",
+      "claim": "collinear(B, N, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, C, B, J)",
       "draw": [
         {
           "objs": [
-            "SH",
-            "ST"
+            "BC",
+            "BJ"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(S, G, G, A)",
+      "draw": [
+        {
+          "objs": [
+            "SG",
+            "GA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

@@ -1,43 +1,61 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, T, C, R, L, O)",
+    "expression": "parallel(Z, F, J, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_angle(J, T, C, H, Y, G)",
-    "eq_angle(H, Y, G, R, L, O)"
+    "eq_angle(P, L, Y, S, C, Q)",
+    "eq_angle(S, C, Q, M, B, X)"
   ],
-  "goal": "eq_angle(J, T, C, R, L, O)",
+  "goal": "parallel(Z, F, J, H)",
   "id": "angle_chase_transitivity_v2_0003",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5610,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5609,
+    "program_hash": "674456b8a0e7970234ecd0c74de9b806973634ba633a1ce3fea5c807d86b3201",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 3",
+  "name": "Synthetic triangle midsegment parallel 3",
   "objects": [
     "J",
-    "M",
-    "T",
-    "Y",
-    "L",
+    "A",
+    "Z",
     "R",
     "H",
-    "C",
+    "W",
+    "I",
+    "G",
+    "V",
+    "P",
+    "F",
     "O",
-    "G"
+    "T",
+    "L",
+    "E",
+    "D",
+    "N",
+    "M",
+    "U",
+    "Y",
+    "K",
+    "X",
+    "Q",
+    "C",
+    "B",
+    "S"
   ],
-  "program": "J = free()\nM = free()\nT = rotate(J, M, 31)\nY = rotate(T, M, 73)\nL = rotate(T, M, 146)\nR = rotate(J, M, 146)\nH = rotate(J, M, 73)\nC = rotate(J, M, 97)\nO = rotate(C, M, 146)\nG = rotate(C, M, 73)",
+  "program": "J = free()\nA = free()\nZ = midpoint(A, J)\nR = free()\nH = free()\nW = midpoint(H, J)\nI = centroid(A, H, J)\nG = angle_bisector_foot(A, H, J)\nV = foot(J, A, H)\nP = free()\nF = midpoint(A, H)\nO = free()\nT = reflection(J, A, H)\nL = rotate(P, O, 31)\nE = circumcircle(A, H, J)\nD = circumcenter(A, H, J)\nN = rotate(D, A, 270)\nM = rotate(P, O, 146)\nU = circle_point(E)\nY = rotate(P, O, 97)\nK = free()\nX = rotate(Y, O, 146)\nQ = rotate(Y, O, 73)\nC = rotate(L, O, 73)\nB = rotate(L, O, 146)\nS = rotate(P, O, 73)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(J, T, C, H, Y, G)",
+      "claim": "eq_angle(P, L, Y, S, C, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -45,7 +63,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(H, Y, G, R, L, O)",
+      "claim": "eq_angle(S, C, Q, M, B, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -53,23 +71,107 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(J, T, C, R, L, O)",
+      "claim": "collinear(A, F, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, F, F, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, Z, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, Z, Z, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, G, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(A, H, G, J, H, G)",
       "draw": [
         {
           "objs": [
-            "JTC",
-            "RLO"
+            "AHG",
+            "JHG"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(P, L, Y, M, B, X)",
+      "draw": [
+        {
+          "objs": [
+            "PLY",
+            "MBX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+    },
+    {
+      "claim": "parallel(Z, F, J, H)",
+      "draw": [
+        {
+          "objs": [
+            "ZF",
+            "JH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

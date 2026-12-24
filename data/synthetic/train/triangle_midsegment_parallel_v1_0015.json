@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(F, H, K, Y)",
+    "expression": "parallel(O, Y, N, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(F, H, K, Y)",
+  "goal": "parallel(O, Y, N, G)",
   "id": "triangle_midsegment_parallel_v1_0015",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5012,
+    "instance_seed": 5011,
+    "program_hash": "6cb4487133a4801f8882d21bbc08b88480bea54ef30681ec8380032a184e6a88",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 15",
   "objects": [
+    "W",
+    "A",
+    "M",
+    "X",
+    "B",
+    "N",
+    "Q",
+    "Z",
+    "O",
+    "E",
+    "G",
+    "D",
     "Y",
     "K",
-    "P",
     "F",
-    "H"
+    "V",
+    "U",
+    "L",
+    "C",
+    "J",
+    "P",
+    "H",
+    "I",
+    "R",
+    "T",
+    "S"
   ],
-  "program": "Y = free()\nK = free()\nP = free()\nF = midpoint(P, K)\nH = midpoint(P, Y)",
+  "program": "W = free()\nA = free()\nM = free()\nX = free()\nB = free()\nN = free()\nQ = free()\nZ = free()\nO = midpoint(M, N)\nE = free()\nG = free()\nD = midpoint(B, W)\nY = midpoint(M, G)\nK = free()\nF = free()\nV = free()\nU = reflection(V, B, W)\nL = foot(V, B, W)\nC = centroid(B, W, V)\nJ = angle_bisector_foot(B, W, V)\nP = circumcircle(B, W, V)\nH = orthocenter(B, W, V)\nI = midpoint(B, V)\nR = circle_point(P)\nT = circumcenter(B, W, V)\nS = midpoint(W, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, F, K)",
+      "claim": "collinear(M, O, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, F, F, K)",
+      "claim": "eq_len(M, O, O, N)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, H, Y)",
+      "claim": "collinear(M, Y, G)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, H, H, Y)",
+      "claim": "eq_len(M, Y, Y, G)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,35 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(F, H, K, Y)",
+      "claim": "concyclic(B, W, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(B, W, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(O, Y, N, G)",
       "draw": [
         {
           "objs": [
-            "FH",
-            "KY"
+            "OY",
+            "NG"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
@@ -84,6 +125,27 @@
         "s4"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(B, W, V, R)",
+      "draw": [
+        {
+          "objs": [
+            "B",
+            "W",
+            "V",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

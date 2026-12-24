@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, I, S, O)",
+    "expression": "eq_len(N, F, N, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, I, S, O)",
+  "goal": "eq_len(N, F, N, K)",
   "id": "equal_radii_v1_0095",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2452,
+    "instance_seed": 2451,
+    "program_hash": "e81dd6b5570d8ffd3d2119e42d6105176a26affc4d5e8e65705675683bf6b3dd",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 95",
   "objects": [
+    "X",
+    "M",
+    "U",
+    "O",
+    "F",
+    "T",
+    "C",
+    "Z",
+    "W",
+    "A",
+    "L",
+    "N",
+    "D",
     "J",
-    "I",
-    "G",
     "S",
+    "G",
+    "Y",
+    "K",
+    "R",
+    "B",
+    "E",
+    "I",
     "V",
-    "O"
+    "Q",
+    "H",
+    "P"
   ],
-  "program": "J = free()\nI = free()\nG = free()\nS = circumcenter(I, G, J)\nV = circumcircle(I, G, J)\nO = circle_point(V)",
+  "program": "X = free()\nM = free()\nU = free()\nO = free()\nF = free()\nT = free()\nC = free()\nZ = free()\nW = circumcircle(F, C, U)\nA = free()\nL = midpoint(M, T)\nN = circumcenter(F, C, U)\nD = free()\nJ = circumcenter(M, D, T)\nS = orthocenter(M, D, T)\nG = midpoint(M, D)\nY = centroid(M, D, T)\nK = circle_point(W)\nR = midpoint(D, T)\nB = reflection(T, M, D)\nE = rotate(J, M, 270)\nI = circumcircle(M, D, T)\nV = foot(T, M, D)\nQ = rotate(T, V, 90)\nH = circle_point(I)\nP = angle_bisector_foot(M, D, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, G, J, O)",
+      "claim": "concyclic(F, C, U, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, I, S, O)",
+      "claim": "perp(T, V, V, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(T, V, Q, 90.0)",
       "draw": [
         {
           "objs": [
-            "SI",
-            "SO"
+            "TV",
+            "VQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(N, F, N, K)",
+      "draw": [
+        {
+          "objs": [
+            "NF",
+            "NK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

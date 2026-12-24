@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(W, J, J, N)",
+    "expression": "eq_angle(X, P, Q, F, P, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(W, J, J, N)",
+  "goal": "eq_angle(X, P, Q, F, P, Q)",
   "id": "tangent_radius_perpendicular_v1_0003",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5330,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5329,
+    "program_hash": "9ed6ccbcf40238028c33b7ac00c002246040f22e729e6ea4e8b276546568c89d",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 3",
+  "name": "Synthetic angle bisector equal angles 3",
   "objects": [
+    "P",
+    "C",
+    "X",
     "W",
-    "J",
-    "K",
+    "F",
+    "T",
+    "A",
     "N",
     "E",
-    "Q"
+    "O",
+    "D",
+    "R",
+    "G",
+    "K",
+    "M",
+    "Y",
+    "Q",
+    "H",
+    "B",
+    "U",
+    "S",
+    "Z",
+    "I",
+    "J",
+    "V",
+    "L"
   ],
-  "program": "W = free()\nJ = free()\nK = rotate(J, W, 47)\nN = rotate(W, J, 270)\nE = rotate(J, W, 131)\nQ = circumcircle(J, K, E)",
+  "program": "P = free()\nC = free()\nX = free()\nW = free()\nF = free()\nT = circumcircle(X, P, F)\nA = free()\nN = free()\nE = orthocenter(X, P, F)\nO = free()\nD = midpoint(X, P)\nR = free()\nG = midpoint(X, F)\nK = midpoint(P, F)\nM = reflection(F, X, P)\nY = free()\nQ = angle_bisector_foot(X, P, F)\nH = rotate(Y, W, 131)\nB = circle_point(T)\nU = foot(F, X, P)\nS = rotate(Y, W, 47)\nZ = rotate(F, U, 90)\nI = circumcenter(X, P, F)\nJ = circumcircle(Y, S, H)\nV = rotate(W, Y, 270)\nL = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(Q, J, N)",
+      "claim": "concyclic(X, P, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(W, J, J, N)",
+      "claim": "concyclic(X, P, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, Q, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(X, P, Q, F, P, Q)",
       "draw": [
         {
           "objs": [
-            "WJ",
-            "JJ"
+            "XPQ",
+            "FPQ"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(X, P, F, B)",
+      "draw": [
+        {
+          "objs": [
+            "X",
+            "P",
+            "F",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

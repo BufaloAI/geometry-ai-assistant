@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(E, K, D, 90.0)",
+    "expression": "eq_len(D, Z, D, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(E, K, D, 90.0)",
+  "goal": "eq_len(D, Z, D, X)",
   "id": "perpendicular_right_angle_v1_0013",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2700,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2699,
+    "program_hash": "1f7e9e28fc957f6ef35936525974ab5604a9959f24099b41965089a708f1c083",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 13",
+  "name": "Synthetic reflection equal distances 13",
   "objects": [
+    "D",
+    "V",
+    "U",
+    "Q",
+    "W",
+    "G",
     "E",
+    "A",
+    "R",
+    "Y",
+    "P",
+    "T",
+    "C",
+    "M",
+    "Z",
+    "N",
+    "X",
+    "F",
+    "J",
+    "H",
+    "S",
+    "I",
     "K",
-    "D"
+    "O",
+    "B",
+    "L"
   ],
-  "program": "E = free()\nK = free()\nD = rotate(E, K, 90)",
+  "program": "D = free()\nV = free()\nU = free()\nQ = free()\nW = free()\nG = free()\nE = free()\nA = rotate(E, U, 90)\nR = free()\nY = free()\nP = free()\nT = free()\nC = free()\nM = free()\nZ = free()\nN = midpoint(D, Z)\nX = reflection(Z, D, Y)\nF = midpoint(Y, Z)\nJ = circumcircle(D, Y, Z)\nH = midpoint(D, Y)\nS = foot(Z, D, Y)\nI = circumcenter(D, Y, Z)\nK = rotate(Z, S, 90)\nO = rotate(I, D, 270)\nB = centroid(D, Y, Z)\nL = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(E, K, K, D)",
+      "claim": "perp(E, U, U, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(E, K, D, 90.0)",
+      "claim": "collinear(D, H, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, Z, Y, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, Y, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, Y, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, Z, D, X)",
       "draw": [
         {
           "objs": [
-            "EK",
-            "KD"
+            "DZ",
+            "DX"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(Y, Z, X, Y, X, Z)",
+      "draw": [
+        {
+          "objs": [
+            "YZX",
+            "YXZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(D, Y, Z, L)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "Y",
+            "Z",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(E, U, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "EU",
+            "UA"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

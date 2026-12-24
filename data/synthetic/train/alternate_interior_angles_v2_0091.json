@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, J, T, I, L, P)",
+    "expression": "eq_angle(I, B, T, I, G, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(L, P, J, T)"
+    "parallel(G, Y, B, T)"
   ],
-  "goal": "eq_angle(I, J, T, I, L, P)",
+  "goal": "eq_angle(I, B, T, I, G, Y)",
   "id": "alternate_interior_angles_v2_0091",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3548,
+    "instance_seed": 3547,
+    "program_hash": "e7628dabaffd8717cadc519b8a0a4087a9861e0bd84a69438c0cad06c1be9319",
     "rule": "alternate_interior_angles",
     "split": "train"
   },
   "name": "Synthetic alternate interior angles 91",
   "objects": [
+    "R",
+    "Y",
+    "Z",
+    "M",
+    "E",
+    "C",
     "I",
-    "P",
-    "L",
+    "T",
+    "W",
+    "D",
+    "U",
     "J",
-    "T"
+    "F",
+    "Q",
+    "O",
+    "G",
+    "N",
+    "B",
+    "X",
+    "S",
+    "L",
+    "A",
+    "V",
+    "P",
+    "H",
+    "K"
   ],
-  "program": "I = free()\nP = free()\nL = free()\nJ = midpoint(I, L)\nT = midpoint(I, P)",
+  "program": "R = free()\nY = free()\nZ = free()\nM = free()\nE = free()\nC = free()\nI = free()\nT = midpoint(I, Y)\nW = free()\nD = free()\nU = free()\nJ = free()\nF = orthocenter(D, M, J)\nQ = midpoint(D, J)\nO = midpoint(D, M)\nG = free()\nN = midpoint(M, J)\nB = midpoint(I, G)\nX = circumcircle(D, M, J)\nS = foot(J, D, M)\nL = circumcenter(D, M, J)\nA = reflection(J, D, M)\nV = free()\nP = circle_point(X)\nH = rotate(L, D, 270)\nK = centroid(D, M, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(L, P, J, T)",
+      "claim": "parallel(G, Y, B, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(I, J, L)",
+      "claim": "collinear(I, B, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, T, P)",
+      "claim": "collinear(I, T, Y)",
       "draw": [
         {
           "objs": [
             "I",
-            "P"
+            "Y"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,35 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(I, J, T, I, L, P)",
+      "claim": "eq_len(I, B, B, G)",
       "draw": [
         {
           "objs": [
-            "IJT",
-            "ILP"
+            "IB",
+            "BG"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(I, B, T, I, G, Y)",
+      "draw": [
+        {
+          "objs": [
+            "IBT",
+            "IGY"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",

@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(R, F, L, 90.0)",
+    "expression": "eq_angle(U, K, Y, B, K, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(R, F, L, 90.0)",
+  "goal": "eq_angle(U, K, Y, B, K, Y)",
   "id": "perpendicular_right_angle_v1_0017",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2704,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2703,
+    "program_hash": "9a91ae0d870e8149b22324db0093b8ba5b7a85574a39d5af4e91cf6ff630e229",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 17",
+  "name": "Synthetic angle bisector equal angles 17",
   "objects": [
+    "N",
+    "J",
+    "I",
+    "O",
+    "D",
+    "X",
+    "P",
+    "U",
+    "B",
+    "K",
+    "S",
+    "Z",
+    "M",
+    "V",
+    "L",
+    "W",
+    "Y",
     "R",
+    "Q",
+    "H",
+    "E",
     "F",
-    "L"
+    "A",
+    "C",
+    "G",
+    "T"
   ],
-  "program": "R = free()\nF = free()\nL = rotate(R, F, 90)",
+  "program": "N = free()\nJ = free()\nI = free()\nO = free()\nD = free()\nX = free()\nP = free()\nU = free()\nB = free()\nK = free()\nS = foot(B, U, K)\nZ = circumcenter(U, K, B)\nM = reflection(B, U, K)\nV = free()\nL = midpoint(U, B)\nW = rotate(B, S, 90)\nY = angle_bisector_foot(U, K, B)\nR = free()\nQ = rotate(I, V, 90)\nH = midpoint(U, K)\nE = midpoint(K, B)\nF = centroid(U, K, B)\nA = orthocenter(U, K, B)\nC = rotate(Z, U, 270)\nG = circumcircle(U, K, B)\nT = circle_point(G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(R, F, F, L)",
+      "claim": "collinear(U, H, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(R, F, L, 90.0)",
+      "claim": "eq_len(U, H, H, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, L, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, L, L, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, Y, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(U, K, Y, B, K, Y)",
       "draw": [
         {
           "objs": [
-            "RF",
-            "FL"
+            "UKY",
+            "BKY"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(L, H, B, K)",
+      "draw": [
+        {
+          "objs": [
+            "LH",
+            "BK"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

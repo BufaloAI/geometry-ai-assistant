@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, X, O, T, X, O)",
+    "expression": "parallel(O, K, F, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, X, O, T, X, O)",
+  "goal": "parallel(O, K, F, R)",
   "id": "angle_bisector_equal_angles_v3_0019",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4576,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4575,
+    "program_hash": "411e15c94d7642c60dd3aa0cc7302c1c1cc1ca0e1625511eb8b76cd0eb3f25e1",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 19",
+  "name": "Synthetic triangle midsegment parallel 19",
   "objects": [
+    "Q",
     "F",
+    "A",
+    "V",
+    "R",
+    "I",
+    "S",
+    "P",
+    "M",
+    "B",
     "T",
+    "D",
+    "Y",
+    "K",
+    "G",
+    "Z",
+    "U",
+    "E",
     "X",
-    "O"
+    "N",
+    "J",
+    "O",
+    "C",
+    "H",
+    "L",
+    "W"
   ],
-  "program": "F = free()\nT = free()\nX = free()\nO = angle_bisector_foot(F, X, T)",
+  "program": "Q = free()\nF = free()\nA = free()\nV = free()\nR = free()\nI = free()\nS = free()\nP = free()\nM = free()\nB = free()\nT = circumcenter(B, R, F)\nD = free()\nY = reflection(F, B, R)\nK = midpoint(B, R)\nG = midpoint(R, F)\nZ = centroid(B, R, F)\nU = free()\nE = foot(F, B, R)\nX = free()\nN = rotate(F, E, 90)\nJ = angle_bisector_foot(Q, D, V)\nO = midpoint(B, F)\nC = free()\nH = circumcircle(B, R, F)\nL = orthocenter(B, R, F)\nW = circle_point(H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(F, O, T)",
+      "claim": "collinear(B, K, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, X, O, T, X, O)",
+      "claim": "eq_len(B, K, K, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, O, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, O, O, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(B, R, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(B, R, W)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(F, E, E, N)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(B, R, F, W)",
       "draw": [
         {
           "objs": [
-            "FXO",
-            "TXO"
+            "B",
+            "R",
+            "F",
+            "W"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5",
+        "s6"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(O, K, F, R)",
+      "draw": [
+        {
+          "objs": [
+            "OK",
+            "FR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(F, E, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FE",
+            "EN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

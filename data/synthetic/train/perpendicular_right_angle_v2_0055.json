@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(T, X, Y, 90.0)",
+    "expression": "concyclic(A, V, N, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(T, X, Y, 90.0)",
+  "goal": "concyclic(A, V, N, U)",
   "id": "perpendicular_right_angle_v2_0055",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2852,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2851,
+    "program_hash": "fcf66425a9d0808f17f29dd4288a58d0c4d2a12bcc27a36f4effb62b5b9ccdaa",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 55",
+  "name": "Synthetic cyclic quadrilateral closure 55",
   "objects": [
-    "T",
+    "J",
+    "K",
+    "E",
+    "N",
+    "G",
+    "V",
+    "Q",
+    "H",
     "X",
-    "Y"
+    "L",
+    "W",
+    "O",
+    "A",
+    "F",
+    "I",
+    "Y",
+    "P",
+    "M",
+    "C",
+    "R",
+    "Z",
+    "B",
+    "D",
+    "S",
+    "T",
+    "U"
   ],
-  "program": "T = free()\nX = free()\nY = rotate(T, X, 90)",
+  "program": "J = free()\nK = free()\nE = free()\nN = free()\nG = free()\nV = free()\nQ = free()\nH = free()\nX = free()\nL = free()\nW = free()\nO = midpoint(V, N)\nA = free()\nF = midpoint(A, V)\nI = midpoint(A, N)\nY = centroid(A, V, N)\nP = angle_bisector_foot(A, V, N)\nM = free()\nC = free()\nR = foot(N, A, V)\nZ = rotate(N, R, 90)\nB = rotate(W, L, 90)\nD = reflection(N, A, V)\nS = circumcenter(A, V, N)\nT = circumcircle(A, V, N)\nU = circle_point(T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(T, X, X, Y)",
+      "claim": "concyclic(A, V, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(T, X, Y, 90.0)",
+      "claim": "concyclic(A, V, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, V, N, U)",
       "draw": [
         {
           "objs": [
-            "TX",
-            "XY"
+            "A",
+            "V",
+            "N",
+            "U"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

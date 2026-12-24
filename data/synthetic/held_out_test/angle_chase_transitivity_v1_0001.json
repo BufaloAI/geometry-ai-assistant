@@ -1,66 +1,85 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, C, B, K, X, H)",
+    "expression": "concyclic(J, Y, T, X)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(A, C, B, P, S, I)",
-    "eq_angle(P, S, I, K, X, H)"
-  ],
-  "goal": "eq_angle(A, C, B, K, X, H)",
+  "givens": [],
+  "goal": "concyclic(J, Y, T, X)",
   "id": "angle_chase_transitivity_v1_0001",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5598,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5597,
+    "program_hash": "3951f1ae14d729e4c978fffa9e794667928bc049aa27ba5c63eec2948713abb5",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 1",
+  "name": "Synthetic cyclic quadrilateral closure 1",
   "objects": [
-    "A",
+    "Y",
+    "Q",
     "F",
     "P",
-    "B",
+    "L",
+    "O",
+    "J",
+    "S",
     "I",
+    "V",
+    "T",
     "K",
-    "C",
+    "W",
+    "Z",
+    "B",
+    "R",
+    "D",
+    "E",
+    "G",
+    "U",
+    "A",
     "X",
     "H",
-    "S"
+    "M",
+    "N",
+    "C"
   ],
-  "program": "A = free()\nF = free()\nP = rotate(A, F, 73)\nB = rotate(A, F, 97)\nI = rotate(B, F, 73)\nK = rotate(A, F, 146)\nC = rotate(A, F, 31)\nX = rotate(C, F, 146)\nH = rotate(B, F, 146)\nS = rotate(C, F, 73)",
+  "program": "Y = free()\nQ = free()\nF = free()\nP = free()\nL = rotate(F, Q, 97)\nO = rotate(F, Q, 31)\nJ = free()\nS = midpoint(J, Y)\nI = rotate(F, Q, 146)\nV = rotate(O, Q, 73)\nT = free()\nK = midpoint(J, T)\nW = reflection(T, J, Y)\nZ = rotate(L, Q, 73)\nB = circumcenter(J, Y, T)\nR = angle_bisector_foot(J, Y, T)\nD = midpoint(Y, T)\nE = orthocenter(J, Y, T)\nG = rotate(F, Q, 73)\nU = circumcircle(J, Y, T)\nA = foot(T, J, Y)\nX = circle_point(U)\nH = rotate(O, Q, 146)\nM = centroid(J, Y, T)\nN = rotate(L, Q, 146)\nC = rotate(B, J, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(A, C, B, P, S, I)",
+      "claim": "concyclic(J, Y, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, S, I, K, X, H)",
+      "claim": "concyclic(J, Y, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, C, B, K, X, H)",
+      "claim": "concyclic(J, Y, T, X)",
       "draw": [
         {
           "objs": [
-            "ACB",
-            "KXH"
+            "J",
+            "Y",
+            "T",
+            "X"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
       "id": "s3",
@@ -69,7 +88,7 @@
         "s1",
         "s2"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

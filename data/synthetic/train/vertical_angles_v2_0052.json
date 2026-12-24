@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, P, Z, C, P, B)",
+    "expression": "eq_angle(H, X, N, H, N, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(R, P, Z, C, P, B)",
+  "goal": "eq_angle(H, X, N, H, N, X)",
   "id": "vertical_angles_v2_0052",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3179,
-    "rule": "vertical_angles",
+    "instance_seed": 3178,
+    "program_hash": "166f561410f89b2e96784f74f77615f15c59213757effa3f2da6a0a1e6199ff1",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 52",
+  "name": "Synthetic isosceles base angles 52",
   "objects": [
-    "R",
+    "E",
     "Z",
+    "V",
+    "O",
+    "U",
+    "X",
+    "H",
+    "T",
     "P",
+    "Y",
+    "I",
     "B",
-    "C"
+    "D",
+    "J",
+    "F",
+    "K",
+    "G",
+    "A",
+    "R",
+    "M",
+    "Q",
+    "L",
+    "S",
+    "N",
+    "C",
+    "W"
   ],
-  "program": "R = free()\nZ = free()\nP = free()\nB = rotate(Z, P, 180)\nC = rotate(R, P, 180)",
+  "program": "E = free()\nZ = free()\nV = free()\nO = free()\nU = free()\nX = free()\nH = free()\nT = free()\nP = free()\nY = free()\nI = midpoint(H, X)\nB = free()\nD = circumcenter(B, H, X)\nJ = free()\nF = foot(X, B, H)\nK = centroid(B, H, X)\nG = circumcircle(B, H, X)\nA = angle_bisector_foot(B, H, X)\nR = rotate(X, F, 90)\nM = midpoint(B, X)\nQ = circle_point(G)\nL = midpoint(B, H)\nS = free()\nN = reflection(X, B, H)\nC = rotate(T, S, 180)\nW = rotate(V, S, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, P, C)",
+      "claim": "collinear(B, L, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Z, P, B)",
+      "claim": "eq_len(H, X, H, N)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,67 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(R, P, Z, C, P, B)",
+      "claim": "perp(X, F, F, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(X, F, R, 90.0)",
       "draw": [
         {
           "objs": [
-            "RPZ",
-            "CPB"
+            "XF",
+            "FR"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(H, X, N, H, N, X)",
+      "draw": [
+        {
+          "objs": [
+            "HXN",
+            "HNX"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(B, X, B, N)",
+      "draw": [
+        {
+          "objs": [
+            "BX",
+            "BN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

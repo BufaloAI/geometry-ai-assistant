@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, B, U, P, B, U)",
+    "expression": "eq_len(C, H, C, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(J, B, U, P, B, U)",
+  "goal": "eq_len(C, H, C, W)",
   "id": "angle_bisector_equal_angles_v2_0098",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4545,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4544,
+    "program_hash": "1c9b9a993ad0600866815b773e21e63101346ce36e7285795c657f12de68a0b0",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 98",
+  "name": "Synthetic reflection equal distances 98",
   "objects": [
+    "C",
     "B",
+    "I",
+    "N",
+    "A",
+    "H",
+    "Q",
+    "L",
     "P",
+    "O",
+    "K",
     "J",
-    "U"
+    "F",
+    "W",
+    "V",
+    "Y",
+    "Z",
+    "E",
+    "R",
+    "S",
+    "X",
+    "T",
+    "G",
+    "M",
+    "U",
+    "D"
   ],
-  "program": "B = free()\nP = free()\nJ = free()\nU = angle_bisector_foot(J, B, P)",
+  "program": "C = free()\nB = free()\nI = free()\nN = free()\nA = free()\nH = free()\nQ = free()\nL = midpoint(C, H)\nP = free()\nO = free()\nK = angle_bisector_foot(C, O, H)\nJ = midpoint(C, O)\nF = free()\nW = reflection(H, C, O)\nV = foot(H, C, O)\nY = midpoint(O, H)\nZ = circumcenter(C, O, H)\nE = circumcircle(C, O, H)\nR = rotate(Z, C, 270)\nS = free()\nX = orthocenter(C, O, H)\nT = circle_point(E)\nG = centroid(C, O, H)\nM = free()\nU = angle_bisector_foot(F, M, P)\nD = rotate(H, V, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, U, P)",
+      "claim": "collinear(F, U, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(J, B, U, P, B, U)",
+      "claim": "collinear(C, J, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, H, C, W)",
       "draw": [
         {
           "objs": [
-            "JBU",
-            "PBU"
+            "CH",
+            "CW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(F, M, U, P, M, U)",
+      "draw": [
+        {
+          "objs": [
+            "FMU",
+            "PMU"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

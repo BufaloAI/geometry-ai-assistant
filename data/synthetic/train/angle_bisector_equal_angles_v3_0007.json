@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(W, A, B, Q, A, B)",
+    "expression": "eq_angle(D, S, T, D, T, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(W, A, B, Q, A, B)",
+  "goal": "eq_angle(D, S, T, D, T, S)",
   "id": "angle_bisector_equal_angles_v3_0007",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4564,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4563,
+    "program_hash": "df7ef0988299a413b3d08ffba76243debec8867fcb84fe4eb01e6cd7c74b6e2f",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 7",
+  "name": "Synthetic isosceles base angles 7",
   "objects": [
+    "R",
+    "I",
+    "P",
+    "D",
+    "H",
+    "U",
+    "M",
     "W",
-    "Q",
+    "L",
+    "Z",
+    "V",
+    "F",
+    "G",
     "A",
-    "B"
+    "Y",
+    "S",
+    "O",
+    "K",
+    "B",
+    "T",
+    "E",
+    "C",
+    "N",
+    "J",
+    "X",
+    "Q"
   ],
-  "program": "W = free()\nQ = free()\nA = free()\nB = angle_bisector_foot(W, A, Q)",
+  "program": "R = free()\nI = free()\nP = free()\nD = free()\nH = free()\nU = free()\nM = free()\nW = free()\nL = free()\nZ = free()\nV = free()\nF = free()\nG = midpoint(W, D)\nA = angle_bisector_foot(M, F, U)\nY = free()\nS = free()\nO = foot(S, W, D)\nK = centroid(W, D, S)\nB = midpoint(D, S)\nT = reflection(S, W, D)\nE = circumcenter(W, D, S)\nC = midpoint(W, S)\nN = rotate(E, W, 270)\nJ = circumcircle(W, D, S)\nX = rotate(S, O, 90)\nQ = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, B, Q)",
+      "claim": "collinear(W, G, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(W, A, B, Q, A, B)",
+      "claim": "eq_len(W, G, G, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, C, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, C, C, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, S, D, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(D, S, T, D, T, S)",
       "draw": [
         {
           "objs": [
-            "WAB",
-            "QAB"
+            "DST",
+            "DTS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(G, C, D, S)",
+      "draw": [
+        {
+          "objs": [
+            "GC",
+            "DS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(Y, S, U, A)",
+    "expression": "parallel(M, K, D, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(Y, S, U, A)",
+  "goal": "parallel(M, K, D, J)",
   "id": "triangle_midsegment_parallel_v1_0091",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5088,
+    "instance_seed": 5087,
+    "program_hash": "c55ee5d6ab55d271c3ac4bafbe5436b2e28486c31d3b5f34a42f2cf02297744f",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 91",
   "objects": [
-    "A",
+    "N",
+    "E",
     "U",
-    "G",
+    "D",
+    "T",
+    "Q",
+    "Z",
+    "W",
+    "P",
+    "X",
+    "L",
+    "J",
+    "O",
+    "S",
+    "A",
+    "M",
+    "R",
+    "K",
     "Y",
-    "S"
+    "H",
+    "F",
+    "V",
+    "C",
+    "G",
+    "B",
+    "I"
   ],
-  "program": "A = free()\nU = free()\nG = free()\nY = midpoint(G, U)\nS = midpoint(G, A)",
+  "program": "N = free()\nE = free()\nU = free()\nD = free()\nT = free()\nQ = free()\nZ = free()\nW = free()\nP = free()\nX = free()\nL = midpoint(Z, P)\nJ = free()\nO = free()\nS = reflection(D, N, J)\nA = foot(D, N, J)\nM = midpoint(N, D)\nR = angle_bisector_foot(N, J, D)\nK = midpoint(N, J)\nY = midpoint(J, D)\nH = rotate(D, A, 90)\nF = circumcircle(N, J, D)\nV = circle_point(F)\nC = free()\nG = circumcenter(N, J, D)\nB = midpoint(Z, X)\nI = rotate(G, N, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(G, Y, U)",
+      "claim": "collinear(N, K, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, Y, Y, U)",
+      "claim": "eq_len(N, K, K, J)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(G, S, A)",
+      "claim": "collinear(N, M, D)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, S, S, A)",
+      "claim": "eq_len(N, M, M, D)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,35 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(Y, S, U, A)",
+      "claim": "eq_len(J, D, J, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, A, A, H)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, M, J, D)",
       "draw": [
         {
           "objs": [
-            "YS",
-            "UA"
+            "KM",
+            "JD"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
@@ -84,6 +125,63 @@
         "s4"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(M, K, D, J)",
+      "draw": [
+        {
+          "objs": [
+            "MK",
+            "DJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(D, A, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DA",
+            "AH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(J, D, S, J, S, D)",
+      "draw": [
+        {
+          "objs": [
+            "JDS",
+            "JSD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

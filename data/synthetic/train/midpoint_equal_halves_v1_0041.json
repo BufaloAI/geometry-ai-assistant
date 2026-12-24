@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(P, N, N, R)",
+    "expression": "concyclic(N, D, L, M)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(P, N, N, R)",
+  "goal": "concyclic(N, D, L, M)",
   "id": "midpoint_equal_halves_v1_0041",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2067,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "5292c9b1557a66ec9538ecb4ce5bc8e85cab85a6067ed0b69811df0c00dc0236",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 41",
+  "name": "Synthetic cyclic quadrilateral closure 41",
   "objects": [
-    "P",
+    "S",
+    "C",
     "R",
-    "N"
+    "K",
+    "Z",
+    "D",
+    "T",
+    "L",
+    "E",
+    "I",
+    "F",
+    "P",
+    "V",
+    "N",
+    "A",
+    "B",
+    "H",
+    "W",
+    "U",
+    "Q",
+    "J",
+    "Y",
+    "X",
+    "O",
+    "M",
+    "G"
   ],
-  "program": "P = free()\nR = free()\nN = midpoint(P, R)",
+  "program": "S = free()\nC = free()\nR = free()\nK = free()\nZ = free()\nD = free()\nT = free()\nL = free()\nE = free()\nI = midpoint(D, L)\nF = free()\nP = free()\nV = free()\nN = free()\nA = reflection(L, N, D)\nB = circumcenter(N, D, L)\nH = midpoint(P, R)\nW = free()\nU = midpoint(N, L)\nQ = orthocenter(N, D, L)\nJ = foot(L, N, D)\nY = rotate(L, J, 90)\nX = centroid(N, D, L)\nO = circumcircle(N, D, L)\nM = circle_point(O)\nG = midpoint(N, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, N, R)",
+      "claim": "collinear(N, G, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, N, N, R)",
+      "claim": "eq_len(N, G, G, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, U, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, U, U, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, D, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, D, M)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(G, U, D, L)",
       "draw": [
         {
           "objs": [
-            "PN",
-            "NR"
+            "GU",
+            "DL"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(N, D, L, M)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "D",
+            "L",
+            "M"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

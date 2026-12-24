@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(A, W, A, E)",
+    "expression": "eq_angle(O, X, I, O, I, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(A, W, A, E)",
+  "goal": "eq_angle(O, X, I, O, I, X)",
   "id": "reflection_equal_distances_v1_0040",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4707,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4706,
+    "program_hash": "a61268d7a7f7f3c14bd1f4bfa00c40fa412240f6e63d771746a750c1283e5e22",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 40",
+  "name": "Synthetic isosceles base angles 40",
   "objects": [
-    "W",
-    "V",
+    "Y",
     "A",
+    "O",
+    "K",
+    "T",
+    "N",
+    "H",
+    "V",
     "Q",
+    "M",
+    "J",
+    "Z",
+    "X",
+    "B",
+    "C",
+    "I",
+    "R",
+    "W",
+    "G",
+    "F",
+    "U",
+    "D",
+    "P",
+    "L",
+    "S",
     "E"
   ],
-  "program": "W = free()\nV = free()\nA = free()\nQ = midpoint(A, V)\nE = reflection(W, A, V)",
+  "program": "Y = free()\nA = free()\nO = free()\nK = midpoint(A, O)\nT = free()\nN = free()\nH = free()\nV = free()\nQ = free()\nM = free()\nJ = free()\nZ = free()\nX = free()\nB = circumcenter(A, O, X)\nC = midpoint(A, X)\nI = reflection(X, A, O)\nR = reflection(T, H, Z)\nW = midpoint(O, X)\nG = midpoint(H, Z)\nF = orthocenter(A, O, X)\nU = angle_bisector_foot(A, O, X)\nD = circumcircle(A, O, X)\nP = rotate(B, A, 270)\nL = circle_point(D)\nS = foot(X, A, O)\nE = rotate(X, S, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, Q, V)",
+      "claim": "collinear(A, K, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, W, A, E)",
+      "claim": "eq_len(O, X, O, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, X, I, O, I, X)",
       "draw": [
         {
           "objs": [
-            "AW",
-            "AE"
+            "OXI",
+            "OIX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(A, X, A, I)",
+      "draw": [
+        {
+          "objs": [
+            "AX",
+            "AI"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

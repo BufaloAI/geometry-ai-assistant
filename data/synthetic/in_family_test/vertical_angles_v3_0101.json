@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(T, O, G, Z, O, Q)",
+    "expression": "eq_angle(O, S, N, A, S, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(T, O, G, Z, O, Q)",
+  "goal": "eq_angle(O, S, N, A, S, X)",
   "id": "vertical_angles_v3_0101",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3338,
+    "instance_seed": 3337,
+    "program_hash": "dc7a90d396d240dfe9e33abe1cdb57af4c8bedeb2e16cc8ab6439eeb4c90894f",
     "rule": "vertical_angles",
     "split": "in_family_test"
   },
   "name": "Synthetic vertical angles 101",
   "objects": [
-    "O",
-    "G",
-    "Q",
+    "N",
+    "S",
     "T",
-    "Z"
+    "O",
+    "F",
+    "V",
+    "X",
+    "L",
+    "Q",
+    "K",
+    "C",
+    "B",
+    "A",
+    "R",
+    "Y",
+    "G",
+    "M",
+    "D",
+    "E",
+    "P",
+    "Z",
+    "U",
+    "I",
+    "H",
+    "J",
+    "W"
   ],
-  "program": "O = free()\nG = free()\nQ = rotate(G, O, 180)\nT = free()\nZ = rotate(T, O, 180)",
+  "program": "N = free()\nS = free()\nT = free()\nO = free()\nF = free()\nV = free()\nX = rotate(N, S, 180)\nL = free()\nQ = free()\nK = free()\nC = free()\nB = midpoint(C, Q)\nA = rotate(O, S, 180)\nR = free()\nY = free()\nG = midpoint(Q, Y)\nM = foot(Y, C, Q)\nD = centroid(C, Q, Y)\nE = free()\nP = reflection(Y, C, Q)\nZ = angle_bisector_foot(C, Q, Y)\nU = midpoint(C, Y)\nI = circumcircle(C, Q, Y)\nH = circumcenter(C, Q, Y)\nJ = circle_point(I)\nW = rotate(H, C, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, O, Z)",
+      "claim": "collinear(O, S, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(G, O, Q)",
+      "claim": "collinear(N, S, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,90 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(T, O, G, Z, O, Q)",
+      "claim": "collinear(C, B, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, Y, Q, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, S, O, X, S, A)",
       "draw": [
         {
           "objs": [
-            "TOG",
-            "ZOQ"
+            "NSO",
+            "XSA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s1"
+      ],
+      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(Q, Y, P, Q, P, Y)",
+      "draw": [
+        {
+          "objs": [
+            "QYP",
+            "QPY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(C, Y, C, P)",
+      "draw": [
+        {
+          "objs": [
+            "CY",
+            "CP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, S, N, A, S, X)",
+      "draw": [
+        {
+          "objs": [
+            "OSN",
+            "ASX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

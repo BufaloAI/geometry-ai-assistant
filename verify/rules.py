@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from functools import lru_cache
+import random
 import re
 from typing import Iterable, Mapping, Sequence
 
@@ -509,15 +510,30 @@ RULES: tuple[Rule, ...] = (
 )
 
 
-def relevant_rule_descriptions(rule_name: object = None) -> tuple[str, ...]:
-    """Return one known rule statement, or the full library when unspecified."""
-    selected = (
-        tuple(rule for rule in RULES if rule.name == rule_name)
-        if isinstance(rule_name, str)
-        else ()
-    )
-    if not selected:
-        selected = RULES
+def relevant_rule_descriptions(
+    rule_name: object = None,
+    *,
+    seed: int = 0,
+) -> tuple[str, ...]:
+    """Return a needed rule with seeded distractors, or a seeded library sample."""
+    randomizer = random.Random(seed)
+    target = next(
+        (rule for rule in RULES if rule.name == rule_name),
+        None,
+    ) if isinstance(rule_name, str) else None
+    if target is None:
+        selected = randomizer.sample(RULES, min(6, len(RULES)))
+    else:
+        distractors = [rule for rule in RULES if rule is not target]
+        distractor_count = randomizer.randint(
+            min(5, len(distractors)),
+            min(7, len(distractors)),
+        )
+        selected = [
+            target,
+            *randomizer.sample(distractors, distractor_count),
+        ]
+    randomizer.shuffle(selected)
     return tuple(
         f"{rule.name}: {' '.join(rule.justification.split())}"
         for rule in selected

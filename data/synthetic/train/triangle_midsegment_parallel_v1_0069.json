@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(F, I, Z, S)",
+    "expression": "parallel(C, K, J, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(F, I, Z, S)",
+  "goal": "parallel(C, K, J, B)",
   "id": "triangle_midsegment_parallel_v1_0069",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5066,
+    "instance_seed": 5065,
+    "program_hash": "9263e9656599b26222ce5f19d234f41c596aa648c9c064cff34da00befa2db8a",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 69",
   "objects": [
-    "U",
-    "S",
-    "Z",
+    "N",
+    "R",
+    "Q",
     "F",
-    "I"
+    "W",
+    "M",
+    "B",
+    "U",
+    "E",
+    "X",
+    "K",
+    "V",
+    "D",
+    "P",
+    "J",
+    "I",
+    "O",
+    "T",
+    "A",
+    "C",
+    "Z",
+    "Y",
+    "H",
+    "S",
+    "L",
+    "G"
   ],
-  "program": "U = free()\nS = free()\nZ = free()\nF = midpoint(U, Z)\nI = midpoint(U, S)",
+  "program": "N = free()\nR = free()\nQ = free()\nF = free()\nW = free()\nM = free()\nB = free()\nU = free()\nE = free()\nX = midpoint(Q, F)\nK = midpoint(M, B)\nV = free()\nD = free()\nP = free()\nJ = free()\nI = foot(B, M, J)\nO = centroid(M, J, B)\nT = reflection(B, M, J)\nA = midpoint(Q, V)\nC = midpoint(M, J)\nZ = circumcenter(M, J, B)\nY = circumcircle(M, J, B)\nH = rotate(Z, M, 270)\nS = circle_point(Y)\nL = orthocenter(M, J, B)\nG = midpoint(J, B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, F, Z)",
+      "claim": "collinear(Q, A, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, F, F, Z)",
+      "claim": "eq_len(Q, A, A, V)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(U, I, S)",
+      "claim": "collinear(Q, X, F)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, I, I, S)",
+      "claim": "eq_len(Q, X, X, F)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,23 +88,140 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(F, I, Z, S)",
+      "claim": "collinear(M, C, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, C, C, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, K, B)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, K, K, B)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, J, B)",
+      "draw": [],
+      "id": "s9",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, J, S)",
+      "draw": [],
+      "id": "s10",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, J, B, S)",
       "draw": [
         {
           "objs": [
-            "FI",
-            "ZS"
+            "M",
+            "J",
+            "B",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s9",
+        "s10"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(A, X, V, F)",
+      "draw": [
+        {
+          "objs": [
+            "AX",
+            "VF"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
         "s3",
         "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(C, K, J, B)",
+      "draw": [
+        {
+          "objs": [
+            "CK",
+            "JB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s13",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(K, C, B, J)",
+      "draw": [
+        {
+          "objs": [
+            "KC",
+            "BJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s14",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8",
+        "s5",
+        "s6"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }

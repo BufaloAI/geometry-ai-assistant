@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, O, G, S, Z, G)",
+    "expression": "concyclic(P, F, R, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, O, G, S, Z, G)",
+  "goal": "concyclic(P, F, R, Z)",
   "id": "inscribed_angles_same_chord_v2_0099",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3886,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3885,
+    "program_hash": "f7a51d34bc9ce35e07236acb9f2a9c1cd7fffe91c5dff9fa8def0bad67a38e17",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 99",
+  "name": "Synthetic cyclic quadrilateral closure 99",
   "objects": [
-    "X",
-    "S",
+    "R",
+    "Q",
+    "K",
     "G",
+    "F",
+    "X",
+    "I",
+    "D",
+    "U",
+    "Y",
+    "P",
+    "N",
+    "C",
+    "M",
+    "E",
+    "L",
     "O",
-    "Z"
+    "J",
+    "T",
+    "B",
+    "V",
+    "W",
+    "Z",
+    "H",
+    "S",
+    "A"
   ],
-  "program": "X = free()\nS = free()\nG = rotate(S, X, 180)\nO = rotate(S, X, 30)\nZ = rotate(S, X, 60)",
+  "program": "R = free()\nQ = free()\nK = free()\nG = rotate(K, Q, 30)\nF = free()\nX = free()\nI = rotate(K, Q, 60)\nD = free()\nU = free()\nY = free()\nP = free()\nN = rotate(K, Q, 180)\nC = free()\nM = circumcenter(P, F, R)\nE = circumcircle(P, F, R)\nL = foot(R, P, F)\nO = midpoint(P, R)\nJ = rotate(M, P, 270)\nT = reflection(R, P, F)\nB = free()\nV = midpoint(F, R)\nW = rotate(R, L, 90)\nZ = circle_point(E)\nH = midpoint(P, F)\nS = free()\nA = centroid(P, F, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(S, O, G, Z)",
+      "claim": "concyclic(P, F, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, O, G, S, Z, G)",
+      "claim": "concyclic(P, F, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, F, R, Z)",
       "draw": [
         {
           "objs": [
-            "SOG",
-            "SZG"
+            "P",
+            "F",
+            "R",
+            "Z"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

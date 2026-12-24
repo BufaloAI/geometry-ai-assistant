@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, A, V, K, A, N)",
+    "expression": "eq_len(A, M, A, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, A, V, K, A, N)",
+  "goal": "eq_len(A, M, A, I)",
   "id": "vertical_angles_v1_0050",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3067,
-    "rule": "vertical_angles",
+    "instance_seed": 3066,
+    "program_hash": "3f4fc3b3e3307b7878533a8cd7185e86d838511c1f06b003fc32240f2ed67361",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 50",
+  "name": "Synthetic reflection equal distances 50",
   "objects": [
-    "A",
-    "I",
+    "P",
     "V",
+    "A",
+    "G",
+    "M",
     "N",
-    "K"
+    "C",
+    "K",
+    "H",
+    "J",
+    "D",
+    "S",
+    "B",
+    "O",
+    "F",
+    "E",
+    "W",
+    "X",
+    "L",
+    "R",
+    "I",
+    "Q",
+    "T",
+    "Y",
+    "Z",
+    "U"
   ],
-  "program": "A = free()\nI = free()\nV = free()\nN = rotate(V, A, 180)\nK = rotate(I, A, 180)",
+  "program": "P = free()\nV = free()\nA = free()\nG = free()\nM = free()\nN = free()\nC = rotate(G, P, 180)\nK = free()\nH = circumcircle(A, K, M)\nJ = circumcenter(A, K, M)\nD = free()\nS = free()\nB = free()\nO = free()\nF = circle_point(H)\nE = midpoint(A, M)\nW = midpoint(K, M)\nX = orthocenter(A, K, M)\nL = rotate(S, P, 180)\nR = foot(M, A, K)\nI = reflection(M, A, K)\nQ = free()\nT = midpoint(A, K)\nY = angle_bisector_foot(A, K, M)\nZ = rotate(M, R, 90)\nU = rotate(J, A, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(I, A, K)",
+      "claim": "collinear(A, T, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(V, A, N)",
+      "claim": "concyclic(A, K, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, A, V, K, A, N)",
+      "claim": "concyclic(A, K, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, K, M, F)",
       "draw": [
         {
           "objs": [
-            "IAV",
-            "KAN"
+            "A",
+            "K",
+            "M",
+            "F"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s3"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(A, M, A, I)",
+      "draw": [
+        {
+          "objs": [
+            "AM",
+            "AI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Z, K, G, 90.0)",
+    "expression": "concyclic(G, T, W, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Z, K, G, 90.0)",
+  "goal": "concyclic(G, T, W, X)",
   "id": "thales_diameter_v1_0001",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4008,
-    "rule": "thales_diameter",
+    "instance_seed": 4007,
+    "program_hash": "e558e3fbca1a4c2cca9a1189f30854770ccd329457c39a9a6e7bbadae05f7ae5",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 1",
+  "name": "Synthetic cyclic quadrilateral closure 1",
   "objects": [
+    "H",
+    "G",
+    "D",
+    "W",
+    "A",
+    "E",
+    "U",
+    "Y",
+    "N",
+    "S",
+    "B",
+    "P",
+    "T",
+    "C",
+    "F",
+    "Q",
+    "V",
+    "M",
+    "J",
     "Z",
+    "L",
+    "R",
     "K",
-    "I",
     "O",
-    "G"
+    "I",
+    "X"
   ],
-  "program": "Z = free()\nK = free()\nI = free()\nO = circumcircle(Z, I, K)\nG = antipode(Z, O)",
+  "program": "H = free()\nG = free()\nD = free()\nW = free()\nA = free()\nE = free()\nU = free()\nY = free()\nN = midpoint(G, W)\nS = free()\nB = circumcircle(A, H, D)\nP = antipode(A, B)\nT = free()\nC = angle_bisector_foot(G, T, W)\nF = foot(W, G, T)\nQ = free()\nV = midpoint(G, T)\nM = centroid(G, T, W)\nJ = midpoint(T, W)\nZ = reflection(W, G, T)\nL = rotate(W, F, 90)\nR = circumcircle(G, T, W)\nK = orthocenter(G, T, W)\nO = circumcenter(G, T, W)\nI = rotate(O, G, 270)\nX = circle_point(R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, I, K, G)",
+      "claim": "collinear(G, V, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Z, K, G, 90.0)",
+      "claim": "eq_len(G, V, V, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, N, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, N, N, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, T, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, T, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, T, W, X)",
       "draw": [
         {
           "objs": [
-            "ZK",
-            "KG"
+            "G",
+            "T",
+            "W",
+            "X"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5",
+        "s6"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(V, N, T, W)",
+      "draw": [
+        {
+          "objs": [
+            "VN",
+            "TW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

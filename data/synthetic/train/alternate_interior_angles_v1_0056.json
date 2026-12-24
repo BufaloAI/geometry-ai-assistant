@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, T, R, L, Y, A)",
+    "expression": "parallel(C, S, Q, B)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(Y, A, T, R)"
-  ],
-  "goal": "eq_angle(L, T, R, L, Y, A)",
+  "givens": [],
+  "goal": "parallel(C, S, Q, B)",
   "id": "alternate_interior_angles_v1_0056",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3403,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3402,
+    "program_hash": "4530ad58d22f589e8ecb1ad1b014f2f05e9f81ee188588a669a2cf05641d2a74",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 56",
+  "name": "Synthetic triangle midsegment parallel 56",
   "objects": [
-    "A",
-    "L",
+    "X",
+    "J",
+    "O",
+    "Z",
+    "B",
+    "S",
+    "P",
+    "E",
+    "Q",
+    "D",
+    "F",
+    "W",
+    "G",
+    "K",
+    "I",
     "Y",
+    "R",
+    "U",
+    "H",
     "T",
-    "R"
+    "N",
+    "A",
+    "V",
+    "L",
+    "C",
+    "M"
   ],
-  "program": "A = free()\nL = free()\nY = free()\nT = midpoint(L, Y)\nR = midpoint(L, A)",
+  "program": "X = free()\nJ = free()\nO = free()\nZ = free()\nB = free()\nS = midpoint(O, B)\nP = free()\nE = free()\nQ = free()\nD = free()\nF = centroid(O, B, Q)\nW = midpoint(X, D)\nG = reflection(Q, O, B)\nK = free()\nI = midpoint(X, K)\nY = midpoint(B, Q)\nR = free()\nU = free()\nH = circumcircle(O, B, Q)\nT = circumcenter(O, B, Q)\nN = rotate(T, O, 270)\nA = circle_point(H)\nV = foot(Q, O, B)\nL = angle_bisector_foot(O, B, Q)\nC = midpoint(O, Q)\nM = rotate(Q, V, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(Y, A, T, R)",
+      "claim": "collinear(O, S, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, T, Y)",
+      "claim": "eq_len(O, S, S, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, R, A)",
+      "claim": "collinear(O, C, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, C, C, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, B, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, B, A)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, B, Q, A)",
       "draw": [
         {
           "objs": [
-            "L",
+            "O",
+            "B",
+            "Q",
             "A"
           ],
-          "op": "add_line"
+          "op": "highlight"
         }
       ],
-      "id": "s3",
-      "kind": "proposed",
+      "id": "s7",
+      "kind": "derived",
       "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(C, S, Q, B)",
+      "draw": [
+        {
+          "objs": [
+            "CS",
+            "QB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     },
     {
-      "claim": "eq_angle(L, T, R, L, Y, A)",
+      "claim": "parallel(S, C, B, Q)",
       "draw": [
         {
           "objs": [
-            "LTR",
-            "LYA"
+            "SC",
+            "BQ"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s4",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

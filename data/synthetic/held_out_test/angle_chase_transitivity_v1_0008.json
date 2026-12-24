@@ -1,75 +1,148 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(E, B, T, U, O, C)",
+    "expression": "concyclic(T, K, U, L)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(E, B, T, W, Y, I)",
-    "eq_angle(W, Y, I, U, O, C)"
-  ],
-  "goal": "eq_angle(E, B, T, U, O, C)",
+  "givens": [],
+  "goal": "concyclic(T, K, U, L)",
   "id": "angle_chase_transitivity_v1_0008",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5605,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5604,
+    "program_hash": "68c0772857f777a8a4bad605e9ce01f277d4bbe30d2efbb33966642b3d5e818e",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 8",
+  "name": "Synthetic cyclic quadrilateral closure 8",
   "objects": [
+    "Q",
+    "T",
+    "U",
+    "Z",
+    "C",
+    "S",
+    "K",
+    "J",
+    "G",
+    "D",
+    "R",
+    "V",
+    "H",
+    "I",
+    "P",
+    "Y",
+    "N",
+    "M",
+    "A",
     "F",
     "E",
-    "B",
+    "X",
     "W",
-    "U",
     "O",
-    "T",
-    "I",
-    "Y",
-    "C"
+    "B",
+    "L"
   ],
-  "program": "F = free()\nE = free()\nB = rotate(E, F, 31)\nW = rotate(E, F, 73)\nU = rotate(E, F, 146)\nO = rotate(B, F, 146)\nT = rotate(E, F, 97)\nI = rotate(T, F, 73)\nY = rotate(B, F, 73)\nC = rotate(T, F, 146)",
+  "program": "Q = free()\nT = free()\nU = free()\nZ = free()\nC = rotate(Z, Q, 73)\nS = rotate(Z, Q, 31)\nK = free()\nJ = rotate(Z, Q, 146)\nG = midpoint(K, U)\nD = reflection(U, T, K)\nR = centroid(T, K, U)\nV = rotate(S, Q, 146)\nH = circumcircle(T, K, U)\nI = rotate(Z, Q, 97)\nP = rotate(S, Q, 73)\nY = circumcenter(T, K, U)\nN = foot(U, T, K)\nM = midpoint(T, U)\nA = rotate(I, Q, 146)\nF = rotate(Y, T, 270)\nE = orthocenter(T, K, U)\nX = rotate(U, N, 90)\nW = angle_bisector_foot(T, K, U)\nO = rotate(I, Q, 73)\nB = midpoint(T, K)\nL = circle_point(H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(E, B, T, W, Y, I)",
+      "claim": "concyclic(T, K, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(W, Y, I, U, O, C)",
+      "claim": "concyclic(T, K, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(E, B, T, U, O, C)",
+      "claim": "perp(U, N, N, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, W, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, K, U, L)",
       "draw": [
         {
           "objs": [
-            "EBT",
-            "UOC"
+            "T",
+            "K",
+            "U",
+            "L"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(T, K, W, U, K, W)",
+      "draw": [
+        {
+          "objs": [
+            "TKW",
+            "UKW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(U, N, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "UN",
+            "NX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

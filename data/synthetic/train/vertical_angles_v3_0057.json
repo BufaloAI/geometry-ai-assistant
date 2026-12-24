@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, Q, T, B, Q, X)",
+    "expression": "eq_angle(E, F, P, E, P, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, Q, T, B, Q, X)",
+  "goal": "eq_angle(E, F, P, E, P, F)",
   "id": "vertical_angles_v3_0057",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3294,
-    "rule": "vertical_angles",
+    "instance_seed": 3293,
+    "program_hash": "efe0af78018edbbf2a30d072f7d43947835760b917ebbf06686d55f09f372a70",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 57",
+  "name": "Synthetic isosceles base angles 57",
   "objects": [
-    "Q",
+    "R",
+    "S",
     "A",
+    "E",
+    "F",
+    "I",
+    "Z",
+    "N",
+    "L",
+    "M",
+    "C",
+    "H",
+    "Y",
+    "V",
+    "W",
+    "G",
+    "Q",
     "T",
+    "P",
+    "J",
+    "K",
+    "U",
+    "D",
+    "B",
     "X",
-    "B"
+    "O"
   ],
-  "program": "Q = free()\nA = free()\nT = free()\nX = rotate(T, Q, 180)\nB = rotate(A, Q, 180)",
+  "program": "R = free()\nS = free()\nA = free()\nE = free()\nF = free()\nI = free()\nZ = midpoint(E, F)\nN = free()\nL = rotate(N, S, 180)\nM = rotate(I, S, 180)\nC = free()\nH = free()\nY = free()\nV = free()\nW = circumcircle(V, E, F)\nG = orthocenter(V, E, F)\nQ = free()\nT = midpoint(V, E)\nP = reflection(F, V, E)\nJ = circle_point(W)\nK = centroid(V, E, F)\nU = foot(F, V, E)\nD = circumcenter(V, E, F)\nB = rotate(F, U, 90)\nX = rotate(D, V, 270)\nO = midpoint(V, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, Q, B)",
+      "claim": "collinear(V, T, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(T, Q, X)",
+      "claim": "eq_len(E, F, E, P)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,12 +70,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, Q, T, B, Q, X)",
+      "claim": "eq_angle(E, F, P, E, P, F)",
       "draw": [
         {
           "objs": [
-            "AQT",
-            "BQX"
+            "EFP",
+            "EPF"
           ],
           "op": "mark_equal_angle"
         }
@@ -60,10 +83,27 @@
       "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(V, F, V, P)",
+      "draw": [
+        {
+          "objs": [
+            "VF",
+            "VP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

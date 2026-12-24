@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, I, A, G, I, A)",
+    "expression": "eq_angle(E, K, N, Q, K, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, I, A, G, I, A)",
+  "goal": "eq_angle(E, K, N, Q, K, N)",
   "id": "angle_bisector_equal_angles_v3_0002",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4559,
+    "instance_seed": 4558,
+    "program_hash": "32344e14b2657b2c04bf62fccd67d3ff1f632695ab0b43c324ae425434361d66",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 2",
   "objects": [
+    "L",
+    "Q",
     "U",
+    "K",
+    "E",
+    "V",
+    "D",
+    "M",
+    "Y",
+    "A",
+    "C",
+    "N",
+    "J",
+    "W",
+    "R",
+    "B",
+    "S",
+    "F",
     "G",
+    "H",
+    "P",
+    "O",
+    "T",
     "I",
-    "A"
+    "Z",
+    "X"
   ],
-  "program": "U = free()\nG = free()\nI = free()\nA = angle_bisector_foot(U, I, G)",
+  "program": "L = free()\nQ = free()\nU = free()\nK = free()\nE = free()\nV = free()\nD = free()\nM = free()\nY = free()\nA = free()\nC = free()\nN = angle_bisector_foot(E, K, Q)\nJ = free()\nW = free()\nR = circumcircle(W, L, D)\nB = midpoint(L, D)\nS = circumcenter(W, L, D)\nF = midpoint(W, D)\nG = centroid(W, L, D)\nH = reflection(D, W, L)\nP = midpoint(W, L)\nO = angle_bisector_foot(W, L, D)\nT = orthocenter(W, L, D)\nI = circle_point(R)\nZ = foot(D, W, L)\nX = rotate(D, Z, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, A, G)",
+      "claim": "collinear(E, N, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, I, A, G, I, A)",
+      "claim": "collinear(W, P, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(E, K, N, Q, K, N)",
       "draw": [
         {
           "objs": [
-            "UIA",
-            "GIA"
+            "EKN",
+            "QKN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(W, D, W, H)",
+      "draw": [
+        {
+          "objs": [
+            "WD",
+            "WH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

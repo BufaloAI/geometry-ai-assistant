@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, N, R, X, L, R)",
+    "expression": "eq_len(Y, H, Y, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(X, N, R, X, L, R)",
+  "goal": "eq_len(Y, H, Y, F)",
   "id": "inscribed_angles_same_chord_v1_0074",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3751,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3750,
+    "program_hash": "91db25aac11aa4064f142ea102189c3a894d68bca6af2ffd023037e9d3e8b50a",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 74",
+  "name": "Synthetic reflection equal distances 74",
   "objects": [
+    "U",
+    "J",
+    "Y",
+    "P",
+    "E",
+    "C",
+    "D",
+    "O",
+    "B",
+    "R",
+    "V",
+    "T",
     "X",
     "I",
+    "Z",
+    "H",
     "N",
-    "R",
-    "L"
+    "W",
+    "M",
+    "A",
+    "Q",
+    "G",
+    "F",
+    "L",
+    "S",
+    "K"
   ],
-  "program": "X = free()\nI = free()\nN = rotate(X, I, 30)\nR = rotate(X, I, 180)\nL = rotate(X, I, 60)",
+  "program": "U = free()\nJ = free()\nY = free()\nP = free()\nE = free()\nC = free()\nD = free()\nO = free()\nB = midpoint(Y, E)\nR = free()\nV = free()\nT = rotate(V, O, 180)\nX = free()\nI = rotate(V, O, 60)\nZ = rotate(V, O, 30)\nH = free()\nN = circumcenter(Y, E, H)\nW = foot(H, Y, E)\nM = midpoint(Y, H)\nA = midpoint(E, H)\nQ = rotate(N, Y, 270)\nG = rotate(H, W, 90)\nF = reflection(H, Y, E)\nL = circumcircle(Y, E, H)\nS = circle_point(L)\nK = angle_bisector_foot(Y, E, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(X, N, R, L)",
+      "claim": "concyclic(V, Z, T, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(X, N, R, X, L, R)",
+      "claim": "collinear(Y, B, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, Z, T, V, I, T)",
       "draw": [
         {
           "objs": [
-            "XNR",
-            "XLR"
+            "VZT",
+            "VIT"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "eq_len(Y, H, Y, F)",
+      "draw": [
+        {
+          "objs": [
+            "YH",
+            "YF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(W, T, A, O)",
+    "expression": "parallel(I, V, J, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(W, T, A, O)",
+  "goal": "parallel(I, V, J, S)",
   "id": "ceva_altitudes_concurrent_v2_0001",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5458,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5457,
+    "program_hash": "d6a71d99f6a16ebaecf2a8e19a9e3ad545745a1b0466dbf658ab9b84a422f212",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 1",
+  "name": "Synthetic triangle midsegment parallel 1",
   "objects": [
+    "E",
+    "L",
+    "B",
+    "C",
+    "D",
+    "P",
+    "S",
+    "G",
     "W",
-    "A",
+    "R",
+    "M",
+    "V",
+    "J",
+    "F",
     "O",
-    "T"
+    "U",
+    "A",
+    "H",
+    "K",
+    "X",
+    "N",
+    "I",
+    "T",
+    "Q",
+    "Y",
+    "Z"
   ],
-  "program": "W = free()\nA = free()\nO = free()\nT = orthocenter(A, O, W)",
+  "program": "E = free()\nL = free()\nB = free()\nC = free()\nD = free()\nP = free()\nS = free()\nG = free()\nW = free()\nR = free()\nM = free()\nV = midpoint(D, S)\nJ = free()\nF = orthocenter(M, L, B)\nO = free()\nU = reflection(J, D, S)\nA = midpoint(S, J)\nH = foot(J, D, S)\nK = centroid(D, S, J)\nX = rotate(J, H, 90)\nN = angle_bisector_foot(D, S, J)\nI = midpoint(D, J)\nT = circumcircle(D, S, J)\nQ = circle_point(T)\nY = circumcenter(D, S, J)\nZ = rotate(Y, D, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(A, T, O, W)",
+      "claim": "collinear(D, V, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(O, T, A, W)",
+      "claim": "eq_len(D, V, V, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,136 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(W, T, A, O)",
+      "claim": "collinear(D, I, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, I, I, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, J, S, U)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, S, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, S, Q)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, N, J)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, S, J, Q)",
       "draw": [
         {
           "objs": [
-            "WT",
-            "TA"
+            "D",
+            "S",
+            "J",
+            "Q"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s9",
       "kind": "derived",
       "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(D, S, N, J, S, N)",
+      "draw": [
+        {
+          "objs": [
+            "DSN",
+            "JSN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(S, J, U, S, U, J)",
+      "draw": [
+        {
+          "objs": [
+            "SJU",
+            "SUJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(I, V, J, S)",
+      "draw": [
+        {
+          "objs": [
+            "IV",
+            "JS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

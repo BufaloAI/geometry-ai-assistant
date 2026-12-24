@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(R, E, V, 90.0)",
+    "expression": "eq_angle(O, T, S, N, T, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(R, E, V, 90.0)",
+  "goal": "eq_angle(O, T, S, N, T, S)",
   "id": "thales_diameter_v2_0017",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4134,
-    "rule": "thales_diameter",
+    "instance_seed": 4133,
+    "program_hash": "6166a2c7122c8121335e3a87f80f8cf26767d653ca084f4f22d1b0ee64eb5fdf",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 17",
+  "name": "Synthetic angle bisector equal angles 17",
   "objects": [
-    "J",
-    "R",
     "E",
+    "F",
+    "W",
+    "O",
+    "Z",
+    "Y",
+    "R",
+    "N",
+    "C",
+    "H",
+    "L",
+    "I",
+    "V",
+    "T",
+    "S",
+    "A",
+    "Q",
+    "D",
     "U",
-    "V"
+    "B",
+    "P",
+    "M",
+    "K",
+    "G",
+    "J",
+    "X"
   ],
-  "program": "J = free()\nR = free()\nE = free()\nU = circumcircle(R, J, E)\nV = antipode(R, U)",
+  "program": "E = free()\nF = free()\nW = free()\nO = free()\nZ = free()\nY = free()\nR = free()\nN = free()\nC = free()\nH = free()\nL = free()\nI = free()\nV = circumcircle(H, F, E)\nT = free()\nS = angle_bisector_foot(O, T, N)\nA = midpoint(O, T)\nQ = foot(N, O, T)\nD = midpoint(O, N)\nU = circumcircle(O, T, N)\nB = antipode(H, V)\nP = reflection(N, O, T)\nM = orthocenter(O, T, N)\nK = centroid(O, T, N)\nG = circle_point(U)\nJ = circumcenter(O, T, N)\nX = midpoint(T, N)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(R, J, E, V)",
+      "claim": "eq_len(T, N, T, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(R, E, V, 90.0)",
+      "claim": "collinear(O, S, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, T, S, N, T, S)",
       "draw": [
         {
           "objs": [
-            "RE",
-            "EV"
+            "OTS",
+            "NTS"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(T, N, P, T, P, N)",
+      "draw": [
+        {
+          "objs": [
+            "TNP",
+            "TPN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

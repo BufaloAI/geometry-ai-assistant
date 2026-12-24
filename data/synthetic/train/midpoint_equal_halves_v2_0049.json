@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(A, B, B, L)",
+    "expression": "eq_len(B, T, B, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(A, B, B, L)",
+  "goal": "eq_len(B, T, B, Y)",
   "id": "midpoint_equal_halves_v2_0049",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2185,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "2b8b99aa7d96e2b6eb4b6caedff301f3fbafa193c37da30b10d2306a2dfe3353",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 49",
+  "name": "Synthetic reflection equal distances 49",
   "objects": [
-    "A",
+    "B",
     "L",
-    "B"
+    "H",
+    "W",
+    "P",
+    "T",
+    "F",
+    "G",
+    "Z",
+    "D",
+    "O",
+    "I",
+    "X",
+    "Y",
+    "M",
+    "J",
+    "E",
+    "V",
+    "R",
+    "C",
+    "Q",
+    "U",
+    "A",
+    "N",
+    "K",
+    "S"
   ],
-  "program": "A = free()\nL = free()\nB = midpoint(A, L)",
+  "program": "B = free()\nL = free()\nH = free()\nW = free()\nP = free()\nT = free()\nF = free()\nG = free()\nZ = free()\nD = free()\nO = angle_bisector_foot(B, F, T)\nI = circumcenter(B, F, T)\nX = orthocenter(B, F, T)\nY = reflection(T, B, F)\nM = free()\nJ = midpoint(F, T)\nE = midpoint(B, T)\nV = foot(T, B, F)\nR = rotate(T, V, 90)\nC = rotate(I, B, 270)\nQ = centroid(B, F, T)\nU = midpoint(B, F)\nA = free()\nN = circumcircle(B, F, T)\nK = circle_point(N)\nS = midpoint(A, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, B, L)",
+      "claim": "collinear(B, U, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, B, B, L)",
+      "claim": "collinear(B, O, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(B, F, O, T, F, O)",
       "draw": [
         {
           "objs": [
-            "AB",
-            "BL"
+            "BFO",
+            "TFO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(B, T, B, Y)",
+      "draw": [
+        {
+          "objs": [
+            "BT",
+            "BY"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

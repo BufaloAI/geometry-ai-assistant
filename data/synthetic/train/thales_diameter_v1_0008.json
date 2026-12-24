@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, K, Y, 90.0)",
+    "expression": "eq_len(R, D, R, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, K, Y, 90.0)",
+  "goal": "eq_len(R, D, R, C)",
   "id": "thales_diameter_v1_0008",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4015,
-    "rule": "thales_diameter",
+    "instance_seed": 4014,
+    "program_hash": "efda91a66a1bfb46ec7cda50d022e21eb66d3c1a24a6b14781bf39e8354a89d8",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 8",
+  "name": "Synthetic reflection equal distances 8",
   "objects": [
-    "K",
-    "I",
+    "Y",
+    "Q",
+    "D",
+    "S",
+    "R",
+    "F",
+    "T",
     "L",
+    "Z",
+    "A",
+    "C",
+    "B",
+    "E",
+    "K",
+    "P",
+    "V",
+    "H",
     "X",
-    "Y"
+    "I",
+    "W",
+    "M",
+    "G",
+    "O",
+    "U",
+    "N",
+    "J"
   ],
-  "program": "K = free()\nI = free()\nL = free()\nX = circumcircle(L, I, K)\nY = antipode(L, X)",
+  "program": "Y = free()\nQ = free()\nD = free()\nS = free()\nR = free()\nF = midpoint(R, D)\nT = free()\nL = free()\nZ = free()\nA = free()\nC = reflection(D, R, T)\nB = midpoint(T, D)\nE = circumcircle(R, T, D)\nK = centroid(R, T, D)\nP = free()\nV = angle_bisector_foot(R, T, D)\nH = foot(D, R, T)\nX = midpoint(R, T)\nI = orthocenter(R, T, D)\nW = free()\nM = circumcenter(R, T, D)\nG = circle_point(E)\nO = circumcircle(S, A, Z)\nU = antipode(S, O)\nN = rotate(M, R, 270)\nJ = rotate(D, H, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, I, K, Y)",
+      "claim": "concyclic(S, A, Z, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, K, Y, 90.0)",
+      "claim": "collinear(R, X, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, H, H, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, V, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, D, R, C)",
       "draw": [
         {
           "objs": [
-            "LK",
-            "KY"
+            "RD",
+            "RC"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(D, H, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DH",
+            "HJ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(R, T, V, D, T, V)",
+      "draw": [
+        {
+          "objs": [
+            "RTV",
+            "DTV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(S, Z, U, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SZ",
+            "ZU"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 
 from scripts.generate_synthetic import (
@@ -9,10 +10,11 @@ from scripts.generate_synthetic import (
     generate_synthetic_dataset,
     write_synthetic_dataset,
 )
+from scripts.program_hash import canonical_program_hash
 from scripts.sabotage import run_sabotage
 
 
-def test_v3_generation_has_train_in_family_and_held_out_examples() -> None:
+def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> None:
     problems, family_roles = generate_synthetic_dataset(
         1,
         in_family_test_per_family=1,
@@ -24,6 +26,7 @@ def test_v3_generation_has_train_in_family_and_held_out_examples() -> None:
     assert len(NEW_FAMILIES) >= 30
     assert len(FAMILIES) >= 60
     assert len(problems) == 30 * 2 + len(NEW_FAMILIES)
+    assert len({problem["metadata"]["rule"] for problem in problems}) >= 8
     assert family_roles == {
         **dict.fromkeys(EXISTING_FAMILIES, "train"),
         **dict.fromkeys(NEW_FAMILIES, "held_out_test"),
@@ -34,7 +37,10 @@ def test_v3_generation_has_train_in_family_and_held_out_examples() -> None:
         family = problem["metadata"]["family"]
         split = problem["metadata"]["split"]
         splits_per_family.setdefault(family, set()).add(split)
-        assert 2 <= len(problem["steps"]) <= 8
+        assert 2 <= len(problem["steps"]) <= 20
+        assert problem["metadata"]["program_hash"] == canonical_program_hash(
+            problem["program"]
+        )
         assert any(
             step["kind"] == "derived"
             and step["why"].startswith("rule:")
@@ -54,9 +60,10 @@ def test_generator_labels_construction_facts_and_auxiliary_lines() -> None:
         seed=2026,
         n=20,
     )
-    construction_step = midpoint["steps"][0]
-    assert construction_step["kind"] == "given"
-    assert construction_step["source"] == "construction"
+    assert any(
+        step["kind"] == "given" and step.get("source") == "construction"
+        for step in midpoint["steps"]
+    )
     assert midpoint["givens"] == []
 
     alternate = generate_problem(
@@ -79,9 +86,12 @@ def test_generator_labels_construction_facts_and_auxiliary_lines() -> None:
         seed=2026,
         n=20,
     )
-    assert all(step["kind"] == "given" for step in similar["steps"][:-1])
-    assert all("source" not in step for step in similar["steps"][:-1])
-    assert len(similar["givens"]) == 2
+    assert any(step["kind"] == "derived" for step in similar["steps"])
+    assert all(
+        step["claim"] in similar["givens"]
+        for step in similar["steps"]
+        if step["kind"] == "given" and "source" not in step
+    )
 
 
 def test_point_names_and_construction_order_are_seeded_and_varied() -> None:
@@ -121,10 +131,45 @@ def test_synthetic_manifest_records_split_and_hash_for_every_example(
         "in_family_test": 30,
         "held_out_test": 30,
     }
+    diversity = manifest["diversity_report"]
+    assert diversity["distinct_programs_by_split"] == manifest["counts"]
+    assert diversity["minimum_distinct_programs"] == manifest["counts"]
+    assert len(diversity["distinct_programs_per_family"]) == 60
+    assert sum(diversity["proof_length_histogram"].values()) == manifest["count"]
+    assert sum(diversity["rule_frequency"].values()) == manifest["count"]
+    hash_sets = {
+        split: set(hashes)
+        for split, hashes in diversity["program_hashes_by_split"].items()
+    }
+    assert not (hash_sets["train"] & hash_sets["in_family_test"])
+    assert not (hash_sets["train"] & hash_sets["held_out_test"])
+    assert not (hash_sets["in_family_test"] & hash_sets["held_out_test"])
+    train_family_hashes = {
+        entry["canonical_program_hash"]
+        for entry in manifest["files"]
+        if manifest["families"][entry["family"]] == "train"
+    }
+    held_out_family_hashes = {
+        entry["canonical_program_hash"]
+        for entry in manifest["files"]
+        if manifest["families"][entry["family"]] == "held_out_test"
+    }
+    assert not (train_family_hashes & held_out_family_hashes)
     for entry in manifest["files"]:
         path = tmp_path / entry["path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]
         assert entry["split"] in {"train", "in_family_test", "held_out_test"}
+        problem = json.loads(path.read_text(encoding="utf-8"))
+        assert (
+            entry["canonical_program_hash"]
+            == canonical_program_hash(problem["program"])
+        )
+
+
+def test_canonical_program_hash_ignores_names_and_whitespace() -> None:
+    first = "A=free()\nB=free()\nM=midpoint(A,B)"
+    renamed = "X = free()\nY = free()\nN = midpoint(X, Y)"
+    assert canonical_program_hash(first) == canonical_program_hash(renamed)
 
 
 def test_sabotage_supports_a_seeded_goal_claim_limit(tmp_path: Path) -> None:

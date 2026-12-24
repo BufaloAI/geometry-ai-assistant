@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(F, I, F, D)",
+    "expression": "eq_len(R, T, R, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(F, I, F, D)",
+  "goal": "eq_len(R, T, R, J)",
   "id": "reflection_equal_distances_v1_0069",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4736,
+    "instance_seed": 4735,
+    "program_hash": "4659c8abd29f19ada39d4c3530fac67108d189d2fda5e81960ae2f7e117945ec",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 69",
   "objects": [
-    "I",
-    "H",
+    "A",
+    "T",
+    "X",
+    "O",
     "F",
+    "I",
+    "R",
+    "V",
+    "J",
+    "B",
+    "U",
+    "N",
+    "H",
+    "Z",
+    "G",
+    "C",
+    "Y",
+    "P",
+    "L",
+    "E",
     "D",
-    "Y"
+    "Q",
+    "K",
+    "W",
+    "S",
+    "M"
   ],
-  "program": "I = free()\nH = free()\nF = free()\nD = reflection(I, F, H)\nY = midpoint(F, H)",
+  "program": "A = free()\nT = free()\nX = free()\nO = free()\nF = free()\nI = free()\nR = free()\nV = free()\nJ = reflection(T, R, O)\nB = free()\nU = free()\nN = free()\nH = free()\nZ = foot(H, N, B)\nG = circumcircle(N, B, H)\nC = centroid(N, B, H)\nY = circumcenter(N, B, H)\nP = midpoint(N, B)\nL = reflection(H, N, B)\nE = circle_point(G)\nD = rotate(Y, N, 270)\nQ = free()\nK = midpoint(R, O)\nW = midpoint(B, H)\nS = midpoint(N, H)\nM = angle_bisector_foot(N, B, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(F, Y, H)",
+      "claim": "collinear(R, K, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(F, I, F, D)",
+      "claim": "collinear(N, P, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, M, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, B, M, H, B, M)",
       "draw": [
         {
           "objs": [
-            "FI",
-            "FD"
+            "NBM",
+            "HBM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(N, H, N, L)",
+      "draw": [
+        {
+          "objs": [
+            "NH",
+            "NL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(R, T, R, J)",
+      "draw": [
+        {
+          "objs": [
+            "RT",
+            "RJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"

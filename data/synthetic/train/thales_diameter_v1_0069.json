@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(N, L, T, 90.0)",
+    "expression": "eq_angle(I, F, L, I, L, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(N, L, T, 90.0)",
+  "goal": "eq_angle(I, F, L, I, L, F)",
   "id": "thales_diameter_v1_0069",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4076,
-    "rule": "thales_diameter",
+    "instance_seed": 4075,
+    "program_hash": "22fefef5b14b668674fef6c7e76b72671e8241996d28e908b81fb2ad0e952308",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 69",
+  "name": "Synthetic isosceles base angles 69",
   "objects": [
-    "A",
+    "B",
     "N",
+    "J",
+    "D",
+    "U",
+    "K",
+    "V",
+    "H",
+    "P",
+    "F",
+    "W",
+    "Q",
+    "X",
+    "I",
+    "C",
+    "O",
+    "Z",
     "L",
+    "T",
+    "R",
     "S",
-    "T"
+    "M",
+    "E",
+    "A",
+    "Y",
+    "G"
   ],
-  "program": "A = free()\nN = free()\nL = free()\nS = circumcircle(N, A, L)\nT = antipode(N, S)",
+  "program": "B = free()\nN = free()\nJ = free()\nD = free()\nU = free()\nK = free()\nV = free()\nH = circumcircle(N, D, K)\nP = free()\nF = free()\nW = free()\nQ = antipode(N, H)\nX = free()\nI = free()\nC = circumcircle(V, I, F)\nO = foot(F, V, I)\nZ = circle_point(C)\nL = reflection(F, V, I)\nT = circumcenter(V, I, F)\nR = midpoint(I, F)\nS = free()\nM = midpoint(V, I)\nE = rotate(T, V, 270)\nA = orthocenter(V, I, F)\nY = rotate(F, O, 90)\nG = midpoint(V, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, A, L, T)",
+      "claim": "concyclic(N, D, K, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(N, L, T, 90.0)",
+      "claim": "collinear(V, M, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, F, I, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, I, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, I, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, I, F, Z)",
       "draw": [
         {
           "objs": [
-            "NL",
-            "LT"
+            "V",
+            "I",
+            "F",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(V, F, V, L)",
+      "draw": [
+        {
+          "objs": [
+            "VF",
+            "VL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(N, K, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NK",
+            "KQ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_angle(I, F, L, I, L, F)",
+      "draw": [
+        {
+          "objs": [
+            "IFL",
+            "ILF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

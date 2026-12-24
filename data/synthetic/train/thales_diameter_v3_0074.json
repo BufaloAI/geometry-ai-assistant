@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, C, X, 90.0)",
+    "expression": "parallel(C, L, S, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, C, X, 90.0)",
+  "goal": "parallel(C, L, S, R)",
   "id": "thales_diameter_v3_0074",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4301,
-    "rule": "thales_diameter",
+    "instance_seed": 4300,
+    "program_hash": "fb64da8f31c418a4c7354f3c39e32d193cf78a80bf7c7dcf6bf4865fd247cd0c",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 74",
+  "name": "Synthetic triangle midsegment parallel 74",
   "objects": [
-    "C",
     "V",
-    "Y",
+    "S",
+    "N",
+    "F",
+    "W",
+    "U",
+    "A",
+    "Q",
+    "K",
+    "B",
+    "Z",
+    "M",
+    "R",
+    "T",
+    "P",
+    "G",
+    "C",
+    "D",
+    "H",
+    "I",
     "O",
+    "L",
+    "E",
+    "J",
+    "Y",
     "X"
   ],
-  "program": "C = free()\nV = free()\nY = free()\nO = circumcircle(Y, V, C)\nX = antipode(Y, O)",
+  "program": "V = free()\nS = free()\nN = free()\nF = free()\nW = free()\nU = free()\nA = free()\nQ = free()\nK = free()\nB = circumcircle(F, U, V)\nZ = free()\nM = free()\nR = free()\nT = circumcircle(M, S, R)\nP = midpoint(S, R)\nG = angle_bisector_foot(M, S, R)\nC = midpoint(M, S)\nD = antipode(F, B)\nH = reflection(R, M, S)\nI = circumcenter(M, S, R)\nO = rotate(I, M, 270)\nL = midpoint(M, R)\nE = orthocenter(M, S, R)\nJ = circle_point(T)\nY = foot(R, M, S)\nX = rotate(R, Y, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Y, V, C, X)",
+      "claim": "collinear(M, C, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,73 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, C, X, 90.0)",
+      "claim": "eq_len(M, C, C, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, L, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, L, L, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(C, L, S, R)",
       "draw": [
         {
           "objs": [
-            "YC",
-            "CX"
+            "CL",
+            "SR"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(L, C, R, S)",
+      "draw": [
+        {
+          "objs": [
+            "LC",
+            "RS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

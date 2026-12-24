@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, M, M, G)",
+    "expression": "eq_angle(K, J, D, K, D, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, M, M, G)",
+  "goal": "eq_angle(K, J, D, K, D, J)",
   "id": "midpoint_equal_halves_v2_0060",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2196,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "df621318c9240dcaf7ff9c3933e44029d1d0119ab9499d48aadbc62c19493e79",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 60",
+  "name": "Synthetic isosceles base angles 60",
   "objects": [
-    "G",
+    "M",
+    "Y",
+    "B",
+    "R",
     "H",
-    "M"
+    "K",
+    "W",
+    "Z",
+    "G",
+    "Q",
+    "A",
+    "J",
+    "X",
+    "T",
+    "E",
+    "D",
+    "V",
+    "O",
+    "I",
+    "S",
+    "L",
+    "F",
+    "P",
+    "U",
+    "C",
+    "N"
   ],
-  "program": "G = free()\nH = free()\nM = midpoint(H, G)",
+  "program": "M = free()\nY = free()\nB = free()\nR = free()\nH = free()\nK = free()\nW = free()\nZ = midpoint(M, K)\nG = free()\nQ = midpoint(H, G)\nA = free()\nJ = free()\nX = free()\nT = free()\nE = foot(J, M, K)\nD = reflection(J, M, K)\nV = orthocenter(M, K, J)\nO = free()\nI = centroid(M, K, J)\nS = midpoint(K, J)\nL = free()\nF = midpoint(M, J)\nP = circumcenter(M, K, J)\nU = circumcircle(M, K, J)\nC = rotate(P, M, 270)\nN = circle_point(U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, M, G)",
+      "claim": "collinear(M, Z, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, M, M, G)",
+      "claim": "eq_len(K, J, K, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, J, M, D)",
       "draw": [
         {
           "objs": [
-            "HM",
-            "MG"
+            "MJ",
+            "MD"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(K, J, D, K, D, J)",
+      "draw": [
+        {
+          "objs": [
+            "KJD",
+            "KDJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

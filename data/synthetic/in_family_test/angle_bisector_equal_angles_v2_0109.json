@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(G, F, S, U, F, S)",
+    "expression": "concyclic(J, X, L, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(G, F, S, U, F, S)",
+  "goal": "concyclic(J, X, L, G)",
   "id": "angle_bisector_equal_angles_v2_0109",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4556,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4555,
+    "program_hash": "8896eb161bc7afa5fcb57c0a1bba0b7be2cddfc0a6e3a669e5bfb9db5b1c571e",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "in_family_test"
   },
-  "name": "Synthetic angle bisector equal angles 109",
+  "name": "Synthetic cyclic quadrilateral closure 109",
   "objects": [
-    "G",
+    "Z",
+    "H",
+    "C",
     "F",
+    "W",
+    "V",
+    "L",
+    "X",
     "U",
-    "S"
+    "P",
+    "M",
+    "N",
+    "J",
+    "D",
+    "O",
+    "E",
+    "Q",
+    "R",
+    "B",
+    "K",
+    "Y",
+    "T",
+    "S",
+    "G",
+    "A",
+    "I"
   ],
-  "program": "G = free()\nF = free()\nU = free()\nS = angle_bisector_foot(G, F, U)",
+  "program": "Z = free()\nH = free()\nC = free()\nF = free()\nW = free()\nV = free()\nL = free()\nX = free()\nU = free()\nP = free()\nM = free()\nN = midpoint(X, L)\nJ = free()\nD = reflection(L, J, X)\nO = midpoint(J, L)\nE = angle_bisector_foot(J, X, L)\nQ = foot(L, J, X)\nR = orthocenter(J, X, L)\nB = rotate(L, Q, 90)\nK = midpoint(J, X)\nY = circumcenter(J, X, L)\nT = circumcircle(J, X, L)\nS = rotate(Y, J, 270)\nG = circle_point(T)\nA = angle_bisector_foot(U, V, F)\nI = centroid(J, X, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(G, S, U)",
+      "claim": "collinear(U, A, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(G, F, S, U, F, S)",
+      "claim": "eq_len(X, L, X, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, X, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, X, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, X, L, G)",
       "draw": [
         {
           "objs": [
-            "GFS",
-            "UFS"
+            "J",
+            "X",
+            "L",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(X, L, D, X, D, L)",
+      "draw": [
+        {
+          "objs": [
+            "XLD",
+            "XDL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(U, V, A, F, V, A)",
+      "draw": [
+        {
+          "objs": [
+            "UVA",
+            "FVA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

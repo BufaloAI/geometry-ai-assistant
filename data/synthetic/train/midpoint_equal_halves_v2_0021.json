@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(T, P, P, G)",
+    "expression": "concyclic(P, W, N, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(T, P, P, G)",
+  "goal": "concyclic(P, W, N, F)",
   "id": "midpoint_equal_halves_v2_0021",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2157,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "fcf9a515cb1ffa08a1ce1f8c46bd7fb660128873482db95754c61a7e8f604163",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 21",
+  "name": "Synthetic cyclic quadrilateral closure 21",
   "objects": [
     "T",
     "G",
-    "P"
+    "W",
+    "K",
+    "R",
+    "M",
+    "Y",
+    "C",
+    "Q",
+    "U",
+    "P",
+    "N",
+    "V",
+    "I",
+    "A",
+    "H",
+    "J",
+    "E",
+    "Z",
+    "S",
+    "X",
+    "O",
+    "B",
+    "D",
+    "L",
+    "F"
   ],
-  "program": "T = free()\nG = free()\nP = midpoint(T, G)",
+  "program": "T = free()\nG = free()\nW = free()\nK = free()\nR = free()\nM = free()\nY = free()\nC = free()\nQ = free()\nU = free()\nP = free()\nN = free()\nV = reflection(N, P, W)\nI = midpoint(T, G)\nA = midpoint(P, N)\nH = free()\nJ = centroid(P, W, N)\nE = angle_bisector_foot(P, W, N)\nZ = midpoint(P, W)\nS = circumcenter(P, W, N)\nX = midpoint(W, N)\nO = free()\nB = circumcircle(P, W, N)\nD = foot(N, P, W)\nL = rotate(N, D, 90)\nF = circle_point(B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, P, G)",
+      "claim": "collinear(T, I, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,140 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, P, P, G)",
+      "claim": "collinear(P, Z, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, Z, Z, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, A, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, A, A, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, W, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, W, F)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, D, D, L)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(N, D, L, 90.0)",
       "draw": [
         {
           "objs": [
-            "TP",
-            "PG"
+            "ND",
+            "DL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(P, W, N, F)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "W",
+            "N",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(Z, A, W, N)",
+      "draw": [
+        {
+          "objs": [
+            "ZA",
+            "WN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(T, I, I, G)",
+      "draw": [
+        {
+          "objs": [
+            "TI",
+            "IG"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1"

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, Z, H, W)",
+    "expression": "eq_len(B, G, B, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, Z, H, W)",
+  "goal": "eq_len(B, G, B, C)",
   "id": "reflection_equal_distances_v3_0002",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4889,
+    "instance_seed": 4888,
+    "program_hash": "9ecbf1acb31e5e302ee11565080af8453cef63808ed68dd2488a69a036ffe225",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 2",
   "objects": [
-    "H",
-    "Q",
+    "B",
+    "G",
+    "M",
+    "D",
+    "I",
+    "L",
+    "F",
+    "W",
+    "C",
     "U",
+    "Q",
     "Z",
-    "W"
+    "T",
+    "V",
+    "X",
+    "E",
+    "R",
+    "Y",
+    "P",
+    "H",
+    "S",
+    "O",
+    "K",
+    "A",
+    "N",
+    "J"
   ],
-  "program": "H = free()\nQ = free()\nU = midpoint(H, Q)\nZ = free()\nW = reflection(Z, H, Q)",
+  "program": "B = free()\nG = free()\nM = free()\nD = free()\nI = free()\nL = free()\nF = free()\nW = midpoint(B, F)\nC = reflection(G, B, F)\nU = free()\nQ = free()\nZ = reflection(Q, L, I)\nT = midpoint(I, Q)\nV = circumcircle(L, I, Q)\nX = centroid(L, I, Q)\nE = free()\nR = foot(Q, L, I)\nY = midpoint(L, I)\nP = orthocenter(L, I, Q)\nH = midpoint(L, Q)\nS = circle_point(V)\nO = circumcenter(L, I, Q)\nK = free()\nA = rotate(Q, R, 90)\nN = rotate(O, L, 270)\nJ = angle_bisector_foot(L, I, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, U, Q)",
+      "claim": "collinear(B, W, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, Z, H, W)",
+      "claim": "eq_len(I, Q, I, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, I, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, I, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Q, R, R, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, G, B, C)",
       "draw": [
         {
           "objs": [
-            "HZ",
-            "HW"
+            "BG",
+            "BC"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(I, Q, Z, I, Z, Q)",
+      "draw": [
+        {
+          "objs": [
+            "IQZ",
+            "IZQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(Q, R, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QR",
+            "RA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(L, I, Q, S)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "I",
+            "Q",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

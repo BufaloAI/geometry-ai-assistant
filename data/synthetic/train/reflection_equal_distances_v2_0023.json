@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, G, H, B)",
+    "expression": "parallel(T, P, E, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, G, H, B)",
+  "goal": "parallel(T, P, E, Q)",
   "id": "reflection_equal_distances_v2_0023",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4800,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4799,
+    "program_hash": "defaacd7bdbcfab8822cdb80e746f07dafeeebf7e7d250f4bbf1133a781b83cb",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 23",
+  "name": "Synthetic triangle midsegment parallel 23",
   "objects": [
+    "X",
+    "M",
+    "B",
+    "S",
+    "E",
     "I",
+    "W",
     "G",
     "H",
-    "B",
-    "P"
+    "T",
+    "O",
+    "A",
+    "K",
+    "N",
+    "Q",
+    "V",
+    "D",
+    "R",
+    "C",
+    "L",
+    "F",
+    "Y",
+    "J",
+    "P",
+    "Z",
+    "U"
   ],
-  "program": "I = free()\nG = free()\nH = free()\nB = reflection(G, H, I)\nP = midpoint(H, I)",
+  "program": "X = free()\nM = free()\nB = free()\nS = free()\nE = free()\nI = free()\nW = free()\nG = free()\nH = free()\nT = midpoint(M, E)\nO = reflection(S, I, W)\nA = free()\nK = free()\nN = midpoint(I, W)\nQ = free()\nV = reflection(E, M, Q)\nD = circumcircle(M, Q, E)\nR = circle_point(D)\nC = midpoint(Q, E)\nL = orthocenter(M, Q, E)\nF = centroid(M, Q, E)\nY = foot(E, M, Q)\nJ = rotate(E, Y, 90)\nP = midpoint(M, Q)\nZ = circumcenter(M, Q, E)\nU = rotate(Z, M, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, P, I)",
+      "claim": "collinear(M, P, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,73 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, G, H, B)",
+      "claim": "eq_len(M, P, P, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, T, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, T, T, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(T, P, E, Q)",
       "draw": [
         {
           "objs": [
-            "HG",
-            "HB"
+            "TP",
+            "EQ"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(P, T, Q, E)",
+      "draw": [
+        {
+          "objs": [
+            "PT",
+            "QE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

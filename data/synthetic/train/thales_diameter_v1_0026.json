@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(P, R, K, 90.0)",
+    "expression": "eq_angle(K, O, Q, K, Q, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(P, R, K, 90.0)",
+  "goal": "eq_angle(K, O, Q, K, Q, O)",
   "id": "thales_diameter_v1_0026",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4033,
-    "rule": "thales_diameter",
+    "instance_seed": 4032,
+    "program_hash": "e900aeffe95ee64c682005ba6b0fc87d68c5e2495ba79a8c7206f42c621182e0",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 26",
+  "name": "Synthetic isosceles base angles 26",
   "objects": [
-    "Z",
+    "W",
+    "F",
+    "Y",
+    "N",
+    "X",
     "P",
+    "I",
     "R",
+    "O",
+    "K",
+    "Q",
+    "D",
+    "E",
+    "U",
+    "L",
+    "A",
+    "H",
+    "T",
+    "G",
+    "V",
+    "M",
+    "S",
     "C",
-    "K"
+    "Z",
+    "J",
+    "B"
   ],
-  "program": "Z = free()\nP = free()\nR = free()\nC = circumcircle(P, Z, R)\nK = antipode(P, C)",
+  "program": "W = free()\nF = free()\nY = free()\nN = free()\nX = free()\nP = free()\nI = free()\nR = free()\nO = free()\nK = free()\nQ = reflection(O, F, K)\nD = midpoint(K, O)\nE = midpoint(F, K)\nU = midpoint(F, O)\nL = circumcircle(F, K, O)\nA = free()\nH = circumcenter(F, K, O)\nT = foot(O, F, K)\nG = angle_bisector_foot(F, K, O)\nV = rotate(O, T, 90)\nM = free()\nS = rotate(H, F, 270)\nC = circle_point(L)\nZ = free()\nJ = circumcircle(A, N, P)\nB = antipode(A, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(P, Z, R, K)",
+      "claim": "collinear(F, E, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(P, R, K, 90.0)",
+      "claim": "eq_len(F, E, E, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, U, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, U, U, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, O, K, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(O, T, T, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(U, E, O, K)",
       "draw": [
         {
           "objs": [
-            "PR",
-            "RK"
+            "UE",
+            "OK"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(K, O, Q, K, Q, O)",
+      "draw": [
+        {
+          "objs": [
+            "KOQ",
+            "KQO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(O, T, V, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OT",
+            "TV"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s6"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

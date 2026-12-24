@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, H, P, V, H, P)",
+    "expression": "concyclic(R, A, N, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, H, P, V, H, P)",
+  "goal": "concyclic(R, A, N, X)",
   "id": "angle_bisector_equal_angles_v2_0059",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4506,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4505,
+    "program_hash": "544cdc7fa3a39b22a3348b0b8c9f3c4d27c6286ef388352b2c5f1a3546262b67",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 59",
+  "name": "Synthetic cyclic quadrilateral closure 59",
   "objects": [
-    "Z",
+    "G",
+    "R",
+    "D",
+    "T",
+    "Y",
+    "A",
+    "K",
+    "W",
+    "N",
+    "Q",
+    "F",
+    "M",
+    "P",
+    "S",
+    "L",
+    "J",
+    "C",
     "V",
     "H",
-    "P"
+    "X",
+    "B",
+    "O",
+    "I",
+    "U",
+    "E",
+    "Z"
   ],
-  "program": "Z = free()\nV = free()\nH = free()\nP = angle_bisector_foot(Z, H, V)",
+  "program": "G = free()\nR = free()\nD = free()\nT = free()\nY = free()\nA = free()\nK = free()\nW = free()\nN = free()\nQ = midpoint(R, A)\nF = free()\nM = circumcenter(R, A, N)\nP = midpoint(R, N)\nS = midpoint(A, N)\nL = reflection(N, R, A)\nJ = rotate(M, R, 270)\nC = free()\nV = centroid(R, A, N)\nH = circumcircle(R, A, N)\nX = circle_point(H)\nB = orthocenter(R, A, N)\nO = angle_bisector_foot(R, A, N)\nI = foot(N, R, A)\nU = free()\nE = angle_bisector_foot(F, U, C)\nZ = rotate(N, I, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, P, V)",
+      "claim": "collinear(F, E, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, H, P, V, H, P)",
+      "claim": "concyclic(R, A, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, A, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, I, I, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, A, N, X)",
       "draw": [
         {
           "objs": [
-            "ZHP",
-            "VHP"
+            "R",
+            "A",
+            "N",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(F, U, E, C, U, E)",
+      "draw": [
+        {
+          "objs": [
+            "FUE",
+            "CUE"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(N, I, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NI",
+            "IZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

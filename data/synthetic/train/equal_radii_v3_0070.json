@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, Z, S, C)",
+    "expression": "concyclic(R, Q, P, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, Z, S, C)",
+  "goal": "concyclic(R, Q, P, T)",
   "id": "equal_radii_v3_0070",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2647,
-    "rule": "equal_radii",
+    "instance_seed": 2646,
+    "program_hash": "d57ce8a2aaffbd26730155eef72ad9c99c2ef1f0b765d41e6e25dd7426f038ac",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic equal radii 70",
+  "name": "Synthetic cyclic quadrilateral closure 70",
   "objects": [
-    "Z",
-    "W",
-    "K",
+    "D",
     "S",
+    "B",
+    "R",
+    "K",
+    "H",
+    "U",
     "X",
-    "C"
+    "C",
+    "W",
+    "J",
+    "P",
+    "M",
+    "Q",
+    "I",
+    "Y",
+    "Z",
+    "A",
+    "O",
+    "N",
+    "V",
+    "F",
+    "E",
+    "T",
+    "L",
+    "G"
   ],
-  "program": "Z = free()\nW = free()\nK = free()\nS = circumcenter(Z, W, K)\nX = circumcircle(Z, W, K)\nC = circle_point(X)",
+  "program": "D = free()\nS = free()\nB = free()\nR = free()\nK = free()\nH = free()\nU = free()\nX = free()\nC = circumcircle(B, X, H)\nW = free()\nJ = circumcenter(B, X, H)\nP = free()\nM = circle_point(C)\nQ = free()\nI = midpoint(Q, P)\nY = orthocenter(R, Q, P)\nZ = foot(P, R, Q)\nA = reflection(P, R, Q)\nO = midpoint(R, Q)\nN = rotate(P, Z, 90)\nV = midpoint(R, P)\nF = free()\nE = circumcircle(R, Q, P)\nT = circle_point(E)\nL = circumcenter(R, Q, P)\nG = rotate(L, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, W, K, C)",
+      "claim": "collinear(R, O, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, Z, S, C)",
+      "claim": "eq_len(R, O, O, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, V, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, V, V, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, Q, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, Q, T)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(P, Z, Z, N)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(P, Z, N, 90.0)",
       "draw": [
         {
           "objs": [
-            "SZ",
-            "SC"
+            "PZ",
+            "ZN"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s7"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(O, V, Q, P)",
+      "draw": [
+        {
+          "objs": [
+            "OV",
+            "QP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(R, Q, P, T)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "Q",
+            "P",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

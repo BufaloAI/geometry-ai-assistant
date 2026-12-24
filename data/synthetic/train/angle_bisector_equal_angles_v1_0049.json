@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(E, O, B, W, O, B)",
+    "expression": "eq_angle(S, U, Y, Q, U, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(E, O, B, W, O, B)",
+  "goal": "eq_angle(S, U, Y, Q, U, Y)",
   "id": "angle_bisector_equal_angles_v1_0049",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4386,
+    "instance_seed": 4385,
+    "program_hash": "854fb9200bf7f9887491c9dc3a0f72ad717d9787b29f3edec0f01dbe8f2acd9b",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 49",
   "objects": [
+    "C",
+    "J",
+    "U",
+    "Q",
+    "B",
     "W",
+    "S",
     "E",
+    "Z",
+    "G",
+    "X",
+    "F",
+    "Y",
+    "K",
+    "N",
+    "T",
+    "D",
+    "P",
+    "V",
+    "A",
+    "R",
+    "M",
     "O",
-    "B"
+    "L",
+    "I",
+    "H"
   ],
-  "program": "W = free()\nE = free()\nO = free()\nB = angle_bisector_foot(E, O, W)",
+  "program": "C = free()\nJ = free()\nU = free()\nQ = free()\nB = free()\nW = free()\nS = free()\nE = free()\nZ = free()\nG = free()\nX = midpoint(J, G)\nF = free()\nY = angle_bisector_foot(S, U, Q)\nK = free()\nN = foot(G, J, F)\nT = midpoint(J, F)\nD = free()\nP = centroid(J, F, G)\nV = reflection(G, J, F)\nA = rotate(G, N, 90)\nR = angle_bisector_foot(J, F, G)\nM = circumcenter(J, F, G)\nO = midpoint(F, G)\nL = circumcircle(J, F, G)\nI = circle_point(L)\nH = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(E, B, W)",
+      "claim": "collinear(S, Y, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(E, O, B, W, O, B)",
+      "claim": "eq_len(F, G, F, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(G, N, N, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, R, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(S, U, Y, Q, U, Y)",
       "draw": [
         {
           "objs": [
-            "EOB",
-            "WOB"
+            "SUY",
+            "QUY"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(J, F, R, G, F, R)",
+      "draw": [
+        {
+          "objs": [
+            "JFR",
+            "GFR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(F, G, V, F, V, G)",
+      "draw": [
+        {
+          "objs": [
+            "FGV",
+            "FVG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(G, N, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "GN",
+            "NA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

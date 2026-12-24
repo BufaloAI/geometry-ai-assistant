@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, X, G, I, B, Q)",
+    "expression": "angle_is(L, G, Z, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(B, Q, X, G)"
+    "parallel(V, X, J, E)"
   ],
-  "goal": "eq_angle(I, X, G, I, B, Q)",
+  "goal": "angle_is(L, G, Z, 90.0)",
   "id": "alternate_interior_angles_v1_0006",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3353,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3352,
+    "program_hash": "7eab107a1636f67dd77874ba097a1d92b8b779c8f8c54de3f7d479d49e5d4131",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 6",
+  "name": "Synthetic perpendicular right angle 6",
   "objects": [
+    "T",
+    "V",
+    "N",
+    "K",
+    "X",
+    "S",
+    "E",
+    "J",
+    "F",
     "Q",
-    "I",
-    "G",
+    "R",
+    "M",
+    "H",
+    "L",
     "B",
-    "X"
+    "I",
+    "P",
+    "W",
+    "U",
+    "O",
+    "C",
+    "G",
+    "Z",
+    "A",
+    "Y",
+    "D"
   ],
-  "program": "Q = free()\nI = free()\nG = midpoint(I, Q)\nB = free()\nX = midpoint(I, B)",
+  "program": "T = free()\nV = free()\nN = free()\nK = free()\nX = free()\nS = free()\nE = midpoint(S, X)\nJ = midpoint(S, V)\nF = free()\nQ = free()\nR = free()\nM = midpoint(R, Q)\nH = free()\nL = free()\nB = circumcenter(R, Q, L)\nI = midpoint(Q, L)\nP = midpoint(R, L)\nW = rotate(B, R, 270)\nU = orthocenter(R, Q, L)\nO = centroid(R, Q, L)\nC = circumcircle(R, Q, L)\nG = foot(L, R, Q)\nZ = rotate(L, G, 90)\nA = angle_bisector_foot(R, Q, L)\nY = circle_point(C)\nD = reflection(L, R, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(B, Q, X, G)",
+      "claim": "parallel(V, X, J, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(I, X, B)",
+      "claim": "collinear(S, J, V)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, G, Q)",
+      "claim": "collinear(S, E, X)",
       "draw": [
         {
           "objs": [
-            "I",
-            "Q"
+            "S",
+            "X"
           ],
           "op": "add_line"
         }
@@ -67,24 +90,49 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(I, X, G, I, B, Q)",
+      "claim": "perp(L, G, G, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, E, E, X)",
       "draw": [
         {
           "objs": [
-            "IXG",
-            "IBQ"
+            "SE",
+            "EX"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "angle_is(L, G, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LG",
+            "GZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

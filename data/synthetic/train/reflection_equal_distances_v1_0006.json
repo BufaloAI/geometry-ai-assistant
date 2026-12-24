@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, J, X, E)",
+    "expression": "eq_len(O, Z, O, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, J, X, E)",
+  "goal": "eq_len(O, Z, O, V)",
   "id": "reflection_equal_distances_v1_0006",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4673,
+    "instance_seed": 4672,
+    "program_hash": "68bc255cee87d2a0524ddd8e930e6a44f37eaf2ec3d14601047fb30ce60c1b00",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 6",
   "objects": [
-    "J",
+    "L",
+    "G",
+    "W",
+    "O",
+    "Q",
+    "P",
+    "B",
+    "Y",
+    "T",
     "X",
+    "I",
     "S",
+    "R",
+    "F",
+    "Z",
+    "A",
+    "J",
+    "V",
+    "N",
+    "D",
     "E",
-    "R"
+    "U",
+    "H",
+    "M",
+    "K",
+    "C"
   ],
-  "program": "J = free()\nX = free()\nS = free()\nE = reflection(J, X, S)\nR = midpoint(X, S)",
+  "program": "L = free()\nG = free()\nW = free()\nO = free()\nQ = free()\nP = free()\nB = free()\nY = free()\nT = free()\nX = reflection(W, Y, P)\nI = free()\nS = midpoint(Y, P)\nR = free()\nF = midpoint(O, T)\nZ = free()\nA = angle_bisector_foot(O, T, Z)\nJ = foot(Z, O, T)\nV = reflection(Z, O, T)\nN = midpoint(O, Z)\nD = orthocenter(O, T, Z)\nE = midpoint(T, Z)\nU = free()\nH = circumcircle(O, T, Z)\nM = circle_point(H)\nK = circumcenter(O, T, Z)\nC = rotate(K, O, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, R, S)",
+      "claim": "collinear(O, F, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, J, X, E)",
+      "claim": "eq_len(O, F, F, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, N, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, N, N, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, A, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, Z, O, V)",
       "draw": [
         {
           "objs": [
-            "XJ",
-            "XE"
+            "OZ",
+            "OV"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, T, A, Z, T, A)",
+      "draw": [
+        {
+          "objs": [
+            "OTA",
+            "ZTA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(N, F, Z, T)",
+      "draw": [
+        {
+          "objs": [
+            "NF",
+            "ZT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

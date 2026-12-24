@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(O, S, U, W)",
+    "expression": "eq_angle(V, M, B, J, M, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(O, S, U, W)",
+  "goal": "eq_angle(V, M, B, J, M, B)",
   "id": "ceva_altitudes_concurrent_v1_0006",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5453,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5452,
+    "program_hash": "17f1f120d9ec0f04efdb855659c191861dbf992150ac1457885ad9c50709b637",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 6",
+  "name": "Synthetic angle bisector equal angles 6",
   "objects": [
-    "W",
+    "X",
+    "E",
+    "T",
+    "G",
+    "Z",
+    "M",
+    "A",
     "O",
+    "P",
+    "C",
+    "J",
+    "R",
+    "W",
+    "V",
+    "S",
     "U",
-    "S"
+    "N",
+    "Y",
+    "H",
+    "F",
+    "L",
+    "Q",
+    "K",
+    "B",
+    "D",
+    "I"
   ],
-  "program": "W = free()\nO = free()\nU = free()\nS = orthocenter(U, W, O)",
+  "program": "X = free()\nE = free()\nT = free()\nG = free()\nZ = free()\nM = free()\nA = free()\nO = free()\nP = free()\nC = free()\nJ = free()\nR = midpoint(M, J)\nW = orthocenter(O, C, Z)\nV = free()\nS = circumcircle(V, M, J)\nU = circumcenter(V, M, J)\nN = midpoint(V, M)\nY = foot(J, V, M)\nH = reflection(J, V, M)\nF = midpoint(V, J)\nL = rotate(U, V, 270)\nQ = circle_point(S)\nK = centroid(V, M, J)\nB = angle_bisector_foot(V, M, J)\nD = orthocenter(V, M, J)\nI = rotate(J, Y, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(U, S, W, O)",
+      "claim": "collinear(V, N, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(W, S, U, O)",
+      "claim": "eq_len(V, N, N, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(O, S, U, W)",
+      "claim": "collinear(V, F, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, F, F, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, J, M, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, B, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(F, N, J, M)",
       "draw": [
         {
           "objs": [
-            "OS",
-            "SU"
+            "FN",
+            "JM"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(V, M, B, J, M, B)",
+      "draw": [
+        {
+          "objs": [
+            "VMB",
+            "JMB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(M, J, H, M, H, J)",
+      "draw": [
+        {
+          "objs": [
+            "MJH",
+            "MHJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

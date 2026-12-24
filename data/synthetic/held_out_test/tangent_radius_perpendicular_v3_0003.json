@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(T, K, K, L)",
+    "expression": "eq_angle(Z, X, S, K, X, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(T, K, K, L)",
+  "goal": "eq_angle(Z, X, S, K, X, S)",
   "id": "tangent_radius_perpendicular_v3_0003",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5350,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5349,
+    "program_hash": "6cf46ef98c3423ac5aa92c56087af4b576d13c3b535a0293af22bec626de76fe",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 3",
+  "name": "Synthetic angle bisector equal angles 3",
   "objects": [
-    "T",
-    "K",
-    "F",
+    "X",
     "H",
+    "M",
+    "Q",
+    "N",
+    "U",
+    "J",
+    "V",
     "L",
-    "W"
+    "Z",
+    "A",
+    "D",
+    "K",
+    "G",
+    "F",
+    "C",
+    "R",
+    "W",
+    "E",
+    "B",
+    "I",
+    "P",
+    "Y",
+    "S",
+    "O",
+    "T"
   ],
-  "program": "T = free()\nK = free()\nF = rotate(K, T, 47)\nH = rotate(K, T, 131)\nL = rotate(T, K, 270)\nW = circumcircle(K, F, H)",
+  "program": "X = free()\nH = free()\nM = free()\nQ = free()\nN = free()\nU = rotate(M, N, 270)\nJ = rotate(N, M, 47)\nV = free()\nL = free()\nZ = free()\nA = free()\nD = rotate(N, M, 131)\nK = free()\nG = centroid(Z, X, K)\nF = orthocenter(Z, X, K)\nC = midpoint(Z, K)\nR = circumcircle(Z, X, K)\nW = midpoint(Z, X)\nE = foot(K, Z, X)\nB = midpoint(X, K)\nI = circle_point(R)\nP = circumcenter(Z, X, K)\nY = reflection(K, Z, X)\nS = angle_bisector_foot(Z, X, K)\nO = circumcircle(N, J, D)\nT = rotate(P, Z, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(W, K, L)",
+      "claim": "eq_len(X, K, X, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(T, K, K, L)",
+      "claim": "collinear(Z, S, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Z, X, S, K, X, S)",
       "draw": [
         {
           "objs": [
-            "TK",
-            "KK"
+            "ZXS",
+            "KXS"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(X, K, Y, X, Y, K)",
+      "draw": [
+        {
+          "objs": [
+            "XKY",
+            "XYK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

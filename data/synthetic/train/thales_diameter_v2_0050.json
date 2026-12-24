@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(K, L, Z, 90.0)",
+    "expression": "eq_angle(M, F, A, H, F, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(K, L, Z, 90.0)",
+  "goal": "eq_angle(M, F, A, H, F, A)",
   "id": "thales_diameter_v2_0050",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4167,
-    "rule": "thales_diameter",
+    "instance_seed": 4166,
+    "program_hash": "b8247eaf10b2d2cead2bbc8c31b1c2dbc641ecbf03f693ddb2350bf0286dd683",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 50",
+  "name": "Synthetic angle bisector equal angles 50",
   "objects": [
-    "L",
-    "V",
+    "Q",
+    "F",
+    "U",
+    "M",
+    "N",
+    "B",
+    "T",
+    "C",
+    "Y",
+    "X",
+    "P",
+    "S",
+    "R",
     "K",
+    "Z",
+    "H",
+    "V",
+    "D",
+    "A",
+    "L",
+    "E",
     "I",
-    "Z"
+    "W",
+    "O",
+    "G",
+    "J"
   ],
-  "program": "L = free()\nV = free()\nK = free()\nI = circumcircle(K, V, L)\nZ = antipode(K, I)",
+  "program": "Q = free()\nF = free()\nU = free()\nM = free()\nN = free()\nB = free()\nT = midpoint(M, F)\nC = free()\nY = circumcircle(U, C, Q)\nX = antipode(U, Y)\nP = free()\nS = free()\nR = free()\nK = free()\nZ = free()\nH = free()\nV = foot(H, M, F)\nD = orthocenter(M, F, H)\nA = angle_bisector_foot(M, F, H)\nL = reflection(H, M, F)\nE = circumcenter(M, F, H)\nI = circumcircle(M, F, H)\nW = circle_point(I)\nO = midpoint(F, H)\nG = centroid(M, F, H)\nJ = midpoint(M, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, V, L, Z)",
+      "claim": "concyclic(U, C, Q, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(K, L, Z, 90.0)",
+      "claim": "collinear(M, T, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, T, T, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, J, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, J, J, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, A, H)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, T, H, F)",
       "draw": [
         {
           "objs": [
-            "KL",
-            "LZ"
+            "JT",
+            "HF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(M, F, A, H, F, A)",
+      "draw": [
+        {
+          "objs": [
+            "MFA",
+            "HFA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(U, Q, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "UQ",
+            "QX"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

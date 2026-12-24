@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, T, A, W, T, C)",
+    "expression": "eq_len(R, E, R, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, T, A, W, T, C)",
+  "goal": "eq_len(R, E, R, V)",
   "id": "vertical_angles_v3_0099",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3336,
-    "rule": "vertical_angles",
+    "instance_seed": 3335,
+    "program_hash": "85e957f6ad5c7a11dbd82810599a084c04fe39103cca11f68f82f3022821a3e8",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 99",
+  "name": "Synthetic reflection equal distances 99",
   "objects": [
-    "T",
-    "B",
+    "M",
+    "R",
+    "S",
+    "Z",
+    "K",
+    "F",
+    "N",
     "A",
+    "X",
+    "O",
+    "D",
+    "E",
+    "T",
+    "G",
+    "H",
+    "V",
     "C",
-    "W"
+    "W",
+    "J",
+    "Y",
+    "B",
+    "L",
+    "P",
+    "Q",
+    "I",
+    "U"
   ],
-  "program": "T = free()\nB = free()\nA = free()\nC = rotate(A, T, 180)\nW = rotate(B, T, 180)",
+  "program": "M = free()\nR = free()\nS = free()\nZ = free()\nK = free()\nF = free()\nN = free()\nA = free()\nX = free()\nO = free()\nD = free()\nE = free()\nT = circumcenter(R, O, E)\nG = free()\nH = centroid(R, O, E)\nV = reflection(E, R, O)\nC = circumcircle(R, O, E)\nW = rotate(N, D, 180)\nJ = orthocenter(R, O, E)\nY = circle_point(C)\nB = midpoint(O, E)\nL = rotate(G, D, 180)\nP = midpoint(R, E)\nQ = midpoint(R, O)\nI = foot(E, R, O)\nU = rotate(T, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, T, W)",
+      "claim": "collinear(G, D, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, T, C)",
+      "claim": "collinear(N, D, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,63 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, T, A, W, T, C)",
+      "claim": "collinear(R, Q, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, E, R, V)",
       "draw": [
         {
           "objs": [
-            "BTA",
-            "WTC"
+            "RE",
+            "RV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(N, D, G, W, D, L)",
+      "draw": [
+        {
+          "objs": [
+            "NDG",
+            "WDL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s1"
+      ],
+      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(G, D, N, L, D, W)",
+      "draw": [
+        {
+          "objs": [
+            "GDN",
+            "LDW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",

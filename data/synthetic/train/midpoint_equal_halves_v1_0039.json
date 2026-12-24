@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(F, H, H, D)",
+    "expression": "eq_angle(H, N, T, P, N, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(F, H, H, D)",
+  "goal": "eq_angle(H, N, T, P, N, T)",
   "id": "midpoint_equal_halves_v1_0039",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2065,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "a46f291a32d93f7dac401f6ba39fa3097bfafc3af5bfef317c7f1ed013bef9c3",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 39",
+  "name": "Synthetic angle bisector equal angles 39",
   "objects": [
-    "D",
+    "H",
+    "C",
     "F",
-    "H"
+    "P",
+    "N",
+    "W",
+    "B",
+    "J",
+    "A",
+    "Z",
+    "Y",
+    "Q",
+    "L",
+    "E",
+    "G",
+    "K",
+    "R",
+    "X",
+    "D",
+    "T",
+    "S",
+    "V",
+    "U",
+    "I",
+    "M",
+    "O"
   ],
-  "program": "D = free()\nF = free()\nH = midpoint(F, D)",
+  "program": "H = free()\nC = free()\nF = free()\nP = free()\nN = free()\nW = orthocenter(H, N, P)\nB = centroid(H, N, P)\nJ = free()\nA = free()\nZ = free()\nY = midpoint(N, P)\nQ = reflection(P, H, N)\nL = midpoint(H, N)\nE = circumcircle(H, N, P)\nG = free()\nK = circumcenter(H, N, P)\nR = foot(P, H, N)\nX = rotate(K, H, 270)\nD = free()\nT = angle_bisector_foot(H, N, P)\nS = midpoint(F, D)\nV = midpoint(H, P)\nU = free()\nI = circle_point(E)\nM = free()\nO = rotate(P, R, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(F, H, D)",
+      "claim": "collinear(H, L, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(F, H, H, D)",
+      "claim": "eq_len(N, P, N, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, N, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, N, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, T, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, P, Q, N, Q, P)",
       "draw": [
         {
           "objs": [
-            "FH",
-            "HD"
+            "NPQ",
+            "NQP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(H, N, T, P, N, T)",
+      "draw": [
+        {
+          "objs": [
+            "HNT",
+            "PNT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(H, P, H, Q)",
+      "draw": [
+        {
+          "objs": [
+            "HP",
+            "HQ"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(H, N, P, I)",
+      "draw": [
+        {
+          "objs": [
+            "H",
+            "N",
+            "P",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, H, P, O, H, U)",
+    "expression": "parallel(P, V, O, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(R, H, P, O, H, U)",
+  "goal": "parallel(P, V, O, G)",
   "id": "vertical_angles_v1_0100",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3117,
-    "rule": "vertical_angles",
+    "instance_seed": 3116,
+    "program_hash": "63df618d38aaa6d4dde3df7e997e04b0acc657a14509c38ca37894b3491be734",
+    "rule": "triangle_midsegment_parallel",
     "split": "in_family_test"
   },
-  "name": "Synthetic vertical angles 100",
+  "name": "Synthetic triangle midsegment parallel 100",
   "objects": [
-    "R",
-    "P",
-    "H",
+    "S",
     "O",
-    "U"
+    "T",
+    "H",
+    "B",
+    "P",
+    "G",
+    "D",
+    "Z",
+    "E",
+    "A",
+    "K",
+    "N",
+    "V",
+    "J",
+    "U",
+    "M",
+    "W",
+    "L",
+    "I",
+    "Q",
+    "X",
+    "R",
+    "C",
+    "Y",
+    "F"
   ],
-  "program": "R = free()\nP = free()\nH = free()\nO = rotate(R, H, 180)\nU = rotate(P, H, 180)",
+  "program": "S = free()\nO = free()\nT = free()\nH = free()\nB = free()\nP = midpoint(T, O)\nG = free()\nD = circumcenter(T, G, O)\nZ = orthocenter(T, G, O)\nE = free()\nA = reflection(O, T, G)\nK = free()\nN = midpoint(G, O)\nV = midpoint(T, G)\nJ = rotate(D, T, 270)\nU = free()\nM = rotate(U, B, 180)\nW = free()\nL = foot(O, T, G)\nI = circumcircle(T, G, O)\nQ = rotate(O, L, 90)\nX = free()\nR = circle_point(I)\nC = rotate(X, B, 180)\nY = angle_bisector_foot(T, G, O)\nF = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, H, O)",
+      "claim": "collinear(T, V, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, H, U)",
+      "claim": "eq_len(T, V, V, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(R, H, P, O, H, U)",
+      "claim": "collinear(T, P, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, P, P, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(O, L, L, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, V, O, G)",
       "draw": [
         {
           "objs": [
-            "RHP",
-            "OHU"
+            "PV",
+            "OG"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(T, O, T, A)",
+      "draw": [
+        {
+          "objs": [
+            "TO",
+            "TA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(O, L, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OL",
+            "LQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(B, P, B, Y)",
+    "expression": "parallel(P, L, N, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(B, P, B, Y)",
+  "goal": "parallel(P, L, N, Q)",
   "id": "reflection_equal_distances_v3_0028",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4915,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4914,
+    "program_hash": "c8c735d1ed76067cb82e2177aefe6202ce827c97d265e56755a1225da53fb451",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 28",
+  "name": "Synthetic triangle midsegment parallel 28",
   "objects": [
-    "P",
-    "B",
     "J",
+    "X",
+    "Q",
+    "D",
+    "Z",
+    "L",
+    "I",
+    "B",
+    "N",
+    "C",
+    "A",
+    "H",
+    "G",
+    "V",
+    "F",
+    "M",
+    "E",
+    "S",
+    "U",
+    "R",
+    "P",
+    "T",
+    "O",
+    "W",
     "Y",
-    "N"
+    "K"
   ],
-  "program": "P = free()\nB = free()\nJ = free()\nY = reflection(P, B, J)\nN = midpoint(B, J)",
+  "program": "J = free()\nX = free()\nQ = free()\nD = free()\nZ = free()\nL = midpoint(Z, Q)\nI = free()\nB = free()\nN = free()\nC = circumcenter(Z, Q, N)\nA = midpoint(Q, N)\nH = midpoint(D, I)\nG = free()\nV = reflection(N, Z, Q)\nF = rotate(C, Z, 270)\nM = circumcircle(Z, Q, N)\nE = free()\nS = free()\nU = foot(N, Z, Q)\nR = circle_point(M)\nP = midpoint(Z, N)\nT = rotate(N, U, 90)\nO = reflection(S, D, I)\nW = orthocenter(Z, Q, N)\nY = angle_bisector_foot(Z, Q, N)\nK = centroid(Z, Q, N)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, N, J)",
+      "claim": "collinear(Z, L, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(B, P, B, Y)",
+      "claim": "eq_len(Z, L, L, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, P, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, P, P, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, Q, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, Q, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, U, U, T)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(N, U, T, 90.0)",
       "draw": [
         {
           "objs": [
-            "BP",
-            "BY"
+            "NU",
+            "UT"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s7"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(P, L, N, Q)",
+      "draw": [
+        {
+          "objs": [
+            "PL",
+            "NQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(Z, Q, N, R)",
+      "draw": [
+        {
+          "objs": [
+            "Z",
+            "Q",
+            "N",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

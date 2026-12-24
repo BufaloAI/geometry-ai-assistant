@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, G, K, Y, G, N)",
+    "expression": "parallel(D, A, B, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, G, K, Y, G, N)",
+  "goal": "parallel(D, A, B, R)",
   "id": "vertical_angles_v2_0104",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3231,
-    "rule": "vertical_angles",
+    "instance_seed": 3230,
+    "program_hash": "a44c4f573d6175276e6d156441a083ffda18e79f291be65a39c7c3780529ecad",
+    "rule": "triangle_midsegment_parallel",
     "split": "in_family_test"
   },
-  "name": "Synthetic vertical angles 104",
+  "name": "Synthetic triangle midsegment parallel 104",
   "objects": [
-    "G",
-    "K",
-    "N",
+    "I",
+    "W",
+    "J",
+    "M",
+    "O",
     "B",
-    "Y"
+    "V",
+    "D",
+    "G",
+    "H",
+    "S",
+    "F",
+    "R",
+    "Q",
+    "Y",
+    "Z",
+    "E",
+    "L",
+    "A",
+    "C",
+    "U",
+    "N",
+    "K",
+    "P",
+    "X",
+    "T"
   ],
-  "program": "G = free()\nK = free()\nN = rotate(K, G, 180)\nB = free()\nY = rotate(B, G, 180)",
+  "program": "I = free()\nW = free()\nJ = free()\nM = free()\nO = free()\nB = free()\nV = free()\nD = midpoint(J, B)\nG = rotate(W, O, 180)\nH = free()\nS = rotate(V, O, 180)\nF = free()\nR = free()\nQ = midpoint(B, R)\nY = centroid(J, B, R)\nZ = free()\nE = angle_bisector_foot(J, B, R)\nL = circumcircle(J, B, R)\nA = midpoint(J, R)\nC = orthocenter(J, B, R)\nU = circumcenter(J, B, R)\nN = reflection(R, J, B)\nK = foot(R, J, B)\nP = circle_point(L)\nX = rotate(R, K, 90)\nT = rotate(U, J, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, G, Y)",
+      "claim": "collinear(W, O, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(K, G, N)",
+      "claim": "collinear(V, O, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, G, K, Y, G, N)",
+      "claim": "collinear(J, D, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, D, D, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, A, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, A, A, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(W, O, V, G, O, S)",
       "draw": [
         {
           "objs": [
-            "BGK",
-            "YGN"
+            "WOV",
+            "GOS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(D, A, B, R)",
+      "draw": [
+        {
+          "objs": [
+            "DA",
+            "BR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

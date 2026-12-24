@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Z, N, F, 90.0)",
+    "expression": "eq_len(Z, C, Z, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Z, N, F, 90.0)",
+  "goal": "eq_len(Z, C, Z, K)",
   "id": "perpendicular_right_angle_v2_0040",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2837,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2836,
+    "program_hash": "939f2ef4fbc1d1dc11aee9ef6497b8b136e6d6c3fc72a22ad6a8cc53fd7cf3c9",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 40",
+  "name": "Synthetic reflection equal distances 40",
   "objects": [
-    "Z",
+    "C",
+    "G",
+    "I",
+    "V",
+    "Y",
     "N",
-    "F"
+    "Z",
+    "S",
+    "P",
+    "M",
+    "X",
+    "U",
+    "E",
+    "O",
+    "F",
+    "J",
+    "R",
+    "T",
+    "D",
+    "L",
+    "K",
+    "W",
+    "H",
+    "A",
+    "B",
+    "Q"
   ],
-  "program": "Z = free()\nN = free()\nF = rotate(Z, N, 90)",
+  "program": "C = free()\nG = free()\nI = free()\nV = free()\nY = free()\nN = free()\nZ = free()\nS = foot(C, Z, N)\nP = rotate(C, S, 90)\nM = orthocenter(Z, N, C)\nX = free()\nU = free()\nE = angle_bisector_foot(Z, N, C)\nO = midpoint(Z, C)\nF = midpoint(N, C)\nJ = centroid(Z, N, C)\nR = circumcircle(Z, N, C)\nT = free()\nD = midpoint(Z, N)\nL = circumcenter(Z, N, C)\nK = reflection(C, Z, N)\nW = free()\nH = circle_point(R)\nA = rotate(L, Z, 270)\nB = rotate(W, G, 90)\nQ = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Z, N, N, F)",
+      "claim": "perp(W, G, G, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Z, N, F, 90.0)",
+      "claim": "collinear(Z, D, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, D, D, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, O, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, O, O, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, C, Z, K)",
       "draw": [
         {
           "objs": [
-            "ZN",
-            "NF"
+            "ZC",
+            "ZK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(W, G, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WG",
+            "GB"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(D, O, N, C)",
+      "draw": [
+        {
+          "objs": [
+            "DO",
+            "NC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, T, R, U, H, R)",
+    "expression": "concyclic(P, M, Y, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, T, R, U, H, R)",
+  "goal": "concyclic(P, M, Y, D)",
   "id": "inscribed_angles_same_chord_v2_0095",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3882,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3881,
+    "program_hash": "f03e896ff37fc4f64409b02f676d6bceb9e6d7baa74e0762757f3fb17164bbb1",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 95",
+  "name": "Synthetic cyclic quadrilateral closure 95",
   "objects": [
-    "U",
+    "H",
+    "G",
+    "Y",
     "Q",
+    "M",
     "T",
-    "R",
-    "H"
+    "V",
+    "W",
+    "P",
+    "O",
+    "U",
+    "B",
+    "S",
+    "Z",
+    "X",
+    "C",
+    "A",
+    "F",
+    "D",
+    "I",
+    "N",
+    "L",
+    "E",
+    "K",
+    "J",
+    "R"
   ],
-  "program": "U = free()\nQ = free()\nT = rotate(U, Q, 30)\nR = rotate(U, Q, 180)\nH = rotate(U, Q, 60)",
+  "program": "H = free()\nG = free()\nY = free()\nQ = free()\nM = free()\nT = free()\nV = free()\nW = free()\nP = free()\nO = midpoint(M, Y)\nU = free()\nB = midpoint(P, M)\nS = rotate(G, Q, 30)\nZ = free()\nX = circumcircle(P, M, Y)\nC = centroid(P, M, Y)\nA = rotate(G, Q, 180)\nF = midpoint(P, Y)\nD = circle_point(X)\nI = circumcenter(P, M, Y)\nN = reflection(Y, P, M)\nL = foot(Y, P, M)\nE = angle_bisector_foot(P, M, Y)\nK = rotate(I, P, 270)\nJ = rotate(Y, L, 90)\nR = rotate(G, Q, 60)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, T, R, H)",
+      "claim": "concyclic(G, S, A, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, T, R, U, H, R)",
+      "claim": "concyclic(P, M, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, M, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Y, L, L, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, M, Y, D)",
       "draw": [
         {
           "objs": [
-            "UTR",
-            "UHR"
+            "P",
+            "M",
+            "Y",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(G, S, A, G, R, A)",
+      "draw": [
+        {
+          "objs": [
+            "GSA",
+            "GRA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "angle_is(Y, L, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "YL",
+            "LJ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, Z, V, M)",
+    "expression": "eq_len(C, X, X, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, Z, V, M)",
+  "goal": "eq_len(C, X, X, N)",
   "id": "reflection_equal_distances_v2_0039",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4816,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4815,
+    "program_hash": "4171102da8b30ed68f945a3d7a1449b7caa6dd1db1313ab2d4638c214f31f4da",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 39",
+  "name": "Synthetic midpoint equal halves 39",
   "objects": [
-    "Q",
-    "V",
+    "I",
+    "G",
+    "U",
     "Z",
+    "F",
+    "N",
+    "J",
+    "K",
+    "B",
+    "R",
+    "C",
+    "E",
+    "T",
+    "X",
+    "Y",
+    "D",
+    "W",
+    "L",
+    "H",
+    "V",
+    "A",
+    "P",
+    "O",
+    "Q",
     "M",
-    "H"
+    "S"
   ],
-  "program": "Q = free()\nV = free()\nZ = free()\nM = reflection(Z, V, Q)\nH = midpoint(V, Q)",
+  "program": "I = free()\nG = free()\nU = free()\nZ = free()\nF = free()\nN = free()\nJ = midpoint(F, Z)\nK = free()\nB = free()\nR = free()\nC = free()\nE = free()\nT = reflection(E, C, N)\nX = midpoint(C, N)\nY = free()\nD = midpoint(Y, Z)\nW = circumcircle(F, Y, Z)\nL = midpoint(F, Y)\nH = angle_bisector_foot(F, Y, Z)\nV = centroid(F, Y, Z)\nA = orthocenter(F, Y, Z)\nP = foot(Z, F, Y)\nO = circumcenter(F, Y, Z)\nQ = rotate(Z, P, 90)\nM = reflection(Z, F, Y)\nS = circle_point(W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, H, Q)",
+      "claim": "collinear(C, X, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, Z, V, M)",
+      "claim": "eq_len(Y, Z, Y, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Y, Z, M, Y, M, Z)",
       "draw": [
         {
           "objs": [
-            "VZ",
-            "VM"
+            "YZM",
+            "YMZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(C, X, X, N)",
+      "draw": [
+        {
+          "objs": [
+            "CX",
+            "XN"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

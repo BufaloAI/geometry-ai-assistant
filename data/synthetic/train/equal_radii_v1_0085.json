@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, O, U, N)",
+    "expression": "parallel(P, S, D, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, O, U, N)",
+  "goal": "parallel(P, S, D, O)",
   "id": "equal_radii_v1_0085",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2442,
-    "rule": "equal_radii",
+    "instance_seed": 2441,
+    "program_hash": "1886083eaa35fe2d5ba9bf2be0061844bec762b33cd0824ac51f89da75234fd2",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 85",
+  "name": "Synthetic triangle midsegment parallel 85",
   "objects": [
     "E",
-    "K",
-    "O",
-    "U",
+    "X",
+    "W",
+    "M",
+    "C",
+    "N",
+    "L",
+    "R",
     "J",
-    "N"
+    "F",
+    "H",
+    "V",
+    "D",
+    "T",
+    "O",
+    "P",
+    "Z",
+    "Y",
+    "S",
+    "G",
+    "A",
+    "I",
+    "U",
+    "K",
+    "Q",
+    "B"
   ],
-  "program": "E = free()\nK = free()\nO = free()\nU = circumcenter(O, E, K)\nJ = circumcircle(O, E, K)\nN = circle_point(J)",
+  "program": "E = free()\nX = free()\nW = free()\nM = free()\nC = free()\nN = free()\nL = free()\nR = circumcenter(N, W, L)\nJ = circumcircle(N, W, L)\nF = free()\nH = free()\nV = circle_point(J)\nD = free()\nT = free()\nO = free()\nP = midpoint(X, D)\nZ = reflection(D, X, O)\nY = foot(D, X, O)\nS = midpoint(X, O)\nG = rotate(D, Y, 90)\nA = orthocenter(X, O, D)\nI = circumcenter(X, O, D)\nU = midpoint(O, D)\nK = circumcircle(X, O, D)\nQ = rotate(I, X, 270)\nB = circle_point(K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(O, E, K, N)",
+      "claim": "concyclic(N, W, L, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,133 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, O, U, N)",
+      "claim": "collinear(X, S, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, S, S, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, P, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, P, P, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, D, O, Z)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, Y, Y, G)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, N, R, V)",
       "draw": [
         {
           "objs": [
-            "UO",
-            "UN"
+            "RN",
+            "RV"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "parallel(P, S, D, O)",
+      "draw": [
+        {
+          "objs": [
+            "PS",
+            "DO"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(D, Y, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DY",
+            "YG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(O, D, Z, O, Z, D)",
+      "draw": [
+        {
+          "objs": [
+            "ODZ",
+            "OZD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

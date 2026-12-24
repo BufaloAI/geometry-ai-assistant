@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, B, I, Y, B, C)",
+    "expression": "eq_angle(Q, G, I, Q, I, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(X, B, I, Y, B, C)",
+  "goal": "eq_angle(Q, G, I, Q, I, G)",
   "id": "vertical_angles_v1_0096",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3113,
-    "rule": "vertical_angles",
+    "instance_seed": 3112,
+    "program_hash": "5936f87abc10507d94ab1835f2b50936afe70c5b733bbe5b57b37e75145568bb",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 96",
+  "name": "Synthetic isosceles base angles 96",
   "objects": [
-    "B",
-    "X",
-    "Y",
+    "U",
+    "V",
+    "W",
+    "S",
+    "F",
+    "H",
+    "G",
+    "Q",
     "I",
+    "O",
+    "A",
+    "X",
+    "D",
+    "N",
+    "R",
+    "M",
+    "B",
+    "K",
+    "Z",
+    "P",
+    "L",
+    "E",
+    "J",
+    "T",
+    "Y",
     "C"
   ],
-  "program": "B = free()\nX = free()\nY = rotate(X, B, 180)\nI = free()\nC = rotate(I, B, 180)",
+  "program": "U = free()\nV = free()\nW = free()\nS = free()\nF = free()\nH = free()\nG = free()\nQ = free()\nI = reflection(G, W, Q)\nO = free()\nA = midpoint(Q, G)\nX = circumcenter(W, Q, G)\nD = free()\nN = free()\nR = centroid(W, Q, G)\nM = circumcircle(W, Q, G)\nB = midpoint(W, G)\nK = circle_point(M)\nZ = foot(G, W, Q)\nP = rotate(X, W, 270)\nL = rotate(G, Z, 90)\nE = midpoint(W, Q)\nJ = rotate(N, D, 180)\nT = free()\nY = free()\nC = rotate(Y, D, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, B, Y)",
+      "claim": "collinear(N, D, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, B, C)",
+      "claim": "collinear(Y, D, C)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(X, B, I, Y, B, C)",
+      "claim": "eq_len(Q, G, Q, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Q, G, I, Q, I, G)",
       "draw": [
         {
           "objs": [
-            "XBI",
-            "YBC"
+            "QGI",
+            "QIG"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(N, D, Y, J, D, C)",
+      "draw": [
+        {
+          "objs": [
+            "NDY",
+            "JDC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, A, F, 90.0)",
+    "expression": "concyclic(M, H, D, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, A, F, 90.0)",
+  "goal": "concyclic(M, H, D, B)",
   "id": "thales_diameter_v2_0086",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4203,
-    "rule": "thales_diameter",
+    "instance_seed": 4202,
+    "program_hash": "a63345de8102325d6ae83f7a886e46a49860b9a00cdd44866547152a6637520c",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 86",
+  "name": "Synthetic cyclic quadrilateral closure 86",
   "objects": [
+    "X",
     "Y",
-    "A",
-    "T",
+    "F",
+    "K",
+    "M",
     "J",
-    "F"
+    "T",
+    "U",
+    "H",
+    "I",
+    "C",
+    "Q",
+    "O",
+    "D",
+    "R",
+    "V",
+    "S",
+    "G",
+    "Z",
+    "L",
+    "B",
+    "P",
+    "N",
+    "A",
+    "E",
+    "W"
   ],
-  "program": "Y = free()\nA = free()\nT = free()\nJ = circumcircle(Y, T, A)\nF = antipode(Y, J)",
+  "program": "X = free()\nY = free()\nF = free()\nK = free()\nM = free()\nJ = free()\nT = free()\nU = free()\nH = free()\nI = free()\nC = circumcircle(Y, T, J)\nQ = antipode(Y, C)\nO = midpoint(M, H)\nD = free()\nR = angle_bisector_foot(M, H, D)\nV = circumcircle(M, H, D)\nS = circumcenter(M, H, D)\nG = rotate(S, M, 270)\nZ = centroid(M, H, D)\nL = midpoint(H, D)\nB = circle_point(V)\nP = foot(D, M, H)\nN = reflection(D, M, H)\nA = midpoint(M, D)\nE = free()\nW = rotate(D, P, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Y, T, A, F)",
+      "claim": "concyclic(Y, T, J, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, A, F, 90.0)",
+      "claim": "concyclic(M, H, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, H, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, P, P, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(D, P, W, 90.0)",
       "draw": [
         {
           "objs": [
-            "YA",
-            "AF"
+            "DP",
+            "PW"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(M, H, D, B)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "H",
+            "D",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(Y, J, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "YJ",
+            "JQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

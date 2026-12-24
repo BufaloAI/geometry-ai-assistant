@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, V, C, B, Q, C)",
+    "expression": "eq_angle(E, U, P, E, Y, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, V, C, B, Q, C)",
+  "goal": "eq_angle(E, U, P, E, Y, P)",
   "id": "inscribed_angles_same_chord_v1_0044",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3721,
+    "instance_seed": 3720,
+    "program_hash": "b7fa7483673c9431495064621134f31a166897c78eb20c1f8388e34bffc151ad",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 44",
   "objects": [
-    "E",
-    "B",
+    "T",
+    "F",
+    "M",
+    "Z",
+    "O",
+    "L",
     "Q",
+    "H",
+    "J",
     "C",
-    "V"
+    "E",
+    "X",
+    "S",
+    "I",
+    "Y",
+    "N",
+    "P",
+    "R",
+    "D",
+    "B",
+    "K",
+    "W",
+    "G",
+    "V",
+    "U",
+    "A"
   ],
-  "program": "E = free()\nB = free()\nQ = rotate(B, E, 60)\nC = rotate(B, E, 180)\nV = rotate(B, E, 30)",
+  "program": "T = free()\nF = free()\nM = free()\nZ = free()\nO = free()\nL = free()\nQ = centroid(O, Z, L)\nH = midpoint(O, L)\nJ = reflection(L, O, Z)\nC = free()\nE = free()\nX = angle_bisector_foot(O, Z, L)\nS = midpoint(Z, L)\nI = circumcenter(O, Z, L)\nY = rotate(E, M, 60)\nN = free()\nP = rotate(E, M, 180)\nR = free()\nD = free()\nB = orthocenter(O, Z, L)\nK = foot(L, O, Z)\nW = free()\nG = midpoint(O, Z)\nV = circumcircle(O, Z, L)\nU = rotate(E, M, 30)\nA = circle_point(V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(B, V, C, Q)",
+      "claim": "concyclic(E, U, P, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, V, C, B, Q, C)",
+      "claim": "collinear(O, X, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, Z, X, L, Z, X)",
       "draw": [
         {
           "objs": [
-            "BVC",
-            "BQC"
+            "OZX",
+            "LZX"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(E, U, P, E, Y, P)",
+      "draw": [
+        {
+          "objs": [
+            "EUP",
+            "EYP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

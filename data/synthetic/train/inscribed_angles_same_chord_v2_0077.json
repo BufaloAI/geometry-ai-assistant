@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, G, P, I, F, P)",
+    "expression": "concyclic(P, B, L, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, G, P, I, F, P)",
+  "goal": "concyclic(P, B, L, R)",
   "id": "inscribed_angles_same_chord_v2_0077",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3864,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3863,
+    "program_hash": "59a554b001bfde0d63afd9dbc92dc1ff8908d682ee3d1b0ab5051fc30b0c04e8",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 77",
+  "name": "Synthetic cyclic quadrilateral closure 77",
   "objects": [
-    "I",
-    "X",
+    "C",
+    "B",
+    "E",
     "G",
+    "L",
+    "T",
+    "A",
+    "P",
+    "N",
+    "Z",
+    "J",
+    "W",
+    "M",
+    "O",
+    "K",
+    "X",
+    "Y",
+    "D",
+    "Q",
+    "H",
+    "R",
+    "U",
     "F",
-    "P"
+    "I",
+    "S",
+    "V"
   ],
-  "program": "I = free()\nX = free()\nG = rotate(I, X, 30)\nF = rotate(I, X, 60)\nP = rotate(I, X, 180)",
+  "program": "C = free()\nB = free()\nE = free()\nG = free()\nL = free()\nT = free()\nA = midpoint(B, L)\nP = free()\nN = free()\nZ = angle_bisector_foot(P, B, L)\nJ = midpoint(P, L)\nW = midpoint(P, B)\nM = free()\nO = circumcircle(P, B, L)\nK = orthocenter(P, B, L)\nX = rotate(M, N, 30)\nY = circumcenter(P, B, L)\nD = rotate(M, N, 60)\nQ = free()\nH = free()\nR = circle_point(O)\nU = reflection(L, P, B)\nF = foot(L, P, B)\nI = rotate(M, N, 180)\nS = free()\nV = rotate(Y, P, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, G, P, F)",
+      "claim": "collinear(P, W, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, G, P, I, F, P)",
+      "claim": "concyclic(P, B, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, B, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, Z, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, L, P, U)",
       "draw": [
         {
           "objs": [
-            "IGP",
-            "IFP"
+            "PL",
+            "PU"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(P, B, Z, L, B, Z)",
+      "draw": [
+        {
+          "objs": [
+            "PBZ",
+            "LBZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(P, B, L, R)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "B",
+            "L",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

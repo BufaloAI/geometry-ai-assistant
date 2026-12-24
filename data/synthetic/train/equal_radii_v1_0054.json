@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(W, V, W, Z)",
+    "expression": "eq_angle(Z, Q, B, U, Q, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(W, V, W, Z)",
+  "goal": "eq_angle(Z, Q, B, U, Q, B)",
   "id": "equal_radii_v1_0054",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2411,
-    "rule": "equal_radii",
+    "instance_seed": 2410,
+    "program_hash": "3b9830bc73cd541c151ca65f53287659f86150a7b5149d9a5499533a948816e6",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 54",
+  "name": "Synthetic angle bisector equal angles 54",
   "objects": [
-    "Q",
     "V",
-    "D",
+    "U",
+    "I",
     "F",
+    "Q",
+    "H",
+    "W",
+    "Y",
+    "M",
+    "N",
     "Z",
-    "W"
+    "O",
+    "L",
+    "T",
+    "P",
+    "K",
+    "X",
+    "R",
+    "B",
+    "S",
+    "J",
+    "D",
+    "E",
+    "G",
+    "A",
+    "C"
   ],
-  "program": "Q = free()\nV = free()\nD = free()\nF = circumcircle(V, D, Q)\nZ = circle_point(F)\nW = circumcenter(V, D, Q)",
+  "program": "V = free()\nU = free()\nI = free()\nF = free()\nQ = free()\nH = free()\nW = midpoint(Q, U)\nY = free()\nM = free()\nN = circumcircle(V, Y, M)\nZ = free()\nO = free()\nL = circle_point(N)\nT = circumcenter(V, Y, M)\nP = midpoint(Z, U)\nK = foot(U, Z, Q)\nX = circumcenter(Z, Q, U)\nR = midpoint(Z, Q)\nB = angle_bisector_foot(Z, Q, U)\nS = rotate(U, K, 90)\nJ = circumcircle(Z, Q, U)\nD = circle_point(J)\nE = reflection(U, Z, Q)\nG = centroid(Z, Q, U)\nA = orthocenter(Z, Q, U)\nC = rotate(X, Z, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(V, D, Q, Z)",
+      "claim": "concyclic(V, Y, M, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(W, V, W, Z)",
+      "claim": "collinear(Z, R, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, B, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, V, T, L)",
       "draw": [
         {
           "objs": [
-            "WV",
-            "WZ"
+            "TV",
+            "TL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_len(Z, U, Z, E)",
+      "draw": [
+        {
+          "objs": [
+            "ZU",
+            "ZE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(Z, Q, B, U, Q, B)",
+      "draw": [
+        {
+          "objs": [
+            "ZQB",
+            "UQB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

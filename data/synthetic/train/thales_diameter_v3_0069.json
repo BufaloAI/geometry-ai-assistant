@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(H, I, X, 90.0)",
+    "expression": "eq_angle(F, S, O, F, O, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(H, I, X, 90.0)",
+  "goal": "eq_angle(F, S, O, F, O, S)",
   "id": "thales_diameter_v3_0069",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4296,
-    "rule": "thales_diameter",
+    "instance_seed": 4295,
+    "program_hash": "11e6f2ca55db2b80de4655528e8c00734675b69ce03868bc2fc77439cb409978",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 69",
+  "name": "Synthetic isosceles base angles 69",
   "objects": [
-    "H",
+    "A",
+    "K",
+    "S",
+    "N",
+    "Q",
+    "F",
+    "U",
+    "J",
     "I",
-    "V",
     "D",
-    "X"
+    "R",
+    "B",
+    "O",
+    "H",
+    "P",
+    "E",
+    "G",
+    "Z",
+    "C",
+    "X",
+    "L",
+    "T",
+    "V",
+    "M",
+    "W",
+    "Y"
   ],
-  "program": "H = free()\nI = free()\nV = free()\nD = circumcircle(H, V, I)\nX = antipode(H, D)",
+  "program": "A = free()\nK = free()\nS = free()\nN = free()\nQ = free()\nF = free()\nU = free()\nJ = free()\nI = midpoint(F, S)\nD = free()\nR = free()\nB = free()\nO = reflection(S, B, F)\nH = midpoint(B, S)\nP = circumcenter(B, F, S)\nE = orthocenter(B, F, S)\nG = circumcircle(B, F, S)\nZ = circle_point(G)\nC = midpoint(B, F)\nX = free()\nL = foot(S, B, F)\nT = circumcircle(J, X, R)\nV = rotate(P, B, 270)\nM = antipode(J, T)\nW = rotate(S, L, 90)\nY = angle_bisector_foot(B, F, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(H, V, I, X)",
+      "claim": "collinear(B, C, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(H, I, X, 90.0)",
+      "claim": "eq_len(F, S, F, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, L, L, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, S, B, O)",
       "draw": [
         {
           "objs": [
-            "HI",
-            "IX"
+            "BS",
+            "BO"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(F, S, O, F, O, S)",
+      "draw": [
+        {
+          "objs": [
+            "FSO",
+            "FOS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(S, L, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SL",
+            "LW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(O, R, W, E)",
+    "expression": "concyclic(N, H, J, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(O, R, W, E)",
+  "goal": "concyclic(N, H, J, X)",
   "id": "menelaus_midpoint_special_case_v1_0002",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5479,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5478,
+    "program_hash": "0d96d44f26e6ee5b01968996e3814bf77f2ab7446c0004ca17a3b434bdd851c3",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 2",
+  "name": "Synthetic cyclic quadrilateral closure 2",
   "objects": [
-    "W",
-    "E",
-    "A",
+    "J",
+    "M",
+    "P",
+    "K",
+    "D",
+    "N",
+    "F",
+    "T",
+    "I",
+    "R",
+    "H",
+    "S",
     "O",
-    "R"
+    "Z",
+    "Q",
+    "V",
+    "X",
+    "B",
+    "W",
+    "A",
+    "U",
+    "E",
+    "Y",
+    "G",
+    "C",
+    "L"
   ],
-  "program": "W = free()\nE = free()\nA = free()\nO = midpoint(A, W)\nR = midpoint(A, E)",
+  "program": "J = free()\nM = free()\nP = free()\nK = free()\nD = free()\nN = free()\nF = free()\nT = free()\nI = free()\nR = free()\nH = free()\nS = circumcenter(N, H, J)\nO = centroid(N, H, J)\nZ = reflection(J, N, H)\nQ = midpoint(M, K)\nV = circumcircle(N, H, J)\nX = circle_point(V)\nB = midpoint(N, H)\nW = angle_bisector_foot(N, H, J)\nA = midpoint(H, J)\nU = rotate(S, N, 270)\nE = foot(J, N, H)\nY = free()\nG = midpoint(N, J)\nC = midpoint(M, Y)\nL = rotate(J, E, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, O, W)",
+      "claim": "concyclic(N, H, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, O, O, W)",
+      "claim": "concyclic(N, H, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,43 +70,25 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, R, E)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(A, R, R, E)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "parallel(O, R, W, E)",
+      "claim": "concyclic(N, H, J, X)",
       "draw": [
         {
           "objs": [
-            "OR",
-            "WE"
+            "N",
+            "H",
+            "J",
+            "X"
           ],
-          "op": "mark_parallel"
+          "op": "highlight"
         }
       ],
-      "id": "s5",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2",
-        "s3",
-        "s4"
+        "s2"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

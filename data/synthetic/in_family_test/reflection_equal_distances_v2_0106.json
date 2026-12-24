@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, V, X, Y)",
+    "expression": "eq_len(I, A, I, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, V, X, Y)",
+  "goal": "eq_len(I, A, I, Z)",
   "id": "reflection_equal_distances_v2_0106",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4883,
+    "instance_seed": 4882,
+    "program_hash": "13173ce5cef5258dbf56130b5b32655ff3aed7060464bca360d33f10c88c42f7",
     "rule": "reflection_equal_distances",
     "split": "in_family_test"
   },
   "name": "Synthetic reflection equal distances 106",
   "objects": [
-    "X",
-    "V",
-    "Z",
+    "J",
+    "U",
+    "C",
+    "S",
+    "G",
+    "I",
+    "L",
+    "R",
+    "Q",
+    "P",
+    "A",
+    "N",
     "Y",
-    "S"
+    "B",
+    "K",
+    "W",
+    "F",
+    "V",
+    "M",
+    "E",
+    "D",
+    "O",
+    "X",
+    "H",
+    "Z",
+    "T"
   ],
-  "program": "X = free()\nV = free()\nZ = free()\nY = reflection(V, X, Z)\nS = midpoint(X, Z)",
+  "program": "J = free()\nU = free()\nC = free()\nS = free()\nG = free()\nI = free()\nL = free()\nR = free()\nQ = midpoint(I, C)\nP = free()\nA = free()\nN = midpoint(C, A)\nY = free()\nB = midpoint(I, A)\nK = reflection(R, U, Y)\nW = circumcenter(I, C, A)\nF = circumcircle(I, C, A)\nV = orthocenter(I, C, A)\nM = midpoint(U, Y)\nE = angle_bisector_foot(I, C, A)\nD = rotate(W, I, 270)\nO = circle_point(F)\nX = foot(A, I, C)\nH = rotate(A, X, 90)\nZ = reflection(A, I, C)\nT = centroid(I, C, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, S, Z)",
+      "claim": "collinear(I, Q, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, V, X, Y)",
+      "claim": "collinear(I, E, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, C, E, A, C, E)",
       "draw": [
         {
           "objs": [
-            "XV",
-            "XY"
+            "ICE",
+            "ACE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(I, A, I, Z)",
+      "draw": [
+        {
+          "objs": [
+            "IA",
+            "IZ"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

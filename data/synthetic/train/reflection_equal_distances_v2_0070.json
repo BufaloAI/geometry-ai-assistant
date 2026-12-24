@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(A, B, A, S)",
+    "expression": "eq_len(Y, F, Y, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(A, B, A, S)",
+  "goal": "eq_len(Y, F, Y, D)",
   "id": "reflection_equal_distances_v2_0070",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4847,
+    "instance_seed": 4846,
+    "program_hash": "a879a8383bfd669da3cb648b9ea717a47656f4903a76716ad1cac8b2451e0c6e",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 70",
   "objects": [
-    "R",
-    "A",
+    "C",
+    "H",
+    "G",
     "L",
+    "Z",
+    "M",
+    "S",
+    "E",
     "B",
-    "S"
+    "I",
+    "U",
+    "O",
+    "Y",
+    "N",
+    "R",
+    "T",
+    "P",
+    "X",
+    "V",
+    "J",
+    "F",
+    "D",
+    "W",
+    "Q",
+    "A",
+    "K"
   ],
-  "program": "R = free()\nA = free()\nL = midpoint(A, R)\nB = free()\nS = reflection(B, A, R)",
+  "program": "C = free()\nH = free()\nG = free()\nL = free()\nZ = free()\nM = free()\nS = free()\nE = reflection(S, G, Z)\nB = orthocenter(G, Z, S)\nI = free()\nU = circumcircle(G, Z, S)\nO = foot(S, G, Z)\nY = free()\nN = circle_point(U)\nR = midpoint(Y, L)\nT = midpoint(Z, S)\nP = free()\nX = midpoint(G, Z)\nV = circumcenter(G, Z, S)\nJ = angle_bisector_foot(G, Z, S)\nF = free()\nD = reflection(F, Y, L)\nW = rotate(S, O, 90)\nQ = midpoint(G, S)\nA = free()\nK = centroid(G, Z, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, L, R)",
+      "claim": "collinear(Y, R, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,94 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, B, A, S)",
+      "claim": "collinear(G, X, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, O, O, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, S, G, E)",
       "draw": [
         {
           "objs": [
-            "AB",
-            "AS"
+            "GS",
+            "GE"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(Y, R, R, L)",
+      "draw": [
+        {
+          "objs": [
+            "YR",
+            "RL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(Y, F, Y, D)",
+      "draw": [
+        {
+          "objs": [
+            "YF",
+            "YD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(S, O, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SO",
+            "OW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

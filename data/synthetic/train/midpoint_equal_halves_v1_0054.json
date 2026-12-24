@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Q, W, W, S)",
+    "expression": "parallel(L, J, X, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Q, W, W, S)",
+  "goal": "parallel(L, J, X, A)",
   "id": "midpoint_equal_halves_v1_0054",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2080,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "988feb3552cfd41193098f576a5bc3a298b8e98d374f117a063fce48d6053987",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 54",
+  "name": "Synthetic triangle midsegment parallel 54",
   "objects": [
-    "Q",
+    "F",
     "S",
-    "W"
+    "Z",
+    "T",
+    "O",
+    "B",
+    "D",
+    "H",
+    "X",
+    "R",
+    "Q",
+    "M",
+    "P",
+    "A",
+    "V",
+    "W",
+    "Y",
+    "G",
+    "L",
+    "U",
+    "J",
+    "C",
+    "K",
+    "N",
+    "I",
+    "E"
   ],
-  "program": "Q = free()\nS = free()\nW = midpoint(Q, S)",
+  "program": "F = free()\nS = free()\nZ = free()\nT = free()\nO = free()\nB = free()\nD = free()\nH = free()\nX = free()\nR = free()\nQ = free()\nM = midpoint(Q, S)\nP = free()\nA = free()\nV = midpoint(A, X)\nW = free()\nY = reflection(X, W, A)\nG = circumcircle(W, A, X)\nL = midpoint(W, X)\nU = circle_point(G)\nJ = midpoint(W, A)\nC = circumcenter(W, A, X)\nK = angle_bisector_foot(W, A, X)\nN = orthocenter(W, A, X)\nI = rotate(C, W, 270)\nE = foot(X, W, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, W, S)",
+      "claim": "collinear(W, J, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,124 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, W, W, S)",
+      "claim": "eq_len(W, J, J, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, L, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, L, L, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, X, A, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, K, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, X, W, Y)",
       "draw": [
         {
           "objs": [
-            "QW",
-            "WS"
+            "WX",
+            "WY"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(A, X, Y, A, Y, X)",
+      "draw": [
+        {
+          "objs": [
+            "AXY",
+            "AYX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(W, A, K, X, A, K)",
+      "draw": [
+        {
+          "objs": [
+            "WAK",
+            "XAK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(L, J, X, A)",
+      "draw": [
+        {
+          "objs": [
+            "LJ",
+            "XA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

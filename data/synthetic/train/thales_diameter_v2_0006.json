@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(H, M, V, 90.0)",
+    "expression": "parallel(U, N, S, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(H, M, V, 90.0)",
+  "goal": "parallel(U, N, S, V)",
   "id": "thales_diameter_v2_0006",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4123,
-    "rule": "thales_diameter",
+    "instance_seed": 4122,
+    "program_hash": "2b1931e00f43b8727293ca453312358466fb21c3030375c1d23406c1273b4ef2",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 6",
+  "name": "Synthetic triangle midsegment parallel 6",
   "objects": [
-    "H",
+    "O",
+    "I",
+    "W",
+    "G",
+    "R",
+    "Z",
     "T",
+    "P",
+    "J",
+    "A",
+    "S",
+    "H",
+    "Y",
+    "D",
+    "U",
+    "V",
+    "C",
     "M",
+    "Q",
+    "N",
+    "X",
+    "K",
     "L",
-    "V"
+    "B",
+    "F",
+    "E"
   ],
-  "program": "H = free()\nT = free()\nM = free()\nL = circumcircle(H, T, M)\nV = antipode(H, L)",
+  "program": "O = free()\nI = free()\nW = free()\nG = free()\nR = free()\nZ = free()\nT = free()\nP = free()\nJ = free()\nA = free()\nS = free()\nH = circumcircle(J, T, I)\nY = free()\nD = antipode(J, H)\nU = midpoint(P, S)\nV = free()\nC = reflection(V, P, S)\nM = midpoint(S, V)\nQ = circumcenter(P, S, V)\nN = midpoint(P, V)\nX = rotate(Q, P, 270)\nK = foot(V, P, S)\nL = circumcircle(P, S, V)\nB = orthocenter(P, S, V)\nF = circle_point(L)\nE = rotate(V, K, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(H, T, M, V)",
+      "claim": "concyclic(J, T, I, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,140 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(H, M, V, 90.0)",
+      "claim": "collinear(P, U, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, U, U, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, N, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, N, N, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, V, S, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, S, V)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, S, F)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(S, V, C, S, C, V)",
       "draw": [
         {
           "objs": [
-            "HM",
-            "MV"
+            "SVC",
+            "SCV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(U, N, S, V)",
+      "draw": [
+        {
+          "objs": [
+            "UN",
+            "SV"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(P, S, V, F)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "S",
+            "V",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(J, I, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "JI",
+            "ID"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1"

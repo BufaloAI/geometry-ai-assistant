@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(J, W, O, K)",
+    "expression": "eq_len(C, T, C, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(J, W, O, K)",
+  "goal": "eq_len(C, T, C, F)",
   "id": "menelaus_midpoint_special_case_v1_0000",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5477,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5476,
+    "program_hash": "182170ae9cd15e9967ab42cffe98ed1c810d16711d39b23fca79e1cb4cc12095",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 0",
+  "name": "Synthetic reflection equal distances 0",
   "objects": [
+    "E",
+    "I",
     "K",
+    "T",
+    "X",
+    "Z",
+    "L",
+    "R",
+    "C",
+    "D",
+    "J",
+    "B",
+    "A",
+    "M",
+    "V",
+    "P",
+    "G",
+    "N",
+    "F",
     "O",
+    "H",
     "Y",
+    "S",
+    "Q",
     "W",
-    "J"
+    "U"
   ],
-  "program": "K = free()\nO = free()\nY = free()\nW = midpoint(Y, K)\nJ = midpoint(Y, O)",
+  "program": "E = free()\nI = free()\nK = free()\nT = free()\nX = free()\nZ = free()\nL = free()\nR = free()\nC = free()\nD = free()\nJ = orthocenter(C, E, T)\nB = midpoint(C, T)\nA = midpoint(C, E)\nM = free()\nV = angle_bisector_foot(C, E, T)\nP = midpoint(L, I)\nG = midpoint(E, T)\nN = centroid(C, E, T)\nF = reflection(T, C, E)\nO = midpoint(L, D)\nH = foot(T, C, E)\nY = circumcircle(C, E, T)\nS = rotate(T, H, 90)\nQ = circle_point(Y)\nW = circumcenter(C, E, T)\nU = rotate(W, C, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, J, O)",
+      "claim": "collinear(L, O, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, J, J, O)",
+      "claim": "eq_len(L, O, O, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, W, K)",
+      "claim": "collinear(L, P, I)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, W, W, K)",
+      "claim": "eq_len(L, P, P, I)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,53 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(J, W, O, K)",
+      "claim": "collinear(C, A, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, E, T)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, E, Q)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, V, T)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(O, P, D, I)",
       "draw": [
         {
           "objs": [
-            "JW",
-            "OK"
+            "OP",
+            "DI"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
@@ -83,7 +142,64 @@
         "s3",
         "s4"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(C, E, T, Q)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "E",
+            "T",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(C, E, V, T, E, V)",
+      "draw": [
+        {
+          "objs": [
+            "CEV",
+            "TEV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(C, T, C, F)",
+      "draw": [
+        {
+          "objs": [
+            "CT",
+            "CF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

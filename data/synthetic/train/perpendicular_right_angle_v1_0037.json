@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(O, R, C, 90.0)",
+    "expression": "eq_angle(I, Q, D, I, D, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(O, R, C, 90.0)",
+  "goal": "eq_angle(I, Q, D, I, D, Q)",
   "id": "perpendicular_right_angle_v1_0037",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2724,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2723,
+    "program_hash": "3efd03dbbe1c2c894a101e57f73e42f3afa82cd3aa172c37389183d38a54eac0",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 37",
+  "name": "Synthetic isosceles base angles 37",
   "objects": [
+    "W",
+    "Y",
+    "E",
+    "M",
+    "A",
+    "Q",
+    "I",
+    "D",
+    "G",
+    "H",
+    "Z",
+    "L",
+    "J",
+    "S",
+    "T",
+    "V",
+    "C",
+    "X",
+    "F",
+    "K",
     "O",
+    "P",
     "R",
-    "C"
+    "U",
+    "B",
+    "N"
   ],
-  "program": "O = free()\nR = free()\nC = rotate(O, R, 90)",
+  "program": "W = free()\nY = free()\nE = free()\nM = free()\nA = free()\nQ = free()\nI = free()\nD = reflection(Q, E, I)\nG = orthocenter(E, I, Q)\nH = free()\nZ = free()\nL = free()\nJ = midpoint(I, Q)\nS = free()\nT = circumcircle(E, I, Q)\nV = centroid(E, I, Q)\nC = foot(Q, E, I)\nX = angle_bisector_foot(E, I, Q)\nF = circumcenter(E, I, Q)\nK = midpoint(E, I)\nO = midpoint(E, Q)\nP = rotate(Q, C, 90)\nR = circle_point(T)\nU = free()\nB = rotate(H, U, 90)\nN = rotate(F, E, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(O, R, R, C)",
+      "claim": "collinear(E, K, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(O, R, C, 90.0)",
+      "claim": "eq_len(E, K, K, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, O, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, O, O, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, Q, I, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, O, I, Q)",
       "draw": [
         {
           "objs": [
-            "OR",
-            "RC"
+            "KO",
+            "IQ"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(I, Q, D, I, D, Q)",
+      "draw": [
+        {
+          "objs": [
+            "IQD",
+            "IDQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

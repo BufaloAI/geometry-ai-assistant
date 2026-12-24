@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, B, K, I, Y, W)",
+    "expression": "eq_len(Z, Q, Q, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(Y, W, B, K)"
+    "parallel(K, A, C, Q)"
   ],
-  "goal": "eq_angle(I, B, K, I, Y, W)",
+  "goal": "eq_len(Z, Q, Q, A)",
   "id": "alternate_interior_angles_v3_0100",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3667,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3666,
+    "program_hash": "b65b6ad72caabfc4e1fcdb87ee552a577eae026397c4d40a225aa29a92d586f7",
+    "rule": "midpoint_equal_halves",
     "split": "in_family_test"
   },
-  "name": "Synthetic alternate interior angles 100",
+  "name": "Synthetic midpoint equal halves 100",
   "objects": [
-    "W",
-    "Y",
-    "I",
+    "M",
+    "O",
+    "P",
+    "Z",
+    "A",
+    "B",
+    "L",
     "K",
-    "B"
+    "Q",
+    "C",
+    "T",
+    "N",
+    "S",
+    "X",
+    "E",
+    "I",
+    "H",
+    "F",
+    "R",
+    "J",
+    "W",
+    "D",
+    "V",
+    "G",
+    "Y",
+    "U"
   ],
-  "program": "W = free()\nY = free()\nI = free()\nK = midpoint(I, W)\nB = midpoint(I, Y)",
+  "program": "M = free()\nO = free()\nP = free()\nZ = free()\nA = free()\nB = free()\nL = free()\nK = free()\nQ = midpoint(Z, A)\nC = midpoint(Z, K)\nT = free()\nN = free()\nS = midpoint(M, P)\nX = free()\nE = circumcenter(M, X, P)\nI = midpoint(X, P)\nH = reflection(P, M, X)\nF = centroid(M, X, P)\nR = orthocenter(M, X, P)\nJ = foot(P, M, X)\nW = angle_bisector_foot(M, X, P)\nD = rotate(P, J, 90)\nV = rotate(E, M, 270)\nG = midpoint(M, X)\nY = circumcircle(M, X, P)\nU = circle_point(Y)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(Y, W, B, K)",
+      "claim": "parallel(K, A, C, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(I, B, Y)",
+      "claim": "collinear(Z, C, K)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, K, W)",
+      "claim": "collinear(Z, Q, A)",
       "draw": [
         {
           "objs": [
-            "I",
-            "W"
+            "Z",
+            "A"
           ],
           "op": "add_line"
         }
@@ -67,24 +90,67 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(I, B, K, I, Y, W)",
+      "claim": "perp(P, J, J, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, Q, Q, A)",
       "draw": [
         {
           "objs": [
-            "IBK",
-            "IYW"
+            "ZQ",
+            "QA"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(Z, C, C, K)",
+      "draw": [
+        {
+          "objs": [
+            "ZC",
+            "CK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "angle_is(P, J, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PJ",
+            "JD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

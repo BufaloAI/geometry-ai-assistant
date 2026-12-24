@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, J, O, K, H, O)",
+    "expression": "eq_angle(E, W, J, E, V, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, J, O, K, H, O)",
+  "goal": "eq_angle(E, W, J, E, V, J)",
   "id": "inscribed_angles_same_chord_v3_0031",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3928,
+    "instance_seed": 3927,
+    "program_hash": "2984206ffa2cf410dcdd005bd33857fc8c367fdea42e748cbb721303a5d828ba",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 31",
   "objects": [
-    "K",
-    "F",
-    "O",
     "H",
-    "J"
+    "L",
+    "G",
+    "R",
+    "E",
+    "Q",
+    "N",
+    "V",
+    "W",
+    "U",
+    "I",
+    "K",
+    "A",
+    "B",
+    "D",
+    "Y",
+    "O",
+    "P",
+    "Z",
+    "J",
+    "S",
+    "T",
+    "F",
+    "M",
+    "C",
+    "X"
   ],
-  "program": "K = free()\nF = free()\nO = rotate(K, F, 180)\nH = rotate(K, F, 60)\nJ = rotate(K, F, 30)",
+  "program": "H = free()\nL = free()\nG = free()\nR = free()\nE = free()\nQ = free()\nN = free()\nV = rotate(E, H, 60)\nW = rotate(E, H, 30)\nU = midpoint(R, Q)\nI = free()\nK = circumcircle(I, R, Q)\nA = free()\nB = circle_point(K)\nD = midpoint(I, Q)\nY = centroid(I, R, Q)\nO = reflection(Q, I, R)\nP = free()\nZ = free()\nJ = rotate(E, H, 180)\nS = orthocenter(I, R, Q)\nT = circumcenter(I, R, Q)\nF = foot(Q, I, R)\nM = rotate(T, I, 270)\nC = midpoint(I, R)\nX = rotate(Q, F, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, J, O, H)",
+      "claim": "concyclic(E, W, J, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,145 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, J, O, K, H, O)",
+      "claim": "collinear(I, C, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, C, C, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, D, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, D, D, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Q, R, O)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, R, Q)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, R, B)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(R, Q, O, R, O, Q)",
       "draw": [
         {
           "objs": [
-            "KJO",
-            "KHO"
+            "RQO",
+            "ROQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(C, D, R, Q)",
+      "draw": [
+        {
+          "objs": [
+            "CD",
+            "RQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(E, W, J, E, V, J)",
+      "draw": [
+        {
+          "objs": [
+            "EWJ",
+            "EVJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "concyclic(I, R, Q, B)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "R",
+            "Q",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

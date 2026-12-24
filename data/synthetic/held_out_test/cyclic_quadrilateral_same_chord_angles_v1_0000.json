@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, H, N, Z, K, N)",
+    "expression": "parallel(E, D, L, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, H, N, Z, K, N)",
+  "goal": "parallel(E, D, L, C)",
   "id": "cyclic_quadrilateral_same_chord_angles_v1_0000",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5537,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5536,
+    "program_hash": "b4bc387d0aaba0ce7b4edcd0db79988b945643b1688033134745d080e6a6ca52",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 0",
+  "name": "Synthetic triangle midsegment parallel 0",
   "objects": [
-    "X",
-    "Z",
-    "H",
+    "N",
     "K",
-    "N"
+    "R",
+    "C",
+    "Y",
+    "P",
+    "D",
+    "L",
+    "U",
+    "S",
+    "O",
+    "V",
+    "T",
+    "G",
+    "Q",
+    "F",
+    "X",
+    "H",
+    "A",
+    "I",
+    "M",
+    "J",
+    "W",
+    "Z",
+    "E",
+    "B"
   ],
-  "program": "X = free()\nZ = free()\nH = rotate(Z, X, 60)\nK = rotate(Z, X, 120)\nN = rotate(Z, X, 180)",
+  "program": "N = free()\nK = free()\nR = free()\nC = free()\nY = free()\nP = free()\nD = midpoint(Y, C)\nL = free()\nU = centroid(Y, L, C)\nS = free()\nO = circumcenter(Y, L, C)\nV = free()\nT = orthocenter(Y, L, C)\nG = rotate(V, R, 120)\nQ = foot(C, Y, L)\nF = rotate(V, R, 60)\nX = midpoint(L, C)\nH = reflection(C, Y, L)\nA = rotate(C, Q, 90)\nI = circumcircle(Y, L, C)\nM = circle_point(I)\nJ = rotate(V, R, 180)\nW = rotate(O, Y, 270)\nZ = angle_bisector_foot(Y, L, C)\nE = midpoint(Y, L)\nB = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, H, N, K)",
+      "claim": "collinear(Y, E, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, H, N, Z, K, N)",
+      "claim": "eq_len(Y, E, E, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, D, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, D, D, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, C, L, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(D, E, C, L)",
       "draw": [
         {
           "objs": [
-            "ZHN",
-            "ZKN"
+            "DE",
+            "CL"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(Y, C, Y, H)",
+      "draw": [
+        {
+          "objs": [
+            "YC",
+            "YH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(L, C, H, L, H, C)",
+      "draw": [
+        {
+          "objs": [
+            "LCH",
+            "LHC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(E, D, L, C)",
+      "draw": [
+        {
+          "objs": [
+            "ED",
+            "LC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

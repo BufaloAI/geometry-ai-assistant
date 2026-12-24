@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(U, K, E, D)",
+    "expression": "angle_is(E, J, Y, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(U, K, E, D)",
+  "goal": "angle_is(E, J, Y, 90.0)",
   "id": "triangle_midsegment_parallel_v3_0084",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5301,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5300,
+    "program_hash": "a644e16a3b6114f85504bf578e433609ae5bcce1de936062d0782beecfb64b4b",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 84",
+  "name": "Synthetic perpendicular right angle 84",
   "objects": [
-    "E",
-    "D",
+    "H",
+    "G",
+    "M",
+    "L",
+    "N",
+    "R",
     "X",
+    "C",
+    "E",
     "K",
-    "U"
+    "P",
+    "Q",
+    "J",
+    "V",
+    "Y",
+    "F",
+    "T",
+    "D",
+    "Z",
+    "I",
+    "A",
+    "B",
+    "O",
+    "U",
+    "W",
+    "S"
   ],
-  "program": "E = free()\nD = free()\nX = free()\nK = midpoint(X, D)\nU = midpoint(X, E)",
+  "program": "H = free()\nG = free()\nM = free()\nL = free()\nN = free()\nR = free()\nX = free()\nC = free()\nE = free()\nK = free()\nP = angle_bisector_foot(R, N, E)\nQ = circumcenter(R, N, E)\nJ = foot(E, R, N)\nV = reflection(E, R, N)\nY = rotate(E, J, 90)\nF = midpoint(R, N)\nT = free()\nD = midpoint(N, E)\nZ = midpoint(G, T)\nI = circumcircle(R, N, E)\nA = free()\nB = circle_point(I)\nO = midpoint(G, A)\nU = centroid(R, N, E)\nW = midpoint(R, E)\nS = orthocenter(R, N, E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, U, E)",
+      "claim": "collinear(R, F, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, U, U, E)",
+      "claim": "eq_len(R, F, F, N)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(X, K, D)",
+      "claim": "collinear(R, W, E)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, K, K, D)",
+      "claim": "eq_len(R, W, W, E)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,35 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(U, K, E, D)",
+      "claim": "eq_len(N, E, N, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(E, J, J, Y)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(F, W, N, E)",
       "draw": [
         {
           "objs": [
-            "UK",
-            "ED"
+            "FW",
+            "NE"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
@@ -84,6 +125,63 @@
         "s4"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(N, E, V, N, V, E)",
+      "draw": [
+        {
+          "objs": [
+            "NEV",
+            "NVE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(W, F, E, N)",
+      "draw": [
+        {
+          "objs": [
+            "WF",
+            "EN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(E, J, Y, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "EJ",
+            "JY"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

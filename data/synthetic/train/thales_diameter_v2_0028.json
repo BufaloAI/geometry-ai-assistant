@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(C, J, Z, 90.0)",
+    "expression": "eq_len(M, B, M, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(C, J, Z, 90.0)",
+  "goal": "eq_len(M, B, M, J)",
   "id": "thales_diameter_v2_0028",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4145,
-    "rule": "thales_diameter",
+    "instance_seed": 4144,
+    "program_hash": "70ba73f5aa0062b443192821c6535cc6968d737e0e3d82c444b28819d29c6e54",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 28",
+  "name": "Synthetic reflection equal distances 28",
   "objects": [
-    "L",
+    "B",
+    "H",
+    "A",
+    "Q",
+    "N",
+    "Y",
+    "R",
+    "F",
+    "V",
+    "P",
+    "W",
+    "M",
+    "X",
     "C",
     "J",
+    "L",
     "K",
-    "Z"
+    "O",
+    "U",
+    "Z",
+    "S",
+    "I",
+    "E",
+    "D",
+    "G",
+    "T"
   ],
-  "program": "L = free()\nC = free()\nJ = free()\nK = circumcircle(C, L, J)\nZ = antipode(C, K)",
+  "program": "B = free()\nH = free()\nA = free()\nQ = free()\nN = free()\nY = free()\nR = free()\nF = free()\nV = free()\nP = free()\nW = midpoint(P, B)\nM = free()\nX = midpoint(M, B)\nC = circumcircle(A, H, V)\nJ = reflection(B, M, P)\nL = foot(B, M, P)\nK = midpoint(M, P)\nO = rotate(B, L, 90)\nU = centroid(M, P, B)\nZ = orthocenter(M, P, B)\nS = circumcenter(M, P, B)\nI = circumcircle(M, P, B)\nE = angle_bisector_foot(M, P, B)\nD = rotate(S, M, 270)\nG = antipode(A, C)\nT = circle_point(I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, L, J, Z)",
+      "claim": "collinear(M, K, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(C, J, Z, 90.0)",
+      "claim": "collinear(M, E, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, P, E, B, P, E)",
       "draw": [
         {
           "objs": [
-            "CJ",
-            "JZ"
+            "MPE",
+            "BPE"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(M, B, M, J)",
+      "draw": [
+        {
+          "objs": [
+            "MB",
+            "MJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

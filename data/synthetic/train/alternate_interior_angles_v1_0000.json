@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, H, Z, Y, C, O)",
+    "expression": "parallel(A, M, Q, N)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(C, O, H, Z)"
-  ],
-  "goal": "eq_angle(Y, H, Z, Y, C, O)",
+  "givens": [],
+  "goal": "parallel(A, M, Q, N)",
   "id": "alternate_interior_angles_v1_0000",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3347,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3346,
+    "program_hash": "3cc602ef1f5c6de07e5cc69984c1cf8a7df0dbb10e9ca828c1367f00587af87e",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 0",
+  "name": "Synthetic triangle midsegment parallel 0",
   "objects": [
+    "L",
+    "Q",
+    "V",
     "C",
-    "O",
-    "Y",
+    "N",
+    "T",
+    "Z",
     "H",
-    "Z"
+    "I",
+    "B",
+    "R",
+    "P",
+    "G",
+    "E",
+    "S",
+    "M",
+    "X",
+    "U",
+    "A",
+    "F",
+    "K",
+    "D",
+    "Y",
+    "W",
+    "O",
+    "J"
   ],
-  "program": "C = free()\nO = free()\nY = free()\nH = midpoint(Y, C)\nZ = midpoint(Y, O)",
+  "program": "L = free()\nQ = free()\nV = free()\nC = free()\nN = free()\nT = free()\nZ = free()\nH = free()\nI = free()\nB = midpoint(Q, N)\nR = midpoint(T, I)\nP = free()\nG = free()\nE = free()\nS = circumcenter(E, Q, N)\nM = midpoint(E, N)\nX = reflection(N, E, Q)\nU = angle_bisector_foot(E, Q, N)\nA = midpoint(E, Q)\nF = foot(N, E, Q)\nK = midpoint(T, P)\nD = rotate(N, F, 90)\nY = rotate(S, E, 270)\nW = orthocenter(E, Q, N)\nO = circumcircle(E, Q, N)\nJ = circle_point(O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(C, O, H, Z)",
+      "claim": "collinear(E, A, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, H, C)",
+      "claim": "eq_len(E, A, A, Q)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, Z, O)",
-      "draw": [
-        {
-          "objs": [
-            "Y",
-            "O"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "collinear(E, M, N)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, H, Z, Y, C, O)",
+      "claim": "eq_len(E, M, M, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, F, F, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(N, F, D, 90.0)",
       "draw": [
         {
           "objs": [
-            "YHZ",
-            "YCO"
+            "NF",
+            "FD"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s4",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(A, M, Q, N)",
+      "draw": [
+        {
+          "objs": [
+            "AM",
+            "QN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

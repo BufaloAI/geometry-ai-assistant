@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(C, J, E, C, T, F)",
+    "expression": "eq_len(V, P, P, E)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(T, F, J, E)"
+    "parallel(E, T, P, I)"
   ],
-  "goal": "eq_angle(C, J, E, C, T, F)",
+  "goal": "eq_len(V, P, P, E)",
   "id": "alternate_interior_angles_v3_0044",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3611,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3610,
+    "program_hash": "80ecbf3c7f5017d8af0cc45fd31d25c4991b13e9e527c7da03a5256c2a2ad5ca",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 44",
+  "name": "Synthetic midpoint equal halves 44",
   "objects": [
-    "T",
+    "V",
+    "X",
     "C",
-    "J",
+    "U",
+    "T",
+    "R",
+    "E",
+    "N",
     "F",
-    "E"
+    "J",
+    "D",
+    "P",
+    "B",
+    "H",
+    "I",
+    "Z",
+    "A",
+    "L",
+    "G",
+    "W",
+    "K",
+    "Y",
+    "Q",
+    "M",
+    "S",
+    "O"
   ],
-  "program": "T = free()\nC = free()\nJ = midpoint(C, T)\nF = free()\nE = midpoint(C, F)",
+  "program": "V = free()\nX = free()\nC = free()\nU = free()\nT = free()\nR = free()\nE = free()\nN = free()\nF = free()\nJ = free()\nD = free()\nP = midpoint(V, E)\nB = free()\nH = midpoint(D, B)\nI = midpoint(V, T)\nZ = free()\nA = orthocenter(D, B, Z)\nL = circumcenter(D, B, Z)\nG = circumcircle(D, B, Z)\nW = circle_point(G)\nK = centroid(D, B, Z)\nY = midpoint(D, Z)\nQ = reflection(Z, D, B)\nM = angle_bisector_foot(D, B, Z)\nS = midpoint(B, Z)\nO = foot(Z, D, B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(T, F, J, E)",
+      "claim": "parallel(E, T, P, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(C, J, T)",
+      "claim": "collinear(V, P, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, E, F)",
+      "claim": "collinear(V, I, T)",
       "draw": [
         {
           "objs": [
-            "C",
-            "F"
+            "V",
+            "T"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,35 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(C, J, E, C, T, F)",
+      "claim": "concyclic(D, B, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, B, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, P, I, V, E, T)",
       "draw": [
         {
           "objs": [
-            "CJE",
-            "CTF"
+            "VPI",
+            "VET"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
@@ -85,6 +126,63 @@
         "s3"
       ],
       "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "eq_len(V, P, P, E)",
+      "draw": [
+        {
+          "objs": [
+            "VP",
+            "PE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "concyclic(D, B, Z, W)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "B",
+            "Z",
+            "W"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(V, I, I, T)",
+      "draw": [
+        {
+          "objs": [
+            "VI",
+            "IT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

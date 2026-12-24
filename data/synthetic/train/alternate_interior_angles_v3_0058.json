@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, S, Q, P, H, O)",
+    "expression": "eq_angle(N, J, A, N, H, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(H, O, S, Q)"
+    "parallel(H, B, J, A)"
   ],
-  "goal": "eq_angle(P, S, Q, P, H, O)",
+  "goal": "eq_angle(N, J, A, N, H, B)",
   "id": "alternate_interior_angles_v3_0058",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3625,
+    "instance_seed": 3624,
+    "program_hash": "6a8641b7398b8ae66c581ae4f0b136334f181a765fed85234ab702a250eb470a",
     "rule": "alternate_interior_angles",
     "split": "train"
   },
   "name": "Synthetic alternate interior angles 58",
   "objects": [
-    "P",
-    "O",
-    "Q",
+    "N",
+    "C",
+    "B",
+    "L",
+    "S",
+    "E",
+    "W",
+    "F",
+    "Z",
+    "M",
     "H",
-    "S"
+    "A",
+    "J",
+    "Q",
+    "K",
+    "V",
+    "P",
+    "Y",
+    "T",
+    "O",
+    "I",
+    "X",
+    "U",
+    "G",
+    "R",
+    "D"
   ],
-  "program": "P = free()\nO = free()\nQ = midpoint(P, O)\nH = free()\nS = midpoint(P, H)",
+  "program": "N = free()\nC = free()\nB = free()\nL = free()\nS = free()\nE = free()\nW = free()\nF = free()\nZ = free()\nM = free()\nH = free()\nA = midpoint(N, B)\nJ = midpoint(N, H)\nQ = free()\nK = foot(Q, F, L)\nV = rotate(Q, K, 90)\nP = midpoint(F, L)\nY = reflection(Q, F, L)\nT = circumcircle(F, L, Q)\nO = orthocenter(F, L, Q)\nI = circumcenter(F, L, Q)\nX = centroid(F, L, Q)\nU = circle_point(T)\nG = rotate(I, F, 270)\nR = midpoint(F, Q)\nD = midpoint(L, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(H, O, S, Q)",
+      "claim": "parallel(H, B, J, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(P, S, H)",
+      "claim": "collinear(N, J, H)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, Q, O)",
+      "claim": "collinear(N, A, B)",
       "draw": [
         {
           "objs": [
-            "P",
-            "O"
+            "N",
+            "B"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,35 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(P, S, Q, P, H, O)",
+      "claim": "concyclic(F, L, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, L, U)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, J, A, N, H, B)",
       "draw": [
         {
           "objs": [
-            "PSQ",
-            "PHO"
+            "NJA",
+            "NHB"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
@@ -85,6 +126,27 @@
         "s3"
       ],
       "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "concyclic(F, L, Q, U)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "L",
+            "Q",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

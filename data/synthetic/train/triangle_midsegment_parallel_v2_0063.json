@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(S, Z, T, W)",
+    "expression": "parallel(V, R, D, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(S, Z, T, W)",
+  "goal": "parallel(V, R, D, G)",
   "id": "triangle_midsegment_parallel_v2_0063",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5170,
+    "instance_seed": 5169,
+    "program_hash": "495a26a62f084051506bf2830997e41d8e3612ac942eb5965742d6a34826dc07",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 63",
   "objects": [
+    "D",
+    "G",
+    "U",
+    "A",
+    "Q",
+    "M",
+    "F",
+    "B",
+    "X",
+    "J",
+    "Z",
+    "O",
     "Y",
-    "W",
     "T",
+    "P",
+    "W",
+    "N",
+    "K",
+    "C",
+    "H",
+    "I",
+    "E",
     "S",
-    "Z"
+    "L",
+    "R",
+    "V"
   ],
-  "program": "Y = free()\nW = free()\nT = free()\nS = midpoint(Y, T)\nZ = midpoint(Y, W)",
+  "program": "D = free()\nG = free()\nU = free()\nA = free()\nQ = free()\nM = free()\nF = free()\nB = free()\nX = free()\nJ = free()\nZ = orthocenter(J, X, A)\nO = circumcircle(J, X, A)\nY = centroid(J, X, A)\nT = free()\nP = reflection(A, J, X)\nW = midpoint(X, A)\nN = midpoint(J, X)\nK = circumcenter(J, X, A)\nC = rotate(K, J, 270)\nH = circle_point(O)\nI = free()\nE = angle_bisector_foot(J, X, A)\nS = midpoint(J, A)\nL = foot(A, J, X)\nR = midpoint(I, G)\nV = midpoint(I, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, S, T)",
+      "claim": "collinear(I, R, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, S, S, T)",
+      "claim": "eq_len(I, R, R, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, Z, W)",
+      "claim": "collinear(I, V, D)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, Z, Z, W)",
+      "claim": "eq_len(I, V, V, D)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,65 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(S, Z, T, W)",
+      "claim": "collinear(J, N, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, A, J, P)",
       "draw": [
         {
           "objs": [
-            "SZ",
-            "TW"
+            "JA",
+            "JP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(V, R, D, G)",
+      "draw": [
+        {
+          "objs": [
+            "VR",
+            "DG"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(R, V, G, D)",
+      "draw": [
+        {
+          "objs": [
+            "RV",
+            "GD"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

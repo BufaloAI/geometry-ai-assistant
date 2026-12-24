@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(W, O, O, B)",
+    "expression": "concyclic(O, P, I, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(W, O, O, B)",
+  "goal": "concyclic(O, P, I, R)",
   "id": "midpoint_equal_halves_v2_0087",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2223,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "185c4fe78f752a48b0f71cffd79eb06b489172b2e31c8c60a1343d48733b0bda",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 87",
+  "name": "Synthetic cyclic quadrilateral closure 87",
   "objects": [
+    "P",
+    "E",
+    "U",
     "B",
     "W",
-    "O"
+    "I",
+    "J",
+    "G",
+    "A",
+    "S",
+    "N",
+    "O",
+    "D",
+    "C",
+    "T",
+    "F",
+    "M",
+    "X",
+    "Q",
+    "V",
+    "L",
+    "Y",
+    "H",
+    "K",
+    "Z",
+    "R"
   ],
-  "program": "B = free()\nW = free()\nO = midpoint(W, B)",
+  "program": "P = free()\nE = free()\nU = free()\nB = free()\nW = free()\nI = free()\nJ = free()\nG = free()\nA = midpoint(W, B)\nS = midpoint(P, I)\nN = free()\nO = free()\nD = centroid(O, P, I)\nC = circumcenter(O, P, I)\nT = foot(I, O, P)\nF = free()\nM = rotate(I, T, 90)\nX = midpoint(O, I)\nQ = free()\nV = angle_bisector_foot(O, P, I)\nL = rotate(C, O, 270)\nY = midpoint(O, P)\nH = orthocenter(O, P, I)\nK = reflection(I, O, P)\nZ = circumcircle(O, P, I)\nR = circle_point(Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, O, B)",
+      "claim": "concyclic(O, P, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(W, O, O, B)",
+      "claim": "concyclic(O, P, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, P, I, R)",
       "draw": [
         {
           "objs": [
-            "WO",
-            "OB"
+            "O",
+            "P",
+            "I",
+            "R"
           ],
-          "op": "mark_equal_len"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

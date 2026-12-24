@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, Z, X, H)",
+    "expression": "concyclic(W, H, J, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, Z, X, H)",
+  "goal": "concyclic(W, H, J, Y)",
   "id": "equal_radii_v3_0017",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2594,
-    "rule": "equal_radii",
+    "instance_seed": 2593,
+    "program_hash": "43c57de02c692ea3a373a1380d5d1ee576964776813ab5c6609ade0d12aaa0ae",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic equal radii 17",
+  "name": "Synthetic cyclic quadrilateral closure 17",
   "objects": [
-    "Z",
-    "P",
     "O",
+    "R",
+    "W",
+    "P",
+    "J",
+    "C",
+    "D",
+    "H",
+    "I",
     "X",
+    "V",
+    "K",
+    "M",
     "F",
-    "H"
+    "E",
+    "N",
+    "S",
+    "Z",
+    "Y",
+    "T",
+    "L",
+    "G",
+    "U",
+    "B",
+    "A",
+    "Q"
   ],
-  "program": "Z = free()\nP = free()\nO = free()\nX = circumcenter(Z, O, P)\nF = circumcircle(Z, O, P)\nH = circle_point(F)",
+  "program": "O = free()\nR = free()\nW = free()\nP = free()\nJ = free()\nC = free()\nD = free()\nH = free()\nI = free()\nX = orthocenter(W, H, J)\nV = midpoint(W, J)\nK = circumcircle(W, H, J)\nM = midpoint(H, J)\nF = angle_bisector_foot(W, H, J)\nE = midpoint(W, H)\nN = centroid(W, H, J)\nS = reflection(J, W, H)\nZ = circumcircle(R, P, D)\nY = circle_point(K)\nT = free()\nL = circle_point(Z)\nG = circumcenter(W, H, J)\nU = free()\nB = free()\nA = foot(J, W, H)\nQ = circumcenter(R, P, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, O, P, H)",
+      "claim": "concyclic(W, H, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, Z, X, H)",
+      "claim": "concyclic(W, H, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, H, J, Y)",
       "draw": [
         {
           "objs": [
-            "XZ",
-            "XH"
+            "W",
+            "H",
+            "J",
+            "Y"
           ],
-          "op": "mark_equal_len"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

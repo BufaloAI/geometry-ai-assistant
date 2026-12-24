@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, L, E, 90.0)",
+    "expression": "angle_is(C, I, A, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, L, E, 90.0)",
+  "goal": "angle_is(C, I, A, 90.0)",
   "id": "perpendicular_right_angle_v2_0044",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2841,
+    "instance_seed": 2840,
+    "program_hash": "90ff72a5bcd216fd8c5a4611a15d74d999daba7729b37846f4be95528ed1e8c3",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 44",
   "objects": [
+    "P",
+    "I",
     "Y",
-    "L",
-    "E"
+    "B",
+    "R",
+    "H",
+    "W",
+    "E",
+    "V",
+    "T",
+    "U",
+    "N",
+    "M",
+    "D",
+    "C",
+    "A",
+    "K",
+    "Z",
+    "S",
+    "Q",
+    "O",
+    "G",
+    "J",
+    "F",
+    "X",
+    "L"
   ],
-  "program": "Y = free()\nL = free()\nE = rotate(Y, L, 90)",
+  "program": "P = free()\nI = free()\nY = free()\nB = free()\nR = free()\nH = free()\nW = free()\nE = free()\nV = free()\nT = free()\nU = midpoint(T, R)\nN = circumcircle(T, W, R)\nM = angle_bisector_foot(T, W, R)\nD = circumcenter(T, W, R)\nC = free()\nA = rotate(C, I, 90)\nK = free()\nZ = foot(R, T, W)\nS = free()\nQ = midpoint(T, W)\nO = centroid(T, W, R)\nG = rotate(R, Z, 90)\nJ = midpoint(W, R)\nF = circle_point(N)\nX = reflection(R, T, W)\nL = rotate(D, T, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Y, L, L, E)",
+      "claim": "perp(C, I, I, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, L, E, 90.0)",
+      "claim": "eq_len(W, R, W, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, M, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(C, I, A, 90.0)",
       "draw": [
         {
           "objs": [
-            "YL",
-            "LE"
+            "CI",
+            "IA"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(W, R, X, W, X, R)",
+      "draw": [
+        {
+          "objs": [
+            "WRX",
+            "WXR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(T, W, M, R, W, M)",
+      "draw": [
+        {
+          "objs": [
+            "TWM",
+            "RWM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

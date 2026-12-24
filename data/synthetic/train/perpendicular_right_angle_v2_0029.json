@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(U, T, G, 90.0)",
+    "expression": "angle_is(D, T, H, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(U, T, G, 90.0)",
+  "goal": "angle_is(D, T, H, 90.0)",
   "id": "perpendicular_right_angle_v2_0029",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2826,
+    "instance_seed": 2825,
+    "program_hash": "07e1c7cd02f205a1e5397ca146bc4a9ecfbfc882e3648c07449bba356b2f7225",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 29",
   "objects": [
-    "T",
+    "D",
+    "B",
+    "X",
     "U",
-    "G"
+    "Z",
+    "T",
+    "I",
+    "K",
+    "J",
+    "C",
+    "R",
+    "H",
+    "F",
+    "L",
+    "V",
+    "A",
+    "M",
+    "G",
+    "S",
+    "E",
+    "O",
+    "Q",
+    "W",
+    "Y",
+    "P",
+    "N"
   ],
-  "program": "T = free()\nU = free()\nG = rotate(U, T, 90)",
+  "program": "D = free()\nB = free()\nX = free()\nU = free()\nZ = free()\nT = free()\nI = free()\nK = free()\nJ = free()\nC = free()\nR = angle_bisector_foot(K, C, J)\nH = rotate(D, T, 90)\nF = reflection(J, K, C)\nL = free()\nV = midpoint(K, J)\nA = free()\nM = circumcircle(K, C, J)\nG = centroid(K, C, J)\nS = midpoint(K, C)\nE = midpoint(C, J)\nO = circumcenter(K, C, J)\nQ = circle_point(M)\nW = orthocenter(K, C, J)\nY = foot(J, K, C)\nP = rotate(O, K, 270)\nN = rotate(J, Y, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(U, T, T, G)",
+      "claim": "perp(D, T, T, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(U, T, G, 90.0)",
+      "claim": "collinear(K, S, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, S, S, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, V, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, V, V, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, V, C, J)",
       "draw": [
         {
           "objs": [
-            "UT",
-            "TG"
+            "SV",
+            "CJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(D, T, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DT",
+            "TH"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(K, J, K, F)",
+      "draw": [
+        {
+          "objs": [
+            "KJ",
+            "KF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

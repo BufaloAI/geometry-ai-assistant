@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, N, J, G)",
+    "expression": "eq_len(D, P, D, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, N, J, G)",
+  "goal": "eq_len(D, P, D, F)",
   "id": "reflection_equal_distances_v1_0093",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4760,
+    "instance_seed": 4759,
+    "program_hash": "efcd0166a017ead5cb6ada1362f6fcf7fe2bc5aa258a56e91fcf0655ff1377c0",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 93",
   "objects": [
-    "N",
+    "V",
+    "P",
     "O",
-    "J",
+    "B",
+    "G",
+    "H",
+    "W",
+    "E",
+    "X",
+    "L",
+    "Z",
+    "D",
+    "K",
+    "A",
+    "S",
+    "C",
+    "F",
+    "U",
+    "M",
+    "N",
+    "R",
+    "Q",
     "I",
-    "G"
+    "J",
+    "Y",
+    "T"
   ],
-  "program": "N = free()\nO = free()\nJ = free()\nI = midpoint(J, O)\nG = reflection(N, J, O)",
+  "program": "V = free()\nP = free()\nO = free()\nB = free()\nG = free()\nH = free()\nW = free()\nE = free()\nX = free()\nL = circumcircle(X, G, W)\nZ = angle_bisector_foot(X, G, W)\nD = free()\nK = midpoint(X, G)\nA = free()\nS = midpoint(X, W)\nC = orthocenter(X, G, W)\nF = reflection(P, D, O)\nU = circumcenter(X, G, W)\nM = foot(W, X, G)\nN = midpoint(G, W)\nR = rotate(W, M, 90)\nQ = reflection(W, X, G)\nI = circle_point(L)\nJ = rotate(U, X, 270)\nY = midpoint(D, O)\nT = centroid(X, G, W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, I, O)",
+      "claim": "collinear(D, Y, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,20 +61,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, N, J, G)",
+      "claim": "collinear(X, K, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, W, G, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(G, W, Q, G, Q, W)",
       "draw": [
         {
           "objs": [
-            "JN",
-            "JG"
+            "GWQ",
+            "GQW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(D, P, D, F)",
+      "draw": [
+        {
+          "objs": [
+            "DP",
+            "DF"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(X, W, X, Q)",
+      "draw": [
+        {
+          "objs": [
+            "XW",
+            "XQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }

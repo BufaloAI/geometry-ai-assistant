@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(E, B, E, H)",
+    "expression": "parallel(K, C, F, M)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(E, B, E, H)",
+  "goal": "parallel(K, C, F, M)",
   "id": "reflection_equal_distances_v1_0041",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4708,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4707,
+    "program_hash": "83b69381889846663636fbbe0e4a6895be47fb78c073ebf9978c79603fd5a4a2",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 41",
+  "name": "Synthetic triangle midsegment parallel 41",
   "objects": [
+    "T",
+    "G",
+    "U",
+    "L",
+    "W",
     "P",
+    "J",
+    "F",
+    "M",
     "B",
-    "E",
+    "S",
+    "Z",
+    "I",
+    "D",
+    "Y",
+    "K",
+    "C",
+    "R",
+    "N",
     "H",
-    "Z"
+    "A",
+    "O",
+    "V",
+    "X",
+    "Q",
+    "E"
   ],
-  "program": "P = free()\nB = free()\nE = free()\nH = reflection(B, E, P)\nZ = midpoint(E, P)",
+  "program": "T = free()\nG = free()\nU = free()\nL = free()\nW = free()\nP = free()\nJ = free()\nF = free()\nM = free()\nB = free()\nS = angle_bisector_foot(P, M, F)\nZ = midpoint(M, F)\nI = circumcenter(P, M, F)\nD = orthocenter(P, M, F)\nY = reflection(F, P, M)\nK = midpoint(P, F)\nC = midpoint(P, M)\nR = circumcircle(P, M, F)\nN = circle_point(R)\nH = centroid(P, M, F)\nA = free()\nO = free()\nV = free()\nX = foot(F, P, M)\nQ = midpoint(A, V)\nE = reflection(W, A, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(E, Z, P)",
+      "claim": "collinear(A, Q, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(E, B, E, H)",
+      "claim": "collinear(P, C, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, C, C, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, K, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, K, K, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, F, P, Y)",
       "draw": [
         {
           "objs": [
-            "EB",
-            "EH"
+            "PF",
+            "PY"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(A, W, A, E)",
+      "draw": [
+        {
+          "objs": [
+            "AW",
+            "AE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(C, K, M, F)",
+      "draw": [
+        {
+          "objs": [
+            "CK",
+            "MF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(K, C, F, M)",
+      "draw": [
+        {
+          "objs": [
+            "KC",
+            "FM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

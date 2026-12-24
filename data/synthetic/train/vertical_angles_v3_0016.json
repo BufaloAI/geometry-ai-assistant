@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, Z, E, P, Z, Q)",
+    "expression": "angle_is(D, J, F, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, Z, E, P, Z, Q)",
+  "goal": "angle_is(D, J, F, 90.0)",
   "id": "vertical_angles_v3_0016",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3253,
-    "rule": "vertical_angles",
+    "instance_seed": 3252,
+    "program_hash": "95d019cb44c13fe4afb9cd21570ed4c5bef083d33813766a006a7c15bbac3a2d",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 16",
+  "name": "Synthetic perpendicular right angle 16",
   "objects": [
-    "E",
+    "H",
+    "L",
+    "M",
+    "D",
     "U",
-    "Z",
+    "A",
+    "Q",
+    "N",
+    "K",
+    "S",
+    "E",
+    "O",
+    "J",
+    "R",
     "P",
-    "Q"
+    "Y",
+    "T",
+    "V",
+    "I",
+    "F",
+    "B",
+    "W",
+    "X",
+    "G",
+    "Z",
+    "C"
   ],
-  "program": "E = free()\nU = free()\nZ = free()\nP = rotate(U, Z, 180)\nQ = rotate(E, Z, 180)",
+  "program": "H = free()\nL = free()\nM = free()\nD = free()\nU = free()\nA = free()\nQ = midpoint(L, D)\nN = free()\nK = free()\nS = free()\nE = free()\nO = free()\nJ = foot(D, L, E)\nR = midpoint(E, D)\nP = orthocenter(L, E, D)\nY = rotate(O, U, 180)\nT = midpoint(L, E)\nV = reflection(D, L, E)\nI = centroid(L, E, D)\nF = rotate(D, J, 90)\nB = circumcenter(L, E, D)\nW = rotate(B, L, 270)\nX = free()\nG = rotate(X, U, 180)\nZ = circumcircle(L, E, D)\nC = circle_point(Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, Z, P)",
+      "claim": "collinear(L, T, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, Z, Q)",
+      "claim": "eq_len(L, T, T, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, Z, E, P, Z, Q)",
+      "claim": "collinear(L, Q, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, Q, Q, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, J, J, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(D, J, F, 90.0)",
       "draw": [
         {
           "objs": [
-            "UZE",
-            "PZQ"
+            "DJ",
+            "JF"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(T, Q, E, D)",
+      "draw": [
+        {
+          "objs": [
+            "TQ",
+            "ED"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

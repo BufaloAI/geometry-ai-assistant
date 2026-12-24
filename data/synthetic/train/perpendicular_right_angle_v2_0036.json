@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(H, V, U, 90.0)",
+    "expression": "eq_angle(I, Q, J, I, J, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(H, V, U, 90.0)",
+  "goal": "eq_angle(I, Q, J, I, J, Q)",
   "id": "perpendicular_right_angle_v2_0036",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2833,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2832,
+    "program_hash": "e1ddff1896838f4d25503d24ff2fc4db6cb1f56f7fb2880e5891629cea167208",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 36",
+  "name": "Synthetic isosceles base angles 36",
   "objects": [
-    "V",
+    "F",
     "H",
-    "U"
+    "A",
+    "T",
+    "P",
+    "I",
+    "L",
+    "U",
+    "K",
+    "Y",
+    "Q",
+    "W",
+    "C",
+    "S",
+    "D",
+    "B",
+    "J",
+    "E",
+    "Z",
+    "N",
+    "O",
+    "G",
+    "X",
+    "R",
+    "V",
+    "M"
   ],
-  "program": "V = free()\nH = free()\nU = rotate(H, V, 90)",
+  "program": "F = free()\nH = free()\nA = free()\nT = free()\nP = free()\nI = free()\nL = free()\nU = free()\nK = midpoint(H, I)\nY = free()\nQ = free()\nW = free()\nC = midpoint(I, Q)\nS = midpoint(H, Q)\nD = centroid(H, I, Q)\nB = free()\nJ = reflection(Q, H, I)\nE = circumcircle(H, I, Q)\nZ = foot(Q, H, I)\nN = circumcenter(H, I, Q)\nO = rotate(B, Y, 90)\nG = rotate(Q, Z, 90)\nX = free()\nR = circle_point(E)\nV = angle_bisector_foot(H, I, Q)\nM = rotate(N, H, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(H, V, V, U)",
+      "claim": "eq_len(I, Q, I, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,20 +61,47 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(H, V, U, 90.0)",
+      "claim": "perp(Q, Z, Z, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, Q, J, I, J, Q)",
       "draw": [
         {
           "objs": [
-            "HV",
-            "VU"
+            "IQJ",
+            "IJQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(Q, Z, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QZ",
+            "ZG"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s2"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, D, F, J, U, F)",
+    "expression": "eq_len(W, M, W, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(J, D, F, J, U, F)",
+  "goal": "eq_len(W, M, W, I)",
   "id": "inscribed_angles_same_chord_v2_0081",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3868,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3867,
+    "program_hash": "08eb9bfbe59f7da58b969db2763fba36dee72d7515fb695524868a61dbba2a35",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 81",
+  "name": "Synthetic reflection equal distances 81",
   "objects": [
-    "R",
-    "J",
-    "U",
+    "M",
+    "W",
     "D",
-    "F"
+    "S",
+    "X",
+    "R",
+    "L",
+    "K",
+    "A",
+    "J",
+    "O",
+    "T",
+    "E",
+    "I",
+    "Z",
+    "F",
+    "B",
+    "N",
+    "P",
+    "C",
+    "V",
+    "H",
+    "Q",
+    "G",
+    "U",
+    "Y"
   ],
-  "program": "R = free()\nJ = free()\nU = rotate(J, R, 60)\nD = rotate(J, R, 30)\nF = rotate(J, R, 180)",
+  "program": "M = free()\nW = free()\nD = free()\nS = free()\nX = free()\nR = free()\nL = free()\nK = free()\nA = free()\nJ = rotate(X, S, 60)\nO = midpoint(W, M)\nT = free()\nE = circumcircle(W, T, M)\nI = reflection(M, W, T)\nZ = circle_point(E)\nF = rotate(X, S, 180)\nB = foot(M, W, T)\nN = centroid(W, T, M)\nP = angle_bisector_foot(W, T, M)\nC = circumcenter(W, T, M)\nV = midpoint(T, M)\nH = rotate(X, S, 30)\nQ = orthocenter(W, T, M)\nG = midpoint(W, T)\nU = free()\nY = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(J, D, F, U)",
+      "claim": "concyclic(X, H, F, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(J, D, F, J, U, F)",
+      "claim": "collinear(W, G, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, T, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, T, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, P, M)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, M, W, I)",
       "draw": [
         {
           "objs": [
-            "JDF",
-            "JUF"
+            "WM",
+            "WI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(W, T, P, M, T, P)",
+      "draw": [
+        {
+          "objs": [
+            "WTP",
+            "MTP"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(W, T, M, Z)",
+      "draw": [
+        {
+          "objs": [
+            "W",
+            "T",
+            "M",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(X, H, F, X, J, F)",
+      "draw": [
+        {
+          "objs": [
+            "XHF",
+            "XJF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

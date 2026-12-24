@@ -1,75 +1,82 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, L, H, D, A, C)",
+    "expression": "eq_angle(V, H, W, M, H, W)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(R, L, H, Q, N, V)",
-    "eq_angle(Q, N, V, D, A, C)"
-  ],
-  "goal": "eq_angle(R, L, H, D, A, C)",
+  "givens": [],
+  "goal": "eq_angle(V, H, W, M, H, W)",
   "id": "angle_chase_transitivity_v1_0004",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5601,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5600,
+    "program_hash": "160a29ead478a357f12e4f8078067b1fb911640513d57a753c68f50941accc7e",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 4",
+  "name": "Synthetic angle bisector equal angles 4",
   "objects": [
-    "W",
-    "R",
-    "L",
-    "N",
+    "X",
+    "M",
     "H",
+    "T",
+    "V",
+    "S",
+    "K",
+    "J",
+    "Z",
+    "L",
+    "W",
+    "B",
+    "I",
+    "P",
+    "R",
     "D",
-    "C",
-    "Q",
     "A",
-    "V"
+    "U",
+    "Q",
+    "O",
+    "F",
+    "Y",
+    "N",
+    "E",
+    "G",
+    "C"
   ],
-  "program": "W = free()\nR = free()\nL = rotate(R, W, 31)\nN = rotate(L, W, 73)\nH = rotate(R, W, 97)\nD = rotate(R, W, 146)\nC = rotate(H, W, 146)\nQ = rotate(R, W, 73)\nA = rotate(L, W, 146)\nV = rotate(H, W, 73)",
+  "program": "X = free()\nM = free()\nH = free()\nT = midpoint(H, M)\nV = free()\nS = midpoint(V, H)\nK = orthocenter(V, H, M)\nJ = circumcenter(V, H, M)\nZ = circumcircle(V, H, M)\nL = circle_point(Z)\nW = angle_bisector_foot(V, H, M)\nB = rotate(J, V, 270)\nI = foot(M, V, H)\nP = centroid(V, H, M)\nR = rotate(M, I, 90)\nD = reflection(M, V, H)\nA = free()\nU = rotate(A, X, 146)\nQ = rotate(A, X, 97)\nO = rotate(A, X, 31)\nF = rotate(O, X, 73)\nY = rotate(A, X, 73)\nN = rotate(Q, X, 73)\nE = midpoint(V, M)\nG = rotate(Q, X, 146)\nC = rotate(O, X, 146)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(R, L, H, Q, N, V)",
+      "claim": "collinear(V, W, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Q, N, V, D, A, C)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "uses": [],
-      "why": "Given in the problem statement."
-    },
-    {
-      "claim": "eq_angle(R, L, H, D, A, C)",
+      "claim": "eq_angle(V, H, W, M, H, W)",
       "draw": [
         {
           "objs": [
-            "RLH",
-            "DAC"
+            "VHW",
+            "MHW"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s2",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

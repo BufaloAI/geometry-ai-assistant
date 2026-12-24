@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(E, U, R)",
+    "expression": "eq_angle(V, U, J, V, J, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(E, U, R)",
+  "goal": "eq_angle(V, U, J, V, J, U)",
   "id": "ceva_medians_concurrent_v2_0001",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5428,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5427,
+    "program_hash": "746577aaccd3ea961803d99bac046b0930a3eb3b3f610718ec7c272f670dde92",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 1",
+  "name": "Synthetic isosceles base angles 1",
   "objects": [
-    "F",
-    "E",
-    "P",
-    "H",
+    "K",
+    "Q",
+    "Y",
+    "Z",
+    "T",
+    "C",
+    "V",
+    "W",
     "U",
+    "H",
+    "O",
+    "D",
+    "N",
+    "S",
     "R",
-    "V"
+    "A",
+    "G",
+    "B",
+    "M",
+    "E",
+    "F",
+    "X",
+    "I",
+    "L",
+    "P",
+    "J"
   ],
-  "program": "F = free()\nE = free()\nP = free()\nH = midpoint(F, E)\nU = midpoint(P, F)\nR = centroid(P, F, E)\nV = midpoint(P, E)",
+  "program": "K = free()\nQ = free()\nY = free()\nZ = free()\nT = free()\nC = free()\nV = free()\nW = midpoint(Q, V)\nU = free()\nH = midpoint(V, U)\nO = foot(U, Q, V)\nD = free()\nN = orthocenter(Q, V, U)\nS = midpoint(C, Y)\nR = midpoint(Y, D)\nA = circumcenter(Q, V, U)\nG = free()\nB = rotate(A, Q, 270)\nM = circumcircle(Q, V, U)\nE = centroid(C, Y, D)\nF = circle_point(M)\nX = midpoint(Q, U)\nI = rotate(U, O, 90)\nL = midpoint(C, D)\nP = angle_bisector_foot(Q, V, U)\nJ = reflection(U, Q, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, H, R)",
+      "claim": "collinear(C, R, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(F, V, R)",
+      "claim": "collinear(Y, L, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -49,24 +70,51 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, U, R)",
+      "claim": "eq_len(V, U, V, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, S, E)",
       "draw": [
         {
           "objs": [
-            "E",
-            "U",
-            "R"
+            "D",
+            "S",
+            "E"
           ],
           "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+    },
+    {
+      "claim": "eq_angle(V, U, J, V, J, U)",
+      "draw": [
+        {
+          "objs": [
+            "VUJ",
+            "VJU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

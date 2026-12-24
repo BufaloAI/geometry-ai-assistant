@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, Q, V, T)",
+    "expression": "eq_len(G, Z, G, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, Q, V, T)",
+  "goal": "eq_len(G, Z, G, H)",
   "id": "equal_radii_v3_0018",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2595,
+    "instance_seed": 2594,
+    "program_hash": "d2aba3627ef93b693be482c42c39aae711632e9e4747c0b2bd7324bf17c71b64",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 18",
   "objects": [
-    "D",
-    "W",
-    "Q",
+    "F",
+    "P",
+    "Y",
+    "O",
+    "A",
+    "C",
+    "I",
+    "Z",
+    "G",
+    "X",
+    "L",
     "K",
+    "Q",
+    "W",
+    "B",
+    "J",
+    "E",
+    "D",
+    "N",
+    "U",
+    "T",
     "V",
-    "T"
+    "R",
+    "S",
+    "H",
+    "M"
   ],
-  "program": "D = free()\nW = free()\nQ = free()\nK = circumcircle(Q, W, D)\nV = circumcenter(Q, W, D)\nT = circle_point(K)",
+  "program": "F = free()\nP = free()\nY = free()\nO = free()\nA = free()\nC = free()\nI = free()\nZ = free()\nG = circumcenter(Z, O, P)\nX = free()\nL = midpoint(X, F)\nK = circumcircle(Z, O, P)\nQ = free()\nW = midpoint(F, Q)\nB = reflection(Q, X, F)\nJ = free()\nE = midpoint(X, Q)\nD = circumcenter(X, F, Q)\nN = orthocenter(X, F, Q)\nU = rotate(D, X, 270)\nT = circumcircle(X, F, Q)\nV = circle_point(T)\nR = angle_bisector_foot(X, F, Q)\nS = centroid(X, F, Q)\nH = circle_point(K)\nM = foot(Q, X, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, W, D, T)",
+      "claim": "concyclic(Z, O, P, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, Q, V, T)",
+      "claim": "eq_len(F, Q, F, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, Z, G, H)",
       "draw": [
         {
           "objs": [
-            "VQ",
-            "VT"
+            "GZ",
+            "GH"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(F, Q, B, F, B, Q)",
+      "draw": [
+        {
+          "objs": [
+            "FQB",
+            "FBQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

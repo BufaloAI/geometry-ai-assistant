@@ -1,36 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, Q, O, S, O, Q)",
+    "expression": "eq_angle(F, Y, M, F, M, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_len(S, Q, S, O)"
+    "eq_len(F, Y, F, M)"
   ],
-  "goal": "eq_angle(S, Q, O, S, O, Q)",
+  "goal": "eq_angle(F, Y, M, F, M, Y)",
   "id": "isosceles_base_angles_v1_0006",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5573,
+    "instance_seed": 5572,
+    "program_hash": "33b3c8d23af94f533d6f58443f74b95d5341e43074e0e1a8e1a1c282084964c2",
     "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
   "name": "Synthetic isosceles base angles 6",
   "objects": [
-    "Q",
-    "S",
     "Y",
-    "O"
+    "T",
+    "D",
+    "C",
+    "B",
+    "J",
+    "Q",
+    "Z",
+    "K",
+    "H",
+    "S",
+    "F",
+    "X",
+    "N",
+    "G",
+    "P",
+    "U",
+    "E",
+    "L",
+    "O",
+    "R",
+    "I",
+    "A",
+    "W",
+    "V",
+    "M"
   ],
-  "program": "Q = free()\nS = free()\nY = free()\nO = reflection(Q, Y, S)",
+  "program": "Y = free()\nT = free()\nD = free()\nC = free()\nB = free()\nJ = free()\nQ = free()\nZ = free()\nK = free()\nH = free()\nS = free()\nF = free()\nX = free()\nN = free()\nG = midpoint(J, H)\nP = circumcircle(J, H, X)\nU = circle_point(P)\nE = midpoint(J, X)\nL = midpoint(H, X)\nO = reflection(X, J, H)\nR = foot(X, J, H)\nI = circumcenter(J, H, X)\nA = rotate(I, J, 270)\nW = angle_bisector_foot(J, H, X)\nV = rotate(X, R, 90)\nM = reflection(Y, T, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(S, Q, S, O)",
+      "claim": "eq_len(F, Y, F, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +62,79 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(S, Q, O, S, O, Q)",
+      "claim": "collinear(J, G, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, G, G, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, E, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, E, E, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, Y, M, F, M, Y)",
       "draw": [
         {
           "objs": [
-            "SQO",
-            "SOQ"
+            "FYM",
+            "FMY"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(G, E, H, X)",
+      "draw": [
+        {
+          "objs": [
+            "GE",
+            "HX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

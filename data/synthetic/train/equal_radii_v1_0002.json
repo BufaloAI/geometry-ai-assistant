@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, P, J, M)",
+    "expression": "parallel(N, P, L, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, P, J, M)",
+  "goal": "parallel(N, P, L, C)",
   "id": "equal_radii_v1_0002",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2359,
-    "rule": "equal_radii",
+    "instance_seed": 2358,
+    "program_hash": "a721e445851874fbd71b02dea67ee5652a09081e47cf584b36294717a5380550",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 2",
+  "name": "Synthetic triangle midsegment parallel 2",
   "objects": [
-    "O",
-    "P",
+    "K",
+    "U",
+    "B",
+    "V",
+    "L",
     "T",
+    "C",
+    "G",
+    "I",
+    "E",
+    "R",
+    "H",
     "J",
+    "W",
     "A",
-    "M"
+    "O",
+    "Q",
+    "S",
+    "M",
+    "F",
+    "D",
+    "X",
+    "P",
+    "Z",
+    "Y",
+    "N"
   ],
-  "program": "O = free()\nP = free()\nT = free()\nJ = circumcenter(P, O, T)\nA = circumcircle(P, O, T)\nM = circle_point(A)",
+  "program": "K = free()\nU = free()\nB = free()\nV = free()\nL = free()\nT = free()\nC = free()\nG = midpoint(L, C)\nI = free()\nE = free()\nR = angle_bisector_foot(E, L, C)\nH = orthocenter(E, L, C)\nJ = free()\nW = reflection(C, E, L)\nA = foot(C, E, L)\nO = circumcircle(E, L, C)\nQ = circumcenter(E, L, C)\nS = rotate(Q, E, 270)\nM = centroid(E, L, C)\nF = circumcircle(T, J, B)\nD = circle_point(F)\nX = circumcenter(T, J, B)\nP = midpoint(E, C)\nZ = rotate(C, A, 90)\nY = circle_point(O)\nN = midpoint(E, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(P, O, T, M)",
+      "claim": "collinear(E, N, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, P, J, M)",
+      "claim": "eq_len(E, N, N, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, P, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, P, P, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(C, A, A, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(N, P, L, C)",
       "draw": [
         {
           "objs": [
-            "JP",
-            "JM"
+            "NP",
+            "LC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(C, A, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CA",
+            "AZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(E, C, E, W)",
+      "draw": [
+        {
+          "objs": [
+            "EC",
+            "EW"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

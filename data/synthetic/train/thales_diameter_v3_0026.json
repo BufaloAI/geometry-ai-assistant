@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, N, F, 90.0)",
+    "expression": "eq_angle(Z, J, L, V, J, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, N, F, 90.0)",
+  "goal": "eq_angle(Z, J, L, V, J, L)",
   "id": "thales_diameter_v3_0026",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4253,
-    "rule": "thales_diameter",
+    "instance_seed": 4252,
+    "program_hash": "6f35bb78f73e5063ebf8d241cfd1c88773e19cdacaaa7a0044796533344c5611",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 26",
+  "name": "Synthetic angle bisector equal angles 26",
   "objects": [
-    "N",
+    "Q",
+    "J",
+    "Z",
+    "A",
+    "K",
+    "V",
+    "W",
     "X",
-    "L",
+    "P",
+    "C",
+    "T",
+    "D",
     "E",
-    "F"
+    "B",
+    "L",
+    "R",
+    "F",
+    "M",
+    "I",
+    "Y",
+    "O",
+    "N",
+    "U",
+    "S",
+    "G",
+    "H"
   ],
-  "program": "N = free()\nX = free()\nL = free()\nE = circumcircle(L, X, N)\nF = antipode(L, E)",
+  "program": "Q = free()\nJ = free()\nZ = free()\nA = free()\nK = midpoint(Z, J)\nV = free()\nW = circumcenter(Z, J, V)\nX = midpoint(J, V)\nP = reflection(V, Z, J)\nC = foot(V, Z, J)\nT = free()\nD = free()\nE = free()\nB = free()\nL = angle_bisector_foot(Z, J, V)\nR = free()\nF = centroid(Z, J, V)\nM = rotate(W, Z, 270)\nI = free()\nY = free()\nO = circumcircle(B, Q, R)\nN = antipode(B, O)\nU = midpoint(Z, V)\nS = rotate(V, C, 90)\nG = circumcircle(Z, J, V)\nH = circle_point(G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, X, N, F)",
+      "claim": "concyclic(B, Q, R, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, N, F, 90.0)",
+      "claim": "eq_len(J, V, J, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, C, C, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, L, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(V, C, S, 90.0)",
       "draw": [
         {
           "objs": [
-            "LN",
-            "NF"
+            "VC",
+            "CS"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(B, R, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "BR",
+            "RN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_angle(Z, J, L, V, J, L)",
+      "draw": [
+        {
+          "objs": [
+            "ZJL",
+            "VJL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(J, V, P, J, P, V)",
+      "draw": [
+        {
+          "objs": [
+            "JVP",
+            "JPV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

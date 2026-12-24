@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(G, H, G, O)",
+    "expression": "angle_is(X, B, L, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(G, H, G, O)",
+  "goal": "angle_is(X, B, L, 90.0)",
   "id": "equal_radii_v1_0102",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2459,
-    "rule": "equal_radii",
+    "instance_seed": 2458,
+    "program_hash": "bd6e0dd1d992845ffcb876147ee352b1589c9d34feed7b4fed0876bcf4eb9bc8",
+    "rule": "perpendicular_right_angle",
     "split": "in_family_test"
   },
-  "name": "Synthetic equal radii 102",
+  "name": "Synthetic perpendicular right angle 102",
   "objects": [
-    "Y",
-    "H",
-    "D",
-    "G",
+    "S",
+    "F",
+    "I",
     "X",
+    "G",
+    "M",
+    "N",
+    "J",
+    "W",
+    "Y",
+    "B",
+    "P",
+    "E",
+    "V",
+    "C",
+    "K",
+    "D",
+    "A",
+    "Q",
+    "U",
+    "R",
+    "L",
+    "T",
+    "H",
+    "Z",
     "O"
   ],
-  "program": "Y = free()\nH = free()\nD = free()\nG = circumcenter(H, D, Y)\nX = circumcircle(H, D, Y)\nO = circle_point(X)",
+  "program": "S = free()\nF = free()\nI = free()\nX = free()\nG = free()\nM = free()\nN = midpoint(M, X)\nJ = free()\nW = reflection(X, J, M)\nY = angle_bisector_foot(J, M, X)\nB = foot(X, J, M)\nP = centroid(J, M, X)\nE = midpoint(J, X)\nV = free()\nC = circumcenter(J, M, X)\nK = orthocenter(J, M, X)\nD = free()\nA = midpoint(J, M)\nQ = free()\nU = rotate(C, J, 270)\nR = circumcircle(F, Q, D)\nL = rotate(X, B, 90)\nT = circumcircle(J, M, X)\nH = circumcenter(F, Q, D)\nZ = circle_point(R)\nO = circle_point(T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(H, D, Y, O)",
+      "claim": "eq_len(M, X, M, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, H, G, O)",
+      "claim": "concyclic(J, M, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, M, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, B, B, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, X, W, M, W, X)",
       "draw": [
         {
           "objs": [
-            "GH",
-            "GO"
+            "MXW",
+            "MWX"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(J, M, X, O)",
+      "draw": [
+        {
+          "objs": [
+            "J",
+            "M",
+            "X",
+            "O"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(X, B, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "XB",
+            "BL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

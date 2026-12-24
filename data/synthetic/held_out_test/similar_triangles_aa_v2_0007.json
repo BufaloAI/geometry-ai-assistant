@@ -1,73 +1,196 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, W, P, Z, H, I)",
+    "expression": "concyclic(G, C, U, N)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(W, P, X, H, I, Z)",
-    "eq_angle(P, X, W, I, Z, H)"
-  ],
-  "goal": "eq_angle(X, W, P, Z, H, I)",
+  "givens": [],
+  "goal": "concyclic(G, C, U, N)",
   "id": "similar_triangles_aa_v2_0007",
   "metadata": {
+    "base_rule": "similar_triangles_aa",
     "category": "synthetic",
     "family": "similar_triangles_aa_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5404,
-    "rule": "similar_triangles_aa",
+    "instance_seed": 5403,
+    "program_hash": "98c7bce2bc1b2669279ccb0d7384042ee06a0b4d0fa0e44e10ce1ffd03be967e",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic similar triangles aa 7",
+  "name": "Synthetic cyclic quadrilateral closure 7",
   "objects": [
-    "M",
-    "W",
-    "C",
+    "B",
+    "K",
+    "U",
     "X",
-    "P",
-    "H",
+    "E",
+    "F",
     "I",
-    "Z"
+    "H",
+    "G",
+    "O",
+    "T",
+    "Q",
+    "C",
+    "L",
+    "P",
+    "R",
+    "V",
+    "Z",
+    "M",
+    "Y",
+    "S",
+    "W",
+    "J",
+    "A",
+    "D",
+    "N"
   ],
-  "program": "M = free()\nW = free()\nC = free()\nX = rotate(W, C, 131)\nP = rotate(W, C, 47)\nH = reflection(W, C, M)\nI = reflection(P, C, M)\nZ = reflection(X, C, M)",
+  "program": "B = free()\nK = free()\nU = free()\nX = free()\nE = rotate(X, B, 131)\nF = free()\nI = rotate(X, B, 47)\nH = free()\nG = free()\nO = midpoint(G, U)\nT = free()\nQ = reflection(X, B, T)\nC = free()\nL = reflection(E, B, T)\nP = midpoint(G, C)\nR = angle_bisector_foot(G, C, U)\nV = circumcenter(G, C, U)\nZ = rotate(V, G, 270)\nM = reflection(U, G, C)\nY = reflection(I, B, T)\nS = foot(U, G, C)\nW = orthocenter(G, C, U)\nJ = rotate(U, S, 90)\nA = midpoint(C, U)\nD = circumcircle(G, C, U)\nN = circle_point(D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(W, P, X, H, I, Z)",
+      "claim": "collinear(G, P, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, X, W, I, Z, H)",
+      "claim": "eq_len(G, P, P, C)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(X, W, P, Z, H, I)",
+      "claim": "collinear(G, O, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, O, O, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, C, U)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, C, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, S, S, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(U, S, J, 90.0)",
       "draw": [
         {
           "objs": [
-            "XWP",
-            "ZHI"
+            "US",
+            "SJ"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(P, O, C, U)",
+      "draw": [
+        {
+          "objs": [
+            "PO",
+            "CU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: similar_triangles_aa \u2014 Two pairs of equal corresponding angles imply the third pair is equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(G, C, U, N)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "C",
+            "U",
+            "N"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(G, U, G, M)",
+      "draw": [
+        {
+          "objs": [
+            "GU",
+            "GM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

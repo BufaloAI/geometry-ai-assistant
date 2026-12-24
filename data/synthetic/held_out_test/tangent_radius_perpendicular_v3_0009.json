@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(G, N, N, O)",
+    "expression": "eq_len(D, N, D, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(G, N, N, O)",
+  "goal": "eq_len(D, N, D, Z)",
   "id": "tangent_radius_perpendicular_v3_0009",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5356,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5355,
+    "program_hash": "a005f2cb8d162f216f75cce998578386ea33809d369d9ce320f06301e0843307",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 9",
+  "name": "Synthetic reflection equal distances 9",
   "objects": [
+    "M",
+    "D",
     "N",
-    "G",
-    "O",
-    "Q",
+    "R",
+    "P",
+    "E",
+    "H",
     "A",
-    "P"
+    "G",
+    "B",
+    "F",
+    "Y",
+    "W",
+    "X",
+    "S",
+    "O",
+    "K",
+    "J",
+    "T",
+    "I",
+    "C",
+    "L",
+    "Q",
+    "V",
+    "U",
+    "Z"
   ],
-  "program": "N = free()\nG = free()\nO = rotate(G, N, 270)\nQ = rotate(N, G, 47)\nA = rotate(N, G, 131)\nP = circumcircle(N, Q, A)",
+  "program": "M = free()\nD = free()\nN = free()\nR = free()\nP = midpoint(D, N)\nE = free()\nH = free()\nA = free()\nG = free()\nB = free()\nF = free()\nY = foot(N, D, F)\nW = circumcenter(D, F, N)\nX = rotate(B, H, 131)\nS = midpoint(D, F)\nO = rotate(N, Y, 90)\nK = midpoint(F, N)\nJ = rotate(B, H, 47)\nT = centroid(D, F, N)\nI = circumcircle(B, J, X)\nC = circumcircle(D, F, N)\nL = free()\nQ = rotate(H, B, 270)\nV = orthocenter(D, F, N)\nU = circle_point(C)\nZ = reflection(N, D, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(P, N, O)",
+      "claim": "collinear(D, S, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(G, N, N, O)",
+      "claim": "perp(N, Y, Y, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, N, D, Z)",
       "draw": [
         {
           "objs": [
-            "GN",
-            "NN"
+            "DN",
+            "DZ"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(N, Y, O, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NY",
+            "YO"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

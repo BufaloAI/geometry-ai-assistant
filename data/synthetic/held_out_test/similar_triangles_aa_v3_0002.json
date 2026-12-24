@@ -1,41 +1,61 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(C, I, Q, W, H, Y)",
+    "expression": "eq_angle(R, Q, J, R, J, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_angle(I, Q, C, H, Y, W)",
-    "eq_angle(Q, C, I, Y, W, H)"
+    "eq_angle(U, S, O, A, E, F)",
+    "eq_angle(S, O, U, E, F, A)"
   ],
-  "goal": "eq_angle(C, I, Q, W, H, Y)",
+  "goal": "eq_angle(R, Q, J, R, J, Q)",
   "id": "similar_triangles_aa_v3_0002",
   "metadata": {
+    "base_rule": "similar_triangles_aa",
     "category": "synthetic",
     "family": "similar_triangles_aa_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5409,
-    "rule": "similar_triangles_aa",
+    "instance_seed": 5408,
+    "program_hash": "a361173e88fbf80344b0d44993bf6ce7e43dfaf234f2e007c7e8c1c3940bd660",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic similar triangles aa 2",
+  "name": "Synthetic isosceles base angles 2",
   "objects": [
-    "M",
-    "I",
-    "T",
-    "C",
-    "W",
     "Q",
+    "U",
+    "I",
+    "R",
+    "W",
+    "C",
+    "L",
+    "P",
     "H",
-    "Y"
+    "B",
+    "J",
+    "V",
+    "T",
+    "A",
+    "Y",
+    "O",
+    "S",
+    "D",
+    "M",
+    "E",
+    "K",
+    "G",
+    "F",
+    "Z",
+    "X",
+    "N"
   ],
-  "program": "M = free()\nI = free()\nT = free()\nC = rotate(I, T, 131)\nW = reflection(C, T, M)\nQ = rotate(I, T, 47)\nH = reflection(I, T, M)\nY = reflection(Q, T, M)",
+  "program": "Q = free()\nU = free()\nI = free()\nR = free()\nW = free()\nC = free()\nL = angle_bisector_foot(C, R, Q)\nP = centroid(C, R, Q)\nH = circumcenter(C, R, Q)\nB = rotate(H, C, 270)\nJ = reflection(Q, C, R)\nV = free()\nT = midpoint(C, Q)\nA = reflection(U, V, W)\nY = free()\nO = rotate(U, V, 131)\nS = rotate(U, V, 47)\nD = foot(Q, C, R)\nM = orthocenter(C, R, Q)\nE = reflection(S, V, W)\nK = circumcircle(C, R, Q)\nG = circle_point(K)\nF = reflection(O, V, W)\nZ = midpoint(R, Q)\nX = rotate(Q, D, 90)\nN = midpoint(C, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(I, Q, C, H, Y, W)",
+      "claim": "eq_angle(U, S, O, A, E, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -43,7 +63,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(Q, C, I, Y, W, H)",
+      "claim": "eq_angle(S, O, U, E, F, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -51,17 +71,44 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(C, I, Q, W, H, Y)",
+      "claim": "eq_len(R, Q, R, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(R, Q, J, R, J, Q)",
       "draw": [
         {
           "objs": [
-            "CIQ",
-            "WHY"
+            "RQJ",
+            "RJQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(O, U, S, F, A, E)",
+      "draw": [
+        {
+          "objs": [
+            "OUS",
+            "FAE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",

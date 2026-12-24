@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(E, I, E, V)",
+    "expression": "eq_len(W, C, W, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(E, I, E, V)",
+  "goal": "eq_len(W, C, W, N)",
   "id": "equal_radii_v1_0006",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2363,
-    "rule": "equal_radii",
+    "instance_seed": 2362,
+    "program_hash": "5cd7ffd52f0e295e056b13b9607f73282459ee8f2db85519361a8ab94e54f507",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic equal radii 6",
+  "name": "Synthetic reflection equal distances 6",
   "objects": [
-    "I",
+    "W",
     "L",
-    "C",
     "E",
+    "I",
+    "V",
+    "T",
+    "K",
+    "Y",
+    "C",
+    "D",
+    "P",
+    "F",
+    "Z",
+    "G",
+    "B",
+    "R",
+    "O",
+    "M",
+    "N",
+    "X",
+    "U",
     "H",
-    "V"
+    "S",
+    "J",
+    "Q",
+    "A"
   ],
-  "program": "I = free()\nL = free()\nC = free()\nE = circumcenter(I, L, C)\nH = circumcircle(I, L, C)\nV = circle_point(H)",
+  "program": "W = free()\nL = free()\nE = free()\nI = free()\nV = free()\nT = free()\nK = circumcenter(E, I, L)\nY = free()\nC = free()\nD = midpoint(W, T)\nP = free()\nF = orthocenter(W, T, C)\nZ = free()\nG = circumcircle(W, T, C)\nB = foot(C, W, T)\nR = free()\nO = free()\nM = circumcircle(E, I, L)\nN = reflection(C, W, T)\nX = circle_point(G)\nU = centroid(W, T, C)\nH = midpoint(W, C)\nS = circle_point(M)\nJ = midpoint(T, C)\nQ = circumcenter(W, T, C)\nA = rotate(Q, W, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, L, C, V)",
+      "claim": "concyclic(E, I, L, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(E, I, E, V)",
+      "claim": "collinear(W, D, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, C, W, N)",
       "draw": [
         {
           "objs": [
-            "EI",
-            "EV"
+            "WC",
+            "WN"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(K, E, K, S)",
+      "draw": [
+        {
+          "objs": [
+            "KE",
+            "KS"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

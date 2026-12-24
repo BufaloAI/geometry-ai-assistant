@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(X, H, Q, 90.0)",
+    "expression": "parallel(R, K, E, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(X, H, Q, 90.0)",
+  "goal": "parallel(R, K, E, L)",
   "id": "perpendicular_right_angle_v3_0006",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2913,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2912,
+    "program_hash": "becde60a83726490035935f78d6a3d52e4f4cec2fb3ad745d945044d286509ae",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 6",
+  "name": "Synthetic triangle midsegment parallel 6",
   "objects": [
+    "D",
     "X",
+    "F",
+    "G",
+    "E",
+    "T",
+    "L",
+    "O",
+    "P",
+    "A",
+    "U",
+    "Y",
+    "B",
+    "S",
+    "N",
+    "Q",
+    "V",
     "H",
-    "Q"
+    "J",
+    "K",
+    "C",
+    "M",
+    "Z",
+    "R",
+    "I",
+    "W"
   ],
-  "program": "X = free()\nH = free()\nQ = rotate(X, H, 90)",
+  "program": "D = free()\nX = free()\nF = free()\nG = free()\nE = free()\nT = free()\nL = free()\nO = free()\nP = free()\nA = free()\nU = midpoint(L, E)\nY = free()\nB = free()\nS = rotate(B, Y, 90)\nN = free()\nQ = free()\nV = circumcircle(Q, L, E)\nH = reflection(E, Q, L)\nJ = circle_point(V)\nK = midpoint(Q, L)\nC = circumcenter(Q, L, E)\nM = orthocenter(Q, L, E)\nZ = foot(E, Q, L)\nR = midpoint(Q, E)\nI = angle_bisector_foot(Q, L, E)\nW = rotate(E, Z, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(X, H, H, Q)",
+      "claim": "collinear(Q, K, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(X, H, Q, 90.0)",
+      "claim": "eq_len(Q, K, K, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, R, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, R, R, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(R, K, E, L)",
       "draw": [
         {
           "objs": [
-            "XH",
-            "HQ"
+            "RK",
+            "EL"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

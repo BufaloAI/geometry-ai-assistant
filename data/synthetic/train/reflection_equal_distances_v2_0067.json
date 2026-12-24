@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(K, L, K, I)",
+    "expression": "concyclic(O, U, F, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(K, L, K, I)",
+  "goal": "concyclic(O, U, F, T)",
   "id": "reflection_equal_distances_v2_0067",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4844,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4843,
+    "program_hash": "ae50321b9737281baa18f7e6a714dd30f8133b736f7ce8e8594efce826824395",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 67",
+  "name": "Synthetic cyclic quadrilateral closure 67",
   "objects": [
-    "K",
-    "L",
+    "P",
+    "W",
     "N",
+    "V",
+    "G",
+    "O",
+    "A",
+    "X",
+    "B",
+    "F",
+    "R",
+    "U",
+    "C",
+    "K",
+    "E",
+    "D",
+    "Z",
+    "M",
+    "L",
     "I",
-    "P"
+    "Y",
+    "T",
+    "J",
+    "S",
+    "H",
+    "Q"
   ],
-  "program": "K = free()\nL = free()\nN = free()\nI = reflection(L, K, N)\nP = midpoint(K, N)",
+  "program": "P = free()\nW = free()\nN = free()\nV = free()\nG = free()\nO = free()\nA = free()\nX = midpoint(P, V)\nB = free()\nF = free()\nR = reflection(B, P, V)\nU = free()\nC = reflection(F, O, U)\nK = centroid(O, U, F)\nE = orthocenter(O, U, F)\nD = foot(F, O, U)\nZ = midpoint(O, U)\nM = angle_bisector_foot(O, U, F)\nL = circumcircle(O, U, F)\nI = free()\nY = midpoint(U, F)\nT = circle_point(L)\nJ = midpoint(O, F)\nS = rotate(F, D, 90)\nH = circumcenter(O, U, F)\nQ = rotate(H, O, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, P, N)",
+      "claim": "collinear(P, X, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(K, L, K, I)",
+      "claim": "concyclic(O, U, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, U, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(F, D, D, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, U, F, T)",
       "draw": [
         {
           "objs": [
-            "KL",
-            "KI"
+            "O",
+            "U",
+            "F",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(P, B, P, R)",
+      "draw": [
+        {
+          "objs": [
+            "PB",
+            "PR"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(F, D, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FD",
+            "DS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

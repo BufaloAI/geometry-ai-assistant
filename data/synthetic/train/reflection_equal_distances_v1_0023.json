@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Z, M, Z, P)",
+    "expression": "eq_len(W, P, W, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Z, M, Z, P)",
+  "goal": "eq_len(W, P, W, F)",
   "id": "reflection_equal_distances_v1_0023",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4690,
+    "instance_seed": 4689,
+    "program_hash": "a6e8b149aebeb988516cb21aa19f45a1a7524e4a923e2275284cab5ce85afebc",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 23",
   "objects": [
-    "B",
-    "Z",
-    "J",
+    "W",
+    "Y",
+    "O",
+    "V",
+    "K",
+    "U",
+    "H",
     "M",
-    "P"
+    "T",
+    "C",
+    "R",
+    "A",
+    "B",
+    "X",
+    "J",
+    "E",
+    "Z",
+    "D",
+    "S",
+    "I",
+    "N",
+    "G",
+    "P",
+    "Q",
+    "L",
+    "F"
   ],
-  "program": "B = free()\nZ = free()\nJ = midpoint(Z, B)\nM = free()\nP = reflection(M, Z, B)",
+  "program": "W = free()\nY = free()\nO = free()\nV = free()\nK = free()\nU = midpoint(W, K)\nH = free()\nM = free()\nT = free()\nC = midpoint(M, O)\nR = midpoint(T, O)\nA = circumcircle(T, M, O)\nB = free()\nX = centroid(T, M, O)\nJ = midpoint(T, M)\nE = circumcenter(T, M, O)\nZ = foot(O, T, M)\nD = rotate(O, Z, 90)\nS = free()\nI = reflection(O, T, M)\nN = rotate(E, T, 270)\nG = orthocenter(T, M, O)\nP = free()\nQ = angle_bisector_foot(T, M, O)\nL = circle_point(A)\nF = reflection(P, W, K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, J, B)",
+      "claim": "collinear(W, U, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, M, Z, P)",
+      "claim": "eq_len(M, O, M, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(O, Z, Z, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, Q, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, P, W, F)",
       "draw": [
         {
           "objs": [
-            "ZM",
-            "ZP"
+            "WP",
+            "WF"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(T, M, Q, O, M, Q)",
+      "draw": [
+        {
+          "objs": [
+            "TMQ",
+            "OMQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(O, Z, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OZ",
+            "ZD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(M, O, I, M, I, O)",
+      "draw": [
+        {
+          "objs": [
+            "MOI",
+            "MIO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

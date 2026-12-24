@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, B, L, B, G, L)",
+    "expression": "concyclic(L, B, J, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, B, L, B, G, L)",
+  "goal": "concyclic(L, B, J, S)",
   "id": "tangent_chord_inscribed_angle_v1_0008",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5365,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5364,
+    "program_hash": "8f0f323a030b6bbdb680924d6beea876210074e9f324c40103577adf948ec2cc",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 8",
+  "name": "Synthetic cyclic quadrilateral closure 8",
   "objects": [
-    "M",
-    "B",
+    "T",
+    "R",
+    "D",
+    "X",
     "L",
-    "U",
+    "B",
+    "W",
+    "A",
+    "O",
+    "Q",
+    "I",
+    "J",
     "G",
-    "D"
+    "F",
+    "S",
+    "K",
+    "P",
+    "Y",
+    "N",
+    "V",
+    "U",
+    "Z",
+    "H",
+    "M",
+    "C",
+    "E"
   ],
-  "program": "M = free()\nB = free()\nL = rotate(B, M, 47)\nU = rotate(M, B, 270)\nG = rotate(B, M, 131)\nD = circumcircle(B, L, G)",
+  "program": "T = free()\nR = free()\nD = free()\nX = free()\nL = free()\nB = free()\nW = free()\nA = rotate(W, X, 270)\nO = rotate(X, W, 131)\nQ = midpoint(L, B)\nI = free()\nJ = free()\nG = circumcircle(L, B, J)\nF = midpoint(B, J)\nS = circle_point(G)\nK = reflection(J, L, B)\nP = centroid(L, B, J)\nY = foot(J, L, B)\nN = free()\nV = midpoint(L, J)\nU = circumcenter(L, B, J)\nZ = angle_bisector_foot(L, B, J)\nH = orthocenter(L, B, J)\nM = rotate(J, Y, 90)\nC = rotate(X, W, 47)\nE = circumcircle(X, C, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(D, B, U)",
+      "claim": "tangent(E, X, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(B, L, G)",
+      "claim": "collinear(L, Q, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,136 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, B, L, B, G, L)",
+      "claim": "eq_len(L, Q, Q, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, V, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, V, V, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, B, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, B, S)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, Z, J)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Q, V, B, J)",
       "draw": [
         {
           "objs": [
-            "UBL",
-            "BGL"
+            "QV",
+            "BJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "perp(W, X, X, A)",
+      "draw": [
+        {
+          "objs": [
+            "WX",
+            "XX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+    },
+    {
+      "claim": "eq_angle(L, B, Z, J, B, Z)",
+      "draw": [
+        {
+          "objs": [
+            "LBZ",
+            "JBZ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s11",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s8"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(L, B, J, S)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "B",
+            "J",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

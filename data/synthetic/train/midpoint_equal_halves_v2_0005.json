@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(N, R, R, Y)",
+    "expression": "eq_len(N, E, E, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(N, R, R, Y)",
+  "goal": "eq_len(N, E, E, Y)",
   "id": "midpoint_equal_halves_v2_0005",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2141,
+    "program_hash": "041e111aea66b49757a3beb24a82febd1f094aa88fdb51aa9639b7dc150ecda2",
     "rule": "midpoint_equal_halves",
     "split": "train"
   },
   "name": "Synthetic midpoint equal halves 5",
   "objects": [
+    "L",
     "N",
+    "R",
+    "H",
+    "F",
+    "W",
+    "V",
+    "O",
+    "G",
+    "J",
+    "Z",
+    "B",
+    "T",
+    "U",
+    "D",
+    "I",
+    "A",
+    "M",
+    "X",
+    "C",
+    "S",
+    "Q",
+    "K",
     "Y",
-    "R"
+    "P",
+    "E"
   ],
-  "program": "N = free()\nY = free()\nR = midpoint(N, Y)",
+  "program": "L = free()\nN = free()\nR = free()\nH = free()\nF = free()\nW = free()\nV = free()\nO = free()\nG = midpoint(R, F)\nJ = free()\nZ = free()\nB = free()\nT = midpoint(R, B)\nU = circumcenter(R, F, B)\nD = rotate(U, R, 270)\nI = midpoint(F, B)\nA = reflection(B, R, F)\nM = free()\nX = centroid(R, F, B)\nC = circumcircle(R, F, B)\nS = circle_point(C)\nQ = foot(B, R, F)\nK = rotate(B, Q, 90)\nY = free()\nP = angle_bisector_foot(R, F, B)\nE = midpoint(N, Y)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(N, R, Y)",
+      "claim": "collinear(N, E, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(N, R, R, Y)",
+      "claim": "collinear(R, G, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, G, G, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, T, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, T, T, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, P, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, E, E, Y)",
       "draw": [
         {
           "objs": [
-            "NR",
-            "RY"
+            "NE",
+            "EY"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "parallel(T, G, B, F)",
+      "draw": [
+        {
+          "objs": [
+            "TG",
+            "BF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(R, F, P, B, F, P)",
+      "draw": [
+        {
+          "objs": [
+            "RFP",
+            "BFP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

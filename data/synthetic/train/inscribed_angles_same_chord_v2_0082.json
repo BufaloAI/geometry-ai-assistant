@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, G, Z, B, M, Z)",
+    "expression": "eq_len(R, Y, R, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, G, Z, B, M, Z)",
+  "goal": "eq_len(R, Y, R, X)",
   "id": "inscribed_angles_same_chord_v2_0082",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3869,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3868,
+    "program_hash": "7716c392bb606853e7cbcad351d86eeff55373a4f301e6c3cc671410b17a088f",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 82",
+  "name": "Synthetic reflection equal distances 82",
   "objects": [
     "B",
-    "P",
-    "G",
+    "M",
+    "I",
+    "V",
+    "L",
+    "E",
+    "J",
+    "Y",
+    "U",
+    "F",
+    "N",
+    "D",
+    "C",
+    "R",
+    "W",
+    "X",
     "Z",
-    "M"
+    "K",
+    "A",
+    "S",
+    "G",
+    "T",
+    "Q",
+    "H",
+    "P",
+    "O"
   ],
-  "program": "B = free()\nP = free()\nG = rotate(B, P, 30)\nZ = rotate(B, P, 180)\nM = rotate(B, P, 60)",
+  "program": "B = free()\nM = free()\nI = free()\nV = free()\nL = free()\nE = free()\nJ = free()\nY = free()\nU = rotate(J, I, 60)\nF = rotate(J, I, 180)\nN = midpoint(E, Y)\nD = rotate(J, I, 30)\nC = free()\nR = free()\nW = centroid(R, E, Y)\nX = reflection(Y, R, E)\nZ = angle_bisector_foot(R, E, Y)\nK = midpoint(R, E)\nA = foot(Y, R, E)\nS = circumcircle(R, E, Y)\nG = midpoint(R, Y)\nT = circumcenter(R, E, Y)\nQ = circle_point(S)\nH = rotate(Y, A, 90)\nP = orthocenter(R, E, Y)\nO = rotate(T, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(B, G, Z, M)",
+      "claim": "collinear(R, K, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, G, Z, B, M, Z)",
+      "claim": "concyclic(R, E, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, E, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Y, R, X)",
       "draw": [
         {
           "objs": [
-            "BGZ",
-            "BMZ"
+            "RY",
+            "RX"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(R, E, Y, Q)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "E",
+            "Y",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

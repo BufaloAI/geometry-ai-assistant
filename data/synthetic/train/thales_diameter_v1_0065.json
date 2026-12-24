@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(D, Q, F, 90.0)",
+    "expression": "eq_len(A, G, A, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(D, Q, F, 90.0)",
+  "goal": "eq_len(A, G, A, H)",
   "id": "thales_diameter_v1_0065",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4072,
-    "rule": "thales_diameter",
+    "instance_seed": 4071,
+    "program_hash": "abd257ddf9a1e24c655763b5771922d31631133ea74f43977628a081c384f78e",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 65",
+  "name": "Synthetic reflection equal distances 65",
   "objects": [
+    "Z",
+    "U",
+    "B",
+    "Y",
+    "W",
     "D",
-    "M",
-    "Q",
+    "G",
+    "O",
+    "S",
+    "A",
+    "R",
+    "H",
+    "T",
+    "I",
     "C",
-    "F"
+    "N",
+    "E",
+    "V",
+    "F",
+    "P",
+    "X",
+    "M",
+    "J",
+    "K",
+    "L",
+    "Q"
   ],
-  "program": "D = free()\nM = free()\nQ = free()\nC = circumcircle(D, M, Q)\nF = antipode(D, C)",
+  "program": "Z = free()\nU = free()\nB = free()\nY = free()\nW = free()\nD = free()\nG = free()\nO = free()\nS = free()\nA = free()\nR = centroid(A, Y, G)\nH = reflection(G, A, Y)\nT = circumcircle(W, O, B)\nI = circumcenter(A, Y, G)\nC = circumcircle(A, Y, G)\nN = rotate(I, A, 270)\nE = circle_point(C)\nV = angle_bisector_foot(A, Y, G)\nF = midpoint(A, Y)\nP = midpoint(A, G)\nX = antipode(W, T)\nM = free()\nJ = foot(G, A, Y)\nK = orthocenter(A, Y, G)\nL = rotate(G, J, 90)\nQ = midpoint(Y, G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(D, M, Q, F)",
+      "claim": "collinear(A, F, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,136 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(D, Q, F, 90.0)",
+      "claim": "eq_len(A, F, F, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, P, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, P, P, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, Y, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, Y, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, V, G)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, F, G, Y)",
       "draw": [
         {
           "objs": [
-            "DQ",
-            "QF"
+            "PF",
+            "GY"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(A, Y, G, E)",
+      "draw": [
+        {
+          "objs": [
+            "A",
+            "Y",
+            "G",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(A, G, A, H)",
+      "draw": [
+        {
+          "objs": [
+            "AG",
+            "AH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(A, Y, V, G, Y, V)",
+      "draw": [
+        {
+          "objs": [
+            "AYV",
+            "GYV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

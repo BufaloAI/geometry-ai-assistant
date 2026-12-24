@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "concyclic(Z, H, V, P)",
+    "expression": "concyclic(F, U, C, E)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "concyclic(Z, H, V, P)",
+  "goal": "concyclic(F, U, C, E)",
   "id": "cyclic_quadrilateral_closure_v1_0008",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_closure",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_closure_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5515,
+    "instance_seed": 5514,
+    "program_hash": "8dbd22eecadc57f99ca10638d2176ef5807e326f8e03e8c7e6c557da72541fe8",
     "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
   "name": "Synthetic cyclic quadrilateral closure 8",
   "objects": [
-    "H",
-    "V",
-    "Z",
+    "F",
+    "R",
+    "U",
+    "W",
     "T",
-    "P"
+    "C",
+    "K",
+    "A",
+    "G",
+    "D",
+    "V",
+    "Q",
+    "E",
+    "N",
+    "J",
+    "P",
+    "L",
+    "I",
+    "S",
+    "B",
+    "Z",
+    "M",
+    "O",
+    "Y",
+    "H",
+    "X"
   ],
-  "program": "H = free()\nV = free()\nZ = free()\nT = circumcircle(Z, H, V)\nP = circle_point(T)",
+  "program": "F = free()\nR = free()\nU = free()\nW = free()\nT = free()\nC = free()\nK = free()\nA = free()\nG = free()\nD = free()\nV = circumcircle(F, U, C)\nQ = midpoint(R, A)\nE = circle_point(V)\nN = free()\nJ = orthocenter(R, A, N)\nP = midpoint(R, N)\nL = reflection(N, R, A)\nI = foot(N, R, A)\nS = midpoint(A, N)\nB = centroid(R, A, N)\nZ = rotate(N, I, 90)\nM = circumcenter(R, A, N)\nO = angle_bisector_foot(R, A, N)\nY = rotate(M, R, 270)\nH = circumcircle(R, A, N)\nX = circle_point(H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, H, V)",
+      "claim": "concyclic(F, U, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(Z, H, P)",
+      "claim": "concyclic(F, U, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,19 +70,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(Z, H, V, P)",
+      "claim": "collinear(R, Q, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Q, Q, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, P, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, P, P, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, Q, N, A)",
       "draw": [
         {
           "objs": [
-            "Z",
-            "H",
-            "V",
-            "P"
+            "PQ",
+            "NA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(F, U, C, E)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "U",
+            "C",
+            "E"
           ],
           "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

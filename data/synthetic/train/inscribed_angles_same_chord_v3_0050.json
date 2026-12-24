@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, W, F, L, R, F)",
+    "expression": "concyclic(F, N, Q, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(L, W, F, L, R, F)",
+  "goal": "concyclic(F, N, Q, C)",
   "id": "inscribed_angles_same_chord_v3_0050",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3947,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3946,
+    "program_hash": "529e2c4e5c7bc44301f210401a457adfcef54193eb7f58ec100188f7efc62ff1",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 50",
+  "name": "Synthetic cyclic quadrilateral closure 50",
   "objects": [
-    "L",
-    "I",
+    "H",
     "F",
+    "N",
+    "I",
+    "Q",
+    "E",
     "W",
+    "P",
+    "B",
+    "U",
+    "M",
+    "Y",
+    "K",
+    "G",
+    "A",
+    "V",
+    "S",
+    "O",
+    "Z",
+    "X",
+    "C",
+    "J",
+    "D",
+    "T",
+    "L",
     "R"
   ],
-  "program": "L = free()\nI = free()\nF = rotate(L, I, 180)\nW = rotate(L, I, 30)\nR = rotate(L, I, 60)",
+  "program": "H = free()\nF = free()\nN = free()\nI = free()\nQ = free()\nE = angle_bisector_foot(F, N, Q)\nW = reflection(Q, F, N)\nP = orthocenter(F, N, Q)\nB = midpoint(N, Q)\nU = circumcenter(F, N, Q)\nM = free()\nY = free()\nK = free()\nG = midpoint(F, Q)\nA = free()\nV = circumcircle(F, N, Q)\nS = rotate(U, F, 270)\nO = rotate(K, Y, 60)\nZ = centroid(F, N, Q)\nX = rotate(K, Y, 30)\nC = circle_point(V)\nJ = rotate(K, Y, 180)\nD = midpoint(F, N)\nT = free()\nL = foot(Q, F, N)\nR = rotate(Q, L, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, W, F, R)",
+      "claim": "concyclic(F, N, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(L, W, F, L, R, F)",
+      "claim": "concyclic(F, N, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, E, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, N, Q, C)",
       "draw": [
         {
           "objs": [
-            "LWF",
-            "LRF"
+            "F",
+            "N",
+            "Q",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(F, N, E, Q, N, E)",
+      "draw": [
+        {
+          "objs": [
+            "FNE",
+            "QNE"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

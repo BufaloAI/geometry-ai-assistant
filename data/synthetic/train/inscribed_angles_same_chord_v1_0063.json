@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, T, U, F, H, U)",
+    "expression": "eq_angle(H, V, F, N, V, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, T, U, F, H, U)",
+  "goal": "eq_angle(H, V, F, N, V, F)",
   "id": "inscribed_angles_same_chord_v1_0063",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3740,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3739,
+    "program_hash": "c373533e31e810a41ec4fda90ddffaafccc95e9328d2e38bdb2aa498d3f28042",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 63",
+  "name": "Synthetic angle bisector equal angles 63",
   "objects": [
-    "A",
-    "F",
+    "C",
+    "B",
     "U",
     "H",
-    "T"
+    "Y",
+    "V",
+    "S",
+    "D",
+    "M",
+    "G",
+    "N",
+    "O",
+    "E",
+    "L",
+    "X",
+    "T",
+    "Q",
+    "I",
+    "A",
+    "F",
+    "W",
+    "P",
+    "J",
+    "Z",
+    "K",
+    "R"
   ],
-  "program": "A = free()\nF = free()\nU = rotate(F, A, 180)\nH = rotate(F, A, 60)\nT = rotate(F, A, 30)",
+  "program": "C = free()\nB = free()\nU = free()\nH = free()\nY = free()\nV = free()\nS = free()\nD = midpoint(H, V)\nM = rotate(Y, S, 30)\nG = free()\nN = free()\nO = midpoint(V, N)\nE = reflection(N, H, V)\nL = circumcenter(H, V, N)\nX = rotate(Y, S, 180)\nT = foot(N, H, V)\nQ = orthocenter(H, V, N)\nI = rotate(Y, S, 60)\nA = free()\nF = angle_bisector_foot(H, V, N)\nW = rotate(N, T, 90)\nP = rotate(L, H, 270)\nJ = midpoint(H, N)\nZ = centroid(H, V, N)\nK = circumcircle(H, V, N)\nR = circle_point(K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(F, T, U, H)",
+      "claim": "concyclic(Y, M, X, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, T, U, F, H, U)",
+      "claim": "collinear(H, F, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, V, F, N, V, F)",
       "draw": [
         {
           "objs": [
-            "FTU",
-            "FHU"
+            "HVF",
+            "NVF"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(Y, M, X, Y, I, X)",
+      "draw": [
+        {
+          "objs": [
+            "YMX",
+            "YIX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

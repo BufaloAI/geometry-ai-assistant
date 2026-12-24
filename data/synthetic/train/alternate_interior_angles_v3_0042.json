@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, Q, D, J, V, E)",
+    "expression": "eq_angle(V, Y, J, M, Y, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(V, E, Q, D)"
+    "parallel(L, C, U, H)"
   ],
-  "goal": "eq_angle(J, Q, D, J, V, E)",
+  "goal": "eq_angle(V, Y, J, M, Y, J)",
   "id": "alternate_interior_angles_v3_0042",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3609,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3608,
+    "program_hash": "2dcd019873a97ed7fd1b6748374515a0c2a6e4a0bd92cdafa3684c6177206045",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 42",
+  "name": "Synthetic angle bisector equal angles 42",
   "objects": [
-    "J",
+    "W",
     "E",
-    "D",
+    "S",
+    "C",
+    "P",
+    "F",
+    "L",
+    "U",
     "V",
+    "Y",
+    "H",
+    "M",
+    "O",
+    "K",
+    "N",
+    "A",
+    "X",
+    "T",
+    "Z",
+    "J",
+    "I",
+    "B",
+    "R",
+    "G",
+    "D",
     "Q"
   ],
-  "program": "J = free()\nE = free()\nD = midpoint(J, E)\nV = free()\nQ = midpoint(J, V)",
+  "program": "W = free()\nE = free()\nS = free()\nC = free()\nP = free()\nF = free()\nL = free()\nU = midpoint(F, L)\nV = free()\nY = free()\nH = midpoint(F, C)\nM = free()\nO = reflection(M, V, Y)\nK = midpoint(V, Y)\nN = orthocenter(V, Y, M)\nA = centroid(V, Y, M)\nX = circumcircle(V, Y, M)\nT = foot(M, V, Y)\nZ = circumcenter(V, Y, M)\nJ = angle_bisector_foot(V, Y, M)\nI = rotate(Z, V, 270)\nB = midpoint(V, M)\nR = rotate(M, T, 90)\nG = free()\nD = midpoint(Y, M)\nQ = circle_point(X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(V, E, Q, D)",
+      "claim": "parallel(L, C, U, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(J, Q, V)",
+      "claim": "collinear(F, U, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(J, D, E)",
+      "claim": "collinear(F, H, C)",
       "draw": [
         {
           "objs": [
-            "J",
-            "E"
+            "F",
+            "C"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,62 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(J, Q, D, J, V, E)",
+      "claim": "collinear(V, K, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, K, K, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, B, M)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, B, B, M)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, J, M)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, U, H, F, L, C)",
       "draw": [
         {
           "objs": [
-            "JQD",
-            "JVE"
+            "FUH",
+            "FLC"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
@@ -85,6 +153,45 @@
         "s3"
       ],
       "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "eq_angle(V, Y, J, M, Y, J)",
+      "draw": [
+        {
+          "objs": [
+            "VYJ",
+            "MYJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(B, K, M, Y)",
+      "draw": [
+        {
+          "objs": [
+            "BK",
+            "MY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(H, K, Q, 90.0)",
+    "expression": "angle_is(E, L, J, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(H, K, Q, 90.0)",
+  "goal": "angle_is(E, L, J, 90.0)",
   "id": "perpendicular_right_angle_v2_0027",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2824,
+    "instance_seed": 2823,
+    "program_hash": "3375cc7c10e28088726b25e7131d6ada6f3dcc14c91b584f3d664a89d5573235",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 27",
   "objects": [
+    "C",
+    "A",
+    "U",
+    "Y",
+    "P",
+    "Z",
+    "M",
+    "V",
+    "T",
+    "I",
     "K",
+    "E",
+    "D",
+    "Q",
     "H",
-    "Q"
+    "F",
+    "X",
+    "N",
+    "L",
+    "O",
+    "R",
+    "W",
+    "G",
+    "B",
+    "S",
+    "J"
   ],
-  "program": "K = free()\nH = free()\nQ = rotate(H, K, 90)",
+  "program": "C = free()\nA = free()\nU = free()\nY = free()\nP = free()\nZ = free()\nM = free()\nV = free()\nT = free()\nI = rotate(Y, T, 90)\nK = free()\nE = free()\nD = free()\nQ = free()\nH = midpoint(K, Q)\nF = midpoint(Q, E)\nX = orthocenter(K, Q, E)\nN = circumcenter(K, Q, E)\nL = foot(E, K, Q)\nO = circumcircle(K, Q, E)\nR = circle_point(O)\nW = angle_bisector_foot(K, Q, E)\nG = rotate(N, K, 270)\nB = reflection(E, K, Q)\nS = midpoint(K, E)\nJ = rotate(E, L, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(H, K, K, Q)",
+      "claim": "collinear(K, H, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,20 +61,143 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(H, K, Q, 90.0)",
+      "claim": "eq_len(K, H, H, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, S, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, S, S, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, Q, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, Q, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(E, L, L, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, W, E)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, H, E, Q)",
       "draw": [
         {
           "objs": [
-            "HK",
-            "KQ"
+            "SH",
+            "EQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(K, Q, W, E, Q, W)",
+      "draw": [
+        {
+          "objs": [
+            "KQW",
+            "EQW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(K, Q, E, R)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "Q",
+            "E",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(E, L, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "EL",
+            "LJ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s12",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s7"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }

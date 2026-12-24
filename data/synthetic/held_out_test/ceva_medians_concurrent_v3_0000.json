@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(C, E, F)",
+    "expression": "eq_len(E, D, E, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(C, E, F)",
+  "goal": "eq_len(E, D, E, B)",
   "id": "ceva_medians_concurrent_v3_0000",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5437,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5436,
+    "program_hash": "443dcf211075840736733e68291adc6057960ef24fb6a069ebeecc8f8895a9ae",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 0",
+  "name": "Synthetic reflection equal distances 0",
   "objects": [
-    "T",
-    "X",
+    "Z",
+    "G",
     "E",
-    "C",
-    "F",
+    "J",
+    "K",
+    "O",
     "Y",
-    "U"
+    "F",
+    "X",
+    "V",
+    "I",
+    "H",
+    "D",
+    "C",
+    "W",
+    "Q",
+    "P",
+    "L",
+    "S",
+    "A",
+    "T",
+    "N",
+    "B",
+    "U",
+    "M",
+    "R"
   ],
-  "program": "T = free()\nX = free()\nE = midpoint(T, X)\nC = free()\nF = centroid(T, X, C)\nY = midpoint(X, C)\nU = midpoint(T, C)",
+  "program": "Z = free()\nG = free()\nE = free()\nJ = free()\nK = free()\nO = free()\nY = free()\nF = midpoint(K, O)\nX = midpoint(O, Z)\nV = free()\nI = centroid(K, O, Z)\nH = free()\nD = free()\nC = angle_bisector_foot(E, V, D)\nW = foot(D, E, V)\nQ = rotate(D, W, 90)\nP = midpoint(K, Z)\nL = orthocenter(E, V, D)\nS = midpoint(E, D)\nA = midpoint(V, D)\nT = circumcircle(E, V, D)\nN = circle_point(T)\nB = reflection(D, E, V)\nU = circumcenter(E, V, D)\nM = midpoint(E, V)\nR = rotate(U, E, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, Y, F)",
+      "claim": "collinear(E, M, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(X, U, F)",
+      "claim": "collinear(E, C, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -49,24 +70,40 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, E, F)",
+      "claim": "eq_len(E, D, E, B)",
       "draw": [
         {
           "objs": [
-            "C",
-            "E",
-            "F"
+            "ED",
+            "EB"
           ],
-          "op": "highlight"
+          "op": "mark_equal_len"
         }
       ],
       "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(E, V, C, D, V, C)",
+      "draw": [
+        {
+          "objs": [
+            "EVC",
+            "DVC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
         "s2"
       ],
-      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

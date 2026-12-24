@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, L, Y, P, Q, Y)",
+    "expression": "eq_angle(E, Q, Y, X, Q, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(P, L, Y, P, Q, Y)",
+  "goal": "eq_angle(E, Q, Y, X, Q, Y)",
   "id": "inscribed_angles_same_chord_v3_0091",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3988,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3987,
+    "program_hash": "d2ec835775113f6920c8848d886e2d6c8cb375cb2cd6cb754570defeb3bae9c0",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 91",
+  "name": "Synthetic angle bisector equal angles 91",
   "objects": [
+    "Q",
+    "E",
+    "G",
+    "I",
+    "X",
     "N",
-    "P",
     "Y",
+    "V",
+    "H",
+    "S",
+    "O",
+    "D",
+    "F",
     "L",
-    "Q"
+    "P",
+    "A",
+    "K",
+    "W",
+    "T",
+    "M",
+    "C",
+    "J",
+    "R",
+    "Z",
+    "U",
+    "B"
   ],
-  "program": "N = free()\nP = free()\nY = rotate(P, N, 180)\nL = rotate(P, N, 30)\nQ = rotate(P, N, 60)",
+  "program": "Q = free()\nE = free()\nG = free()\nI = free()\nX = free()\nN = midpoint(E, Q)\nY = angle_bisector_foot(E, Q, X)\nV = free()\nH = free()\nS = rotate(V, H, 180)\nO = rotate(V, H, 30)\nD = centroid(E, Q, X)\nF = midpoint(Q, X)\nL = circumcircle(E, Q, X)\nP = circumcenter(E, Q, X)\nA = foot(X, E, Q)\nK = midpoint(E, X)\nW = reflection(X, E, Q)\nT = rotate(X, A, 90)\nM = rotate(V, H, 60)\nC = circle_point(L)\nJ = rotate(P, E, 270)\nR = orthocenter(E, Q, X)\nZ = free()\nU = free()\nB = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(P, L, Y, Q)",
+      "claim": "eq_len(Q, X, Q, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, L, Y, P, Q, Y)",
+      "claim": "collinear(E, Y, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(E, Q, Y, X, Q, Y)",
       "draw": [
         {
           "objs": [
-            "PLY",
-            "PQY"
+            "EQY",
+            "XQY"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(Q, X, W, Q, W, X)",
+      "draw": [
+        {
+          "objs": [
+            "QXW",
+            "QWX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

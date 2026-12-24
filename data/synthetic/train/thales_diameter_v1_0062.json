@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Q, X, N, 90.0)",
+    "expression": "angle_is(P, Y, R, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Q, X, N, 90.0)",
+  "goal": "angle_is(P, Y, R, 90.0)",
   "id": "thales_diameter_v1_0062",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4069,
-    "rule": "thales_diameter",
+    "instance_seed": 4068,
+    "program_hash": "3644f80ba1de1811065132ca6f0ef5b4dddb2c1a15eb520181ca8535f089a62a",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 62",
+  "name": "Synthetic perpendicular right angle 62",
   "objects": [
+    "B",
+    "L",
+    "A",
+    "J",
     "Q",
     "H",
-    "X",
+    "S",
+    "C",
+    "P",
+    "I",
+    "G",
+    "Z",
+    "T",
+    "N",
+    "Y",
+    "W",
     "F",
-    "N"
+    "D",
+    "R",
+    "E",
+    "X",
+    "K",
+    "V",
+    "U",
+    "O",
+    "M"
   ],
-  "program": "Q = free()\nH = free()\nX = free()\nF = circumcircle(Q, H, X)\nN = antipode(Q, F)",
+  "program": "B = free()\nL = free()\nA = free()\nJ = free()\nQ = free()\nH = free()\nS = free()\nC = free()\nP = free()\nI = midpoint(H, P)\nG = free()\nZ = free()\nT = midpoint(Z, P)\nN = free()\nY = foot(P, H, Z)\nW = angle_bisector_foot(H, Z, P)\nF = circumcircle(H, Z, P)\nD = reflection(P, H, Z)\nR = rotate(P, Y, 90)\nE = circle_point(F)\nX = circumcenter(H, Z, P)\nK = midpoint(H, Z)\nV = rotate(X, H, 270)\nU = circumcircle(C, J, N)\nO = centroid(H, Z, P)\nM = antipode(C, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, H, X, N)",
+      "claim": "concyclic(C, J, N, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Q, X, N, 90.0)",
+      "claim": "perp(P, Y, Y, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, W, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, Z, W, P, Z, W)",
       "draw": [
         {
           "objs": [
-            "QX",
-            "XN"
+            "HZW",
+            "PZW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(P, Y, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PY",
+            "YR"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(C, N, M, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CN",
+            "NM"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"

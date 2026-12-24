@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(U, A, A, H)",
+    "expression": "angle_is(N, W, A, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(U, A, A, H)",
+  "goal": "angle_is(N, W, A, 90.0)",
   "id": "tangent_radius_perpendicular_v2_0002",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5339,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5338,
+    "program_hash": "bce88993de7453cef087a0d2b1788daa20546ea4c0e1ce707bfa500da5c26427",
+    "rule": "perpendicular_right_angle",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 2",
+  "name": "Synthetic perpendicular right angle 2",
   "objects": [
-    "U",
-    "A",
-    "H",
-    "V",
     "N",
-    "J"
+    "B",
+    "U",
+    "P",
+    "C",
+    "M",
+    "G",
+    "J",
+    "K",
+    "R",
+    "H",
+    "Q",
+    "L",
+    "V",
+    "F",
+    "I",
+    "S",
+    "Y",
+    "W",
+    "X",
+    "Z",
+    "O",
+    "E",
+    "A",
+    "D",
+    "T"
   ],
-  "program": "U = free()\nA = free()\nH = rotate(U, A, 270)\nV = rotate(A, U, 47)\nN = rotate(A, U, 131)\nJ = circumcircle(A, V, N)",
+  "program": "N = free()\nB = free()\nU = free()\nP = midpoint(B, N)\nC = free()\nM = circumcircle(C, B, N)\nG = free()\nJ = free()\nK = circumcenter(C, B, N)\nR = circle_point(M)\nH = centroid(C, B, N)\nQ = free()\nL = free()\nV = reflection(N, C, B)\nF = rotate(K, C, 270)\nI = midpoint(C, B)\nS = rotate(J, Q, 131)\nY = angle_bisector_foot(C, B, N)\nW = foot(N, C, B)\nX = rotate(J, Q, 47)\nZ = circumcircle(J, X, S)\nO = free()\nE = orthocenter(C, B, N)\nA = rotate(N, W, 90)\nD = midpoint(C, N)\nT = rotate(Q, J, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(J, A, H)",
+      "claim": "collinear(C, I, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(U, A, A, H)",
+      "claim": "eq_len(C, I, I, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, D, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, D, D, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, W, W, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(I, D, B, N)",
       "draw": [
         {
           "objs": [
-            "UA",
-            "AA"
+            "ID",
+            "BN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(N, W, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NW",
+            "WA"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

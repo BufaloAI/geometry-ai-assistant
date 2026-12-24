@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, U, F, U, Z, F)",
+    "expression": "eq_len(Q, G, Q, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, U, F, U, Z, F)",
+  "goal": "eq_len(Q, G, Q, I)",
   "id": "tangent_chord_inscribed_angle_v3_0003",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5380,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5379,
+    "program_hash": "e039a8db8fea1e0c2798106c74936311441915127b7768b1ec762abaa7234b71",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 3",
+  "name": "Synthetic reflection equal distances 3",
   "objects": [
-    "U",
-    "H",
-    "I",
-    "Z",
+    "G",
     "F",
-    "G"
+    "C",
+    "Q",
+    "X",
+    "H",
+    "M",
+    "S",
+    "P",
+    "E",
+    "O",
+    "V",
+    "J",
+    "T",
+    "N",
+    "I",
+    "B",
+    "R",
+    "L",
+    "K",
+    "A",
+    "Z",
+    "D",
+    "Y",
+    "U",
+    "W"
   ],
-  "program": "U = free()\nH = free()\nI = rotate(H, U, 270)\nZ = rotate(U, H, 131)\nF = rotate(U, H, 47)\nG = circumcircle(U, F, Z)",
+  "program": "G = free()\nF = free()\nC = free()\nQ = free()\nX = free()\nH = free()\nM = free()\nS = free()\nP = free()\nE = free()\nO = rotate(H, C, 270)\nV = free()\nJ = circumcircle(Q, E, G)\nT = midpoint(E, G)\nN = foot(G, Q, E)\nI = reflection(G, Q, E)\nB = midpoint(Q, G)\nR = orthocenter(Q, E, G)\nL = midpoint(Q, E)\nK = circle_point(J)\nA = circumcenter(Q, E, G)\nZ = rotate(C, H, 131)\nD = rotate(C, H, 47)\nY = rotate(A, Q, 270)\nU = angle_bisector_foot(Q, E, G)\nW = circumcircle(C, D, Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(G, U, I)",
+      "claim": "tangent(W, C, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(U, F, Z)",
+      "claim": "collinear(Q, L, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, U, F, U, Z, F)",
+      "claim": "eq_len(Q, L, L, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, B, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, B, B, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(H, C, C, O)",
       "draw": [
         {
           "objs": [
-            "IUF",
-            "UZF"
+            "HC",
+            "CC"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s1"
+      ],
+      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+    },
+    {
+      "claim": "eq_len(Q, G, Q, I)",
+      "draw": [
+        {
+          "objs": [
+            "QG",
+            "QI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
         "s2"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(B, L, G, E)",
+      "draw": [
+        {
+          "objs": [
+            "BL",
+            "GE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

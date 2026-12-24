@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(D, V, L, D, W, L)",
+    "expression": "eq_angle(S, C, O, S, Q, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(D, V, L, D, W, L)",
+  "goal": "eq_angle(S, C, O, S, Q, O)",
   "id": "inscribed_angles_same_chord_v1_0001",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3678,
+    "instance_seed": 3677,
+    "program_hash": "d1e1dc6ee838187759af1695b360177123abcd16c5be8de88edb51b4b10aa3d6",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 1",
   "objects": [
+    "P",
     "E",
-    "D",
+    "B",
+    "U",
+    "G",
+    "F",
+    "Y",
     "L",
+    "K",
+    "S",
+    "H",
+    "J",
+    "X",
     "V",
-    "W"
+    "C",
+    "R",
+    "O",
+    "Q",
+    "N",
+    "M",
+    "Z",
+    "I",
+    "A",
+    "D",
+    "W",
+    "T"
   ],
-  "program": "E = free()\nD = free()\nL = rotate(D, E, 180)\nV = rotate(D, E, 30)\nW = rotate(D, E, 60)",
+  "program": "P = free()\nE = free()\nB = free()\nU = free()\nG = free()\nF = midpoint(G, B)\nY = free()\nL = free()\nK = reflection(B, G, E)\nS = free()\nH = free()\nJ = circumcenter(G, E, B)\nX = midpoint(G, E)\nV = free()\nC = rotate(S, V, 30)\nR = centroid(G, E, B)\nO = rotate(S, V, 180)\nQ = rotate(S, V, 60)\nN = circumcircle(G, E, B)\nM = circle_point(N)\nZ = rotate(J, G, 270)\nI = midpoint(E, B)\nA = foot(B, G, E)\nD = angle_bisector_foot(G, E, B)\nW = rotate(B, A, 90)\nT = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(D, V, L, W)",
+      "claim": "concyclic(S, C, O, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(D, V, L, D, W, L)",
+      "claim": "collinear(G, X, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, X, X, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, F, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, F, F, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, D, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(S, C, O, S, Q, O)",
       "draw": [
         {
           "objs": [
-            "DVL",
-            "DWL"
+            "SCO",
+            "SQO"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "eq_angle(G, E, D, B, E, D)",
+      "draw": [
+        {
+          "objs": [
+            "GED",
+            "BED"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(F, X, B, E)",
+      "draw": [
+        {
+          "objs": [
+            "FX",
+            "BE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

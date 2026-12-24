@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, V, S, C)",
+    "expression": "eq_len(K, U, K, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, V, S, C)",
+  "goal": "eq_len(K, U, K, Y)",
   "id": "reflection_equal_distances_v2_0080",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4857,
+    "instance_seed": 4856,
+    "program_hash": "d9f39b0f39a361bff1e1a929ca86f35eb2ce00ca0d75bb2c8d8a86988b72c189",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 80",
   "objects": [
-    "V",
-    "S",
+    "U",
     "X",
+    "B",
+    "T",
+    "F",
+    "W",
+    "M",
+    "K",
+    "G",
+    "O",
+    "H",
     "C",
-    "H"
+    "D",
+    "Y",
+    "Z",
+    "R",
+    "L",
+    "V",
+    "A",
+    "E",
+    "S",
+    "P",
+    "Q",
+    "I",
+    "N",
+    "J"
   ],
-  "program": "V = free()\nS = free()\nX = free()\nC = reflection(V, S, X)\nH = midpoint(S, X)",
+  "program": "U = free()\nX = free()\nB = free()\nT = free()\nF = free()\nW = free()\nM = free()\nK = free()\nG = free()\nO = free()\nH = midpoint(O, B)\nC = midpoint(K, G)\nD = free()\nY = reflection(U, K, G)\nZ = free()\nR = free()\nL = reflection(B, O, R)\nV = midpoint(R, B)\nA = centroid(O, R, B)\nE = circumcenter(O, R, B)\nS = circumcircle(O, R, B)\nP = foot(B, O, R)\nQ = circle_point(S)\nI = rotate(B, P, 90)\nN = angle_bisector_foot(O, R, B)\nJ = midpoint(O, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, H, X)",
+      "claim": "collinear(K, C, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,12 +61,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, V, S, C)",
+      "claim": "eq_len(K, U, K, Y)",
       "draw": [
         {
           "objs": [
-            "SV",
-            "SC"
+            "KU",
+            "KY"
           ],
           "op": "mark_equal_len"
         }
@@ -54,6 +77,24 @@
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(K, C, C, G)",
+      "draw": [
+        {
+          "objs": [
+            "KC",
+            "CG"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

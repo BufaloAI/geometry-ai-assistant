@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, Y, C, X, Y, J)",
+    "expression": "angle_is(U, A, R, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, Y, C, X, Y, J)",
+  "goal": "angle_is(U, A, R, 90.0)",
   "id": "vertical_angles_v1_0027",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3044,
-    "rule": "vertical_angles",
+    "instance_seed": 3043,
+    "program_hash": "f3c5acbc3733bbb62199d7866cd14477170b75a45611b0051033fabbd6efe15f",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 27",
+  "name": "Synthetic perpendicular right angle 27",
   "objects": [
-    "C",
+    "U",
+    "Q",
+    "T",
+    "J",
+    "G",
+    "P",
+    "I",
+    "O",
+    "B",
+    "D",
+    "H",
+    "L",
+    "Z",
+    "S",
     "A",
-    "Y",
+    "V",
+    "R",
+    "W",
+    "C",
+    "K",
     "X",
-    "J"
+    "M",
+    "N",
+    "E",
+    "F",
+    "Y"
   ],
-  "program": "C = free()\nA = free()\nY = free()\nX = rotate(A, Y, 180)\nJ = rotate(C, Y, 180)",
+  "program": "U = free()\nQ = free()\nT = free()\nJ = free()\nG = free()\nP = midpoint(G, U)\nI = free()\nO = free()\nB = midpoint(O, U)\nD = angle_bisector_foot(O, G, U)\nH = free()\nL = free()\nZ = midpoint(O, G)\nS = free()\nA = foot(U, O, G)\nV = rotate(L, T, 180)\nR = rotate(U, A, 90)\nW = reflection(U, O, G)\nC = free()\nK = circumcircle(O, G, U)\nX = orthocenter(O, G, U)\nM = circumcenter(O, G, U)\nN = centroid(O, G, U)\nE = rotate(M, O, 270)\nF = rotate(C, T, 180)\nY = circle_point(K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, Y, X)",
+      "claim": "concyclic(O, G, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, Y, J)",
+      "claim": "concyclic(O, G, Y)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, Y, C, X, Y, J)",
+      "claim": "perp(U, A, A, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(U, A, R, 90.0)",
       "draw": [
         {
           "objs": [
-            "AYC",
-            "XYJ"
+            "UA",
+            "AR"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(O, G, U, Y)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "G",
+            "U",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

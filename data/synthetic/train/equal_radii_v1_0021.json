@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(G, C, G, Y)",
+    "expression": "parallel(K, V, R, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(G, C, G, Y)",
+  "goal": "parallel(K, V, R, Q)",
   "id": "equal_radii_v1_0021",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2378,
-    "rule": "equal_radii",
+    "instance_seed": 2377,
+    "program_hash": "82ec1081ef32ea1864b88117d724ac1f3695e663f58bf7fe89f662b34060a99f",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 21",
+  "name": "Synthetic triangle midsegment parallel 21",
   "objects": [
+    "Z",
     "C",
-    "K",
     "N",
-    "G",
+    "S",
     "J",
-    "Y"
+    "I",
+    "G",
+    "U",
+    "Q",
+    "P",
+    "F",
+    "O",
+    "V",
+    "R",
+    "B",
+    "W",
+    "K",
+    "D",
+    "T",
+    "A",
+    "H",
+    "M",
+    "Y",
+    "E",
+    "L",
+    "X"
   ],
-  "program": "C = free()\nK = free()\nN = free()\nG = circumcenter(C, K, N)\nJ = circumcircle(C, K, N)\nY = circle_point(J)",
+  "program": "Z = free()\nC = free()\nN = free()\nS = free()\nJ = free()\nI = free()\nG = free()\nU = free()\nQ = free()\nP = circumcenter(I, S, U)\nF = circumcircle(I, S, U)\nO = circle_point(F)\nV = midpoint(Z, Q)\nR = free()\nB = circumcenter(Z, Q, R)\nW = orthocenter(Z, Q, R)\nK = midpoint(Z, R)\nD = circumcircle(Z, Q, R)\nT = angle_bisector_foot(Z, Q, R)\nA = midpoint(Q, R)\nH = foot(R, Z, Q)\nM = circle_point(D)\nY = rotate(R, H, 90)\nE = centroid(Z, Q, R)\nL = rotate(B, Z, 270)\nX = reflection(R, Z, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, K, N, Y)",
+      "claim": "collinear(Z, V, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, C, G, Y)",
+      "claim": "eq_len(Z, V, V, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, K, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, K, K, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, R, Z, X)",
       "draw": [
         {
           "objs": [
-            "GC",
-            "GY"
+            "ZR",
+            "ZX"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(V, K, Q, R)",
+      "draw": [
+        {
+          "objs": [
+            "VK",
+            "QR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(K, V, R, Q)",
+      "draw": [
+        {
+          "objs": [
+            "KV",
+            "RQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

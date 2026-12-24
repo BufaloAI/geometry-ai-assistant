@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(N, K, N, A)",
+    "expression": "concyclic(K, I, W, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(N, K, N, A)",
+  "goal": "concyclic(K, I, W, P)",
   "id": "reflection_equal_distances_v3_0055",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4942,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4941,
+    "program_hash": "2dcea26c383b90953130a9158bfded3a7b14ed0670e4f040e25fc3bde9394c2c",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 55",
+  "name": "Synthetic cyclic quadrilateral closure 55",
   "objects": [
-    "N",
+    "F",
+    "S",
+    "W",
+    "L",
+    "I",
+    "T",
+    "Q",
+    "O",
     "D",
     "K",
+    "R",
+    "B",
+    "V",
+    "H",
+    "C",
+    "P",
+    "Y",
+    "Z",
+    "U",
+    "M",
     "A",
-    "O"
+    "J",
+    "N",
+    "G",
+    "X",
+    "E"
   ],
-  "program": "N = free()\nD = free()\nK = free()\nA = reflection(K, N, D)\nO = midpoint(N, D)",
+  "program": "F = free()\nS = free()\nW = free()\nL = free()\nI = free()\nT = free()\nQ = free()\nO = midpoint(I, W)\nD = free()\nK = free()\nR = angle_bisector_foot(K, I, W)\nB = circumcenter(K, I, W)\nV = orthocenter(K, I, W)\nH = free()\nC = circumcircle(K, I, W)\nP = circle_point(C)\nY = midpoint(K, W)\nZ = midpoint(K, I)\nU = centroid(K, I, W)\nM = reflection(W, K, I)\nA = rotate(B, K, 270)\nJ = midpoint(S, H)\nN = foot(W, K, I)\nG = rotate(W, N, 90)\nX = free()\nE = reflection(D, S, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(N, O, D)",
+      "claim": "collinear(K, Z, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(N, K, N, A)",
+      "claim": "eq_len(I, W, I, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, I, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, I, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, W, M, I, M, W)",
       "draw": [
         {
           "objs": [
-            "NK",
-            "NA"
+            "IWM",
+            "IMW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(K, W, K, M)",
+      "draw": [
+        {
+          "objs": [
+            "KW",
+            "KM"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(K, I, W, P)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "I",
+            "W",
+            "P"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

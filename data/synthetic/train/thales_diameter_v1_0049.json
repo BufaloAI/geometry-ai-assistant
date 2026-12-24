@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(C, U, F, 90.0)",
+    "expression": "angle_is(M, Y, K, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(C, U, F, 90.0)",
+  "goal": "angle_is(M, Y, K, 90.0)",
   "id": "thales_diameter_v1_0049",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4056,
+    "instance_seed": 4055,
+    "program_hash": "b65904f7fdd75ca21fa888efaae8ea6ea043921d08dfb85307f31c459c9dd628",
     "rule": "thales_diameter",
     "split": "train"
   },
   "name": "Synthetic thales diameter 49",
   "objects": [
+    "Y",
     "M",
+    "L",
+    "B",
+    "Q",
+    "D",
+    "N",
     "C",
+    "V",
+    "X",
+    "E",
+    "K",
     "U",
+    "S",
+    "G",
+    "R",
+    "W",
+    "O",
+    "H",
+    "Z",
+    "I",
     "T",
+    "J",
+    "P",
+    "A",
     "F"
   ],
-  "program": "M = free()\nC = free()\nU = free()\nT = circumcircle(C, M, U)\nF = antipode(C, T)",
+  "program": "Y = free()\nM = free()\nL = free()\nB = free()\nQ = free()\nD = free()\nN = free()\nC = free()\nV = circumcircle(M, Q, Y)\nX = free()\nE = free()\nK = antipode(M, V)\nU = free()\nS = midpoint(U, B)\nG = free()\nR = foot(B, U, G)\nW = circumcenter(U, G, B)\nO = midpoint(G, B)\nH = orthocenter(U, G, B)\nZ = midpoint(U, G)\nI = angle_bisector_foot(U, G, B)\nT = rotate(W, U, 270)\nJ = circumcircle(U, G, B)\nP = reflection(B, U, G)\nA = rotate(B, R, 90)\nF = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, M, U, F)",
+      "claim": "concyclic(M, Q, Y, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(C, U, F, 90.0)",
+      "claim": "collinear(U, Z, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(M, Y, K, 90.0)",
       "draw": [
         {
           "objs": [
-            "CU",
-            "UF"
+            "MY",
+            "YK"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_len(U, B, U, P)",
+      "draw": [
+        {
+          "objs": [
+            "UB",
+            "UP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

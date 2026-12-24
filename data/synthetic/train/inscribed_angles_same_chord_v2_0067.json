@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, T, P, A, U, P)",
+    "expression": "eq_angle(I, A, Y, I, R, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, T, P, A, U, P)",
+  "goal": "eq_angle(I, A, Y, I, R, Y)",
   "id": "inscribed_angles_same_chord_v2_0067",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3854,
+    "instance_seed": 3853,
+    "program_hash": "1e2142d413e85990d1805faa02f506d8126fc9f17b9cf1ef553af31754691712",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 67",
   "objects": [
-    "A",
-    "Z",
-    "P",
+    "L",
+    "W",
+    "N",
+    "B",
+    "M",
+    "C",
+    "I",
+    "T",
     "U",
-    "T"
+    "X",
+    "P",
+    "G",
+    "D",
+    "Q",
+    "Z",
+    "J",
+    "O",
+    "H",
+    "V",
+    "R",
+    "A",
+    "Y",
+    "E",
+    "S",
+    "F",
+    "K"
   ],
-  "program": "A = free()\nZ = free()\nP = rotate(A, Z, 180)\nU = rotate(A, Z, 60)\nT = rotate(A, Z, 30)",
+  "program": "L = free()\nW = free()\nN = free()\nB = free()\nM = free()\nC = free()\nI = free()\nT = free()\nU = midpoint(L, N)\nX = orthocenter(L, T, N)\nP = centroid(L, T, N)\nG = midpoint(L, T)\nD = foot(N, L, T)\nQ = midpoint(T, N)\nZ = circumcenter(L, T, N)\nJ = free()\nO = circumcircle(L, T, N)\nH = rotate(N, D, 90)\nV = free()\nR = rotate(I, V, 60)\nA = rotate(I, V, 30)\nY = rotate(I, V, 180)\nE = reflection(N, L, T)\nS = circle_point(O)\nF = angle_bisector_foot(L, T, N)\nK = rotate(Z, L, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(A, T, P, U)",
+      "claim": "concyclic(I, A, Y, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, T, P, A, U, P)",
+      "claim": "collinear(L, G, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, N, T, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, T, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, T, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, T, N, S)",
       "draw": [
         {
           "objs": [
-            "ATP",
-            "AUP"
+            "L",
+            "T",
+            "N",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(L, N, L, E)",
+      "draw": [
+        {
+          "objs": [
+            "LN",
+            "LE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(T, N, E, T, E, N)",
+      "draw": [
+        {
+          "objs": [
+            "TNE",
+            "TEN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(I, A, Y, I, R, Y)",
+      "draw": [
+        {
+          "objs": [
+            "IAY",
+            "IRY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

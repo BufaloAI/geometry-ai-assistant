@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, Q, E, K, Q, W)",
+    "expression": "parallel(K, G, D, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(J, Q, E, K, Q, W)",
+  "goal": "parallel(K, G, D, F)",
   "id": "vertical_angles_v3_0075",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3312,
-    "rule": "vertical_angles",
+    "instance_seed": 3311,
+    "program_hash": "9380b6013fbabae22ef3067e35639a9746a365a756332833005cb2850bf0d7c1",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 75",
+  "name": "Synthetic triangle midsegment parallel 75",
   "objects": [
-    "E",
+    "R",
+    "H",
+    "Y",
+    "A",
+    "C",
+    "P",
+    "L",
+    "F",
+    "S",
+    "D",
+    "N",
+    "U",
+    "O",
+    "G",
+    "X",
+    "B",
+    "T",
     "J",
-    "Q",
+    "E",
     "W",
-    "K"
+    "K",
+    "V",
+    "Q",
+    "I",
+    "M",
+    "Z"
   ],
-  "program": "E = free()\nJ = free()\nQ = free()\nW = rotate(E, Q, 180)\nK = rotate(J, Q, 180)",
+  "program": "R = free()\nH = free()\nY = free()\nA = free()\nC = free()\nP = free()\nL = free()\nF = free()\nS = rotate(Y, A, 180)\nD = free()\nN = free()\nU = midpoint(F, D)\nO = free()\nG = midpoint(P, F)\nX = rotate(H, A, 180)\nB = circumcircle(P, F, D)\nT = circumcenter(P, F, D)\nJ = centroid(P, F, D)\nE = orthocenter(P, F, D)\nW = circle_point(B)\nK = midpoint(P, D)\nV = rotate(T, P, 270)\nQ = angle_bisector_foot(P, F, D)\nI = reflection(D, P, F)\nM = foot(D, P, F)\nZ = rotate(D, M, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, Q, K)",
+      "claim": "collinear(Y, A, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, Q, W)",
+      "claim": "collinear(H, A, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(J, Q, E, K, Q, W)",
+      "claim": "collinear(P, G, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, G, G, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, K, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, K, K, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, A, Y, X, A, S)",
       "draw": [
         {
           "objs": [
-            "JQE",
-            "KQW"
+            "HAY",
+            "XAS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(K, G, D, F)",
+      "draw": [
+        {
+          "objs": [
+            "KG",
+            "DF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

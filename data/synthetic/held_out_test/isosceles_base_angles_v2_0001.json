@@ -1,59 +1,178 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, X, I, A, I, X)",
+    "expression": "parallel(Y, I, J, T)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_len(A, X, A, I)"
-  ],
-  "goal": "eq_angle(A, X, I, A, I, X)",
+  "givens": [],
+  "goal": "parallel(Y, I, J, T)",
   "id": "isosceles_base_angles_v2_0001",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5578,
-    "rule": "isosceles_base_angles",
+    "instance_seed": 5577,
+    "program_hash": "dc3cfb318f9069b22a411ba3fcbe80514a0339991696fc3c77ead56db0143ca4",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic isosceles base angles 1",
+  "name": "Synthetic triangle midsegment parallel 1",
   "objects": [
+    "Z",
+    "T",
+    "H",
+    "U",
+    "W",
+    "N",
+    "E",
+    "J",
+    "S",
+    "D",
+    "K",
+    "P",
+    "R",
+    "V",
+    "I",
+    "F",
     "A",
     "Y",
-    "X",
-    "I"
+    "M",
+    "L",
+    "G",
+    "O",
+    "C",
+    "Q",
+    "B",
+    "X"
   ],
-  "program": "A = free()\nY = free()\nX = free()\nI = reflection(X, Y, A)",
+  "program": "Z = free()\nT = free()\nH = free()\nU = free()\nW = free()\nN = free()\nE = free()\nJ = free()\nS = foot(T, E, J)\nD = centroid(E, J, T)\nK = orthocenter(E, J, T)\nP = rotate(T, S, 90)\nR = circumcenter(E, J, T)\nV = angle_bisector_foot(E, J, T)\nI = midpoint(E, T)\nF = midpoint(J, T)\nA = free()\nY = midpoint(E, J)\nM = reflection(T, E, J)\nL = free()\nG = free()\nO = free()\nC = free()\nQ = circumcircle(E, J, T)\nB = circle_point(Q)\nX = reflection(A, L, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(A, X, A, I)",
+      "claim": "collinear(E, Y, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, X, I, A, I, X)",
+      "claim": "eq_len(E, Y, Y, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, I, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, I, I, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, J, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, J, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, V, T)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Y, I, J, T)",
       "draw": [
         {
           "objs": [
-            "AXI",
-            "AIX"
+            "YI",
+            "JT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(E, J, T, B)",
+      "draw": [
+        {
+          "objs": [
+            "E",
+            "J",
+            "T",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(E, J, V, T, J, V)",
+      "draw": [
+        {
+          "objs": [
+            "EJV",
+            "TJV"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s10",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s7"
       ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

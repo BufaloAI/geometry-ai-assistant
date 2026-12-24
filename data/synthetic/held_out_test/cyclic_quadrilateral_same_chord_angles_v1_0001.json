@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(H, Z, G, H, F, G)",
+    "expression": "parallel(J, F, T, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(H, Z, G, H, F, G)",
+  "goal": "parallel(J, F, T, R)",
   "id": "cyclic_quadrilateral_same_chord_angles_v1_0001",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5538,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5537,
+    "program_hash": "325a20d087b95924dffd937111e190bb94d05de892c3f84884ed1bac8bc98787",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 1",
+  "name": "Synthetic triangle midsegment parallel 1",
   "objects": [
-    "W",
-    "H",
-    "G",
+    "X",
+    "R",
+    "L",
+    "C",
+    "Z",
+    "Q",
+    "D",
+    "N",
     "F",
-    "Z"
+    "Y",
+    "H",
+    "T",
+    "W",
+    "P",
+    "V",
+    "K",
+    "S",
+    "A",
+    "J",
+    "I",
+    "E",
+    "M",
+    "O",
+    "U",
+    "G",
+    "B"
   ],
-  "program": "W = free()\nH = free()\nG = rotate(H, W, 180)\nF = rotate(H, W, 120)\nZ = rotate(H, W, 60)",
+  "program": "X = free()\nR = free()\nL = free()\nC = free()\nZ = free()\nQ = free()\nD = free()\nN = rotate(Z, D, 180)\nF = midpoint(X, R)\nY = free()\nH = rotate(Z, D, 60)\nT = free()\nW = free()\nP = midpoint(T, R)\nV = angle_bisector_foot(X, T, R)\nK = rotate(Z, D, 120)\nS = foot(R, X, T)\nA = circumcircle(X, T, R)\nJ = midpoint(X, T)\nI = rotate(R, S, 90)\nE = circumcenter(X, T, R)\nM = reflection(R, X, T)\nO = centroid(X, T, R)\nU = orthocenter(X, T, R)\nG = circle_point(A)\nB = rotate(E, X, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(H, Z, G, F)",
+      "claim": "concyclic(Z, H, N, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,124 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(H, Z, G, H, F, G)",
+      "claim": "collinear(X, J, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, J, J, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, F, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, F, F, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, R, T, M)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Z, H, N, Z, K, N)",
       "draw": [
         {
           "objs": [
-            "HZG",
-            "HFG"
+            "ZHN",
+            "ZKN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    },
+    {
+      "claim": "eq_angle(T, R, M, T, M, R)",
+      "draw": [
+        {
+          "objs": [
+            "TRM",
+            "TMR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(J, F, T, R)",
+      "draw": [
+        {
+          "objs": [
+            "JF",
+            "TR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(X, R, X, M)",
+      "draw": [
+        {
+          "objs": [
+            "XR",
+            "XM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

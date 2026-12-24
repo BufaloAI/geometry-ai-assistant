@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(E, Q, I, J)",
+    "expression": "parallel(U, Z, E, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(E, Q, I, J)",
+  "goal": "parallel(U, Z, E, I)",
   "id": "menelaus_midpoint_special_case_v1_0004",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5481,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5480,
+    "program_hash": "224023eb25bda8194fc6ea2ebf7353da75ec1a31b35364b7b1158152734570e9",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 4",
+  "name": "Synthetic triangle midsegment parallel 4",
   "objects": [
-    "J",
-    "Z",
+    "L",
+    "E",
+    "S",
     "Q",
+    "D",
+    "W",
+    "T",
+    "O",
+    "H",
+    "K",
+    "P",
+    "X",
+    "F",
+    "C",
+    "G",
+    "N",
+    "B",
+    "M",
+    "U",
+    "Y",
+    "A",
+    "V",
+    "R",
+    "J",
     "I",
-    "E"
+    "Z"
   ],
-  "program": "J = free()\nZ = free()\nQ = midpoint(Z, J)\nI = free()\nE = midpoint(Z, I)",
+  "program": "L = free()\nE = free()\nS = free()\nQ = free()\nD = free()\nW = free()\nT = free()\nO = midpoint(S, T)\nH = free()\nK = reflection(T, H, S)\nP = circumcircle(H, S, T)\nX = free()\nF = free()\nC = free()\nG = orthocenter(H, S, T)\nN = angle_bisector_foot(H, S, T)\nB = midpoint(H, T)\nM = foot(T, H, S)\nU = midpoint(C, E)\nY = rotate(T, M, 90)\nA = circle_point(P)\nV = midpoint(H, S)\nR = circumcenter(H, S, T)\nJ = rotate(R, H, 270)\nI = free()\nZ = midpoint(C, I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, E, I)",
+      "claim": "collinear(C, U, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, E, E, I)",
+      "claim": "eq_len(C, U, U, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Z, Q, J)",
+      "claim": "collinear(C, Z, I)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, Q, Q, J)",
+      "claim": "eq_len(C, Z, Z, I)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,119 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(E, Q, I, J)",
+      "claim": "collinear(H, V, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, V, V, S)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, B, T)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, B, B, T)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, T, S, K)",
+      "draw": [],
+      "id": "s9",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, S, T)",
+      "draw": [],
+      "id": "s10",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, S, A)",
+      "draw": [],
+      "id": "s11",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, S, T, A)",
       "draw": [
         {
           "objs": [
-            "EQ",
-            "IJ"
+            "H",
+            "S",
+            "T",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s10",
+        "s11"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(S, T, K, S, K, T)",
+      "draw": [
+        {
+          "objs": [
+            "STK",
+            "SKT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s13",
+      "kind": "derived",
+      "uses": [
+        "s9"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(U, Z, E, I)",
+      "draw": [
+        {
+          "objs": [
+            "UZ",
+            "EI"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s14",
       "kind": "derived",
       "uses": [
         "s1",
@@ -83,7 +208,28 @@
         "s3",
         "s4"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(B, V, T, S)",
+      "draw": [
+        {
+          "objs": [
+            "BV",
+            "TS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s15",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

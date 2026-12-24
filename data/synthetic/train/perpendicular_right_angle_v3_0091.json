@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(C, L, Q, 90.0)",
+    "expression": "concyclic(L, P, D, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(C, L, Q, 90.0)",
+  "goal": "concyclic(L, P, D, A)",
   "id": "perpendicular_right_angle_v3_0091",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2998,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2997,
+    "program_hash": "2e83e425f95f857ca67b3b906f5a8cc371d2fca69a39a6256b652e8eec8ddac1",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 91",
+  "name": "Synthetic cyclic quadrilateral closure 91",
   "objects": [
-    "C",
+    "S",
+    "D",
+    "Y",
+    "M",
+    "E",
+    "Z",
+    "X",
+    "B",
+    "O",
     "L",
-    "Q"
+    "P",
+    "W",
+    "H",
+    "U",
+    "C",
+    "T",
+    "Q",
+    "N",
+    "I",
+    "J",
+    "G",
+    "R",
+    "F",
+    "A",
+    "K",
+    "V"
   ],
-  "program": "C = free()\nL = free()\nQ = rotate(C, L, 90)",
+  "program": "S = free()\nD = free()\nY = free()\nM = free()\nE = free()\nZ = free()\nX = free()\nB = free()\nO = free()\nL = free()\nP = free()\nW = circumcenter(L, P, D)\nH = circumcircle(L, P, D)\nU = reflection(D, L, P)\nC = angle_bisector_foot(L, P, D)\nT = rotate(W, L, 270)\nQ = rotate(Z, S, 90)\nN = orthocenter(L, P, D)\nI = midpoint(L, P)\nJ = free()\nG = free()\nR = midpoint(P, D)\nF = midpoint(L, D)\nA = circle_point(H)\nK = foot(D, L, P)\nV = rotate(D, K, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(C, L, L, Q)",
+      "claim": "collinear(L, I, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,112 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(C, L, Q, 90.0)",
+      "claim": "eq_len(L, I, I, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, F, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, F, F, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, P, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, P, A)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(I, F, P, D)",
       "draw": [
         {
           "objs": [
-            "CL",
-            "LQ"
+            "IF",
+            "PD"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(F, I, D, P)",
+      "draw": [
+        {
+          "objs": [
+            "FI",
+            "DP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(L, P, D, A)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "P",
+            "D",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

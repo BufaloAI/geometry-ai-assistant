@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, C, P, Z, S, I)",
+    "expression": "concyclic(N, Q, K, P)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(S, I, C, P)"
-  ],
-  "goal": "eq_angle(Z, C, P, Z, S, I)",
+  "givens": [],
+  "goal": "concyclic(N, Q, K, P)",
   "id": "alternate_interior_angles_v3_0019",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3586,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3585,
+    "program_hash": "40dc09c478afcf20113fba699b76798eab1da86999501a5c61be886ccbedafb3",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 19",
+  "name": "Synthetic cyclic quadrilateral closure 19",
   "objects": [
-    "S",
+    "C",
+    "W",
+    "H",
     "Z",
+    "F",
+    "G",
+    "J",
+    "R",
+    "L",
+    "S",
+    "Q",
+    "N",
+    "D",
+    "K",
+    "E",
+    "M",
+    "T",
     "I",
-    "P",
-    "C"
+    "A",
+    "O",
+    "X",
+    "U",
+    "Y",
+    "B",
+    "V",
+    "P"
   ],
-  "program": "S = free()\nZ = free()\nI = free()\nP = midpoint(Z, I)\nC = midpoint(Z, S)",
+  "program": "C = free()\nW = free()\nH = free()\nZ = free()\nF = midpoint(H, Z)\nG = free()\nJ = free()\nR = free()\nL = midpoint(H, J)\nS = free()\nQ = free()\nN = free()\nD = midpoint(N, Q)\nK = free()\nE = circumcenter(N, Q, K)\nM = angle_bisector_foot(N, Q, K)\nT = centroid(N, Q, K)\nI = midpoint(Q, K)\nA = foot(K, N, Q)\nO = rotate(E, N, 270)\nX = orthocenter(N, Q, K)\nU = circumcircle(N, Q, K)\nY = rotate(K, A, 90)\nB = midpoint(N, K)\nV = reflection(K, N, Q)\nP = circle_point(U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(S, I, C, P)",
+      "claim": "concyclic(N, Q, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Z, C, S)",
+      "claim": "concyclic(N, Q, P)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,25 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Z, P, I)",
+      "claim": "concyclic(N, Q, K, P)",
       "draw": [
         {
           "objs": [
-            "Z",
-            "I"
+            "N",
+            "Q",
+            "K",
+            "P"
           ],
-          "op": "add_line"
+          "op": "highlight"
         }
       ],
       "id": "s3",
-      "kind": "proposed",
+      "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
-    },
-    {
-      "claim": "eq_angle(Z, C, P, Z, S, I)",
-      "draw": [
-        {
-          "objs": [
-            "ZCP",
-            "ZSI"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s4",
-      "kind": "derived",
-      "uses": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

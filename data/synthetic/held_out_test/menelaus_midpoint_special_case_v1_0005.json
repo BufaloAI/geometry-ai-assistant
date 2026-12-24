@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(P, Q, J, L)",
+    "expression": "parallel(E, Q, I, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(P, Q, J, L)",
+  "goal": "parallel(E, Q, I, J)",
   "id": "menelaus_midpoint_special_case_v1_0005",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5482,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5481,
+    "program_hash": "e1e36cb19c2146b48e02bbd940a38f2a2b5c5cc05c37bac371877c564e12e803",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 5",
+  "name": "Synthetic triangle midsegment parallel 5",
   "objects": [
-    "J",
-    "L",
+    "I",
+    "R",
+    "U",
+    "M",
+    "G",
+    "Z",
+    "E",
+    "Y",
+    "O",
+    "T",
+    "K",
+    "H",
+    "V",
     "A",
+    "S",
+    "C",
     "P",
-    "Q"
+    "L",
+    "B",
+    "X",
+    "J",
+    "F",
+    "N",
+    "Q",
+    "W",
+    "D"
   ],
-  "program": "J = free()\nL = free()\nA = free()\nP = midpoint(A, J)\nQ = midpoint(A, L)",
+  "program": "I = free()\nR = free()\nU = free()\nM = midpoint(R, U)\nG = free()\nZ = free()\nE = midpoint(Z, I)\nY = free()\nO = free()\nT = midpoint(G, U)\nK = circumcenter(R, G, U)\nH = free()\nV = reflection(U, R, G)\nA = orthocenter(R, G, U)\nS = foot(U, R, G)\nC = circumcircle(R, G, U)\nP = free()\nL = midpoint(R, G)\nB = rotate(U, S, 90)\nX = free()\nJ = free()\nF = angle_bisector_foot(R, G, U)\nN = circle_point(C)\nQ = midpoint(Z, J)\nW = centroid(R, G, U)\nD = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, P, J)",
+      "claim": "collinear(Z, E, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, P, P, J)",
+      "claim": "eq_len(Z, E, E, I)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, Q, L)",
+      "claim": "collinear(Z, Q, J)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, Q, Q, L)",
+      "claim": "eq_len(Z, Q, Q, J)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(P, Q, J, L)",
+      "claim": "collinear(R, L, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, U, G, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, S, S, B)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, U, R, V)",
       "draw": [
         {
           "objs": [
-            "PQ",
-            "JL"
+            "RU",
+            "RV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(G, U, V, G, V, U)",
+      "draw": [
+        {
+          "objs": [
+            "GUV",
+            "GVU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(E, Q, I, J)",
+      "draw": [
+        {
+          "objs": [
+            "EQ",
+            "IJ"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1",
@@ -83,7 +169,25 @@
         "s3",
         "s4"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(U, S, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "US",
+            "SB"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

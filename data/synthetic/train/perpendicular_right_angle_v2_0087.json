@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(S, O, D, 90.0)",
+    "expression": "parallel(K, I, E, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(S, O, D, 90.0)",
+  "goal": "parallel(K, I, E, B)",
   "id": "perpendicular_right_angle_v2_0087",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2884,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2883,
+    "program_hash": "675991c4e5ed40a71bd7efb6fd1327a597c85dedb1f681add7b52468f4e560cb",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 87",
+  "name": "Synthetic triangle midsegment parallel 87",
   "objects": [
+    "V",
+    "J",
+    "E",
     "O",
+    "T",
+    "L",
+    "P",
+    "W",
+    "N",
+    "X",
+    "U",
     "S",
-    "D"
+    "Z",
+    "K",
+    "B",
+    "F",
+    "I",
+    "H",
+    "C",
+    "A",
+    "D",
+    "R",
+    "Q",
+    "G",
+    "Y",
+    "M"
   ],
-  "program": "O = free()\nS = free()\nD = rotate(S, O, 90)",
+  "program": "V = free()\nJ = free()\nE = free()\nO = free()\nT = free()\nL = free()\nP = free()\nW = rotate(L, P, 90)\nN = free()\nX = free()\nU = free()\nS = free()\nZ = free()\nK = midpoint(O, E)\nB = free()\nF = orthocenter(O, E, B)\nI = midpoint(O, B)\nH = midpoint(E, B)\nC = centroid(O, E, B)\nA = reflection(B, O, E)\nD = foot(B, O, E)\nR = circumcircle(O, E, B)\nQ = circle_point(R)\nG = rotate(B, D, 90)\nY = circumcenter(O, E, B)\nM = rotate(Y, O, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(S, O, O, D)",
+      "claim": "collinear(O, K, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(S, O, D, 90.0)",
+      "claim": "eq_len(O, K, K, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, I, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, I, I, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, E, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, E, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, I, E, B)",
       "draw": [
         {
           "objs": [
-            "SO",
-            "OD"
+            "KI",
+            "EB"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(O, E, B, Q)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "E",
+            "B",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

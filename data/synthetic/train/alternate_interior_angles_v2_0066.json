@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, L, M, X, G, V)",
+    "expression": "eq_angle(K, R, Z, K, Z, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(G, V, L, M)"
+    "parallel(B, X, C, F)"
   ],
-  "goal": "eq_angle(X, L, M, X, G, V)",
+  "goal": "eq_angle(K, R, Z, K, Z, R)",
   "id": "alternate_interior_angles_v2_0066",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3523,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3522,
+    "program_hash": "5bd66fffb4065ed976bd9198575e9c5f6e6fe3bb263ba4480cc6ed20aa26c4fd",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 66",
+  "name": "Synthetic isosceles base angles 66",
   "objects": [
-    "X",
-    "V",
-    "G",
+    "W",
+    "I",
+    "J",
+    "D",
+    "A",
+    "H",
+    "Y",
+    "K",
+    "P",
     "L",
-    "M"
+    "B",
+    "R",
+    "G",
+    "M",
+    "S",
+    "O",
+    "V",
+    "N",
+    "C",
+    "Z",
+    "X",
+    "F",
+    "T",
+    "E",
+    "U",
+    "Q"
   ],
-  "program": "X = free()\nV = free()\nG = free()\nL = midpoint(X, G)\nM = midpoint(X, V)",
+  "program": "W = free()\nI = free()\nJ = free()\nD = free()\nA = free()\nH = free()\nY = free()\nK = free()\nP = free()\nL = midpoint(W, K)\nB = free()\nR = free()\nG = free()\nM = circumcenter(W, K, R)\nS = foot(R, W, K)\nO = midpoint(W, R)\nV = midpoint(K, R)\nN = orthocenter(W, K, R)\nC = midpoint(G, B)\nZ = reflection(R, W, K)\nX = free()\nF = midpoint(G, X)\nT = circumcircle(W, K, R)\nE = rotate(R, S, 90)\nU = centroid(W, K, R)\nQ = circle_point(T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(G, V, L, M)",
+      "claim": "parallel(B, X, C, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(X, L, G)",
+      "claim": "collinear(G, C, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(X, M, V)",
+      "claim": "collinear(G, F, X)",
       "draw": [
         {
           "objs": [
-            "X",
-            "V"
+            "G",
+            "X"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,71 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(X, L, M, X, G, V)",
+      "claim": "eq_len(K, R, K, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(R, S, S, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, R, Z, K, Z, R)",
       "draw": [
         {
           "objs": [
-            "XLM",
-            "XGV"
+            "KRZ",
+            "KZR"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(R, S, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RS",
+            "SE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(G, C, F, G, B, X)",
+      "draw": [
+        {
+          "objs": [
+            "GCF",
+            "GBX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

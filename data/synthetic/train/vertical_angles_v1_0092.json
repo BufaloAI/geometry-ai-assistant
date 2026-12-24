@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(C, U, J, O, U, Q)",
+    "expression": "concyclic(T, J, F, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(C, U, J, O, U, Q)",
+  "goal": "concyclic(T, J, F, G)",
   "id": "vertical_angles_v1_0092",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3109,
-    "rule": "vertical_angles",
+    "instance_seed": 3108,
+    "program_hash": "3483e2c0c5f0229c05532cb44e23eb8b648b09401dea860cd8b637564696a0a6",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 92",
+  "name": "Synthetic cyclic quadrilateral closure 92",
   "objects": [
+    "Q",
+    "V",
+    "N",
+    "T",
+    "B",
+    "H",
+    "L",
+    "R",
+    "M",
+    "E",
     "J",
+    "F",
+    "P",
+    "K",
     "C",
+    "S",
+    "Y",
+    "A",
     "U",
+    "D",
+    "W",
+    "X",
     "O",
-    "Q"
+    "I",
+    "G",
+    "Z"
   ],
-  "program": "J = free()\nC = free()\nU = free()\nO = rotate(C, U, 180)\nQ = rotate(J, U, 180)",
+  "program": "Q = free()\nV = free()\nN = free()\nT = free()\nB = free()\nH = free()\nL = free()\nR = rotate(N, Q, 180)\nM = free()\nE = rotate(L, Q, 180)\nJ = free()\nF = free()\nP = reflection(F, T, J)\nK = circumcenter(T, J, F)\nC = free()\nS = orthocenter(T, J, F)\nY = midpoint(T, F)\nA = foot(F, T, J)\nU = midpoint(J, F)\nD = rotate(F, A, 90)\nW = rotate(K, T, 270)\nX = angle_bisector_foot(T, J, F)\nO = centroid(T, J, F)\nI = circumcircle(T, J, F)\nG = circle_point(I)\nZ = midpoint(T, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(C, U, O)",
+      "claim": "collinear(N, Q, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(J, U, Q)",
+      "claim": "collinear(L, Q, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,21 +70,114 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(C, U, J, O, U, Q)",
+      "claim": "eq_len(J, F, J, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, J, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, J, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(F, A, A, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(F, A, D, 90.0)",
       "draw": [
         {
           "objs": [
-            "CUJ",
-            "OUQ"
+            "FA",
+            "AD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(T, J, F, G)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "J",
+            "F",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(J, F, P, J, P, F)",
+      "draw": [
+        {
+          "objs": [
+            "JFP",
+            "JPF"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(L, Q, N, E, Q, R)",
+      "draw": [
+        {
+          "objs": [
+            "LQN",
+            "EQR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
     }

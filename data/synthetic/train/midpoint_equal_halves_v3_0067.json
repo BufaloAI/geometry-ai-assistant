@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(O, I, I, G)",
+    "expression": "angle_is(M, H, Z, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(O, I, I, G)",
+  "goal": "angle_is(M, H, Z, 90.0)",
   "id": "midpoint_equal_halves_v3_0067",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2314,
-    "rule": "midpoint_equal_halves",
+    "instance_seed": 2313,
+    "program_hash": "58db81182e4b023c447124382ffdfa994d417447e539e7035f780ae1211665fd",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 67",
+  "name": "Synthetic perpendicular right angle 67",
   "objects": [
+    "D",
+    "C",
+    "W",
+    "E",
+    "N",
+    "S",
+    "V",
+    "U",
+    "L",
+    "M",
+    "P",
+    "K",
+    "R",
+    "J",
+    "Q",
+    "T",
+    "B",
+    "Y",
+    "I",
+    "A",
     "O",
+    "F",
     "G",
-    "I"
+    "X",
+    "H",
+    "Z"
   ],
-  "program": "O = free()\nG = free()\nI = midpoint(O, G)",
+  "program": "D = free()\nC = free()\nW = free()\nE = free()\nN = free()\nS = free()\nV = free()\nU = free()\nL = free()\nM = free()\nP = free()\nK = angle_bisector_foot(L, D, M)\nR = centroid(L, D, M)\nJ = midpoint(D, M)\nQ = circumcircle(L, D, M)\nT = circle_point(Q)\nB = midpoint(L, D)\nY = reflection(M, L, D)\nI = free()\nA = circumcenter(L, D, M)\nO = rotate(A, L, 270)\nF = midpoint(L, M)\nG = midpoint(N, I)\nX = orthocenter(L, D, M)\nH = foot(M, L, D)\nZ = rotate(M, H, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, I, G)",
+      "claim": "collinear(L, B, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,127 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, I, I, G)",
+      "claim": "eq_len(L, B, B, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, F, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, F, F, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, H, H, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, K, M)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(M, H, Z, 90.0)",
       "draw": [
         {
           "objs": [
-            "OI",
-            "IG"
+            "MH",
+            "HZ"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(B, F, D, M)",
+      "draw": [
+        {
+          "objs": [
+            "BF",
+            "DM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(F, B, M, D)",
+      "draw": [
+        {
+          "objs": [
+            "FB",
+            "MD"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(L, D, K, M, D, K)",
+      "draw": [
+        {
+          "objs": [
+            "LDK",
+            "MDK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(L, O, L, C)",
+    "expression": "eq_len(H, Y, H, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(L, O, L, C)",
+  "goal": "eq_len(H, Y, H, N)",
   "id": "equal_radii_v3_0014",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2591,
+    "instance_seed": 2590,
+    "program_hash": "7c7bf3723cb288f8144ad34f1b0087813d4496e94c67d9388733eb76f562d7b8",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 14",
   "objects": [
-    "Z",
+    "E",
     "M",
+    "Z",
+    "A",
+    "W",
+    "Y",
+    "X",
     "O",
-    "G",
+    "K",
     "C",
-    "L"
+    "G",
+    "F",
+    "R",
+    "V",
+    "T",
+    "Q",
+    "P",
+    "I",
+    "U",
+    "J",
+    "B",
+    "D",
+    "S",
+    "H",
+    "L",
+    "N"
   ],
-  "program": "Z = free()\nM = free()\nO = free()\nG = circumcircle(O, M, Z)\nC = circle_point(G)\nL = circumcenter(O, M, Z)",
+  "program": "E = free()\nM = free()\nZ = free()\nA = free()\nW = free()\nY = free()\nX = free()\nO = free()\nK = reflection(O, M, W)\nC = midpoint(M, W)\nG = orthocenter(M, W, O)\nF = foot(O, M, W)\nR = free()\nV = circumcircle(M, W, O)\nT = rotate(O, F, 90)\nQ = circle_point(V)\nP = midpoint(W, O)\nI = centroid(M, W, O)\nU = midpoint(M, O)\nJ = angle_bisector_foot(M, W, O)\nB = free()\nD = circumcircle(Y, X, B)\nS = circumcenter(M, W, O)\nH = circumcenter(Y, X, B)\nL = rotate(S, M, 270)\nN = circle_point(D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(O, M, Z, C)",
+      "claim": "concyclic(Y, X, B, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, O, L, C)",
+      "claim": "collinear(M, J, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, Y, H, N)",
       "draw": [
         {
           "objs": [
-            "LO",
-            "LC"
+            "HY",
+            "HN"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(M, W, J, O, W, J)",
+      "draw": [
+        {
+          "objs": [
+            "MWJ",
+            "OWJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

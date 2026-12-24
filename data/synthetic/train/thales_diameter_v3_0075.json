@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(A, B, D, 90.0)",
+    "expression": "concyclic(O, M, I, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(A, B, D, 90.0)",
+  "goal": "concyclic(O, M, I, H)",
   "id": "thales_diameter_v3_0075",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4302,
-    "rule": "thales_diameter",
+    "instance_seed": 4301,
+    "program_hash": "febd932ae0efbd7b2db0476a9d2d75fe122c4d910145309a27fa708847cf4d76",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 75",
+  "name": "Synthetic cyclic quadrilateral closure 75",
   "objects": [
+    "I",
+    "C",
+    "N",
+    "Y",
+    "V",
+    "G",
     "A",
-    "B",
+    "O",
+    "R",
+    "Q",
+    "K",
+    "M",
+    "S",
     "L",
+    "P",
+    "Z",
+    "B",
     "J",
-    "D"
+    "T",
+    "X",
+    "U",
+    "F",
+    "H",
+    "D",
+    "W",
+    "E"
   ],
-  "program": "A = free()\nB = free()\nL = free()\nJ = circumcircle(A, L, B)\nD = antipode(A, J)",
+  "program": "I = free()\nC = free()\nN = free()\nY = free()\nV = free()\nG = circumcircle(Y, V, C)\nA = free()\nO = free()\nR = free()\nQ = free()\nK = midpoint(O, I)\nM = free()\nS = centroid(O, M, I)\nL = midpoint(M, I)\nP = angle_bisector_foot(O, M, I)\nZ = midpoint(O, M)\nB = orthocenter(O, M, I)\nJ = circumcenter(O, M, I)\nT = rotate(J, O, 270)\nX = antipode(Y, G)\nU = reflection(I, O, M)\nF = circumcircle(O, M, I)\nH = circle_point(F)\nD = free()\nW = foot(I, O, M)\nE = rotate(I, W, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(A, L, B, D)",
+      "claim": "eq_len(M, I, M, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(A, B, D, 90.0)",
+      "claim": "concyclic(O, M, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, M, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, I, U, M, U, I)",
       "draw": [
         {
           "objs": [
-            "AB",
-            "BD"
+            "MIU",
+            "MUI"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(O, M, I, H)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "M",
+            "I",
+            "H"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

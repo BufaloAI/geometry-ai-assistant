@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, F, M, L, F, M)",
+    "expression": "eq_angle(P, G, R, P, R, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, F, M, L, F, M)",
+  "goal": "eq_angle(P, G, R, P, R, G)",
   "id": "angle_bisector_equal_angles_v2_0107",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4554,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4553,
+    "program_hash": "3152dcc9e88bfd37ac000022442d6744982a802943b8f1a967966aa2ce36f255",
+    "rule": "isosceles_base_angles",
     "split": "in_family_test"
   },
-  "name": "Synthetic angle bisector equal angles 107",
+  "name": "Synthetic isosceles base angles 107",
   "objects": [
-    "L",
+    "M",
+    "V",
+    "E",
+    "X",
+    "D",
+    "U",
+    "G",
+    "J",
+    "Y",
+    "H",
+    "C",
+    "S",
+    "O",
+    "Q",
+    "T",
+    "P",
+    "N",
+    "A",
+    "W",
+    "R",
     "F",
+    "Z",
     "I",
-    "M"
+    "K",
+    "B",
+    "L"
   ],
-  "program": "L = free()\nF = free()\nI = free()\nM = angle_bisector_foot(I, F, L)",
+  "program": "M = free()\nV = free()\nE = free()\nX = free()\nD = free()\nU = free()\nG = free()\nJ = free()\nY = free()\nH = free()\nC = free()\nS = free()\nO = angle_bisector_foot(S, J, M)\nQ = free()\nT = midpoint(C, G)\nP = free()\nN = midpoint(C, P)\nA = angle_bisector_foot(C, P, G)\nW = midpoint(P, G)\nR = reflection(G, C, P)\nF = circumcircle(C, P, G)\nZ = circle_point(F)\nI = foot(G, C, P)\nK = rotate(G, I, 90)\nB = circumcenter(C, P, G)\nL = rotate(B, C, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(I, M, L)",
+      "claim": "collinear(C, N, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, F, M, L, F, M)",
+      "claim": "eq_len(P, G, P, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, P, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, P, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, G, C, R)",
       "draw": [
         {
           "objs": [
-            "IFM",
-            "LFM"
+            "CG",
+            "CR"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(P, G, R, P, R, G)",
+      "draw": [
+        {
+          "objs": [
+            "PGR",
+            "PRG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(C, P, G, Z)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "P",
+            "G",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

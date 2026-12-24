@@ -1,11 +1,11 @@
 """Export generated training families as deduplicated SFT JSONL."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from typing import Iterable
 
+from scripts.program_hash import canonical_program_hash
 from verify.rules import relevant_rule_descriptions
 
 
@@ -18,7 +18,14 @@ def _prompt(problem: dict[str, object]) -> str:
         objects = []
     metadata = problem.get("metadata")
     rule_name = metadata.get("rule") if isinstance(metadata, dict) else None
-    rule_descriptions = relevant_rule_descriptions(rule_name)
+    seed = (
+        metadata.get("instance_seed", 0)
+        if isinstance(metadata, dict)
+        else 0
+    )
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        seed = 0
+    rule_descriptions = relevant_rule_descriptions(rule_name, seed=seed)
     return "\n".join(
         [
             "Solve this geometry problem.",
@@ -86,6 +93,7 @@ def _record(problem: dict[str, object]) -> dict[str, object]:
             {"role": "assistant", "content": response},
         ],
         "program": problem["program"],
+        "program_hash": canonical_program_hash(problem["program"]),
         "givens": problem.get("givens", []),
         "goal": problem["goal"],
         "steps": steps,
@@ -93,8 +101,7 @@ def _record(problem: dict[str, object]) -> dict[str, object]:
 
 
 def _fingerprint(record: dict[str, object]) -> str:
-    payload = f"{record['prompt']}\0{record['response']}".encode("utf-8")
-    return hashlib.sha256(payload).hexdigest()
+    return str(record["program_hash"])
 
 
 def export_sft_jsonl(

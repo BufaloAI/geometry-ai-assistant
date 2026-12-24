@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(O, U, O, P)",
+    "expression": "parallel(J, B, H, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(O, U, O, P)",
+  "goal": "parallel(J, B, H, Y)",
   "id": "equal_radii_v1_0007",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2364,
-    "rule": "equal_radii",
+    "instance_seed": 2363,
+    "program_hash": "5bf967f65a80a53e23a1a479c89a4524dcd58520eab07efa3e88f644fc5271f8",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 7",
+  "name": "Synthetic triangle midsegment parallel 7",
   "objects": [
+    "A",
+    "X",
+    "T",
+    "E",
+    "H",
+    "R",
+    "L",
+    "I",
+    "Y",
+    "Q",
+    "W",
+    "N",
+    "D",
+    "B",
+    "O",
+    "Z",
+    "C",
+    "G",
+    "F",
+    "S",
+    "K",
+    "V",
+    "P",
     "U",
     "M",
-    "Y",
-    "O",
-    "S",
-    "P"
+    "J"
   ],
-  "program": "U = free()\nM = free()\nY = free()\nO = circumcenter(U, M, Y)\nS = circumcircle(U, M, Y)\nP = circle_point(S)",
+  "program": "A = free()\nX = free()\nT = free()\nE = free()\nH = free()\nR = free()\nL = free()\nI = free()\nY = free()\nQ = circumcenter(E, H, Y)\nW = orthocenter(E, H, Y)\nN = angle_bisector_foot(E, H, Y)\nD = circumcircle(E, H, Y)\nB = midpoint(E, Y)\nO = foot(Y, E, H)\nZ = circle_point(D)\nC = free()\nG = circumcircle(I, L, C)\nF = reflection(Y, E, H)\nS = centroid(E, H, Y)\nK = midpoint(H, Y)\nV = circle_point(G)\nP = circumcenter(I, L, C)\nU = rotate(Y, O, 90)\nM = rotate(Q, E, 270)\nJ = midpoint(E, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, M, Y, P)",
+      "claim": "concyclic(I, L, C, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, U, O, P)",
+      "claim": "collinear(E, J, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, J, J, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, B, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, B, B, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, B, H, Y)",
       "draw": [
         {
           "objs": [
-            "OU",
-            "OP"
+            "JB",
+            "HY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(P, I, P, V)",
+      "draw": [
+        {
+          "objs": [
+            "PI",
+            "PV"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

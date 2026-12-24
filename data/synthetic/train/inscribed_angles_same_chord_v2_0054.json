@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, J, V, P, Y, V)",
+    "expression": "eq_angle(X, O, U, X, H, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(P, J, V, P, Y, V)",
+  "goal": "eq_angle(X, O, U, X, H, U)",
   "id": "inscribed_angles_same_chord_v2_0054",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3841,
+    "instance_seed": 3840,
+    "program_hash": "89b7f75f6e403c86557a6566b2424d94d59365fab7c860c8a22e1d215977443a",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 54",
   "objects": [
-    "L",
-    "P",
-    "Y",
+    "M",
+    "B",
+    "K",
+    "F",
     "J",
-    "V"
+    "Z",
+    "L",
+    "V",
+    "S",
+    "W",
+    "X",
+    "A",
+    "T",
+    "Y",
+    "E",
+    "R",
+    "N",
+    "Q",
+    "U",
+    "I",
+    "O",
+    "P",
+    "D",
+    "C",
+    "H",
+    "G"
   ],
-  "program": "L = free()\nP = free()\nY = rotate(P, L, 60)\nJ = rotate(P, L, 30)\nV = rotate(P, L, 180)",
+  "program": "M = free()\nB = free()\nK = free()\nF = free()\nJ = free()\nZ = midpoint(B, J)\nL = free()\nV = free()\nS = free()\nW = free()\nX = free()\nA = circumcircle(W, B, J)\nT = circumcenter(W, B, J)\nY = midpoint(W, B)\nE = centroid(W, B, J)\nR = orthocenter(W, B, J)\nN = rotate(T, W, 270)\nQ = reflection(J, W, B)\nU = rotate(X, M, 180)\nI = circle_point(A)\nO = rotate(X, M, 30)\nP = angle_bisector_foot(W, B, J)\nD = midpoint(W, J)\nC = foot(J, W, B)\nH = rotate(X, M, 60)\nG = rotate(J, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(P, J, V, Y)",
+      "claim": "concyclic(X, O, U, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, J, V, P, Y, V)",
+      "claim": "collinear(W, Y, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, B, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, B, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, J, W, Q)",
       "draw": [
         {
           "objs": [
-            "PJV",
-            "PYV"
+            "WJ",
+            "WQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(W, B, J, I)",
+      "draw": [
+        {
+          "objs": [
+            "W",
+            "B",
+            "J",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(X, O, U, X, H, U)",
+      "draw": [
+        {
+          "objs": [
+            "XOU",
+            "XHU"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(U, D, D, H)",
+    "expression": "parallel(Z, N, U, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(U, D, D, H)",
+  "goal": "parallel(Z, N, U, Y)",
   "id": "tangent_radius_perpendicular_v3_0000",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5347,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5346,
+    "program_hash": "ad06a1effbf58e95e51c90607f4581be2d4ab8df0e0c5187dc8d20d007df70f8",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 0",
+  "name": "Synthetic triangle midsegment parallel 0",
   "objects": [
-    "U",
-    "D",
+    "J",
     "Q",
+    "L",
     "Y",
+    "D",
+    "C",
+    "N",
+    "X",
+    "F",
+    "A",
+    "M",
+    "U",
+    "V",
+    "G",
+    "Z",
+    "K",
+    "O",
+    "P",
+    "W",
+    "E",
+    "B",
+    "R",
+    "S",
     "H",
-    "P"
+    "I",
+    "T"
   ],
-  "program": "U = free()\nD = free()\nQ = rotate(D, U, 131)\nY = rotate(D, U, 47)\nH = rotate(U, D, 270)\nP = circumcircle(D, Y, Q)",
+  "program": "J = free()\nQ = free()\nL = free()\nY = free()\nD = free()\nC = free()\nN = midpoint(C, Y)\nX = free()\nF = rotate(X, D, 131)\nA = rotate(D, X, 270)\nM = rotate(X, D, 47)\nU = free()\nV = midpoint(Y, U)\nG = orthocenter(C, Y, U)\nZ = midpoint(C, U)\nK = circumcircle(X, M, F)\nO = circumcenter(C, Y, U)\nP = rotate(O, C, 270)\nW = foot(U, C, Y)\nE = rotate(U, W, 90)\nB = angle_bisector_foot(C, Y, U)\nR = reflection(U, C, Y)\nS = circumcircle(C, Y, U)\nH = circle_point(S)\nI = free()\nT = centroid(C, Y, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(P, D, H)",
+      "claim": "collinear(C, N, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(U, D, D, H)",
+      "claim": "eq_len(C, N, N, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, Z, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, Z, Z, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, U, Y, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, W, W, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Y, U, R, Y, R, U)",
       "draw": [
         {
           "objs": [
-            "UD",
-            "DD"
+            "YUR",
+            "YRU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(Z, N, U, Y)",
+      "draw": [
+        {
+          "objs": [
+            "ZN",
+            "UY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(U, W, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "UW",
+            "WE"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s6"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

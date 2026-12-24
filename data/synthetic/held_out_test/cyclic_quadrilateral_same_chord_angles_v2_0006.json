@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, G, Y, N, Z, Y)",
+    "expression": "angle_is(Q, K, S, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(N, G, Y, N, Z, Y)",
+  "goal": "angle_is(Q, K, S, 90.0)",
   "id": "cyclic_quadrilateral_same_chord_angles_v2_0006",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5553,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5552,
+    "program_hash": "35d0c4c74ef34ce37e8a6ad49aee0562bf40b22d52961614591a77a7a0f1635c",
+    "rule": "perpendicular_right_angle",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 6",
+  "name": "Synthetic perpendicular right angle 6",
   "objects": [
-    "K",
-    "N",
-    "G",
+    "E",
+    "O",
+    "C",
+    "Q",
     "Y",
-    "Z"
+    "W",
+    "A",
+    "V",
+    "G",
+    "M",
+    "L",
+    "F",
+    "X",
+    "N",
+    "T",
+    "Z",
+    "K",
+    "J",
+    "I",
+    "S",
+    "B",
+    "R",
+    "D",
+    "P",
+    "H",
+    "U"
   ],
-  "program": "K = free()\nN = free()\nG = rotate(N, K, 60)\nY = rotate(N, K, 180)\nZ = rotate(N, K, 120)",
+  "program": "E = free()\nO = free()\nC = free()\nQ = free()\nY = free()\nW = free()\nA = free()\nV = rotate(Y, O, 120)\nG = free()\nM = circumcenter(E, G, Q)\nL = midpoint(E, Q)\nF = angle_bisector_foot(E, G, Q)\nX = rotate(Y, O, 180)\nN = circumcircle(E, G, Q)\nT = centroid(E, G, Q)\nZ = free()\nK = foot(Q, E, G)\nJ = reflection(Q, E, G)\nI = circle_point(N)\nS = rotate(Q, K, 90)\nB = midpoint(E, G)\nR = orthocenter(E, G, Q)\nD = midpoint(G, Q)\nP = rotate(Y, O, 60)\nH = rotate(M, E, 270)\nU = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, G, Y, Z)",
+      "claim": "collinear(E, B, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(N, G, Y, N, Z, Y)",
+      "claim": "eq_len(E, B, B, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, L, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, L, L, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Q, K, K, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(B, L, G, Q)",
       "draw": [
         {
           "objs": [
-            "NGY",
-            "NZY"
+            "BL",
+            "GQ"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(Q, K, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QK",
+            "KS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

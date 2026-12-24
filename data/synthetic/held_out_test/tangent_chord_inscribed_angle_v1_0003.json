@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(E, M, X, M, F, X)",
+    "expression": "concyclic(T, G, D, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(E, M, X, M, F, X)",
+  "goal": "concyclic(T, G, D, U)",
   "id": "tangent_chord_inscribed_angle_v1_0003",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5360,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5359,
+    "program_hash": "186c847fe893be092a0ea07e0da08ab5b5078ed2806a2cb0b489264ef60fc357",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 3",
+  "name": "Synthetic cyclic quadrilateral closure 3",
   "objects": [
-    "O",
-    "M",
-    "E",
-    "F",
     "X",
-    "I"
+    "A",
+    "K",
+    "S",
+    "M",
+    "Z",
+    "N",
+    "I",
+    "W",
+    "T",
+    "G",
+    "C",
+    "V",
+    "D",
+    "P",
+    "B",
+    "R",
+    "O",
+    "H",
+    "E",
+    "U",
+    "F",
+    "J",
+    "Q",
+    "L",
+    "Y"
   ],
-  "program": "O = free()\nM = free()\nE = rotate(O, M, 270)\nF = rotate(M, O, 131)\nX = rotate(M, O, 47)\nI = circumcircle(M, X, F)",
+  "program": "X = free()\nA = free()\nK = free()\nS = free()\nM = free()\nZ = rotate(A, M, 270)\nN = rotate(M, A, 131)\nI = free()\nW = rotate(M, A, 47)\nT = free()\nG = free()\nC = circumcircle(M, W, N)\nV = midpoint(T, G)\nD = free()\nP = reflection(D, T, G)\nB = foot(D, T, G)\nR = circumcircle(T, G, D)\nO = midpoint(G, D)\nH = centroid(T, G, D)\nE = rotate(D, B, 90)\nU = circle_point(R)\nF = orthocenter(T, G, D)\nJ = circumcenter(T, G, D)\nQ = angle_bisector_foot(T, G, D)\nL = midpoint(T, D)\nY = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(I, M, E)",
+      "claim": "collinear(T, V, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(M, X, F)",
+      "claim": "eq_len(G, D, G, P)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(E, M, X, M, F, X)",
+      "claim": "concyclic(T, G, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, G, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, Q, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, D, T, P)",
       "draw": [
         {
           "objs": [
-            "EMX",
-            "MFX"
+            "TD",
+            "TP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(T, G, D, U)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "G",
+            "D",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(T, G, Q, D, G, Q)",
+      "draw": [
+        {
+          "objs": [
+            "TGQ",
+            "DGQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(G, D, P, G, P, D)",
+      "draw": [
+        {
+          "objs": [
+            "GDP",
+            "GPD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
         "s2"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

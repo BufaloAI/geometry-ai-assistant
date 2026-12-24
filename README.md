@@ -161,15 +161,21 @@ uv run python -m scripts.generate_synthetic \
   --seed 2026
 ```
 
-The v3 generator covers the 30 existing families and 30 held-out families,
-randomizes point names and valid construction order, and writes a SHA-256
-manifest. Its command runs the sabotage gate on 500 seeded generated goals.
-Export training data and run baseline evaluation on both test splits:
+The v4 generator covers 30 training families and 30 held-out families.
+It composes varied construction scenes, derives goals from the certified rule
+library, and uses name-independent canonical program hashes to prevent
+cross-split leakage. The manifest reports per-split and per-family program
+diversity, proof lengths, and goal-rule frequencies; default runs require at
+least 1,500 distinct training programs and 200 distinct programs in each test
+split. Prompts include the needed rule plus 5–7 seeded, shuffled distractors.
+The generation command runs the hard-stop sabotage gate on 500 seeded goals;
+any unadjudicated accepted mutant stops the run. Export training data and run
+oracle evaluation on both test splits:
 
 ```bash
 uv run python -m scripts.export_sft data/synthetic --split train --output data/sft.jsonl
 uv run python -m scripts.score_rollouts data/sft.jsonl --output data/rollout_scores.jsonl
-uv run python -m scripts.evaluate_model data/synthetic --baseline
+uv run python -m scripts.evaluate_model data/synthetic --oracle
 ```
 
 For a model endpoint, pass `--base-url`, `--model`, and optionally `--api-key`

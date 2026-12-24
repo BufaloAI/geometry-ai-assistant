@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(O, I, R, O, H, R)",
+    "expression": "eq_angle(B, I, C, B, C, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(O, I, R, O, H, R)",
+  "goal": "eq_angle(B, I, C, B, C, I)",
   "id": "inscribed_angles_same_chord_v3_0089",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3986,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3985,
+    "program_hash": "9bcfa526799ce2707dc0661b1dfe494c03e8a5442d68f30ea05d5d16430d1d35",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 89",
+  "name": "Synthetic isosceles base angles 89",
   "objects": [
+    "I",
     "O",
+    "J",
+    "Z",
+    "B",
+    "A",
+    "S",
+    "F",
+    "T",
     "X",
-    "R",
     "H",
-    "I"
+    "M",
+    "V",
+    "N",
+    "E",
+    "C",
+    "U",
+    "K",
+    "R",
+    "L",
+    "D",
+    "G",
+    "P",
+    "Y",
+    "Q",
+    "W"
   ],
-  "program": "O = free()\nX = free()\nR = rotate(O, X, 180)\nH = rotate(O, X, 60)\nI = rotate(O, X, 30)",
+  "program": "I = free()\nO = free()\nJ = free()\nZ = free()\nB = free()\nA = rotate(Z, J, 30)\nS = rotate(Z, J, 180)\nF = free()\nT = free()\nX = free()\nH = free()\nM = free()\nV = centroid(M, B, I)\nN = foot(I, M, B)\nE = midpoint(M, I)\nC = reflection(I, M, B)\nU = orthocenter(M, B, I)\nK = rotate(I, N, 90)\nR = rotate(Z, J, 60)\nL = circumcircle(M, B, I)\nD = angle_bisector_foot(M, B, I)\nG = midpoint(B, I)\nP = midpoint(M, B)\nY = circle_point(L)\nQ = circumcenter(M, B, I)\nW = rotate(Q, M, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(O, I, R, H)",
+      "claim": "collinear(M, P, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(O, I, R, O, H, R)",
+      "claim": "eq_len(B, I, B, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, I, M, C)",
       "draw": [
         {
           "objs": [
-            "OIR",
-            "OHR"
+            "MI",
+            "MC"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(B, I, C, B, C, I)",
+      "draw": [
+        {
+          "objs": [
+            "BIC",
+            "BCI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(E, H, M, L)",
+    "expression": "eq_len(L, J, L, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(E, H, M, L)",
+  "goal": "eq_len(L, J, L, K)",
   "id": "ceva_altitudes_concurrent_v1_0001",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5448,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5447,
+    "program_hash": "74a22ad1c48d54fb13f1cd9891f3c5b5c6080e5caeb9e9ba30e58cf55f5d778a",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 1",
+  "name": "Synthetic reflection equal distances 1",
   "objects": [
+    "W",
+    "U",
+    "F",
+    "B",
+    "N",
+    "O",
+    "J",
+    "I",
+    "T",
+    "C",
+    "G",
     "E",
     "L",
+    "H",
+    "D",
+    "X",
+    "Q",
+    "A",
+    "Y",
     "M",
-    "H"
+    "P",
+    "K",
+    "V",
+    "R",
+    "S",
+    "Z"
   ],
-  "program": "E = free()\nL = free()\nM = free()\nH = orthocenter(M, L, E)",
+  "program": "W = free()\nU = free()\nF = free()\nB = free()\nN = free()\nO = free()\nJ = free()\nI = free()\nT = midpoint(W, J)\nC = free()\nG = free()\nE = free()\nL = free()\nH = circumcircle(L, W, J)\nD = angle_bisector_foot(L, W, J)\nX = orthocenter(L, W, J)\nQ = orthocenter(G, E, C)\nA = circumcenter(L, W, J)\nY = foot(J, L, W)\nM = midpoint(L, W)\nP = circle_point(H)\nK = reflection(J, L, W)\nV = rotate(A, L, 270)\nR = midpoint(L, J)\nS = rotate(J, Y, 90)\nZ = centroid(L, W, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(M, H, L, E)",
+      "claim": "collinear(L, M, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,32 +61,22 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(L, H, M, E)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "perp(E, H, M, L)",
+      "claim": "eq_len(L, J, L, K)",
       "draw": [
         {
           "objs": [
-            "EH",
-            "HM"
+            "LJ",
+            "LK"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s2",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

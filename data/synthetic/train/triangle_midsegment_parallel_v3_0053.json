@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(T, R, F, Y)",
+    "expression": "eq_angle(O, E, W, J, E, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(T, R, F, Y)",
+  "goal": "eq_angle(O, E, W, J, E, W)",
   "id": "triangle_midsegment_parallel_v3_0053",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5270,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5269,
+    "program_hash": "2efab39b3d534fe611ef96c7baec0c142e5a5c474ae0da8042f77456d65c7ab9",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 53",
+  "name": "Synthetic angle bisector equal angles 53",
   "objects": [
+    "V",
+    "H",
+    "T",
+    "I",
+    "J",
+    "A",
+    "O",
+    "Q",
     "M",
-    "Y",
-    "R",
+    "L",
+    "X",
     "F",
-    "T"
+    "P",
+    "Y",
+    "E",
+    "Z",
+    "B",
+    "C",
+    "W",
+    "G",
+    "S",
+    "N",
+    "U",
+    "K",
+    "D",
+    "R"
   ],
-  "program": "M = free()\nY = free()\nR = midpoint(M, Y)\nF = free()\nT = midpoint(M, F)",
+  "program": "V = free()\nH = free()\nT = free()\nI = free()\nJ = free()\nA = free()\nO = free()\nQ = free()\nM = free()\nL = free()\nX = midpoint(M, H)\nF = midpoint(M, L)\nP = midpoint(O, J)\nY = free()\nE = free()\nZ = midpoint(E, J)\nB = foot(J, O, E)\nC = centroid(O, E, J)\nW = angle_bisector_foot(O, E, J)\nG = midpoint(O, E)\nS = reflection(J, O, E)\nN = orthocenter(O, E, J)\nU = circumcircle(O, E, J)\nK = circumcenter(O, E, J)\nD = circle_point(U)\nR = rotate(K, O, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(M, T, F)",
+      "claim": "collinear(M, F, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(M, T, T, F)",
+      "claim": "eq_len(M, F, F, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(M, R, Y)",
+      "claim": "collinear(M, X, H)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(M, R, R, Y)",
+      "claim": "eq_len(M, X, X, H)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,23 +88,128 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(T, R, F, Y)",
+      "claim": "collinear(O, G, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, G, G, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, P, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, P, P, J)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, W, J)",
+      "draw": [],
+      "id": "s9",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, G, J, E)",
       "draw": [
         {
           "objs": [
-            "TR",
-            "FY"
+            "PG",
+            "JE"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(O, E, W, J, E, W)",
+      "draw": [
+        {
+          "objs": [
+            "OEW",
+            "JEW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s9"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(F, X, L, H)",
+      "draw": [
+        {
+          "objs": [
+            "FX",
+            "LH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
         "s3",
         "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(G, P, E, J)",
+      "draw": [
+        {
+          "objs": [
+            "GP",
+            "EJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s13",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }

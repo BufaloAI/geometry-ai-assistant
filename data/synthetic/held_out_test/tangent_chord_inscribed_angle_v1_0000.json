@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(M, L, C, L, T, C)",
+    "expression": "parallel(R, Y, K, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(M, L, C, L, T, C)",
+  "goal": "parallel(R, Y, K, O)",
   "id": "tangent_chord_inscribed_angle_v1_0000",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5357,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5356,
+    "program_hash": "bb6115729eff03a744ea3a484712cf70260a892a58de12616444a366d494d220",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 0",
+  "name": "Synthetic triangle midsegment parallel 0",
   "objects": [
-    "L",
+    "D",
+    "B",
+    "E",
+    "X",
+    "O",
+    "K",
+    "A",
+    "Q",
+    "Y",
+    "J",
+    "P",
+    "W",
     "I",
-    "M",
+    "U",
+    "V",
+    "R",
+    "L",
     "T",
-    "C",
-    "J"
+    "F",
+    "H",
+    "S",
+    "Z",
+    "M",
+    "G",
+    "N",
+    "C"
   ],
-  "program": "L = free()\nI = free()\nM = rotate(I, L, 270)\nT = rotate(L, I, 131)\nC = rotate(L, I, 47)\nJ = circumcircle(L, C, T)",
+  "program": "D = free()\nB = free()\nE = free()\nX = free()\nO = free()\nK = free()\nA = free()\nQ = free()\nY = midpoint(Q, O)\nJ = circumcenter(Q, O, K)\nP = rotate(J, Q, 270)\nW = orthocenter(Q, O, K)\nI = angle_bisector_foot(Q, O, K)\nU = centroid(Q, O, K)\nV = reflection(K, Q, O)\nR = midpoint(Q, K)\nL = foot(K, Q, O)\nT = free()\nF = rotate(K, L, 90)\nH = circumcircle(Q, O, K)\nS = midpoint(O, K)\nZ = rotate(T, E, 47)\nM = rotate(E, T, 270)\nG = rotate(T, E, 131)\nN = circumcircle(T, Z, G)\nC = circle_point(H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(J, L, M)",
+      "claim": "collinear(Q, Y, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(L, C, T)",
+      "claim": "eq_len(Q, Y, Y, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,130 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(M, L, C, L, T, C)",
+      "claim": "collinear(Q, R, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, R, R, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, O, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, O, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(K, L, L, F)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(R, Y, K, O)",
       "draw": [
         {
           "objs": [
-            "MLC",
-            "LTC"
+            "RY",
+            "KO"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(Q, O, K, C)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "O",
+            "K",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(Y, R, O, K)",
+      "draw": [
+        {
+          "objs": [
+            "YR",
+            "OK"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(K, L, F, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "KL",
+            "LF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

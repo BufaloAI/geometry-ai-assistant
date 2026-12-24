@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Q, C, C, T)",
+    "expression": "angle_is(R, N, Z, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Q, C, C, T)",
+  "goal": "angle_is(R, N, Z, 90.0)",
   "id": "midpoint_equal_halves_v3_0039",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
     "instance_seed": 2285,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "d49d02e761033e2c4997f2eae54c63f9cb54c7fd136e4577553d429e17c83cea",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 39",
+  "name": "Synthetic perpendicular right angle 39",
   "objects": [
-    "Q",
     "T",
-    "C"
+    "Q",
+    "W",
+    "Y",
+    "E",
+    "B",
+    "D",
+    "C",
+    "K",
+    "O",
+    "P",
+    "A",
+    "R",
+    "X",
+    "N",
+    "J",
+    "F",
+    "U",
+    "M",
+    "Z",
+    "H",
+    "G",
+    "S",
+    "L",
+    "I",
+    "V"
   ],
-  "program": "Q = free()\nT = free()\nC = midpoint(Q, T)",
+  "program": "T = free()\nQ = free()\nW = free()\nY = free()\nE = free()\nB = free()\nD = free()\nC = free()\nK = free()\nO = midpoint(Q, T)\nP = free()\nA = midpoint(C, P)\nR = free()\nX = reflection(R, C, P)\nN = foot(R, C, P)\nJ = angle_bisector_foot(C, P, R)\nF = midpoint(C, R)\nU = midpoint(P, R)\nM = centroid(C, P, R)\nZ = rotate(R, N, 90)\nH = free()\nG = orthocenter(C, P, R)\nS = circumcircle(C, P, R)\nL = circumcenter(C, P, R)\nI = circle_point(S)\nV = rotate(L, C, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, C, T)",
+      "claim": "collinear(C, A, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, C, C, T)",
+      "claim": "concyclic(C, P, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, P, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(R, N, N, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, R, C, X)",
       "draw": [
         {
           "objs": [
-            "QC",
-            "CT"
+            "CR",
+            "CX"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(C, P, R, I)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(R, N, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RN",
+            "NZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

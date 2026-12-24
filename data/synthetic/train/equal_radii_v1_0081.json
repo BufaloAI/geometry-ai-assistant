@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, M, J, B)",
+    "expression": "eq_angle(T, W, Q, T, Q, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, M, J, B)",
+  "goal": "eq_angle(T, W, Q, T, Q, W)",
   "id": "equal_radii_v1_0081",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2438,
-    "rule": "equal_radii",
+    "instance_seed": 2437,
+    "program_hash": "a85f859993b9948073d8199c0248378a0588911bc4fd9f168d373e3bffe9d80d",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 81",
+  "name": "Synthetic isosceles base angles 81",
   "objects": [
-    "R",
-    "M",
+    "F",
+    "E",
     "V",
+    "G",
     "J",
+    "Y",
+    "M",
+    "W",
+    "N",
+    "B",
+    "R",
+    "T",
+    "C",
+    "L",
+    "D",
+    "H",
+    "U",
+    "I",
+    "K",
+    "S",
+    "O",
+    "Z",
     "X",
-    "B"
+    "Q",
+    "A",
+    "P"
   ],
-  "program": "R = free()\nM = free()\nV = free()\nJ = circumcenter(M, R, V)\nX = circumcircle(M, R, V)\nB = circle_point(X)",
+  "program": "F = free()\nE = free()\nV = free()\nG = free()\nJ = free()\nY = free()\nM = free()\nW = free()\nN = free()\nB = circumcircle(J, M, G)\nR = free()\nT = free()\nC = circumcenter(J, M, G)\nL = midpoint(T, W)\nD = foot(W, R, T)\nH = centroid(R, T, W)\nU = circumcenter(R, T, W)\nI = rotate(W, D, 90)\nK = orthocenter(R, T, W)\nS = rotate(U, R, 270)\nO = circle_point(B)\nZ = midpoint(R, W)\nX = circumcircle(R, T, W)\nQ = reflection(W, R, T)\nA = midpoint(R, T)\nP = circle_point(X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(M, R, V, B)",
+      "claim": "concyclic(J, M, G, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, M, J, B)",
+      "claim": "eq_len(T, W, T, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(W, D, D, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, J, C, O)",
       "draw": [
         {
           "objs": [
-            "JM",
-            "JB"
+            "CJ",
+            "CO"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(T, W, Q, T, Q, W)",
+      "draw": [
+        {
+          "objs": [
+            "TWQ",
+            "TQW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(W, D, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WD",
+            "DI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

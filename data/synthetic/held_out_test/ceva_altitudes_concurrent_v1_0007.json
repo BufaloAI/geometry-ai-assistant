@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(E, B, D, U)",
+    "expression": "perp(O, N, U, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(E, B, D, U)",
+  "goal": "perp(O, N, U, W)",
   "id": "ceva_altitudes_concurrent_v1_0007",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5454,
+    "instance_seed": 5453,
+    "program_hash": "0a0533e66aac7aee700722861327512998ee37733a28bec3b9c1ca88759c5224",
     "rule": "ceva_altitudes_concurrent",
     "split": "held_out_test"
   },
   "name": "Synthetic ceva altitudes concurrent 7",
   "objects": [
+    "P",
+    "I",
+    "C",
+    "Z",
+    "A",
+    "S",
+    "O",
+    "W",
+    "F",
+    "Q",
+    "X",
+    "T",
+    "R",
+    "B",
+    "M",
     "D",
-    "E",
+    "V",
+    "H",
+    "Y",
+    "G",
     "U",
-    "B"
+    "K",
+    "L",
+    "N",
+    "E",
+    "J"
   ],
-  "program": "D = free()\nE = free()\nU = free()\nB = orthocenter(D, U, E)",
+  "program": "P = free()\nI = free()\nC = free()\nZ = free()\nA = free()\nS = free()\nO = free()\nW = free()\nF = midpoint(S, Z)\nQ = free()\nX = free()\nT = foot(X, S, Z)\nR = free()\nB = midpoint(Z, X)\nM = reflection(X, S, Z)\nD = circumcenter(S, Z, X)\nV = orthocenter(S, Z, X)\nH = free()\nY = centroid(S, Z, X)\nG = rotate(X, T, 90)\nU = free()\nK = midpoint(S, X)\nL = circumcircle(S, Z, X)\nN = orthocenter(U, W, O)\nE = rotate(D, S, 270)\nJ = circle_point(L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(D, B, U, E)",
+      "claim": "perp(U, N, W, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(U, B, D, E)",
+      "claim": "perp(W, N, U, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,17 +70,128 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(E, B, D, U)",
+      "claim": "collinear(S, F, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, F, F, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(S, K, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, K, K, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, X, Z, M)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, T, T, G)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(X, T, G, 90.0)",
       "draw": [
         {
           "objs": [
-            "EB",
-            "BD"
+            "XT",
+            "TG"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(F, K, Z, X)",
+      "draw": [
+        {
+          "objs": [
+            "FK",
+            "ZX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(Z, X, M, Z, M, X)",
+      "draw": [
+        {
+          "objs": [
+            "ZXM",
+            "ZMX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "perp(O, N, U, W)",
+      "draw": [
+        {
+          "objs": [
+            "ON",
+            "NU"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1",

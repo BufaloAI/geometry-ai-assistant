@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, Q, U, A)",
+    "expression": "eq_len(X, C, X, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, Q, U, A)",
+  "goal": "eq_len(X, C, X, V)",
   "id": "equal_radii_v1_0056",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2413,
+    "instance_seed": 2412,
+    "program_hash": "e1b0851212b5864e76e7f1d7cfb9d969c4c2edb91ba76399cdbfafdad81d0f6b",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 56",
   "objects": [
-    "Z",
-    "T",
+    "L",
     "Q",
+    "K",
+    "G",
+    "M",
+    "C",
+    "Y",
     "U",
+    "I",
+    "S",
+    "F",
+    "H",
+    "B",
+    "P",
+    "O",
+    "N",
+    "J",
+    "V",
+    "Z",
+    "X",
+    "R",
+    "A",
+    "E",
     "W",
-    "A"
+    "D",
+    "T"
   ],
-  "program": "Z = free()\nT = free()\nQ = free()\nU = circumcenter(Q, T, Z)\nW = circumcircle(Q, T, Z)\nA = circle_point(W)",
+  "program": "L = free()\nQ = free()\nK = free()\nG = free()\nM = free()\nC = free()\nY = free()\nU = free()\nI = free()\nS = free()\nF = centroid(S, Q, G)\nH = midpoint(S, Q)\nB = midpoint(Q, G)\nP = free()\nO = free()\nN = orthocenter(S, Q, G)\nJ = circumcircle(C, P, U)\nV = circle_point(J)\nZ = foot(G, S, Q)\nX = circumcenter(C, P, U)\nR = reflection(G, S, Q)\nA = circumcircle(S, Q, G)\nE = midpoint(S, G)\nW = circle_point(A)\nD = circumcenter(S, Q, G)\nT = rotate(D, S, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, T, Z, A)",
+      "claim": "concyclic(C, P, U, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, Q, U, A)",
+      "claim": "collinear(S, H, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, G, Q, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(S, Q, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(S, Q, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, G, S, R)",
       "draw": [
         {
           "objs": [
-            "UQ",
-            "UA"
+            "SG",
+            "SR"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(S, Q, G, W)",
+      "draw": [
+        {
+          "objs": [
+            "S",
+            "Q",
+            "G",
+            "W"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(Q, G, R, Q, R, G)",
+      "draw": [
+        {
+          "objs": [
+            "QGR",
+            "QRG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(X, C, X, V)",
+      "draw": [
+        {
+          "objs": [
+            "XC",
+            "XV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

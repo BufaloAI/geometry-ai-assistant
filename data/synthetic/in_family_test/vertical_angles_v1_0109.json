@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, N, R, Q, N, S)",
+    "expression": "angle_is(X, Y, G, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(X, N, R, Q, N, S)",
+  "goal": "angle_is(X, Y, G, 90.0)",
   "id": "vertical_angles_v1_0109",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3126,
-    "rule": "vertical_angles",
+    "instance_seed": 3125,
+    "program_hash": "aa5fe78d2d62ab235ce586d1c9acb8b54debd667175997fdecebf55897766e79",
+    "rule": "perpendicular_right_angle",
     "split": "in_family_test"
   },
-  "name": "Synthetic vertical angles 109",
+  "name": "Synthetic perpendicular right angle 109",
   "objects": [
-    "R",
+    "A",
+    "E",
+    "V",
+    "K",
+    "M",
+    "Z",
+    "D",
+    "I",
+    "J",
     "X",
-    "N",
+    "R",
+    "T",
+    "Y",
+    "B",
+    "F",
+    "G",
+    "C",
+    "H",
     "Q",
-    "S"
+    "S",
+    "O",
+    "L",
+    "P",
+    "W",
+    "U",
+    "N"
   ],
-  "program": "R = free()\nX = free()\nN = free()\nQ = rotate(X, N, 180)\nS = rotate(R, N, 180)",
+  "program": "A = free()\nE = free()\nV = free()\nK = free()\nM = rotate(E, K, 180)\nZ = free()\nD = free()\nI = free()\nJ = free()\nX = free()\nR = rotate(Z, K, 180)\nT = free()\nY = foot(X, I, T)\nB = circumcircle(I, T, X)\nF = orthocenter(I, T, X)\nG = rotate(X, Y, 90)\nC = angle_bisector_foot(I, T, X)\nH = circumcenter(I, T, X)\nQ = centroid(I, T, X)\nS = reflection(X, I, T)\nO = midpoint(I, X)\nL = rotate(H, I, 270)\nP = free()\nW = circle_point(B)\nU = midpoint(T, X)\nN = midpoint(I, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, N, Q)",
+      "claim": "eq_len(T, X, T, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(R, N, S)",
+      "claim": "concyclic(I, T, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(X, N, R, Q, N, S)",
+      "claim": "concyclic(I, T, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, Y, Y, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, C, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(X, Y, G, 90.0)",
       "draw": [
         {
           "objs": [
-            "XNR",
-            "QNS"
+            "XY",
+            "YG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(I, T, X, W)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "T",
+            "X",
+            "W"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(T, X, S, T, S, X)",
+      "draw": [
+        {
+          "objs": [
+            "TXS",
+            "TSX"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(I, T, C, X, T, C)",
+      "draw": [
+        {
+          "objs": [
+            "ITC",
+            "XTC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

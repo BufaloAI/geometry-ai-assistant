@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(W, X, X, M)",
+    "expression": "eq_angle(X, R, S, H, R, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(W, X, X, M)",
+  "goal": "eq_angle(X, R, S, H, R, S)",
   "id": "midpoint_equal_halves_v1_0072",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2098,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "d26adcd1c33fa6358dd9ccd7fb727ef37489ab952dfb534bed0ea9b3d1ad1132",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 72",
+  "name": "Synthetic angle bisector equal angles 72",
   "objects": [
-    "W",
+    "E",
+    "P",
+    "I",
+    "F",
+    "H",
+    "L",
     "M",
-    "X"
+    "G",
+    "J",
+    "O",
+    "X",
+    "W",
+    "Z",
+    "R",
+    "D",
+    "B",
+    "U",
+    "A",
+    "C",
+    "V",
+    "S",
+    "K",
+    "Y",
+    "N",
+    "T",
+    "Q"
   ],
-  "program": "W = free()\nM = free()\nX = midpoint(W, M)",
+  "program": "E = free()\nP = free()\nI = free()\nF = free()\nH = free()\nL = free()\nM = free()\nG = free()\nJ = free()\nO = free()\nX = free()\nW = free()\nZ = midpoint(X, H)\nR = free()\nD = orthocenter(X, R, H)\nB = midpoint(W, M)\nU = foot(H, X, R)\nA = midpoint(R, H)\nC = centroid(X, R, H)\nV = circumcircle(X, R, H)\nS = angle_bisector_foot(X, R, H)\nK = rotate(H, U, 90)\nY = circle_point(V)\nN = circumcenter(X, R, H)\nT = midpoint(X, R)\nQ = reflection(H, X, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, X, M)",
+      "claim": "collinear(W, B, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(W, X, X, M)",
+      "claim": "eq_len(R, H, R, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(H, U, U, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, S, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(H, U, K, 90.0)",
       "draw": [
         {
           "objs": [
-            "WX",
-            "XM"
+            "HU",
+            "UK"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(X, R, S, H, R, S)",
+      "draw": [
+        {
+          "objs": [
+            "XRS",
+            "HRS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(R, H, Q, R, Q, H)",
+      "draw": [
+        {
+          "objs": [
+            "RHQ",
+            "RQH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(W, B, B, M)",
+      "draw": [
+        {
+          "objs": [
+            "WB",
+            "BM"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

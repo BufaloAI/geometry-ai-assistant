@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(E, U, E, Y)",
+    "expression": "eq_angle(F, I, O, F, O, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(E, U, E, Y)",
+  "goal": "eq_angle(F, I, O, F, O, I)",
   "id": "equal_radii_v1_0024",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2381,
-    "rule": "equal_radii",
+    "instance_seed": 2380,
+    "program_hash": "60a558328ece76771b57d4b0ac42eb3538f0776a75cb97a1867ed668c623bc09",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 24",
+  "name": "Synthetic isosceles base angles 24",
   "objects": [
-    "U",
-    "S",
-    "Z",
-    "J",
+    "L",
+    "F",
+    "Q",
+    "B",
+    "N",
+    "V",
+    "R",
+    "X",
     "E",
+    "I",
+    "T",
+    "W",
+    "H",
+    "Z",
+    "U",
+    "J",
+    "G",
+    "O",
+    "P",
+    "D",
+    "A",
+    "C",
+    "K",
+    "M",
+    "S",
     "Y"
   ],
-  "program": "U = free()\nS = free()\nZ = free()\nJ = circumcircle(U, S, Z)\nE = circumcenter(U, S, Z)\nY = circle_point(J)",
+  "program": "L = free()\nF = free()\nQ = free()\nB = free()\nN = free()\nV = free()\nR = free()\nX = free()\nE = free()\nI = free()\nT = free()\nW = free()\nH = circumcenter(B, N, L)\nZ = angle_bisector_foot(W, F, I)\nU = foot(I, W, F)\nJ = midpoint(F, I)\nG = circumcircle(W, F, I)\nO = reflection(I, W, F)\nP = midpoint(W, I)\nD = circumcircle(B, N, L)\nA = midpoint(W, F)\nC = circle_point(G)\nK = circumcenter(W, F, I)\nM = circle_point(D)\nS = orthocenter(W, F, I)\nY = rotate(K, W, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, S, Z, Y)",
+      "claim": "collinear(W, A, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(E, U, E, Y)",
+      "claim": "eq_len(W, A, A, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, P, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, P, P, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, I, F, O)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, I, O, F, O, I)",
       "draw": [
         {
           "objs": [
-            "EU",
-            "EY"
+            "FIO",
+            "FOI"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(P, A, I, F)",
+      "draw": [
+        {
+          "objs": [
+            "PA",
+            "IF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

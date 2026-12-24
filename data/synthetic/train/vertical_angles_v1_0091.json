@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, T, L, R, T, E)",
+    "expression": "angle_is(O, E, S, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(N, T, L, R, T, E)",
+  "goal": "angle_is(O, E, S, 90.0)",
   "id": "vertical_angles_v1_0091",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3108,
-    "rule": "vertical_angles",
+    "instance_seed": 3107,
+    "program_hash": "e1e7b2ae622d76edfa659c5c349d10184e70e07dbefd10cc625dce3a92b2d97e",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 91",
+  "name": "Synthetic perpendicular right angle 91",
   "objects": [
-    "N",
     "L",
-    "T",
+    "O",
+    "J",
+    "A",
+    "Q",
+    "Z",
+    "I",
+    "B",
+    "X",
     "E",
+    "N",
+    "M",
+    "P",
+    "V",
+    "S",
+    "D",
+    "Y",
+    "F",
+    "G",
+    "T",
+    "C",
+    "H",
+    "K",
+    "W",
+    "U",
     "R"
   ],
-  "program": "N = free()\nL = free()\nT = free()\nE = rotate(L, T, 180)\nR = rotate(N, T, 180)",
+  "program": "L = free()\nO = free()\nJ = free()\nA = free()\nQ = midpoint(J, O)\nZ = free()\nI = free()\nB = free()\nX = free()\nE = foot(O, J, X)\nN = orthocenter(J, X, O)\nM = midpoint(X, O)\nP = angle_bisector_foot(J, X, O)\nV = free()\nS = rotate(O, E, 90)\nD = free()\nY = reflection(O, J, X)\nF = midpoint(J, X)\nG = circumcircle(J, X, O)\nT = circle_point(G)\nC = rotate(I, B, 180)\nH = free()\nK = circumcenter(J, X, O)\nW = rotate(K, J, 270)\nU = rotate(V, B, 180)\nR = centroid(J, X, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(N, T, R)",
+      "claim": "collinear(J, F, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, T, E)",
+      "claim": "eq_len(J, F, F, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(N, T, L, R, T, E)",
+      "claim": "collinear(J, Q, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, Q, Q, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(O, E, E, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(O, E, S, 90.0)",
       "draw": [
         {
           "objs": [
-            "NTL",
-            "RTE"
+            "OE",
+            "ES"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(F, Q, X, O)",
+      "draw": [
+        {
+          "objs": [
+            "FQ",
+            "XO"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(J, O, J, Y)",
+      "draw": [
+        {
+          "objs": [
+            "JO",
+            "JY"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

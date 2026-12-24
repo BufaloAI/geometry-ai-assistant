@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(K, Y, X, O)",
+    "expression": "concyclic(Z, Y, V, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(K, Y, X, O)",
+  "goal": "concyclic(Z, Y, V, U)",
   "id": "ceva_altitudes_concurrent_v2_0008",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5465,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5464,
+    "program_hash": "cd3a28e56d4d286d7ca4e42420fe383a3c15cde92c5924080c1aeb0edd61062d",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 8",
+  "name": "Synthetic cyclic quadrilateral closure 8",
   "objects": [
+    "B",
+    "S",
+    "W",
+    "C",
+    "V",
+    "Z",
+    "T",
+    "G",
+    "Q",
+    "E",
+    "Y",
+    "F",
+    "H",
+    "M",
+    "I",
+    "N",
     "O",
-    "K",
+    "J",
+    "P",
+    "R",
+    "L",
+    "U",
     "X",
-    "Y"
+    "A",
+    "D",
+    "K"
   ],
-  "program": "O = free()\nK = free()\nX = free()\nY = orthocenter(X, O, K)",
+  "program": "B = free()\nS = free()\nW = free()\nC = free()\nV = free()\nZ = free()\nT = free()\nG = free()\nQ = free()\nE = free()\nY = free()\nF = circumcircle(Z, Y, V)\nH = reflection(V, Z, Y)\nM = midpoint(Z, Y)\nI = midpoint(Z, V)\nN = angle_bisector_foot(Z, Y, V)\nO = midpoint(Y, V)\nJ = foot(V, Z, Y)\nP = free()\nR = rotate(V, J, 90)\nL = free()\nU = circle_point(F)\nX = circumcenter(Z, Y, V)\nA = free()\nD = rotate(X, Z, 270)\nK = orthocenter(L, P, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(X, Y, O, K)",
+      "claim": "perp(L, K, P, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(O, Y, X, K)",
+      "claim": "perp(P, K, L, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,116 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(K, Y, X, O)",
+      "claim": "collinear(Z, M, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, Y, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, Y, U)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, J, J, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, K, L, P)",
       "draw": [
         {
           "objs": [
-            "KY",
-            "YX"
+            "AK",
+            "KL"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+    },
+    {
+      "claim": "concyclic(Z, Y, V, U)",
+      "draw": [
+        {
+          "objs": [
+            "Z",
+            "Y",
+            "V",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(V, J, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VJ",
+            "JR"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(Z, V, Z, H)",
+      "draw": [
+        {
+          "objs": [
+            "ZV",
+            "ZH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

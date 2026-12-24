@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(T, S, A, 90.0)",
+    "expression": "angle_is(M, I, U, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(T, S, A, 90.0)",
+  "goal": "angle_is(M, I, U, 90.0)",
   "id": "perpendicular_right_angle_v1_0001",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2688,
+    "instance_seed": 2687,
+    "program_hash": "c139be19dc9a0bedc4bbfa37ac41c21c0dfed7daedce734d665b29f21e1323fc",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 1",
   "objects": [
+    "I",
+    "J",
+    "D",
+    "L",
+    "E",
+    "A",
+    "C",
+    "P",
+    "Y",
+    "M",
+    "Z",
+    "U",
+    "R",
+    "H",
     "S",
+    "Q",
+    "K",
+    "N",
+    "W",
     "T",
-    "A"
+    "V",
+    "X",
+    "F",
+    "O",
+    "G",
+    "B"
   ],
-  "program": "S = free()\nT = free()\nA = rotate(T, S, 90)",
+  "program": "I = free()\nJ = free()\nD = free()\nL = free()\nE = free()\nA = free()\nC = free()\nP = free()\nY = free()\nM = free()\nZ = midpoint(C, P)\nU = rotate(M, I, 90)\nR = free()\nH = free()\nS = foot(P, C, H)\nQ = rotate(P, S, 90)\nK = circumcenter(C, H, P)\nN = centroid(C, H, P)\nW = free()\nT = circumcircle(C, H, P)\nV = midpoint(C, H)\nX = rotate(K, C, 270)\nF = reflection(P, C, H)\nO = orthocenter(C, H, P)\nG = midpoint(H, P)\nB = circle_point(T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(T, S, S, A)",
+      "claim": "perp(M, I, I, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(T, S, A, 90.0)",
+      "claim": "eq_len(H, P, H, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, P, F, H, F, P)",
       "draw": [
         {
           "objs": [
-            "TS",
-            "SA"
+            "HPF",
+            "HFP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(M, I, U, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MI",
+            "IU"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

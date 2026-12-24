@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(N, G, B, 90.0)",
+    "expression": "eq_angle(T, B, Z, T, Z, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(N, G, B, 90.0)",
+  "goal": "eq_angle(T, B, Z, T, Z, B)",
   "id": "perpendicular_right_angle_v1_0070",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2757,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2756,
+    "program_hash": "17b9d2cbcde94324ae3e9e8b9f841fde7cd8f0a086dd0d7b9db154f27d6fcb41",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 70",
+  "name": "Synthetic isosceles base angles 70",
   "objects": [
-    "G",
+    "U",
     "N",
-    "B"
+    "V",
+    "O",
+    "W",
+    "M",
+    "T",
+    "C",
+    "S",
+    "D",
+    "B",
+    "K",
+    "P",
+    "J",
+    "Z",
+    "L",
+    "A",
+    "G",
+    "H",
+    "F",
+    "E",
+    "X",
+    "Q",
+    "Y",
+    "R",
+    "I"
   ],
-  "program": "G = free()\nN = free()\nB = rotate(N, G, 90)",
+  "program": "U = free()\nN = free()\nV = free()\nO = free()\nW = free()\nM = free()\nT = free()\nC = free()\nS = free()\nD = free()\nB = free()\nK = circumcircle(O, T, B)\nP = centroid(O, T, B)\nJ = free()\nZ = reflection(B, O, T)\nL = free()\nA = midpoint(O, B)\nG = angle_bisector_foot(O, T, B)\nH = midpoint(T, B)\nF = rotate(M, N, 90)\nE = circumcenter(O, T, B)\nX = foot(B, O, T)\nQ = rotate(E, O, 270)\nY = circle_point(K)\nR = free()\nI = midpoint(O, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(N, G, G, B)",
+      "claim": "collinear(O, I, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(N, G, B, 90.0)",
+      "claim": "eq_len(T, B, T, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, T, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, T, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, G, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, T, B, Y)",
       "draw": [
         {
           "objs": [
-            "NG",
-            "GB"
+            "O",
+            "T",
+            "B",
+            "Y"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(O, T, G, B, T, G)",
+      "draw": [
+        {
+          "objs": [
+            "OTG",
+            "BTG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(T, B, Z, T, Z, B)",
+      "draw": [
+        {
+          "objs": [
+            "TBZ",
+            "TZB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(O, B, O, Z)",
+      "draw": [
+        {
+          "objs": [
+            "OB",
+            "OZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

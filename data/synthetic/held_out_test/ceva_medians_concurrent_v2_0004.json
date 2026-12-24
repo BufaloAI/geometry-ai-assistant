@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(Y, J, K)",
+    "expression": "parallel(K, T, S, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(Y, J, K)",
+  "goal": "parallel(K, T, S, U)",
   "id": "ceva_medians_concurrent_v2_0004",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5431,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5430,
+    "program_hash": "663194dbae2964957e6fae36d840c64a4759cf1623e602a783953c14d7c116cc",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 4",
+  "name": "Synthetic triangle midsegment parallel 4",
   "objects": [
-    "A",
+    "U",
+    "R",
     "Y",
-    "Q",
-    "K",
+    "X",
     "L",
+    "N",
+    "T",
+    "G",
+    "B",
+    "F",
+    "C",
     "S",
-    "J"
+    "D",
+    "A",
+    "W",
+    "H",
+    "K",
+    "J",
+    "I",
+    "P",
+    "Q",
+    "M",
+    "O",
+    "V",
+    "Z",
+    "E"
   ],
-  "program": "A = free()\nY = free()\nQ = free()\nK = centroid(A, Q, Y)\nL = midpoint(Q, Y)\nS = midpoint(A, Y)\nJ = midpoint(A, Q)",
+  "program": "U = free()\nR = free()\nY = free()\nX = free()\nL = free()\nN = midpoint(L, Y)\nT = midpoint(X, U)\nG = free()\nB = free()\nF = free()\nC = centroid(L, G, Y)\nS = free()\nD = angle_bisector_foot(X, U, S)\nA = orthocenter(X, U, S)\nW = circumcircle(X, U, S)\nH = foot(S, X, U)\nK = midpoint(X, S)\nJ = reflection(S, X, U)\nI = rotate(S, H, 90)\nP = midpoint(L, G)\nQ = midpoint(U, S)\nM = circumcenter(X, U, S)\nO = centroid(X, U, S)\nV = midpoint(G, Y)\nZ = rotate(M, X, 270)\nE = circle_point(W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, L, K)",
+      "claim": "collinear(X, T, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Q, S, K)",
+      "claim": "eq_len(X, T, T, U)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -49,24 +70,109 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, J, K)",
+      "claim": "collinear(X, K, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, K, K, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, U, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, U, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, H, H, I)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, T, S, U)",
       "draw": [
         {
           "objs": [
-            "Y",
-            "J",
-            "K"
+            "KT",
+            "SU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(S, H, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SH",
+            "HI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(X, U, S, E)",
+      "draw": [
+        {
+          "objs": [
+            "X",
+            "U",
+            "S",
+            "E"
           ],
           "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s10",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s5",
+        "s6"
       ],
-      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

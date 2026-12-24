@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, F, T, A, V, E)",
+    "expression": "eq_len(J, B, B, A)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(V, E, F, T)"
-  ],
-  "goal": "eq_angle(A, F, T, A, V, E)",
+  "givens": [],
+  "goal": "eq_len(J, B, B, A)",
   "id": "alternate_interior_angles_v3_0104",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3671,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3670,
+    "program_hash": "e742908cc23a08e2e9e087b323fef860e7c343a330f4bfa817e5ced2602e799d",
+    "rule": "midpoint_equal_halves",
     "split": "in_family_test"
   },
-  "name": "Synthetic alternate interior angles 104",
+  "name": "Synthetic midpoint equal halves 104",
   "objects": [
-    "A",
+    "I",
     "E",
+    "S",
+    "Z",
+    "U",
+    "F",
     "V",
+    "N",
+    "P",
+    "J",
+    "M",
+    "A",
+    "L",
     "T",
-    "F"
+    "D",
+    "B",
+    "G",
+    "C",
+    "X",
+    "H",
+    "Q",
+    "Y",
+    "O",
+    "W",
+    "K",
+    "R"
   ],
-  "program": "A = free()\nE = free()\nV = free()\nT = midpoint(A, E)\nF = midpoint(A, V)",
+  "program": "I = free()\nE = free()\nS = free()\nZ = free()\nU = free()\nF = free()\nV = free()\nN = free()\nP = midpoint(V, Z)\nJ = free()\nM = free()\nA = free()\nL = foot(M, V, Z)\nT = reflection(M, V, Z)\nD = midpoint(J, I)\nB = midpoint(J, A)\nG = midpoint(V, M)\nC = circumcircle(V, Z, M)\nX = free()\nH = free()\nQ = midpoint(Z, M)\nY = orthocenter(V, Z, M)\nO = circle_point(C)\nW = centroid(V, Z, M)\nK = circumcenter(V, Z, M)\nR = rotate(K, V, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(V, E, F, T)",
+      "claim": "collinear(J, B, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, F, V)",
+      "claim": "concyclic(V, Z, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, T, E)",
-      "draw": [
-        {
-          "objs": [
-            "A",
-            "E"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "concyclic(V, Z, O)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, F, T, A, V, E)",
+      "claim": "eq_len(J, B, B, A)",
       "draw": [
         {
           "objs": [
-            "AFT",
-            "AVE"
+            "JB",
+            "BA"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
       "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "concyclic(V, Z, M, O)",
+      "draw": [
+        {
+          "objs": [
+            "V",
+            "Z",
+            "M",
+            "O"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
         "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

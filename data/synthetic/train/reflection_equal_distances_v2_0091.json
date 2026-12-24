@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(E, A, E, I)",
+    "expression": "eq_len(F, C, F, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(E, A, E, I)",
+  "goal": "eq_len(F, C, F, B)",
   "id": "reflection_equal_distances_v2_0091",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4868,
+    "instance_seed": 4867,
+    "program_hash": "24f515d729f93458d580668c8bb1d433dc1a31eba28079ccb4d742f59e0d7d62",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 91",
   "objects": [
-    "J",
-    "E",
+    "V",
     "A",
+    "Y",
+    "J",
+    "T",
+    "D",
+    "N",
+    "E",
+    "K",
+    "X",
+    "C",
+    "L",
+    "O",
     "I",
-    "N"
+    "F",
+    "R",
+    "H",
+    "Q",
+    "Z",
+    "M",
+    "B",
+    "P",
+    "G",
+    "U",
+    "S",
+    "W"
   ],
-  "program": "J = free()\nE = free()\nA = free()\nI = reflection(A, E, J)\nN = midpoint(E, J)",
+  "program": "V = free()\nA = free()\nY = free()\nJ = free()\nT = free()\nD = free()\nN = free()\nE = free()\nK = free()\nX = midpoint(D, K)\nC = free()\nL = free()\nO = free()\nI = reflection(J, D, K)\nF = free()\nR = circumcircle(F, T, C)\nH = angle_bisector_foot(F, T, C)\nQ = midpoint(F, T)\nZ = circle_point(R)\nM = midpoint(T, C)\nB = reflection(C, F, T)\nP = midpoint(F, C)\nG = circumcenter(F, T, C)\nU = centroid(F, T, C)\nS = rotate(G, F, 270)\nW = foot(C, F, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(E, N, J)",
+      "claim": "collinear(D, X, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,20 +61,104 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(E, A, E, I)",
+      "claim": "collinear(F, Q, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, T, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, T, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, X, X, K)",
       "draw": [
         {
           "objs": [
-            "EA",
-            "EI"
+            "DX",
+            "XK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(D, J, D, I)",
+      "draw": [
+        {
+          "objs": [
+            "DJ",
+            "DI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(F, T, C, Z)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "T",
+            "C",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(F, C, F, B)",
+      "draw": [
+        {
+          "objs": [
+            "FC",
+            "FB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }

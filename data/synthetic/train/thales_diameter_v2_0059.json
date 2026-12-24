@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Q, G, Y, 90.0)",
+    "expression": "parallel(P, T, S, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Q, G, Y, 90.0)",
+  "goal": "parallel(P, T, S, X)",
   "id": "thales_diameter_v2_0059",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4176,
-    "rule": "thales_diameter",
+    "instance_seed": 4175,
+    "program_hash": "a5210fbeb2e362963b516d35eda8c30e83e5b06dee58085794ddfc84b20ba204",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 59",
+  "name": "Synthetic triangle midsegment parallel 59",
   "objects": [
-    "C",
-    "G",
-    "Q",
+    "S",
+    "O",
+    "U",
+    "E",
     "H",
-    "Y"
+    "V",
+    "D",
+    "M",
+    "X",
+    "A",
+    "Y",
+    "I",
+    "W",
+    "K",
+    "J",
+    "T",
+    "P",
+    "R",
+    "C",
+    "F",
+    "L",
+    "B",
+    "Q",
+    "N",
+    "G",
+    "Z"
   ],
-  "program": "C = free()\nG = free()\nQ = free()\nH = circumcircle(Q, C, G)\nY = antipode(Q, H)",
+  "program": "S = free()\nO = free()\nU = free()\nE = free()\nH = free()\nV = free()\nD = free()\nM = free()\nX = free()\nA = midpoint(X, S)\nY = circumcircle(U, M, D)\nI = free()\nW = antipode(U, Y)\nK = free()\nJ = centroid(K, X, S)\nT = midpoint(K, X)\nP = midpoint(K, S)\nR = free()\nC = foot(S, K, X)\nF = reflection(S, K, X)\nL = orthocenter(K, X, S)\nB = free()\nQ = circumcircle(K, X, S)\nN = circumcenter(K, X, S)\nG = rotate(N, K, 270)\nZ = circle_point(Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, C, G, Y)",
+      "claim": "collinear(K, T, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Q, G, Y, 90.0)",
+      "claim": "eq_len(K, T, T, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, P, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, P, P, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, S, X, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(X, S, F, X, F, S)",
       "draw": [
         {
           "objs": [
-            "QG",
-            "GY"
+            "XSF",
+            "XFS"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(T, P, X, S)",
+      "draw": [
+        {
+          "objs": [
+            "TP",
+            "XS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(P, T, S, X)",
+      "draw": [
+        {
+          "objs": [
+            "PT",
+            "SX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(K, S, K, F)",
+      "draw": [
+        {
+          "objs": [
+            "KS",
+            "KF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

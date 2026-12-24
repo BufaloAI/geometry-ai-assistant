@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, I, E, O, I, J)",
+    "expression": "parallel(V, H, D, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, I, E, O, I, J)",
+  "goal": "parallel(V, H, D, R)",
   "id": "vertical_angles_v3_0085",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3322,
-    "rule": "vertical_angles",
+    "instance_seed": 3321,
+    "program_hash": "3d9f51a8d97bab89d8acfc6eb288af1b1e514d48bb68210c1c583dcddf4267e3",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 85",
+  "name": "Synthetic triangle midsegment parallel 85",
   "objects": [
-    "E",
-    "S",
+    "Z",
+    "T",
+    "D",
+    "W",
+    "M",
+    "X",
+    "R",
+    "Y",
+    "Q",
+    "C",
+    "A",
+    "O",
     "I",
+    "U",
+    "V",
+    "B",
+    "E",
+    "H",
+    "N",
+    "G",
     "J",
-    "O"
+    "S",
+    "F",
+    "K",
+    "L",
+    "P"
   ],
-  "program": "E = free()\nS = free()\nI = free()\nJ = rotate(E, I, 180)\nO = rotate(S, I, 180)",
+  "program": "Z = free()\nT = free()\nD = free()\nW = free()\nM = free()\nX = free()\nR = free()\nY = free()\nQ = free()\nC = free()\nA = orthocenter(Q, R, D)\nO = circumcircle(Q, R, D)\nI = centroid(Q, R, D)\nU = free()\nV = midpoint(Q, D)\nB = angle_bisector_foot(Q, R, D)\nE = rotate(X, Z, 180)\nH = midpoint(Q, R)\nN = foot(D, Q, R)\nG = circle_point(O)\nJ = midpoint(R, D)\nS = rotate(U, Z, 180)\nF = free()\nK = circumcenter(Q, R, D)\nL = rotate(D, N, 90)\nP = reflection(D, Q, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, I, O)",
+      "claim": "collinear(X, Z, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, I, J)",
+      "claim": "collinear(U, Z, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,137 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, I, E, O, I, J)",
+      "claim": "collinear(Q, H, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, H, H, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, V, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, V, V, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, R, D)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, R, G)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, D, Q, P)",
       "draw": [
         {
           "objs": [
-            "SIE",
-            "OIJ"
+            "QD",
+            "QP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(U, Z, X, S, Z, E)",
+      "draw": [
+        {
+          "objs": [
+            "UZX",
+            "SZE"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s10",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(V, H, D, R)",
+      "draw": [
+        {
+          "objs": [
+            "VH",
+            "DR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(Q, R, D, G)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "R",
+            "D",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

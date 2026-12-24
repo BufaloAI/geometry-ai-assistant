@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, G, F, L, G, Q)",
+    "expression": "eq_len(K, H, K, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, G, F, L, G, Q)",
+  "goal": "eq_len(K, H, K, R)",
   "id": "vertical_angles_v2_0000",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3127,
-    "rule": "vertical_angles",
+    "instance_seed": 3126,
+    "program_hash": "1e4b5191690cb2fa4eb1ea37a948b99d0f7039bd456077b701abdbdd2052fd08",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 0",
+  "name": "Synthetic reflection equal distances 0",
   "objects": [
-    "G",
-    "B",
+    "N",
+    "K",
+    "U",
+    "D",
+    "E",
     "L",
+    "W",
+    "B",
+    "J",
+    "Q",
+    "H",
+    "M",
+    "R",
+    "V",
+    "Z",
+    "Y",
+    "P",
+    "C",
+    "S",
     "F",
-    "Q"
+    "T",
+    "X",
+    "O",
+    "I",
+    "G",
+    "A"
   ],
-  "program": "G = free()\nB = free()\nL = rotate(B, G, 180)\nF = free()\nQ = rotate(F, G, 180)",
+  "program": "N = free()\nK = free()\nU = free()\nD = free()\nE = free()\nL = free()\nW = free()\nB = rotate(U, L, 180)\nJ = free()\nQ = midpoint(K, W)\nH = free()\nM = angle_bisector_foot(K, W, H)\nR = reflection(H, K, W)\nV = circumcircle(K, W, H)\nZ = free()\nY = orthocenter(K, W, H)\nP = midpoint(K, H)\nC = midpoint(W, H)\nS = circumcenter(K, W, H)\nF = rotate(S, K, 270)\nT = centroid(K, W, H)\nX = circle_point(V)\nO = free()\nI = rotate(N, L, 180)\nG = foot(H, K, W)\nA = rotate(H, G, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, G, L)",
+      "claim": "collinear(K, Q, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(F, G, Q)",
+      "claim": "eq_len(K, Q, Q, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,82 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, G, F, L, G, Q)",
+      "claim": "collinear(K, P, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, P, P, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, H, K, R)",
       "draw": [
         {
           "objs": [
-            "BGF",
-            "LGQ"
+            "KH",
+            "KR"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Q, P, W, H)",
+      "draw": [
+        {
+          "objs": [
+            "QP",
+            "WH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(P, Q, H, W)",
+      "draw": [
+        {
+          "objs": [
+            "PQ",
+            "HW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

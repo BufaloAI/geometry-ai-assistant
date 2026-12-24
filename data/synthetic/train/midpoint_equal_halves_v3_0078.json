@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Y, Q, Q, B)",
+    "expression": "parallel(F, E, W, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Y, Q, Q, B)",
+  "goal": "parallel(F, E, W, B)",
   "id": "midpoint_equal_halves_v3_0078",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2325,
-    "rule": "midpoint_equal_halves",
+    "instance_seed": 2324,
+    "program_hash": "996402feadca015f5cac34ec2c9630d3e4a13e9e98d6d0ee3d7cbb243067cae2",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 78",
+  "name": "Synthetic triangle midsegment parallel 78",
   "objects": [
+    "A",
+    "W",
+    "X",
+    "R",
+    "Z",
+    "G",
+    "S",
+    "D",
     "B",
-    "Y",
-    "Q"
+    "E",
+    "T",
+    "O",
+    "J",
+    "N",
+    "K",
+    "I",
+    "F",
+    "Q",
+    "M",
+    "V",
+    "H",
+    "U",
+    "P",
+    "L",
+    "C",
+    "Y"
   ],
-  "program": "B = free()\nY = free()\nQ = midpoint(Y, B)",
+  "program": "A = free()\nW = free()\nX = free()\nR = free()\nZ = free()\nG = free()\nS = free()\nD = free()\nB = free()\nE = midpoint(A, B)\nT = midpoint(B, W)\nO = centroid(A, B, W)\nJ = free()\nN = circumcenter(A, B, W)\nK = angle_bisector_foot(A, B, W)\nI = circumcircle(A, B, W)\nF = midpoint(A, W)\nQ = circle_point(I)\nM = free()\nV = rotate(N, A, 270)\nH = orthocenter(A, B, W)\nU = free()\nP = reflection(W, A, B)\nL = midpoint(U, Z)\nC = foot(W, A, B)\nY = rotate(W, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, Q, B)",
+      "claim": "collinear(A, E, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, Q, Q, B)",
+      "claim": "eq_len(A, E, E, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, F, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, F, F, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(W, C, C, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(F, E, W, B)",
       "draw": [
         {
           "objs": [
-            "YQ",
-            "QB"
+            "FE",
+            "WB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(A, W, A, P)",
+      "draw": [
+        {
+          "objs": [
+            "AW",
+            "AP"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(W, C, Y, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WC",
+            "CY"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

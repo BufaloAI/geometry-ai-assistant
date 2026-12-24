@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(B, L, B, A)",
+    "expression": "angle_is(P, N, K, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(B, L, B, A)",
+  "goal": "angle_is(P, N, K, 90.0)",
   "id": "reflection_equal_distances_v2_0005",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4782,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4781,
+    "program_hash": "9761f938ba590a9a048a39c773e081ad1ea02c3ee5894fdb7f912edc5b6a2e8a",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 5",
+  "name": "Synthetic perpendicular right angle 5",
   "objects": [
+    "V",
+    "J",
+    "C",
+    "Z",
+    "W",
+    "P",
+    "H",
+    "Q",
+    "Y",
+    "L",
+    "G",
     "B",
+    "D",
+    "S",
+    "E",
+    "F",
+    "O",
+    "X",
+    "N",
+    "U",
+    "T",
     "M",
     "R",
-    "L",
+    "I",
+    "K",
     "A"
   ],
-  "program": "B = free()\nM = free()\nR = midpoint(B, M)\nL = free()\nA = reflection(L, B, M)",
+  "program": "V = free()\nJ = free()\nC = free()\nZ = free()\nW = free()\nP = free()\nH = free()\nQ = free()\nY = free()\nL = free()\nG = midpoint(Z, L)\nB = free()\nD = midpoint(C, P)\nS = reflection(J, Z, L)\nE = free()\nF = circumcircle(C, E, P)\nO = reflection(P, C, E)\nX = midpoint(C, E)\nN = foot(P, C, E)\nU = circle_point(F)\nT = circumcenter(C, E, P)\nM = rotate(T, C, 270)\nR = angle_bisector_foot(C, E, P)\nI = orthocenter(C, E, P)\nK = rotate(P, N, 90)\nA = midpoint(E, P)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, R, M)",
+      "claim": "collinear(Z, G, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(B, L, B, A)",
+      "claim": "collinear(C, X, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, X, X, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, D, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, D, D, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(P, N, N, K)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(X, D, E, P)",
       "draw": [
         {
           "objs": [
-            "BL",
-            "BA"
+            "XD",
+            "EP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(Z, G, G, L)",
+      "draw": [
+        {
+          "objs": [
+            "ZG",
+            "GL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "angle_is(P, N, K, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PN",
+            "NK"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

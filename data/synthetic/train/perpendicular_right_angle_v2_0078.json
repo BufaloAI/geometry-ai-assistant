@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, P, X, 90.0)",
+    "expression": "angle_is(R, H, Y, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, P, X, 90.0)",
+  "goal": "angle_is(R, H, Y, 90.0)",
   "id": "perpendicular_right_angle_v2_0078",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2875,
+    "instance_seed": 2874,
+    "program_hash": "6584fc2a666bbc41f88d124ee7336c9d3923a37f6b732d536b0851c0a312645e",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 78",
   "objects": [
+    "U",
+    "V",
+    "T",
+    "H",
+    "I",
+    "X",
+    "Z",
+    "O",
+    "R",
+    "G",
+    "L",
+    "K",
+    "N",
+    "W",
     "Y",
+    "Q",
+    "S",
     "P",
-    "X"
+    "J",
+    "B",
+    "C",
+    "A",
+    "D",
+    "E",
+    "M",
+    "F"
   ],
-  "program": "Y = free()\nP = free()\nX = rotate(Y, P, 90)",
+  "program": "U = free()\nV = free()\nT = free()\nH = free()\nI = free()\nX = free()\nZ = free()\nO = free()\nR = free()\nG = free()\nL = free()\nK = midpoint(L, G)\nN = free()\nW = foot(G, L, U)\nY = rotate(R, H, 90)\nQ = free()\nS = midpoint(U, G)\nP = orthocenter(L, U, G)\nJ = rotate(G, W, 90)\nB = circumcenter(L, U, G)\nC = free()\nA = angle_bisector_foot(L, U, G)\nD = circumcircle(L, U, G)\nE = reflection(G, L, U)\nM = midpoint(L, U)\nF = circle_point(D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Y, P, P, X)",
+      "claim": "perp(R, H, H, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, P, X, 90.0)",
+      "claim": "collinear(L, M, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, M, M, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, K, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, K, K, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, G, L, E)",
       "draw": [
         {
           "objs": [
-            "YP",
-            "PX"
+            "LG",
+            "LE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(R, H, Y, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RH",
+            "HY"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(K, M, G, U)",
+      "draw": [
+        {
+          "objs": [
+            "KM",
+            "GU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

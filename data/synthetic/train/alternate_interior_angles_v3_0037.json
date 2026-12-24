@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, J, L, N, D, Y)",
+    "expression": "eq_len(I, C, C, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(D, Y, J, L)"
+    "parallel(Q, F, S, C)"
   ],
-  "goal": "eq_angle(N, J, L, N, D, Y)",
+  "goal": "eq_len(I, C, C, F)",
   "id": "alternate_interior_angles_v3_0037",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3604,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3603,
+    "program_hash": "b1a2df021b1186251fdea2ebe96f9a12961eae6ac9ad14f43ac6d4c06989e82a",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 37",
+  "name": "Synthetic midpoint equal halves 37",
   "objects": [
+    "V",
+    "P",
+    "Q",
     "D",
-    "Y",
-    "N",
     "J",
-    "L"
+    "F",
+    "N",
+    "W",
+    "Y",
+    "I",
+    "C",
+    "H",
+    "X",
+    "S",
+    "E",
+    "U",
+    "Z",
+    "R",
+    "A",
+    "G",
+    "M",
+    "T",
+    "L",
+    "O",
+    "B",
+    "K"
   ],
-  "program": "D = free()\nY = free()\nN = free()\nJ = midpoint(N, D)\nL = midpoint(N, Y)",
+  "program": "V = free()\nP = free()\nQ = free()\nD = free()\nJ = free()\nF = free()\nN = free()\nW = free()\nY = free()\nI = free()\nC = midpoint(I, F)\nH = free()\nX = midpoint(Y, D)\nS = midpoint(I, Q)\nE = free()\nU = circumcenter(E, Y, D)\nZ = centroid(E, Y, D)\nR = rotate(U, E, 270)\nA = midpoint(E, D)\nG = foot(D, E, Y)\nM = circumcircle(E, Y, D)\nT = midpoint(E, Y)\nL = angle_bisector_foot(E, Y, D)\nO = circle_point(M)\nB = rotate(D, G, 90)\nK = reflection(D, E, Y)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(D, Y, J, L)",
+      "claim": "parallel(Q, F, S, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(N, J, D)",
+      "claim": "collinear(I, S, Q)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(N, L, Y)",
+      "claim": "collinear(I, C, F)",
       "draw": [
         {
           "objs": [
-            "N",
-            "Y"
+            "I",
+            "F"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,113 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(N, J, L, N, D, Y)",
+      "claim": "collinear(E, T, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, T, T, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, A, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, A, A, D)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, Y, D)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, Y, O)",
+      "draw": [],
+      "id": "s9",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, Y, D, O)",
       "draw": [
         {
           "objs": [
-            "NJL",
-            "NDY"
+            "E",
+            "Y",
+            "D",
+            "O"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8",
+        "s9"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(A, T, D, Y)",
+      "draw": [
+        {
+          "objs": [
+            "AT",
+            "DY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(I, S, C, I, Q, F)",
+      "draw": [
+        {
+          "objs": [
+            "ISC",
+            "IQF"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s12",
       "kind": "derived",
       "uses": [
         "s1",
@@ -85,6 +204,24 @@
         "s3"
       ],
       "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "eq_len(I, C, C, F)",
+      "draw": [
+        {
+          "objs": [
+            "IC",
+            "CF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s13",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

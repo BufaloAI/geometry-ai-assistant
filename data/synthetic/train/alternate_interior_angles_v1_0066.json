@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(G, O, A, G, X, N)",
+    "expression": "eq_len(U, I, I, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(X, N, O, A)"
+    "parallel(S, P, M, I)"
   ],
-  "goal": "eq_angle(G, O, A, G, X, N)",
+  "goal": "eq_len(U, I, I, P)",
   "id": "alternate_interior_angles_v1_0066",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3413,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3412,
+    "program_hash": "bb80b1269a5a18c1d99cf9053e1a6ca22df64f7ba39b8e00b894a604236491ca",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 66",
+  "name": "Synthetic midpoint equal halves 66",
   "objects": [
+    "B",
+    "L",
+    "D",
+    "H",
+    "P",
+    "F",
     "N",
-    "G",
-    "X",
+    "S",
+    "Y",
+    "O",
+    "Z",
+    "V",
+    "U",
+    "J",
+    "I",
     "A",
-    "O"
+    "W",
+    "C",
+    "G",
+    "K",
+    "M",
+    "Q",
+    "R",
+    "T",
+    "X",
+    "E"
   ],
-  "program": "N = free()\nG = free()\nX = free()\nA = midpoint(G, N)\nO = midpoint(G, X)",
+  "program": "B = free()\nL = free()\nD = free()\nH = free()\nP = free()\nF = free()\nN = free()\nS = free()\nY = free()\nO = free()\nZ = free()\nV = angle_bisector_foot(Z, H, N)\nU = free()\nJ = centroid(Z, H, N)\nI = midpoint(U, P)\nA = midpoint(Z, N)\nW = midpoint(Z, H)\nC = reflection(N, Z, H)\nG = midpoint(H, N)\nK = circumcenter(Z, H, N)\nM = midpoint(U, S)\nQ = foot(N, Z, H)\nR = circumcircle(Z, H, N)\nT = circle_point(R)\nX = rotate(K, Z, 270)\nE = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(X, N, O, A)",
+      "claim": "parallel(S, P, M, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(G, O, X)",
+      "claim": "collinear(U, M, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(G, A, N)",
+      "claim": "collinear(U, I, P)",
       "draw": [
         {
           "objs": [
-            "G",
-            "N"
+            "U",
+            "P"
           ],
           "op": "add_line"
         }
@@ -67,24 +90,49 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(G, O, A, G, X, N)",
+      "claim": "eq_len(H, N, H, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, N, C, H, C, N)",
       "draw": [
         {
           "objs": [
-            "GOA",
-            "GXN"
+            "HNC",
+            "HCN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(U, I, I, P)",
+      "draw": [
+        {
+          "objs": [
+            "UI",
+            "IP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

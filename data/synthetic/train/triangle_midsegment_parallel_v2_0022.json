@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(E, V, F, I)",
+    "expression": "parallel(V, A, B, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(E, V, F, I)",
+  "goal": "parallel(V, A, B, I)",
   "id": "triangle_midsegment_parallel_v2_0022",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5129,
+    "instance_seed": 5128,
+    "program_hash": "6885e060bd0dea0d0d873b824ea7f542947fa3dbed2c3b396319ce82558cd03c",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 22",
   "objects": [
-    "I",
-    "L",
-    "V",
+    "P",
+    "D",
     "F",
-    "E"
+    "M",
+    "B",
+    "H",
+    "K",
+    "L",
+    "S",
+    "V",
+    "T",
+    "J",
+    "N",
+    "R",
+    "W",
+    "C",
+    "Y",
+    "Q",
+    "U",
+    "I",
+    "O",
+    "X",
+    "G",
+    "Z",
+    "E",
+    "A"
   ],
-  "program": "I = free()\nL = free()\nV = midpoint(L, I)\nF = free()\nE = midpoint(L, F)",
+  "program": "P = free()\nD = free()\nF = free()\nM = free()\nB = free()\nH = free()\nK = free()\nL = free()\nS = free()\nV = midpoint(F, B)\nT = free()\nJ = foot(T, K, P)\nN = orthocenter(K, P, T)\nR = midpoint(P, T)\nW = circumcircle(K, P, T)\nC = midpoint(K, T)\nY = rotate(T, J, 90)\nQ = reflection(T, K, P)\nU = free()\nI = free()\nO = circumcenter(K, P, T)\nX = angle_bisector_foot(K, P, T)\nG = centroid(K, P, T)\nZ = midpoint(K, P)\nE = circle_point(W)\nA = midpoint(F, I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, E, F)",
+      "claim": "collinear(F, A, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, E, E, F)",
+      "claim": "eq_len(F, A, A, I)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, V, I)",
+      "claim": "collinear(F, V, B)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, V, V, I)",
+      "claim": "eq_len(F, V, V, B)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,25 +88,64 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(E, V, F, I)",
+      "claim": "concyclic(K, P, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, P, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(V, A, B, I)",
       "draw": [
         {
           "objs": [
-            "EV",
-            "FI"
+            "VA",
+            "BI"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3",
-        "s4"
+        "s4",
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(K, P, T, E)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "P",
+            "T",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

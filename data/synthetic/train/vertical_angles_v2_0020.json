@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, N, D, X, N, O)",
+    "expression": "parallel(P, F, U, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, N, D, X, N, O)",
+  "goal": "parallel(P, F, U, A)",
   "id": "vertical_angles_v2_0020",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3147,
-    "rule": "vertical_angles",
+    "instance_seed": 3146,
+    "program_hash": "a908eabed0cde419b5d2376f3678a341f262dbf7598e502df48816446377cdcf",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 20",
+  "name": "Synthetic triangle midsegment parallel 20",
   "objects": [
+    "J",
     "S",
+    "A",
+    "B",
+    "M",
     "N",
-    "X",
     "D",
-    "O"
+    "K",
+    "U",
+    "E",
+    "H",
+    "G",
+    "F",
+    "Q",
+    "O",
+    "Z",
+    "L",
+    "R",
+    "I",
+    "T",
+    "V",
+    "W",
+    "Y",
+    "X",
+    "C",
+    "P"
   ],
-  "program": "S = free()\nN = free()\nX = rotate(S, N, 180)\nD = free()\nO = rotate(D, N, 180)",
+  "program": "J = free()\nS = free()\nA = free()\nB = free()\nM = free()\nN = free()\nD = free()\nK = free()\nU = free()\nE = free()\nH = midpoint(U, A)\nG = free()\nF = midpoint(G, A)\nQ = circumcenter(G, U, A)\nO = angle_bisector_foot(G, U, A)\nZ = circumcircle(G, U, A)\nL = centroid(G, U, A)\nR = foot(A, G, U)\nI = rotate(A, R, 90)\nT = free()\nV = free()\nW = rotate(J, T, 180)\nY = rotate(D, T, 180)\nX = reflection(A, G, U)\nC = circle_point(Z)\nP = midpoint(G, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, N, X)",
+      "claim": "collinear(G, P, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(D, N, O)",
+      "claim": "eq_len(G, P, P, U)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, N, D, X, N, O)",
+      "claim": "collinear(G, F, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, F, F, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, R, R, I)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, O, A)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, F, U, A)",
       "draw": [
         {
           "objs": [
-            "SND",
-            "XNO"
+            "PF",
+            "UA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(G, U, O, A, U, O)",
+      "draw": [
+        {
+          "objs": [
+            "GUO",
+            "AUO"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s6"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(A, R, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AR",
+            "RI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

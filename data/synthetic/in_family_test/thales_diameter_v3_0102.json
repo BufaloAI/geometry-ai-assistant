@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(J, S, C, 90.0)",
+    "expression": "concyclic(K, X, W, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(J, S, C, 90.0)",
+  "goal": "concyclic(K, X, W, G)",
   "id": "thales_diameter_v3_0102",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4329,
-    "rule": "thales_diameter",
+    "instance_seed": 4328,
+    "program_hash": "2afe6da324d77b6fc46827795659c583d8eb31c118ccf3a33945c28e1cf86d3a",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "in_family_test"
   },
-  "name": "Synthetic thales diameter 102",
+  "name": "Synthetic cyclic quadrilateral closure 102",
   "objects": [
-    "S",
-    "X",
+    "I",
+    "F",
     "J",
+    "X",
+    "Y",
+    "P",
+    "K",
+    "S",
+    "Z",
     "B",
-    "C"
+    "W",
+    "D",
+    "Q",
+    "A",
+    "G",
+    "T",
+    "H",
+    "N",
+    "C",
+    "V",
+    "E",
+    "L",
+    "U",
+    "O",
+    "R",
+    "M"
   ],
-  "program": "S = free()\nX = free()\nJ = free()\nB = circumcircle(J, X, S)\nC = antipode(J, B)",
+  "program": "I = free()\nF = free()\nJ = free()\nX = free()\nY = free()\nP = free()\nK = free()\nS = free()\nZ = free()\nB = free()\nW = free()\nD = circumcircle(K, X, W)\nQ = free()\nA = centroid(K, X, W)\nG = circle_point(D)\nT = midpoint(K, W)\nH = reflection(W, K, X)\nN = circumcenter(K, X, W)\nC = midpoint(K, X)\nV = foot(W, K, X)\nE = orthocenter(K, X, W)\nL = rotate(W, V, 90)\nU = circumcircle(F, B, S)\nO = midpoint(X, W)\nR = antipode(F, U)\nM = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(J, X, S, C)",
+      "claim": "concyclic(F, B, S, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,56 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(J, S, C, 90.0)",
+      "claim": "concyclic(K, X, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, X, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, X, W, G)",
       "draw": [
         {
           "objs": [
-            "JS",
-            "SC"
+            "K",
+            "X",
+            "W",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(F, S, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FS",
+            "SR"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"

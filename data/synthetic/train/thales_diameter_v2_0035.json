@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Z, C, G, 90.0)",
+    "expression": "parallel(F, R, D, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Z, C, G, 90.0)",
+  "goal": "parallel(F, R, D, J)",
   "id": "thales_diameter_v2_0035",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4152,
-    "rule": "thales_diameter",
+    "instance_seed": 4151,
+    "program_hash": "a5bd0fff3a3ba3a151a191e831f3147c0288e814cc8078b88efcb86bee37e9d8",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 35",
+  "name": "Synthetic triangle midsegment parallel 35",
   "objects": [
-    "C",
-    "P",
-    "Z",
+    "Q",
+    "D",
+    "S",
+    "N",
+    "J",
+    "G",
     "V",
-    "G"
+    "E",
+    "W",
+    "L",
+    "O",
+    "I",
+    "U",
+    "F",
+    "X",
+    "R",
+    "Y",
+    "M",
+    "C",
+    "Z",
+    "P",
+    "A",
+    "K",
+    "B",
+    "T",
+    "H"
   ],
-  "program": "C = free()\nP = free()\nZ = free()\nV = circumcircle(Z, P, C)\nG = antipode(Z, V)",
+  "program": "Q = free()\nD = free()\nS = free()\nN = free()\nJ = free()\nG = free()\nV = free()\nE = free()\nW = free()\nL = midpoint(D, J)\nO = free()\nI = orthocenter(V, D, J)\nU = free()\nF = midpoint(V, D)\nX = reflection(J, V, D)\nR = midpoint(V, J)\nY = circumcircle(N, W, O)\nM = circumcircle(V, D, J)\nC = circumcenter(V, D, J)\nZ = circle_point(M)\nP = foot(J, V, D)\nA = free()\nK = rotate(J, P, 90)\nB = antipode(N, Y)\nT = free()\nH = rotate(C, V, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, P, C, G)",
+      "claim": "concyclic(N, W, O, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Z, C, G, 90.0)",
+      "claim": "collinear(V, F, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, F, F, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, R, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, R, R, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(F, R, D, J)",
       "draw": [
         {
           "objs": [
-            "ZC",
-            "CG"
+            "FR",
+            "DJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(N, O, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NO",
+            "OB"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, S, A, L, U, D)",
+    "expression": "eq_angle(U, L, O, U, O, L)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(U, D, S, A)"
-  ],
-  "goal": "eq_angle(L, S, A, L, U, D)",
+  "givens": [],
+  "goal": "eq_angle(U, L, O, U, O, L)",
   "id": "alternate_interior_angles_v3_0003",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3570,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3569,
+    "program_hash": "43042eb7a8cf6763291c678789a3bedbec0bd6b7c6bd9344b2294486edec7ca6",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 3",
+  "name": "Synthetic isosceles base angles 3",
   "objects": [
-    "D",
-    "L",
+    "R",
+    "T",
+    "X",
+    "K",
     "U",
+    "J",
+    "Q",
+    "H",
+    "M",
+    "S",
+    "Y",
+    "L",
+    "G",
+    "E",
+    "N",
+    "I",
+    "P",
+    "W",
+    "D",
     "A",
-    "S"
+    "O",
+    "B",
+    "C",
+    "Z",
+    "F",
+    "V"
   ],
-  "program": "D = free()\nL = free()\nU = free()\nA = midpoint(L, D)\nS = midpoint(L, U)",
+  "program": "R = free()\nT = free()\nX = free()\nK = free()\nU = free()\nJ = free()\nQ = free()\nH = free()\nM = free()\nS = free()\nY = midpoint(Q, J)\nL = free()\nG = midpoint(U, L)\nE = free()\nN = midpoint(Q, H)\nI = free()\nP = foot(L, I, U)\nW = circumcircle(I, U, L)\nD = rotate(L, P, 90)\nA = midpoint(I, L)\nO = reflection(L, I, U)\nB = midpoint(I, U)\nC = circumcenter(I, U, L)\nZ = rotate(C, I, 270)\nF = orthocenter(I, U, L)\nV = circle_point(W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(U, D, S, A)",
+      "claim": "collinear(I, B, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, S, U)",
+      "claim": "eq_len(U, L, U, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, A, D)",
-      "draw": [
-        {
-          "objs": [
-            "L",
-            "D"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "concyclic(I, U, L)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(L, S, A, L, U, D)",
+      "claim": "concyclic(I, U, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(L, P, P, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(U, L, O, U, O, L)",
       "draw": [
         {
           "objs": [
-            "LSA",
-            "LUD"
+            "ULO",
+            "UOL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
-        "s3"
+        "s2"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(I, U, L, V)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "U",
+            "L",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(I, L, I, O)",
+      "draw": [
+        {
+          "objs": [
+            "IL",
+            "IO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(L, P, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LP",
+            "PD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

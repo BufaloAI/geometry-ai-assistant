@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, P, X, Y, V, X)",
+    "expression": "eq_angle(S, A, X, S, X, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, P, X, Y, V, X)",
+  "goal": "eq_angle(S, A, X, S, X, A)",
   "id": "cyclic_quadrilateral_same_chord_angles_v2_0005",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5552,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5551,
+    "program_hash": "c6dfd012ce8f4f2ffa402b0942ac16d8fa8d271cd57fba3604782f3c45d9c5e4",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 5",
+  "name": "Synthetic isosceles base angles 5",
   "objects": [
-    "Y",
-    "E",
-    "V",
+    "T",
+    "F",
+    "S",
+    "Z",
+    "G",
+    "B",
+    "Q",
+    "O",
+    "R",
+    "M",
+    "H",
+    "L",
+    "K",
+    "A",
     "P",
-    "X"
+    "V",
+    "C",
+    "W",
+    "N",
+    "J",
+    "Y",
+    "D",
+    "I",
+    "U",
+    "X",
+    "E"
   ],
-  "program": "Y = free()\nE = free()\nV = rotate(Y, E, 120)\nP = rotate(Y, E, 60)\nX = rotate(Y, E, 180)",
+  "program": "T = free()\nF = free()\nS = free()\nZ = free()\nG = free()\nB = free()\nQ = free()\nO = free()\nR = free()\nM = free()\nH = rotate(G, M, 120)\nL = free()\nK = rotate(G, M, 60)\nA = free()\nP = centroid(B, S, A)\nV = midpoint(B, S)\nC = circumcenter(B, S, A)\nW = rotate(G, M, 180)\nN = angle_bisector_foot(B, S, A)\nJ = midpoint(B, A)\nY = circumcircle(B, S, A)\nD = rotate(C, B, 270)\nI = foot(A, B, S)\nU = circle_point(Y)\nX = reflection(A, B, S)\nE = midpoint(S, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Y, P, X, V)",
+      "claim": "concyclic(G, K, W, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,133 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, P, X, Y, V, X)",
+      "claim": "collinear(B, V, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, V, V, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, J, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, J, J, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, A, S, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, N, A)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(S, A, X, S, X, A)",
       "draw": [
         {
           "objs": [
-            "YPX",
-            "YVX"
+            "SAX",
+            "SXA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(B, S, N, A, S, N)",
+      "draw": [
+        {
+          "objs": [
+            "BSN",
+            "ASN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(G, K, W, G, H, W)",
+      "draw": [
+        {
+          "objs": [
+            "GKW",
+            "GHW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    },
+    {
+      "claim": "parallel(J, V, A, S)",
+      "draw": [
+        {
+          "objs": [
+            "JV",
+            "AS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

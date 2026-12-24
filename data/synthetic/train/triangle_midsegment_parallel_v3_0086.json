@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(N, H, R, V)",
+    "expression": "eq_len(T, V, T, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(N, H, R, V)",
+  "goal": "eq_len(T, V, T, O)",
   "id": "triangle_midsegment_parallel_v3_0086",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5303,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5302,
+    "program_hash": "d1135e12753afe87a33113e841f3a1021baf3b7a496a8dc874758f2c77d12242",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 86",
+  "name": "Synthetic reflection equal distances 86",
   "objects": [
-    "R",
+    "W",
+    "D",
+    "F",
+    "Y",
+    "J",
     "V",
+    "E",
+    "X",
+    "C",
     "S",
+    "B",
+    "I",
+    "L",
+    "R",
+    "T",
+    "Z",
+    "M",
     "H",
-    "N"
+    "G",
+    "Q",
+    "N",
+    "K",
+    "U",
+    "A",
+    "P",
+    "O"
   ],
-  "program": "R = free()\nV = free()\nS = free()\nH = midpoint(S, V)\nN = midpoint(S, R)",
+  "program": "W = free()\nD = free()\nF = free()\nY = free()\nJ = midpoint(D, W)\nV = free()\nE = free()\nX = free()\nC = free()\nS = free()\nB = free()\nI = free()\nL = free()\nR = midpoint(D, I)\nT = free()\nZ = foot(V, T, L)\nM = centroid(T, L, V)\nH = circumcenter(T, L, V)\nG = midpoint(T, V)\nQ = midpoint(T, L)\nN = angle_bisector_foot(T, L, V)\nK = midpoint(L, V)\nU = circumcircle(T, L, V)\nA = rotate(H, T, 270)\nP = circle_point(U)\nO = reflection(V, T, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, N, R)",
+      "claim": "collinear(D, R, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, N, N, R)",
+      "claim": "eq_len(D, R, R, I)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(S, H, V)",
+      "claim": "collinear(D, J, W)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, H, H, V)",
+      "claim": "eq_len(D, J, J, W)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(N, H, R, V)",
+      "claim": "collinear(T, Q, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, N, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, V, T, O)",
       "draw": [
         {
           "objs": [
-            "NH",
-            "RV"
+            "TV",
+            "TO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(T, L, N, V, L, N)",
+      "draw": [
+        {
+          "objs": [
+            "TLN",
+            "VLN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(R, J, I, W)",
+      "draw": [
+        {
+          "objs": [
+            "RJ",
+            "IW"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",

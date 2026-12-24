@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(B, X, P, 90.0)",
+    "expression": "eq_angle(U, Q, E, U, E, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(B, X, P, 90.0)",
+  "goal": "eq_angle(U, Q, E, U, E, Q)",
   "id": "perpendicular_right_angle_v3_0040",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2947,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2946,
+    "program_hash": "0e6269e1a3d7b9306a05b9bdaec98790e525399de15c79a00e596b68e838ead3",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 40",
+  "name": "Synthetic isosceles base angles 40",
   "objects": [
+    "V",
+    "R",
     "X",
+    "K",
+    "W",
+    "A",
+    "F",
+    "U",
+    "M",
+    "Z",
+    "Q",
+    "G",
+    "T",
+    "P",
+    "S",
+    "C",
+    "N",
+    "J",
+    "L",
     "B",
-    "P"
+    "O",
+    "I",
+    "D",
+    "H",
+    "Y",
+    "E"
   ],
-  "program": "X = free()\nB = free()\nP = rotate(B, X, 90)",
+  "program": "V = free()\nR = free()\nX = free()\nK = free()\nW = free()\nA = free()\nF = rotate(X, R, 90)\nU = free()\nM = free()\nZ = midpoint(K, U)\nQ = free()\nG = foot(Q, K, U)\nT = free()\nP = midpoint(U, Q)\nS = centroid(K, U, Q)\nC = midpoint(K, Q)\nN = circumcircle(K, U, Q)\nJ = rotate(Q, G, 90)\nL = free()\nB = free()\nO = free()\nI = circumcenter(K, U, Q)\nD = circle_point(N)\nH = angle_bisector_foot(K, U, Q)\nY = rotate(I, K, 270)\nE = reflection(Q, K, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(B, X, X, P)",
+      "claim": "collinear(K, Z, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(B, X, P, 90.0)",
+      "claim": "eq_len(U, Q, U, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(U, Q, E, U, E, Q)",
       "draw": [
         {
           "objs": [
-            "BX",
-            "XP"
+            "UQE",
+            "UEQ"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(K, Q, K, E)",
+      "draw": [
+        {
+          "objs": [
+            "KQ",
+            "KE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

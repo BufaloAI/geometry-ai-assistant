@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(J, K, M, 90.0)",
+    "expression": "angle_is(A, T, C, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(J, K, M, 90.0)",
+  "goal": "angle_is(A, T, C, 90.0)",
   "id": "perpendicular_right_angle_v3_0016",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2923,
+    "instance_seed": 2922,
+    "program_hash": "eb9d5277edcfc018c98c2865ba6025cbaefe75cc1ac45b41f67bd6c82cb9efc0",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 16",
   "objects": [
+    "P",
+    "O",
+    "R",
+    "F",
+    "B",
+    "H",
+    "S",
+    "N",
+    "U",
+    "Y",
+    "G",
+    "Z",
+    "A",
+    "I",
+    "W",
+    "D",
+    "T",
     "K",
+    "V",
+    "E",
+    "Q",
+    "L",
     "J",
+    "X",
+    "C",
     "M"
   ],
-  "program": "K = free()\nJ = free()\nM = rotate(J, K, 90)",
+  "program": "P = free()\nO = free()\nR = free()\nF = free()\nB = free()\nH = free()\nS = free()\nN = free()\nU = free()\nY = free()\nG = rotate(B, R, 90)\nZ = midpoint(U, H)\nA = free()\nI = midpoint(H, A)\nW = free()\nD = angle_bisector_foot(U, H, A)\nT = foot(A, U, H)\nK = reflection(A, U, H)\nV = free()\nE = midpoint(U, A)\nQ = circumcircle(U, H, A)\nL = circle_point(Q)\nJ = centroid(U, H, A)\nX = circumcenter(U, H, A)\nC = rotate(A, T, 90)\nM = rotate(X, U, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(J, K, K, M)",
+      "claim": "concyclic(U, H, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(J, K, M, 90.0)",
+      "claim": "concyclic(U, H, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, T, T, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(A, T, C, 90.0)",
       "draw": [
         {
           "objs": [
-            "JK",
-            "KM"
+            "AT",
+            "TC"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(U, H, A, L)",
+      "draw": [
+        {
+          "objs": [
+            "U",
+            "H",
+            "A",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Z, C, Z, L)",
+    "expression": "parallel(W, N, E, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Z, C, Z, L)",
+  "goal": "parallel(W, N, E, C)",
   "id": "equal_radii_v1_0009",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2366,
-    "rule": "equal_radii",
+    "instance_seed": 2365,
+    "program_hash": "545daef6c56faebd1519836cdf30c2afb0fe39fb2bb5deaee08b192eee910308",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 9",
+  "name": "Synthetic triangle midsegment parallel 9",
   "objects": [
-    "F",
-    "C",
+    "R",
+    "U",
+    "O",
     "H",
+    "P",
+    "G",
+    "A",
+    "V",
+    "E",
+    "C",
+    "T",
+    "X",
+    "B",
+    "I",
     "M",
+    "Y",
+    "Q",
+    "F",
     "Z",
-    "L"
+    "D",
+    "S",
+    "K",
+    "L",
+    "W",
+    "J",
+    "N"
   ],
-  "program": "F = free()\nC = free()\nH = free()\nM = circumcircle(C, F, H)\nZ = circumcenter(C, F, H)\nL = circle_point(M)",
+  "program": "R = free()\nU = free()\nO = free()\nH = free()\nP = free()\nG = free()\nA = free()\nV = free()\nE = free()\nC = free()\nT = midpoint(E, C)\nX = free()\nB = circumcircle(P, X, A)\nI = free()\nM = foot(C, I, E)\nY = circumcircle(I, E, C)\nQ = circumcenter(P, X, A)\nF = angle_bisector_foot(I, E, C)\nZ = circumcenter(I, E, C)\nD = reflection(C, I, E)\nS = rotate(C, M, 90)\nK = rotate(Z, I, 270)\nL = circle_point(B)\nW = midpoint(I, E)\nJ = circle_point(Y)\nN = midpoint(I, C)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, F, H, L)",
+      "claim": "collinear(I, W, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,139 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, C, Z, L)",
+      "claim": "eq_len(I, W, W, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, N, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, N, N, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, C, E, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, E, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, E, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, E, C, J)",
       "draw": [
         {
           "objs": [
-            "ZC",
-            "ZL"
+            "I",
+            "E",
+            "C",
+            "J"
           ],
-          "op": "mark_equal_len"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s6",
+        "s7"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(W, N, E, C)",
+      "draw": [
+        {
+          "objs": [
+            "WN",
+            "EC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(N, W, C, E)",
+      "draw": [
+        {
+          "objs": [
+            "NW",
+            "CE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(E, C, D, E, D, C)",
+      "draw": [
+        {
+          "objs": [
+            "ECD",
+            "EDC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

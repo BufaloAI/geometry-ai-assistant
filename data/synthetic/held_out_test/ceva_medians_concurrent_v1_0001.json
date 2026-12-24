@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(G, E, D)",
+    "expression": "eq_len(Q, O, Q, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(G, E, D)",
+  "goal": "eq_len(Q, O, Q, S)",
   "id": "ceva_medians_concurrent_v1_0001",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5418,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5417,
+    "program_hash": "accb2922db1e5e13593b48503b41437479b40e92c57770e1aa1019d5cd928da6",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 1",
+  "name": "Synthetic reflection equal distances 1",
   "objects": [
-    "W",
-    "I",
-    "E",
-    "G",
+    "M",
+    "N",
+    "L",
+    "Z",
+    "J",
     "F",
+    "O",
+    "Q",
+    "Y",
+    "X",
+    "A",
+    "V",
+    "U",
+    "B",
+    "C",
+    "E",
+    "W",
     "D",
-    "N"
+    "I",
+    "P",
+    "H",
+    "K",
+    "R",
+    "S",
+    "G",
+    "T"
   ],
-  "program": "W = free()\nI = free()\nE = midpoint(W, I)\nG = free()\nF = midpoint(W, G)\nD = centroid(W, I, G)\nN = midpoint(I, G)",
+  "program": "M = free()\nN = free()\nL = free()\nZ = free()\nJ = midpoint(N, M)\nF = free()\nO = free()\nQ = free()\nY = midpoint(Q, F)\nX = free()\nA = midpoint(F, O)\nV = midpoint(Q, O)\nU = free()\nB = midpoint(N, U)\nC = centroid(Q, F, O)\nE = centroid(N, U, M)\nW = free()\nD = circumcircle(Q, F, O)\nI = circle_point(D)\nP = foot(O, Q, F)\nH = orthocenter(Q, F, O)\nK = midpoint(U, M)\nR = rotate(O, P, 90)\nS = reflection(O, Q, F)\nG = circumcenter(Q, F, O)\nT = rotate(G, Q, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, N, D)",
+      "claim": "collinear(Q, Y, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,33 +61,22 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, F, D)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(G, E, D)",
+      "claim": "eq_len(Q, O, Q, S)",
       "draw": [
         {
           "objs": [
-            "G",
-            "E",
-            "D"
+            "QO",
+            "QS"
           ],
-          "op": "highlight"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s2",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

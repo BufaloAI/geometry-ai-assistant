@@ -4,6 +4,7 @@ from verify.rules import (
     RULES,
     RuleFact,
     apply_rule,
+    relevant_rule_descriptions,
     verify_rule,
     verify_rule_library,
 )
@@ -56,3 +57,13 @@ def test_midpoint_rule_rejects_collinearity_without_midpoint_construction() -> N
         seed=7,
     )
     assert applications == ()
+
+
+def test_rule_descriptions_include_target_and_seeded_distractors() -> None:
+    first = relevant_rule_descriptions("midpoint_equal_halves", seed=7)
+    second = relevant_rule_descriptions("midpoint_equal_halves", seed=8)
+    assert 6 <= len(first) <= 8
+    assert 6 <= len(second) <= 8
+    assert sum(item.startswith("midpoint_equal_halves:") for item in first) == 1
+    assert sum(item.startswith("midpoint_equal_halves:") for item in second) == 1
+    assert first != second

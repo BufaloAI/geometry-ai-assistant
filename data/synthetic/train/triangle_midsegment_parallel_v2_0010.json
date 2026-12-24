@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(Y, Q, V, G)",
+    "expression": "parallel(Z, N, D, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(Y, Q, V, G)",
+  "goal": "parallel(Z, N, D, H)",
   "id": "triangle_midsegment_parallel_v2_0010",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5117,
+    "instance_seed": 5116,
+    "program_hash": "32de5547c443190fa19f0af5bef8b0241fa59f03595bb3c6eb0f0ee06be33d2f",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 10",
   "objects": [
+    "R",
+    "D",
+    "C",
     "L",
+    "O",
+    "H",
+    "U",
+    "P",
     "V",
-    "Y",
+    "X",
+    "J",
+    "M",
+    "E",
+    "S",
+    "Q",
+    "N",
+    "F",
+    "B",
     "G",
-    "Q"
+    "Z",
+    "W",
+    "I",
+    "T",
+    "A",
+    "Y",
+    "K"
   ],
-  "program": "L = free()\nV = free()\nY = midpoint(L, V)\nG = free()\nQ = midpoint(L, G)",
+  "program": "R = free()\nD = free()\nC = free()\nL = free()\nO = free()\nH = free()\nU = angle_bisector_foot(L, H, D)\nP = reflection(D, L, H)\nV = free()\nX = circumcenter(L, H, D)\nJ = free()\nM = rotate(X, L, 270)\nE = free()\nS = midpoint(H, D)\nQ = free()\nN = midpoint(L, H)\nF = free()\nB = foot(D, L, H)\nG = circumcircle(L, H, D)\nZ = midpoint(L, D)\nW = circle_point(G)\nI = orthocenter(L, H, D)\nT = centroid(L, H, D)\nA = midpoint(F, R)\nY = free()\nK = midpoint(F, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, Y, V)",
+      "claim": "collinear(L, N, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, Y, Y, V)",
+      "claim": "eq_len(L, N, N, H)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, Q, G)",
+      "claim": "collinear(L, Z, D)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, Q, Q, G)",
+      "claim": "eq_len(L, Z, Z, D)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,23 +88,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(Y, Q, V, G)",
+      "claim": "collinear(L, U, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(N, Z, H, D)",
       "draw": [
         {
           "objs": [
-            "YQ",
-            "VG"
+            "NZ",
+            "HD"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
         "s3",
         "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(L, H, U, D, H, U)",
+      "draw": [
+        {
+          "objs": [
+            "LHU",
+            "DHU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(Z, N, D, H)",
+      "draw": [
+        {
+          "objs": [
+            "ZN",
+            "DH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }

@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(A, U, U, B)",
+    "expression": "eq_angle(U, X, G, H, X, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(A, U, U, B)",
+  "goal": "eq_angle(U, X, G, H, X, G)",
   "id": "midpoint_equal_halves_v2_0054",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2190,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "f4facaea089db0734bcefa16ddf4606416e2bc9305e30f8a48e30cfe23385536",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 54",
+  "name": "Synthetic angle bisector equal angles 54",
   "objects": [
-    "B",
+    "S",
+    "U",
     "A",
-    "U"
+    "Z",
+    "O",
+    "X",
+    "D",
+    "I",
+    "K",
+    "V",
+    "B",
+    "H",
+    "P",
+    "M",
+    "G",
+    "N",
+    "W",
+    "C",
+    "J",
+    "E",
+    "F",
+    "Q",
+    "Y",
+    "T",
+    "R",
+    "L"
   ],
-  "program": "B = free()\nA = free()\nU = midpoint(A, B)",
+  "program": "S = free()\nU = free()\nA = free()\nZ = free()\nO = free()\nX = free()\nD = midpoint(U, X)\nI = free()\nK = free()\nV = free()\nB = free()\nH = free()\nP = midpoint(X, H)\nM = midpoint(A, B)\nG = angle_bisector_foot(U, X, H)\nN = free()\nW = free()\nC = reflection(H, U, X)\nJ = midpoint(U, H)\nE = circumcenter(U, X, H)\nF = centroid(U, X, H)\nQ = foot(H, U, X)\nY = rotate(E, U, 270)\nT = orthocenter(U, X, H)\nR = circumcircle(U, X, H)\nL = circle_point(R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, U, B)",
+      "claim": "collinear(U, D, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,145 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, U, U, B)",
+      "claim": "eq_len(U, D, D, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, J, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, J, J, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, H, X, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, X, H)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, X, L)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, G, H)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(D, J, X, H)",
       "draw": [
         {
           "objs": [
-            "AU",
-            "UB"
+            "DJ",
+            "XH"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(X, H, C, X, C, H)",
+      "draw": [
+        {
+          "objs": [
+            "XHC",
+            "XCH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(U, X, H, L)",
+      "draw": [
+        {
+          "objs": [
+            "U",
+            "X",
+            "H",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(U, X, G, H, X, G)",
+      "draw": [
+        {
+          "objs": [
+            "UXG",
+            "HXG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

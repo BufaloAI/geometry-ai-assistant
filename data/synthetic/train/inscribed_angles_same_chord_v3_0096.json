@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(X, E, I, X, Y, I)",
+    "expression": "eq_angle(S, G, A, S, Y, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(X, E, I, X, Y, I)",
+  "goal": "eq_angle(S, G, A, S, Y, A)",
   "id": "inscribed_angles_same_chord_v3_0096",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3993,
+    "instance_seed": 3992,
+    "program_hash": "81ba99415e02df0b7d2500d99f40ac65e94c095831d11c96053e621d5c0d76e6",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 96",
   "objects": [
+    "L",
+    "J",
+    "C",
+    "N",
+    "K",
+    "I",
+    "S",
+    "U",
+    "G",
+    "D",
+    "A",
+    "Q",
+    "B",
+    "Y",
+    "T",
+    "R",
+    "F",
     "W",
     "X",
-    "I",
+    "P",
+    "Z",
+    "V",
+    "O",
     "E",
-    "Y"
+    "H",
+    "M"
   ],
-  "program": "W = free()\nX = free()\nI = rotate(X, W, 180)\nE = rotate(X, W, 30)\nY = rotate(X, W, 60)",
+  "program": "L = free()\nJ = free()\nC = free()\nN = free()\nK = free()\nI = free()\nS = free()\nU = free()\nG = rotate(S, N, 30)\nD = free()\nA = rotate(S, N, 180)\nQ = free()\nB = midpoint(J, L)\nY = rotate(S, N, 60)\nT = free()\nR = free()\nF = reflection(L, R, J)\nW = circumcircle(R, J, L)\nX = midpoint(R, L)\nP = circumcenter(R, J, L)\nZ = foot(L, R, J)\nV = circle_point(W)\nO = angle_bisector_foot(R, J, L)\nE = midpoint(R, J)\nH = rotate(P, R, 270)\nM = rotate(L, Z, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(X, E, I, Y)",
+      "claim": "concyclic(S, G, A, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(X, E, I, X, Y, I)",
+      "claim": "collinear(R, E, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, L, J, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(J, L, F, J, F, L)",
       "draw": [
         {
           "objs": [
-            "XEI",
-            "XYI"
+            "JLF",
+            "JFL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(R, L, R, F)",
+      "draw": [
+        {
+          "objs": [
+            "RL",
+            "RF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(S, G, A, S, Y, A)",
+      "draw": [
+        {
+          "objs": [
+            "SGA",
+            "SYA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"

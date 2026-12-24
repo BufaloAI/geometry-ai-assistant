@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(R, D, R, Z)",
+    "expression": "eq_angle(X, V, Z, O, V, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(R, D, R, Z)",
+  "goal": "eq_angle(X, V, Z, O, V, Z)",
   "id": "reflection_equal_distances_v1_0070",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4737,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4736,
+    "program_hash": "d2614aabaaec85c3f43bb983b930b78d3f973910e742028d14e268c1f1aa0baf",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 70",
+  "name": "Synthetic angle bisector equal angles 70",
   "objects": [
+    "I",
+    "K",
+    "F",
+    "S",
+    "X",
+    "T",
+    "H",
+    "Y",
+    "O",
+    "A",
     "R",
     "D",
-    "K",
-    "X",
-    "Z"
+    "G",
+    "V",
+    "B",
+    "Z",
+    "J",
+    "W",
+    "U",
+    "P",
+    "Q",
+    "N",
+    "C",
+    "L",
+    "M",
+    "E"
   ],
-  "program": "R = free()\nD = free()\nK = free()\nX = midpoint(R, K)\nZ = reflection(D, R, K)",
+  "program": "I = free()\nK = free()\nF = free()\nS = free()\nX = free()\nT = free()\nH = free()\nY = midpoint(F, H)\nO = free()\nA = midpoint(X, O)\nR = free()\nD = reflection(I, F, H)\nG = free()\nV = free()\nB = circumcenter(X, V, O)\nZ = angle_bisector_foot(X, V, O)\nJ = foot(O, X, V)\nW = rotate(B, X, 270)\nU = midpoint(X, V)\nP = midpoint(V, O)\nQ = circumcircle(X, V, O)\nN = reflection(O, X, V)\nC = rotate(O, J, 90)\nL = orthocenter(X, V, O)\nM = circle_point(Q)\nE = centroid(X, V, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, X, K)",
+      "claim": "collinear(F, Y, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(R, D, R, Z)",
+      "claim": "concyclic(X, V, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, V, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, Z, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, V, O, M)",
       "draw": [
         {
           "objs": [
-            "RD",
-            "RZ"
+            "X",
+            "V",
+            "O",
+            "M"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(F, I, F, D)",
+      "draw": [
+        {
+          "objs": [
+            "FI",
+            "FD"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(X, V, Z, O, V, Z)",
+      "draw": [
+        {
+          "objs": [
+            "XVZ",
+            "OVZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

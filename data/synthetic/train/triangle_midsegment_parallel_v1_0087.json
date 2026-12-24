@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(A, K, S, C)",
+    "expression": "parallel(X, E, I, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(A, K, S, C)",
+  "goal": "parallel(X, E, I, L)",
   "id": "triangle_midsegment_parallel_v1_0087",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5084,
+    "instance_seed": 5083,
+    "program_hash": "76ab88c6483f07a7b1971fc2aeec628ed113df3c7366882b62362529abc05c7a",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 87",
   "objects": [
+    "L",
+    "O",
+    "V",
+    "U",
+    "I",
     "Q",
+    "B",
+    "X",
+    "W",
+    "Z",
+    "D",
+    "E",
+    "K",
+    "G",
+    "F",
+    "T",
+    "Y",
+    "A",
+    "N",
+    "M",
+    "R",
+    "J",
     "C",
     "S",
-    "K",
-    "A"
+    "H",
+    "P"
   ],
-  "program": "Q = free()\nC = free()\nS = free()\nK = midpoint(Q, C)\nA = midpoint(Q, S)",
+  "program": "L = free()\nO = free()\nV = free()\nU = free()\nI = free()\nQ = free()\nB = free()\nX = midpoint(B, I)\nW = reflection(I, B, L)\nZ = foot(I, B, L)\nD = free()\nE = midpoint(B, L)\nK = angle_bisector_foot(B, L, I)\nG = free()\nF = free()\nT = circumcircle(B, L, I)\nY = centroid(B, L, I)\nA = midpoint(L, I)\nN = circumcenter(B, L, I)\nM = orthocenter(B, L, I)\nR = rotate(I, Z, 90)\nJ = free()\nC = midpoint(J, O)\nS = midpoint(J, F)\nH = circle_point(T)\nP = rotate(N, B, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, A, S)",
+      "claim": "collinear(B, E, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, A, A, S)",
+      "claim": "eq_len(B, E, E, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Q, K, C)",
+      "claim": "collinear(B, X, I)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, K, K, C)",
+      "claim": "eq_len(B, X, X, I)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,23 +88,41 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(A, K, S, C)",
+      "claim": "eq_len(B, I, B, W)",
       "draw": [
         {
           "objs": [
-            "AK",
-            "SC"
+            "BI",
+            "BW"
           ],
-          "op": "mark_parallel"
+          "op": "mark_equal_len"
         }
       ],
       "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(X, E, I, L)",
+      "draw": [
+        {
+          "objs": [
+            "XE",
+            "IL"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
         "s3",
-        "s4"
+        "s4",
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }

@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(X, T, F, 90.0)",
+    "expression": "eq_len(J, W, J, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(X, T, F, 90.0)",
+  "goal": "eq_len(J, W, J, B)",
   "id": "perpendicular_right_angle_v1_0055",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2742,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2741,
+    "program_hash": "6815ad47ebd64271d5de705d2d558ad6fea62c52f2a68fe380c820678e0fedc5",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 55",
+  "name": "Synthetic reflection equal distances 55",
   "objects": [
-    "X",
+    "R",
+    "F",
+    "D",
+    "N",
+    "G",
     "T",
-    "F"
+    "W",
+    "J",
+    "Q",
+    "V",
+    "E",
+    "I",
+    "Y",
+    "A",
+    "O",
+    "M",
+    "H",
+    "S",
+    "K",
+    "P",
+    "B",
+    "U",
+    "Z",
+    "L",
+    "X",
+    "C"
   ],
-  "program": "X = free()\nT = free()\nF = rotate(X, T, 90)",
+  "program": "R = free()\nF = free()\nD = free()\nN = free()\nG = rotate(F, N, 90)\nT = free()\nW = free()\nJ = free()\nQ = free()\nV = free()\nE = free()\nI = free()\nY = free()\nA = free()\nO = midpoint(J, W)\nM = free()\nH = midpoint(M, W)\nS = centroid(J, M, W)\nK = circumcenter(J, M, W)\nP = midpoint(J, M)\nB = reflection(W, J, M)\nU = angle_bisector_foot(J, M, W)\nZ = foot(W, J, M)\nL = rotate(W, Z, 90)\nX = circumcircle(J, M, W)\nC = circle_point(X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(X, T, T, F)",
+      "claim": "collinear(J, P, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(X, T, F, 90.0)",
+      "claim": "perp(W, Z, Z, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, U, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(J, M, U, W, M, U)",
       "draw": [
         {
           "objs": [
-            "XT",
-            "TF"
+            "JMU",
+            "WMU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(W, Z, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WZ",
+            "ZL"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(J, W, J, B)",
+      "draw": [
+        {
+          "objs": [
+            "JW",
+            "JB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

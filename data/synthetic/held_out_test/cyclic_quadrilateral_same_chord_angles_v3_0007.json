@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, H, E, A, Z, E)",
+    "expression": "concyclic(P, F, V, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, H, E, A, Z, E)",
+  "goal": "concyclic(P, F, V, N)",
   "id": "cyclic_quadrilateral_same_chord_angles_v3_0007",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5564,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5563,
+    "program_hash": "5c0fce57788a8983ea9a5680c29557fe94787c34753f736794161638da227ba0",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 7",
+  "name": "Synthetic cyclic quadrilateral closure 7",
   "objects": [
-    "A",
-    "Y",
+    "V",
+    "D",
+    "R",
+    "Z",
+    "P",
+    "T",
+    "G",
     "E",
+    "X",
+    "F",
+    "Q",
+    "S",
+    "W",
+    "Y",
+    "K",
+    "I",
+    "C",
+    "O",
+    "A",
     "H",
-    "Z"
+    "M",
+    "J",
+    "N",
+    "L",
+    "U",
+    "B"
   ],
-  "program": "A = free()\nY = free()\nE = rotate(A, Y, 180)\nH = rotate(A, Y, 60)\nZ = rotate(A, Y, 120)",
+  "program": "V = free()\nD = free()\nR = free()\nZ = free()\nP = free()\nT = midpoint(P, V)\nG = free()\nE = free()\nX = free()\nF = free()\nQ = centroid(P, F, V)\nS = reflection(V, P, F)\nW = circumcenter(P, F, V)\nY = midpoint(F, V)\nK = free()\nI = rotate(D, K, 60)\nC = midpoint(P, F)\nO = rotate(D, K, 180)\nA = rotate(D, K, 120)\nH = circumcircle(P, F, V)\nM = rotate(W, P, 270)\nJ = orthocenter(P, F, V)\nN = circle_point(H)\nL = angle_bisector_foot(P, F, V)\nU = foot(V, P, F)\nB = rotate(V, U, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(A, H, E, Z)",
+      "claim": "concyclic(D, I, O, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, H, E, A, Z, E)",
+      "claim": "collinear(P, C, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, V, F, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, F, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, F, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(D, I, O, D, A, O)",
       "draw": [
         {
           "objs": [
-            "AHE",
-            "AZE"
+            "DIO",
+            "DAO"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    },
+    {
+      "claim": "eq_len(P, V, P, S)",
+      "draw": [
+        {
+          "objs": [
+            "PV",
+            "PS"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(P, F, V, N)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "F",
+            "V",
+            "N"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(F, V, S, F, S, V)",
+      "draw": [
+        {
+          "objs": [
+            "FVS",
+            "FSV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, H, F, R, W, T)",
+    "expression": "eq_len(F, Y, Y, E)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(W, T, H, F)"
-  ],
-  "goal": "eq_angle(R, H, F, R, W, T)",
+  "givens": [],
+  "goal": "eq_len(F, Y, Y, E)",
   "id": "alternate_interior_angles_v2_0017",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3474,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3473,
+    "program_hash": "4fa0d05479a18ec56788c12c5ea3e148620cdab684e892e67992e9f0c6c90c6a",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 17",
+  "name": "Synthetic midpoint equal halves 17",
   "objects": [
+    "E",
+    "O",
+    "U",
+    "L",
+    "A",
+    "F",
+    "B",
+    "Y",
+    "M",
+    "K",
+    "Z",
     "W",
+    "X",
+    "I",
+    "N",
     "T",
-    "R",
+    "D",
+    "S",
     "H",
-    "F"
+    "J",
+    "Q",
+    "G",
+    "C",
+    "R",
+    "V",
+    "P"
   ],
-  "program": "W = free()\nT = free()\nR = free()\nH = midpoint(R, W)\nF = midpoint(R, T)",
+  "program": "E = free()\nO = free()\nU = free()\nL = free()\nA = free()\nF = free()\nB = free()\nY = midpoint(F, E)\nM = free()\nK = free()\nZ = midpoint(B, M)\nW = free()\nX = free()\nI = circumcircle(B, M, X)\nN = reflection(X, B, M)\nT = circle_point(I)\nD = free()\nS = angle_bisector_foot(B, M, X)\nH = circumcenter(B, M, X)\nJ = foot(X, B, M)\nQ = midpoint(B, X)\nG = free()\nC = rotate(X, J, 90)\nR = rotate(H, B, 270)\nV = midpoint(M, X)\nP = midpoint(F, G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(W, T, H, F)",
+      "claim": "collinear(F, Y, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(R, H, W)",
+      "claim": "collinear(B, Z, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(R, F, T)",
-      "draw": [
-        {
-          "objs": [
-            "R",
-            "T"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "eq_len(B, Z, Z, M)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(R, H, F, R, W, T)",
+      "claim": "collinear(B, Q, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, Q, Q, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Q, Z, X, M)",
       "draw": [
         {
           "objs": [
-            "RHF",
-            "RWT"
+            "QZ",
+            "XM"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s4",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s4",
+        "s5",
         "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(F, Y, Y, E)",
+      "draw": [
+        {
+          "objs": [
+            "FY",
+            "YE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

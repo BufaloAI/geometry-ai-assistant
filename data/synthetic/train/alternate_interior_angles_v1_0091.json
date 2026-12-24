@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, O, Y, U, D, B)",
+    "expression": "eq_angle(Y, N, P, A, N, P)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(D, B, O, Y)"
-  ],
-  "goal": "eq_angle(U, O, Y, U, D, B)",
+  "givens": [],
+  "goal": "eq_angle(Y, N, P, A, N, P)",
   "id": "alternate_interior_angles_v1_0091",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3438,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3437,
+    "program_hash": "bb1bbb7a1f520909192cd14b5f61495d09f31741e311a60a6370f6cefafde4d9",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 91",
+  "name": "Synthetic angle bisector equal angles 91",
   "objects": [
-    "U",
-    "B",
-    "Y",
+    "N",
+    "V",
+    "K",
+    "W",
+    "L",
+    "E",
+    "A",
+    "I",
+    "F",
     "D",
-    "O"
+    "C",
+    "X",
+    "J",
+    "Y",
+    "S",
+    "U",
+    "H",
+    "T",
+    "P",
+    "B",
+    "Q",
+    "R",
+    "G",
+    "O",
+    "Z",
+    "M"
   ],
-  "program": "U = free()\nB = free()\nY = midpoint(U, B)\nD = free()\nO = midpoint(U, D)",
+  "program": "N = free()\nV = free()\nK = free()\nW = free()\nL = midpoint(W, V)\nE = free()\nA = free()\nI = free()\nF = midpoint(W, I)\nD = free()\nC = midpoint(N, A)\nX = free()\nJ = free()\nY = free()\nS = orthocenter(Y, N, A)\nU = midpoint(Y, N)\nH = centroid(Y, N, A)\nT = midpoint(Y, A)\nP = angle_bisector_foot(Y, N, A)\nB = circumcenter(Y, N, A)\nQ = reflection(A, Y, N)\nR = circumcircle(Y, N, A)\nG = circle_point(R)\nO = foot(A, Y, N)\nZ = rotate(A, O, 90)\nM = rotate(B, Y, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(D, B, O, Y)",
+      "claim": "concyclic(Y, N, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(U, O, D)",
+      "claim": "concyclic(Y, N, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,31 +70,21 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(U, Y, B)",
-      "draw": [
-        {
-          "objs": [
-            "U",
-            "B"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "collinear(Y, P, A)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, O, Y, U, D, B)",
+      "claim": "eq_angle(Y, N, P, A, N, P)",
       "draw": [
         {
           "objs": [
-            "UOY",
-            "UDB"
+            "YNP",
+            "ANP"
           ],
           "op": "mark_equal_angle"
         }
@@ -80,11 +92,30 @@
       "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(Y, N, A, G)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "N",
+            "A",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

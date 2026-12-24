@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(V, J, Y, X, J, Y)",
+    "expression": "parallel(L, Z, P, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(V, J, Y, X, J, Y)",
+  "goal": "parallel(L, Z, P, V)",
   "id": "angle_bisector_equal_angles_v2_0072",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4519,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4518,
+    "program_hash": "2bad5b0a7a987e1ad003e641fa553c88b5775c5f736be3e7dd008d7489e3a92f",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 72",
+  "name": "Synthetic triangle midsegment parallel 72",
   "objects": [
-    "X",
+    "F",
+    "T",
+    "O",
     "V",
+    "M",
+    "U",
+    "N",
+    "P",
+    "Z",
     "J",
-    "Y"
+    "E",
+    "W",
+    "G",
+    "Q",
+    "A",
+    "R",
+    "H",
+    "I",
+    "C",
+    "K",
+    "D",
+    "B",
+    "S",
+    "Y",
+    "L",
+    "X"
   ],
-  "program": "X = free()\nV = free()\nJ = free()\nY = angle_bisector_foot(V, J, X)",
+  "program": "F = free()\nT = free()\nO = free()\nV = free()\nM = free()\nU = free()\nN = free()\nP = free()\nZ = midpoint(T, V)\nJ = reflection(V, T, P)\nE = angle_bisector_foot(T, P, V)\nW = free()\nG = circumcenter(T, P, V)\nQ = centroid(T, P, V)\nA = orthocenter(T, P, V)\nR = circumcircle(T, P, V)\nH = free()\nI = foot(V, T, P)\nC = rotate(V, I, 90)\nK = free()\nD = angle_bisector_foot(N, K, W)\nB = circle_point(R)\nS = rotate(G, T, 270)\nY = free()\nL = midpoint(T, P)\nX = midpoint(P, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, Y, X)",
+      "claim": "collinear(T, L, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(V, J, Y, X, J, Y)",
+      "claim": "eq_len(T, L, L, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, Z, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, Z, Z, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(L, Z, P, V)",
       "draw": [
         {
           "objs": [
-            "VJY",
-            "XJY"
+            "LZ",
+            "PV"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

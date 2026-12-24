@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, D, V, Z, N, V)",
+    "expression": "eq_len(Q, A, Q, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, D, V, Z, N, V)",
+  "goal": "eq_len(Q, A, Q, X)",
   "id": "inscribed_angles_same_chord_v3_0000",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3897,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3896,
+    "program_hash": "ec428f449290987a608cd4a98ec4be862c06154c4187e496b042c50ff285307b",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 0",
+  "name": "Synthetic reflection equal distances 0",
   "objects": [
+    "W",
+    "K",
+    "I",
+    "G",
+    "R",
+    "A",
+    "S",
+    "O",
+    "E",
+    "C",
+    "Q",
+    "V",
+    "X",
+    "H",
     "Z",
+    "J",
+    "L",
+    "M",
+    "D",
+    "P",
+    "Y",
     "F",
     "N",
-    "D",
-    "V"
+    "U",
+    "B",
+    "T"
   ],
-  "program": "Z = free()\nF = free()\nN = rotate(Z, F, 60)\nD = rotate(Z, F, 30)\nV = rotate(Z, F, 180)",
+  "program": "W = free()\nK = free()\nI = free()\nG = free()\nR = free()\nA = free()\nS = free()\nO = free()\nE = midpoint(O, A)\nC = free()\nQ = free()\nV = angle_bisector_foot(Q, O, A)\nX = reflection(A, Q, O)\nH = foot(A, Q, O)\nZ = midpoint(Q, A)\nJ = circumcircle(Q, O, A)\nL = circle_point(J)\nM = circumcenter(Q, O, A)\nD = rotate(M, Q, 270)\nP = midpoint(Q, O)\nY = free()\nF = rotate(C, I, 30)\nN = rotate(C, I, 60)\nU = centroid(Q, O, A)\nB = rotate(A, H, 90)\nT = rotate(C, I, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, D, V, N)",
+      "claim": "collinear(Q, P, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, D, V, Z, N, V)",
+      "claim": "collinear(Q, V, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, A, Q, X)",
       "draw": [
         {
           "objs": [
-            "ZDV",
-            "ZNV"
+            "QA",
+            "QX"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(Q, O, V, A, O, V)",
+      "draw": [
+        {
+          "objs": [
+            "QOV",
+            "AOV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

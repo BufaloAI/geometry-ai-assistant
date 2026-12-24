@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(F, Y, Y, M)",
+    "expression": "eq_angle(U, P, S, H, P, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(F, Y, Y, M)",
+  "goal": "eq_angle(U, P, S, H, P, S)",
   "id": "tangent_radius_perpendicular_v3_0001",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5348,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5347,
+    "program_hash": "e8767da8297ea5328b3d593a48fb17f496fa972d7853b9d2619fb8d92b38c93f",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 1",
+  "name": "Synthetic angle bisector equal angles 1",
   "objects": [
-    "Y",
-    "F",
+    "O",
+    "U",
+    "P",
+    "I",
+    "V",
+    "X",
+    "D",
     "R",
+    "H",
+    "E",
+    "W",
+    "Y",
+    "Q",
+    "F",
     "M",
+    "T",
+    "G",
     "Z",
-    "V"
+    "S",
+    "K",
+    "C",
+    "N",
+    "B",
+    "J",
+    "L",
+    "A"
   ],
-  "program": "Y = free()\nF = free()\nR = rotate(Y, F, 47)\nM = rotate(F, Y, 270)\nZ = rotate(Y, F, 131)\nV = circumcircle(Y, R, Z)",
+  "program": "O = free()\nU = free()\nP = free()\nI = free()\nV = free()\nX = free()\nD = free()\nR = free()\nH = free()\nE = rotate(R, D, 270)\nW = midpoint(U, P)\nY = rotate(D, R, 47)\nQ = rotate(D, R, 131)\nF = reflection(H, U, P)\nM = free()\nT = foot(H, U, P)\nG = free()\nZ = circumcenter(U, P, H)\nS = angle_bisector_foot(U, P, H)\nK = circumcircle(D, Y, Q)\nC = rotate(Z, U, 270)\nN = midpoint(U, H)\nB = rotate(H, T, 90)\nJ = circumcircle(U, P, H)\nL = midpoint(P, H)\nA = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(V, Y, M)",
+      "claim": "collinear(U, W, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,136 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(F, Y, Y, M)",
+      "claim": "eq_len(U, W, W, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, N, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, N, N, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, P, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, P, A)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, S, H)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(U, P, S, H, P, S)",
       "draw": [
         {
           "objs": [
-            "FY",
-            "YY"
+            "UPS",
+            "HPS"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(U, H, U, F)",
+      "draw": [
+        {
+          "objs": [
+            "UH",
+            "UF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(U, P, H, A)",
+      "draw": [
+        {
+          "objs": [
+            "U",
+            "P",
+            "H",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(N, W, H, P)",
+      "draw": [
+        {
+          "objs": [
+            "NW",
+            "HP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

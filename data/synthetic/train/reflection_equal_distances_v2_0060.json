@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(F, E, F, U)",
+    "expression": "eq_len(F, M, F, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(F, E, F, U)",
+  "goal": "eq_len(F, M, F, C)",
   "id": "reflection_equal_distances_v2_0060",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4837,
+    "instance_seed": 4836,
+    "program_hash": "3db748e3702537549eb649ea809bbde6aa451c168ebbf795bfede0ca5c878fa6",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 60",
   "objects": [
+    "K",
+    "N",
+    "W",
+    "V",
+    "D",
     "E",
-    "O",
+    "S",
     "F",
+    "J",
+    "Q",
+    "M",
+    "R",
+    "T",
+    "Y",
+    "O",
+    "X",
+    "A",
     "U",
-    "Q"
+    "C",
+    "H",
+    "I",
+    "B",
+    "L",
+    "Z",
+    "G",
+    "P"
   ],
-  "program": "E = free()\nO = free()\nF = free()\nU = reflection(E, F, O)\nQ = midpoint(F, O)",
+  "program": "K = free()\nN = free()\nW = free()\nV = free()\nD = free()\nE = free()\nS = free()\nF = free()\nJ = midpoint(S, K)\nQ = free()\nM = free()\nR = foot(M, F, V)\nT = midpoint(V, M)\nY = midpoint(F, M)\nO = free()\nX = free()\nA = centroid(F, V, M)\nU = angle_bisector_foot(F, V, M)\nC = reflection(M, F, V)\nH = circumcircle(F, V, M)\nI = circumcenter(F, V, M)\nB = reflection(O, S, K)\nL = rotate(M, R, 90)\nZ = circle_point(H)\nG = rotate(I, F, 270)\nP = midpoint(F, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(F, Q, O)",
+      "claim": "collinear(S, J, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(F, E, F, U)",
+      "claim": "collinear(F, P, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, R, R, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, J, J, K)",
       "draw": [
         {
           "objs": [
-            "FE",
-            "FU"
+            "SJ",
+            "JK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(F, M, F, C)",
+      "draw": [
+        {
+          "objs": [
+            "FM",
+            "FC"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(M, R, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MR",
+            "RL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

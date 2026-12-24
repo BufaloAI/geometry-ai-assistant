@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, E, F, V, E, R)",
+    "expression": "concyclic(X, Z, F, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, E, F, V, E, R)",
+  "goal": "concyclic(X, Z, F, N)",
   "id": "vertical_angles_v2_0101",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3228,
-    "rule": "vertical_angles",
+    "instance_seed": 3227,
+    "program_hash": "ed6151dfaeac5d1f61f4a54c38b445186e61ebeff31cfe8856e81900136c804f",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "in_family_test"
   },
-  "name": "Synthetic vertical angles 101",
+  "name": "Synthetic cyclic quadrilateral closure 101",
   "objects": [
+    "Z",
+    "M",
     "F",
+    "I",
+    "L",
+    "O",
+    "W",
+    "U",
+    "R",
+    "Q",
+    "H",
+    "D",
+    "S",
+    "X",
+    "B",
+    "K",
+    "C",
     "Y",
+    "T",
+    "G",
+    "J",
     "E",
     "V",
-    "R"
+    "P",
+    "N",
+    "A"
   ],
-  "program": "F = free()\nY = free()\nE = free()\nV = rotate(Y, E, 180)\nR = rotate(F, E, 180)",
+  "program": "Z = free()\nM = free()\nF = free()\nI = free()\nL = free()\nO = free()\nW = rotate(O, I, 180)\nU = free()\nR = midpoint(Z, F)\nQ = free()\nH = free()\nD = free()\nS = rotate(D, I, 180)\nX = free()\nB = midpoint(X, Z)\nK = orthocenter(X, Z, F)\nC = midpoint(X, F)\nY = centroid(X, Z, F)\nT = reflection(F, X, Z)\nG = angle_bisector_foot(X, Z, F)\nJ = foot(F, X, Z)\nE = circumcenter(X, Z, F)\nV = circumcircle(X, Z, F)\nP = rotate(E, X, 270)\nN = circle_point(V)\nA = rotate(F, J, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, E, V)",
+      "claim": "collinear(O, I, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(F, E, R)",
+      "claim": "collinear(D, I, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,116 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, E, F, V, E, R)",
+      "claim": "collinear(X, B, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, Z, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, Z, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, G, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, I, D, W, I, S)",
       "draw": [
         {
           "objs": [
-            "YEF",
-            "VER"
+            "OID",
+            "WIS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "concyclic(X, Z, F, N)",
+      "draw": [
+        {
+          "objs": [
+            "X",
+            "Z",
+            "F",
+            "N"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(X, Z, G, F, Z, G)",
+      "draw": [
+        {
+          "objs": [
+            "XZG",
+            "FZG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(X, F, X, T)",
+      "draw": [
+        {
+          "objs": [
+            "XF",
+            "XT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

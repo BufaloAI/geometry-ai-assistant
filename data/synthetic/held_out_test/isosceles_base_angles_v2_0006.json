@@ -1,59 +1,112 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(O, Z, C, O, C, Z)",
+    "expression": "parallel(N, R, O, Y)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_len(O, Z, O, C)"
-  ],
-  "goal": "eq_angle(O, Z, C, O, C, Z)",
+  "givens": [],
+  "goal": "parallel(N, R, O, Y)",
   "id": "isosceles_base_angles_v2_0006",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5583,
-    "rule": "isosceles_base_angles",
+    "instance_seed": 5582,
+    "program_hash": "0aa635dcaca1aa6af292aa16fb4209a3cec5fd1be56d5cf8cfcb2eb444cc7eeb",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic isosceles base angles 6",
+  "name": "Synthetic triangle midsegment parallel 6",
   "objects": [
-    "O",
-    "W",
+    "X",
     "Z",
-    "C"
+    "W",
+    "A",
+    "T",
+    "O",
+    "I",
+    "Y",
+    "S",
+    "G",
+    "J",
+    "U",
+    "Q",
+    "M",
+    "B",
+    "N",
+    "R",
+    "E",
+    "D",
+    "P",
+    "L",
+    "K",
+    "V",
+    "C",
+    "F",
+    "H"
   ],
-  "program": "O = free()\nW = free()\nZ = free()\nC = reflection(Z, W, O)",
+  "program": "X = free()\nZ = free()\nW = free()\nA = free()\nT = free()\nO = free()\nI = free()\nY = free()\nS = free()\nG = free()\nJ = free()\nU = centroid(J, Y, O)\nQ = free()\nM = reflection(O, J, Y)\nB = free()\nN = midpoint(J, O)\nR = midpoint(J, Y)\nE = circumcenter(J, Y, O)\nD = free()\nP = foot(O, J, Y)\nL = rotate(O, P, 90)\nK = rotate(E, J, 270)\nV = circumcircle(J, Y, O)\nC = midpoint(Y, O)\nF = reflection(W, X, Q)\nH = circle_point(V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(O, Z, O, C)",
+      "claim": "collinear(J, R, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(O, Z, C, O, C, Z)",
+      "claim": "eq_len(J, R, R, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, N, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, N, N, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(N, R, O, Y)",
       "draw": [
         {
           "objs": [
-            "OZC",
-            "OCZ"
+            "NR",
+            "OY"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

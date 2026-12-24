@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, H, V, P, H, E)",
+    "expression": "eq_angle(S, E, O, B, E, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(L, H, V, P, H, E)",
+  "goal": "eq_angle(S, E, O, B, E, O)",
   "id": "vertical_angles_v1_0064",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3081,
-    "rule": "vertical_angles",
+    "instance_seed": 3080,
+    "program_hash": "9f1ad16bc614d57cfc12781bf305f601c36d2084a44bcbe0c02742c8ed318012",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 64",
+  "name": "Synthetic angle bisector equal angles 64",
   "objects": [
-    "H",
+    "E",
+    "B",
+    "G",
     "L",
-    "P",
+    "H",
+    "S",
+    "M",
+    "A",
     "V",
-    "E"
+    "Q",
+    "X",
+    "D",
+    "Y",
+    "K",
+    "U",
+    "T",
+    "Z",
+    "W",
+    "I",
+    "N",
+    "O",
+    "R",
+    "J",
+    "P",
+    "C",
+    "F"
   ],
-  "program": "H = free()\nL = free()\nP = rotate(L, H, 180)\nV = free()\nE = rotate(V, H, 180)",
+  "program": "E = free()\nB = free()\nG = free()\nL = free()\nH = free()\nS = free()\nM = free()\nA = foot(B, S, E)\nV = free()\nQ = circumcircle(S, E, B)\nX = circle_point(Q)\nD = circumcenter(S, E, B)\nY = centroid(S, E, B)\nK = midpoint(S, E)\nU = free()\nT = reflection(B, S, E)\nZ = rotate(V, M, 180)\nW = free()\nI = rotate(B, A, 90)\nN = midpoint(S, B)\nO = angle_bisector_foot(S, E, B)\nR = free()\nJ = free()\nP = rotate(R, M, 180)\nC = orthocenter(S, E, B)\nF = midpoint(E, B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, H, P)",
+      "claim": "perp(B, A, A, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(V, H, E)",
+      "claim": "collinear(S, O, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,40 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(L, H, V, P, H, E)",
+      "claim": "angle_is(B, A, I, 90.0)",
       "draw": [
         {
           "objs": [
-            "LHV",
-            "PHE"
+            "BA",
+            "AI"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
       "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s1"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(S, E, O, B, E, O)",
+      "draw": [
+        {
+          "objs": [
+            "SEO",
+            "BEO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

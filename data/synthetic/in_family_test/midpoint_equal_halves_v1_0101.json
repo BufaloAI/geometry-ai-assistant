@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(I, C, C, B)",
+    "expression": "parallel(K, R, M, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(I, C, C, B)",
+  "goal": "parallel(K, R, M, L)",
   "id": "midpoint_equal_halves_v1_0101",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2127,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "aa2323f06d27bb8d187f536820e8ce0f5fa424c56d6de13922bc8635e4db8e3b",
+    "rule": "triangle_midsegment_parallel",
     "split": "in_family_test"
   },
-  "name": "Synthetic midpoint equal halves 101",
+  "name": "Synthetic triangle midsegment parallel 101",
   "objects": [
+    "C",
+    "M",
+    "P",
     "B",
+    "Q",
+    "J",
+    "E",
+    "L",
+    "H",
     "I",
-    "C"
+    "A",
+    "T",
+    "G",
+    "V",
+    "F",
+    "U",
+    "N",
+    "O",
+    "X",
+    "Y",
+    "S",
+    "K",
+    "D",
+    "R",
+    "W",
+    "Z"
   ],
-  "program": "B = free()\nI = free()\nC = midpoint(I, B)",
+  "program": "C = free()\nM = free()\nP = free()\nB = free()\nQ = free()\nJ = free()\nE = free()\nL = free()\nH = midpoint(L, M)\nI = free()\nA = circumcenter(C, L, M)\nT = rotate(A, C, 270)\nG = free()\nV = circumcircle(C, L, M)\nF = foot(M, C, L)\nU = free()\nN = free()\nO = centroid(C, L, M)\nX = orthocenter(C, L, M)\nY = circle_point(V)\nS = midpoint(I, B)\nK = midpoint(C, M)\nD = free()\nR = midpoint(C, L)\nW = reflection(M, C, L)\nZ = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(I, C, B)",
+      "claim": "collinear(C, R, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(I, C, C, B)",
+      "claim": "eq_len(C, R, R, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, K, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, K, K, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, M, L, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, M, C, W)",
       "draw": [
         {
           "objs": [
-            "IC",
-            "CB"
+            "CM",
+            "CW"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(K, R, M, L)",
+      "draw": [
+        {
+          "objs": [
+            "KR",
+            "ML"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(L, M, W, L, W, M)",
+      "draw": [
+        {
+          "objs": [
+            "LMW",
+            "LWM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(R, K, L, M)",
+      "draw": [
+        {
+          "objs": [
+            "RK",
+            "LM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

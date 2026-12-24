@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(T, V, N, C, V, N)",
+    "expression": "eq_angle(C, U, V, H, U, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(T, V, N, C, V, N)",
+  "goal": "eq_angle(C, U, V, H, U, V)",
   "id": "angle_bisector_equal_angles_v3_0079",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4636,
+    "instance_seed": 4635,
+    "program_hash": "230ad599f4be7ab4bd4578460b947b3d54563c52828acb6120de8915fe2b01aa",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 79",
   "objects": [
+    "H",
     "C",
-    "T",
+    "W",
+    "L",
+    "R",
+    "X",
+    "Q",
+    "N",
+    "E",
+    "Y",
+    "Z",
+    "D",
+    "J",
+    "U",
+    "S",
     "V",
-    "N"
+    "K",
+    "F",
+    "G",
+    "M",
+    "I",
+    "O",
+    "A",
+    "B",
+    "T",
+    "P"
   ],
-  "program": "C = free()\nT = free()\nV = free()\nN = angle_bisector_foot(T, V, C)",
+  "program": "H = free()\nC = free()\nW = free()\nL = free()\nR = free()\nX = free()\nQ = free()\nN = free()\nE = angle_bisector_foot(X, R, Q)\nY = circumcircle(X, R, Q)\nZ = circle_point(Y)\nD = midpoint(X, Q)\nJ = orthocenter(X, R, Q)\nU = free()\nS = midpoint(R, Q)\nV = angle_bisector_foot(C, U, H)\nK = free()\nF = circumcenter(X, R, Q)\nG = midpoint(X, R)\nM = rotate(F, X, 270)\nI = free()\nO = free()\nA = reflection(Q, X, R)\nB = centroid(X, R, Q)\nT = foot(Q, X, R)\nP = rotate(Q, T, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, N, C)",
+      "claim": "collinear(C, V, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(T, V, N, C, V, N)",
+      "claim": "perp(Q, T, T, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(Q, T, P, 90.0)",
       "draw": [
         {
           "objs": [
-            "TVN",
-            "CVN"
+            "QT",
+            "TP"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(C, U, V, H, U, V)",
+      "draw": [
+        {
+          "objs": [
+            "CUV",
+            "HUV"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

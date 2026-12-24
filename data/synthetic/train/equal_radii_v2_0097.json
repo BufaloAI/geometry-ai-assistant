@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, U, H, Y)",
+    "expression": "eq_len(V, D, V, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, U, H, Y)",
+  "goal": "eq_len(V, D, V, L)",
   "id": "equal_radii_v2_0097",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2564,
+    "instance_seed": 2563,
+    "program_hash": "f8451875b4947c0e4a76dadeb0a907c2eb20d735248fc428d2a14674a4eae3b3",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 97",
   "objects": [
-    "B",
-    "N",
+    "R",
+    "S",
+    "M",
+    "D",
+    "K",
+    "X",
+    "C",
+    "J",
+    "Y",
+    "T",
+    "O",
+    "L",
+    "Z",
+    "P",
+    "Q",
     "U",
-    "H",
+    "A",
+    "N",
+    "F",
     "W",
-    "Y"
+    "H",
+    "V",
+    "G",
+    "E",
+    "B",
+    "I"
   ],
-  "program": "B = free()\nN = free()\nU = free()\nH = circumcenter(U, B, N)\nW = circumcircle(U, B, N)\nY = circle_point(W)",
+  "program": "R = free()\nS = free()\nM = free()\nD = free()\nK = free()\nX = free()\nC = free()\nJ = free()\nY = midpoint(M, S)\nT = free()\nO = circumcircle(D, C, T)\nL = circle_point(O)\nZ = free()\nP = reflection(S, M, Z)\nQ = angle_bisector_foot(M, Z, S)\nU = circumcenter(M, Z, S)\nA = midpoint(Z, S)\nN = foot(S, M, Z)\nF = rotate(U, M, 270)\nW = free()\nH = midpoint(M, Z)\nV = circumcenter(D, C, T)\nG = free()\nE = circumcircle(M, Z, S)\nB = rotate(S, N, 90)\nI = circle_point(E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, B, N, Y)",
+      "claim": "concyclic(D, C, T, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, U, H, Y)",
+      "claim": "concyclic(M, Z, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, Z, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, Q, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, D, V, L)",
       "draw": [
         {
           "objs": [
-            "HU",
-            "HY"
+            "VD",
+            "VL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(M, Z, Q, S, Z, Q)",
+      "draw": [
+        {
+          "objs": [
+            "MZQ",
+            "SZQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(M, Z, S, I)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "Z",
+            "S",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }
