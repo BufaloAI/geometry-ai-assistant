@@ -279,3 +279,21 @@ OpenAI-compatible client (configurable URL), structured failure feedback
    reports goal accuracy, fraction of steps verified, trivial-proof rate,
    rule-name validity, draw validity; baseline mode; mock-server test.
 5. Rerun sabotage on 500 generated claims; STOP on any unadjudicated accept.
+
+## Run 12: diversity and leakage-proof splits
+1. Canonical program hash (rename points by definition order, normalize
+   whitespace) and use it everywhere. Add tests: zero canonical-hash overlap
+   between train, in-family test, and held-out test, and zero between
+   held-out families and train families.
+2. Generator v4: compose constructions (random triangles, circles, midpoints,
+   feet, reflections, extra distractor points), vary the goal among many
+   discoverable facts, and cover 60+ families. Target: at least 1,500 distinct
+   canonical programs in train, 200 in each test split.
+3. In-family test = unseen canonical programs from seen families.
+   Held-out test = unseen families.
+4. Prompt rule library: the needed rule plus 5-7 distractor rules, shuffled.
+5. Manifest diversity report: distinct programs per family, proof-length
+   histogram, rule frequency, and thresholds enforced by tests.
+6. `--baseline` renamed `--oracle` (gold-proof check). Add a real-model mode
+   with a mock-server test.
+7. Rerun sabotage on 500 claims; STOP on any unadjudicated accept.
