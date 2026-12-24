@@ -34,6 +34,10 @@ def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> No
 
     splits_per_family: dict[str, set[str]] = {}
     for problem in problems:
+        display = problem["display"]
+        assert display["polygons"]
+        assert "segments" in display
+        assert "circles" in display
         family = problem["metadata"]["family"]
         split = problem["metadata"]["split"]
         splits_per_family.setdefault(family, set()).add(split)

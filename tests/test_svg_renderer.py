@@ -103,3 +103,28 @@ def test_svg_point_labels_scale_to_a_readable_viewport_size() -> None:
         font_size = float(label.attrib["font-size"])
         rendered_size = font_size / view_span * int(root.attrib["width"])
         assert 12 <= rendered_size <= 28
+
+
+def test_svg_scene_metadata_draws_polygons_filters_circles_and_hides_helpers() -> None:
+    points = {
+        "A": Point("A", 0.0, 0.0),
+        "B": Point("B", 1.0, 0.0),
+        "C": Point("C", 0.0, 1.0),
+        "R": Point("R", 0.5, 0.5),
+    }
+    output = render_svg(
+        points=points,
+        circles={"circle-1": Circle(points["A"], 1.0), "circle-2": Circle(points["B"], 2.0)},
+        circle_names=["circle-1"],
+        polygons=[["A", "B", "C"]],
+        hidden_points=["R"],
+        label_offsets={"A": [0.1, -0.1]},
+    )
+
+    root = ET.fromstring(output)
+    assert root.find(".//{http://www.w3.org/2000/svg}polygon") is not None
+    assert root.find(".//{http://www.w3.org/2000/svg}circle[@id='circle-circle-1']") is not None
+    assert root.find(".//{http://www.w3.org/2000/svg}circle[@id='circle-circle-2']") is None
+    assert root.find(".//{http://www.w3.org/2000/svg}circle[@id='pt-R']") is None
+    assert root.find(".//{http://www.w3.org/2000/svg}text[@id='label-R']") is None
+    assert root.find(".//{http://www.w3.org/2000/svg}text[@id='label-A']").attrib["x"] != "0"

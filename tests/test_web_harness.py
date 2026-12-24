@@ -243,6 +243,113 @@ def test_evaluate_endpoint_rejects_overrides_for_constructed_points(
     assert "Only free points may be moved" in detail["detail"]
 
 
+def test_display_metadata_controls_svg_and_hides_helper_points(
+    tmp_path: Path,
+) -> None:
+    source = Path(__file__).parents[1] / "problems" / "whiteboard_40deg_bisector.json"
+    problem = json.loads(source.read_text(encoding="utf-8"))
+    (tmp_path / f"{problem['id']}.json").write_text(
+        json.dumps(problem),
+        encoding="utf-8",
+    )
+    app = create_app(tmp_path)
+    with _serve(app) as (base_url, _):
+        response = _post_json(
+            f"{base_url}/api/problems/{problem['id']}/evaluate",
+            {},
+        )
+        result = json.loads(response.read())
+
+    assert result["display"]["polygons"] == [["A", "B", "C"]]
+    assert result["display"]["hidden_points"] == ["R"]
+    assert 'id="poly-0"' in result["svg"]
+    assert 'id="pt-R"' not in result["svg"]
+    assert 'id="label-R"' not in result["svg"]
+
+
+def test_circle_point_drag_override_is_projected_and_reverified(
+    tmp_path: Path,
+) -> None:
+    problem = {
+        "id": "circle_drag",
+        "name": "Circle drag",
+        "program": (
+            "A = point(0, 0)\nB = point(2, 0)\nC = point(0, 2)\n"
+            "O = circumcircle(A, B, C)\nP = circle_point(O)"
+        ),
+        "givens": [],
+        "goal": "concyclic(A, B, C, P)",
+        "steps": [
+            {
+                "id": "s1",
+                "kind": "derived",
+                "claim": "concyclic(A, B, C, P)",
+                "why": "P lies on the constructed circle.",
+                "uses": [],
+                "draw": [],
+            }
+        ],
+        "display": {
+            "polygons": [["A", "B", "C"]],
+            "segments": [],
+            "circles": ["O"],
+            "hidden_points": [],
+            "label_offsets": {},
+        },
+    }
+    (tmp_path / "circle_drag.json").write_text(json.dumps(problem), encoding="utf-8")
+    app = create_app(tmp_path, model_base_url="mock://gold")
+    with _serve(app) as (base_url, _):
+        result = json.loads(
+            _post_json(
+                f"{base_url}/api/problems/circle_drag/evaluate",
+                {"circle_points": {"P": {"x": 3, "y": 1}}},
+            ).read()
+        )
+
+    assert result["circle_points"] == ["P"]
+    assert result["steps"][0]["status"] == "verified"
+    assert result["claims"][-1]["status"] == "verified"
+    assert 'id="circle-O"' in result["svg"]
+    assert 'id="pt-P"' in result["svg"]
+    point = next(obj for obj in result["objects"] if obj["name"] == "P")
+    assert point["x"] == pytest.approx(1 + 2**0.5)
+    assert point["y"] == pytest.approx(1)
+
+
+def test_unique_parameter_edit_re_solves_and_rechecks_claims(
+    tmp_path: Path,
+) -> None:
+    problem = Path(__file__).parents[1] / "problems" / "right_triangle_incenter.json"
+    data = json.loads(problem.read_text(encoding="utf-8"))
+    (tmp_path / f"{data['id']}.json").write_text(json.dumps(data), encoding="utf-8")
+    app = create_app(tmp_path)
+    with _serve(app) as (base_url, _):
+        changed_ab = json.loads(
+            _post_json(
+                f"{base_url}/api/problems/{data['id']}/evaluate",
+                {"parameters": {"given-0": 5}},
+            ).read()
+        )
+        changed_ac = json.loads(
+            _post_json(
+                f"{base_url}/api/problems/{data['id']}/evaluate",
+                {"parameters": {"given-1": 6}},
+            ).read()
+        )
+
+    assert changed_ab["unique"] is True
+    assert changed_ab["parameter_value"] == pytest.approx(5, abs=1e-6)
+    assert changed_ab["steps"][0]["claim"] == "length_is(A, B, 5)"
+    assert changed_ab["steps"][0]["status"] == "verified"
+    point_b = next(obj for obj in changed_ab["objects"] if obj["name"] == "B")
+    assert point_b["x"] == pytest.approx(5, abs=1e-6)
+    point_c = next(obj for obj in changed_ac["objects"] if obj["name"] == "C")
+    assert point_c["y"] == pytest.approx(6, abs=1e-6)
+    assert changed_ac["steps"][1]["status"] == "verified"
+    assert changed_ab["goal_status"] == "broken"
+
+
 def test_solve_endpoint_defaults_to_gold_proof_mock(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

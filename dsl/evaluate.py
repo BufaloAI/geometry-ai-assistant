@@ -526,6 +526,7 @@ def evaluate_program(
     scale: float = DEFAULT_FIGURE_SCALE,
     tolerance: float = DEFAULT_TOLERANCE,
     free_point_overrides: Mapping[str, tuple[float, float]] | None = None,
+    circle_point_overrides: Mapping[str, tuple[float, float]] | None = None,
 ) -> dict[str, ConstructedObject]:
     """Evaluate constructions with seeded free points and optional overrides."""
     if not math.isfinite(scale) or scale <= 0:
@@ -538,6 +539,11 @@ def evaluate_program(
         construction.name
         for construction in constructions
         if construction.operation in ("free", "free_point")
+    }
+    circle_point_names = {
+        construction.name
+        for construction in constructions
+        if construction.operation == "circle_point"
     }
     if free_point_overrides is None:
         normalized_overrides: dict[str, tuple[float, float]] = {}
@@ -575,6 +581,47 @@ def evaluate_program(
                     f"override for {name!r} must contain two finite coordinates"
                 )
             normalized_overrides[name] = (x, y)
+
+    if circle_point_overrides is None:
+        normalized_circle_point_overrides: dict[str, tuple[float, float]] = {}
+    else:
+        if not isinstance(circle_point_overrides, Mapping):
+            raise ValueError("circle_point_overrides must be a mapping")
+        unknown_names = set(circle_point_overrides) - circle_point_names
+        if unknown_names:
+            names = ", ".join(sorted(repr(name) for name in unknown_names))
+            raise ValueError(
+                "circle point overrides are only allowed for circle_point "
+                f"constructions; invalid names: {names}"
+            )
+        normalized_circle_point_overrides = {}
+        for name, coordinates in circle_point_overrides.items():
+            if (
+                not isinstance(coordinates, (tuple, list))
+                or len(coordinates) != 2
+                or any(
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    for value in coordinates
+                )
+            ):
+                raise ValueError(
+                    f"circle point override for {name!r} must contain "
+                    "two finite coordinates"
+                )
+            try:
+                x, y = float(coordinates[0]), float(coordinates[1])
+            except OverflowError as error:
+                raise ValueError(
+                    f"circle point override for {name!r} must contain "
+                    "two finite coordinates"
+                ) from error
+            if not math.isfinite(x) or not math.isfinite(y):
+                raise ValueError(
+                    f"circle point override for {name!r} must contain "
+                    "two finite coordinates"
+                )
+            normalized_circle_point_overrides[name] = (x, y)
 
     generator = random.Random(seed)
     objects: dict[str, ConstructedObject] = {}
@@ -689,11 +736,20 @@ def evaluate_program(
         elif operation == "circle_point":
             circle = _resolve_circle(arguments[0], objects, source, construction)
             angle = generator.uniform(0.0, math.tau)
-            result = Point(
-                construction.name,
-                circle.center.x + circle.radius * math.cos(angle),
-                circle.center.y + circle.radius * math.sin(angle),
-            )
+            if construction.name in normalized_circle_point_overrides:
+                x, y = normalized_circle_point_overrides[construction.name]
+                direction_x, direction_y = x - circle.center.x, y - circle.center.y
+                distance = math.hypot(direction_x, direction_y)
+                if distance > 0:
+                    x = circle.center.x + circle.radius * direction_x / distance
+                    y = circle.center.y + circle.radius * direction_y / distance
+                else:
+                    x = circle.center.x + circle.radius * math.cos(angle)
+                    y = circle.center.y + circle.radius * math.sin(angle)
+            else:
+                x = circle.center.x + circle.radius * math.cos(angle)
+                y = circle.center.y + circle.radius * math.sin(angle)
+            result = Point(construction.name, x, y)
         elif operation == "antipode":
             point = _resolve_point(arguments[0], objects, source, construction)
             circle = _resolve_circle(arguments[1], objects, source, construction)

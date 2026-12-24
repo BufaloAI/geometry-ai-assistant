@@ -89,6 +89,34 @@ def test_free_point_overrides_preserve_other_seeded_points() -> None:
     )
 
 
+def test_circle_point_override_stays_on_the_named_circle() -> None:
+    source = (
+        "A = point(0, 0)\n"
+        "B = point(2, 0)\n"
+        "C = point(0, 2)\n"
+        "O = circumcircle(A, B, C)\n"
+        "P = circle_point(O)"
+    )
+    objects = evaluate_program(
+        source,
+        seed=7,
+        circle_point_overrides={"P": (3.0, 1.0)},
+    )
+    circle = objects["O"]
+    point = objects["P"]
+    assert isinstance(circle, Circle)
+    assert isinstance(point, Point)
+    assert point.distance_to(circle.center) == pytest.approx(circle.radius)
+
+
+def test_circle_point_overrides_reject_non_circle_points() -> None:
+    with pytest.raises(ValueError, match="circle_point constructions"):
+        evaluate_program(
+            "A = free()",
+            circle_point_overrides={"A": (1.0, 2.0)},
+        )
+
+
 @pytest.mark.parametrize(
     ("source", "overrides", "error"),
     [

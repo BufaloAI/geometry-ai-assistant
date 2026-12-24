@@ -210,6 +210,22 @@ default; opting in writes only a random session ID, timestamp, route template,
 and response status to `data/web_sessions.jsonl`. The log file is ignored by
 git; request bodies, problem names, claims, and other free text are not logged.
 
+Problems may include a `display` object with `polygons` (point-name lists),
+`segments` (`name` and two `points`), circle object names, `hidden_points`,
+and optional `label_offsets` as figure-relative `[x, y]` pairs. Without it,
+the harness draws segments implied by givens and the goal. Unique figures
+support pan/rotation and editable numeric givens; circle-point handles stay on
+their circles when dragged.
+
+Run the headless browser checks and save review screenshots with:
+
+```bash
+uv run playwright install chromium
+uv run pytest -q tests/test_web_harness_browser.py
+```
+
+Screenshots are written to `docs/screens/`.
+
 ## Solve loop
 
 Run a geometry problem against an OpenAI-compatible chat-completions server:
