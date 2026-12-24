@@ -7,6 +7,7 @@ import logging
 from pathlib import Path
 
 from dsl.evaluate import evaluate_program
+from dsl.parser import parse_program
 from errors import GeometryError
 from geometry.primitives import Point
 from verify.claims import Claim, parse_claim, verify_claim
@@ -94,9 +95,269 @@ def _canonical_claim(claim: Claim) -> tuple[object, ...]:
     return claim.predicate, arguments
 
 
-def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
+def _construction_lines(program: str) -> tuple[frozenset[str], ...]:
+    constructions = parse_program(program)
+    lines: list[frozenset[str]] = []
+    midpoints: list[tuple[str, str, str]] = []
+    for construction in constructions:
+        args = construction.arguments
+        if construction.operation == "midpoint":
+            first, second = args
+            lines.append(frozenset((construction.name, first, second)))
+            midpoints.append((construction.name, first, second))
+        elif construction.operation in {"divide", "foot"}:
+            if construction.operation == "divide":
+                first, second = args[:2]
+            else:
+                _, first, second = args
+            lines.append(frozenset((construction.name, first, second)))
+        elif construction.operation == "angle_bisector_foot":
+            first, _, second = args
+            lines.append(frozenset((construction.name, first, second)))
+        elif construction.operation in {"intersection", "line_intersection"}:
+            first, second, third, fourth = args
+            lines.extend(
+                (
+                    frozenset((first, construction.name, second)),
+                    frozenset((third, construction.name, fourth)),
+                )
+            )
+        elif (
+            construction.operation == "rotate"
+            and len(args) == 3
+            and isinstance(args[2], (int, float))
+            and float(args[2]) % 180.0 == 0.0
+        ):
+            point, center, _ = args
+            lines.append(frozenset((point, center, construction.name)))
+
+    for construction in constructions:
+        if construction.operation != "centroid":
+            continue
+        first, second, third = construction.arguments
+        for midpoint, endpoint_a, endpoint_b in midpoints:
+            if {endpoint_a, endpoint_b} == {second, third}:
+                lines.append(
+                    frozenset((first, midpoint, construction.name))
+                )
+    return tuple(line for line in lines if all(isinstance(point, str) for point in line))
+
+
+def _line_direction(
+    first: str,
+    second: str,
+    lines: tuple[frozenset[str], ...],
+) -> tuple[str, tuple[str, ...]]:
+    containing = [tuple(sorted(line)) for line in lines if {first, second} <= line]
+    if containing:
+        return "line", min(containing)
+    return "pair", tuple(sorted((first, second)))
+
+
+def _parallel_direction_pairs(
+    program: str,
+    lines: tuple[frozenset[str], ...],
+) -> tuple[
+    tuple[tuple[str, tuple[str, ...]], tuple[str, tuple[str, ...]]], ...
+]:
+    constructions = parse_program(program)
+    midpoints = [
+        (construction.name, *construction.arguments)
+        for construction in constructions
+        if construction.operation == "midpoint"
+    ]
+    pairs = []
+    for first_midpoint, vertex_a, endpoint_a in midpoints:
+        for second_midpoint, vertex_b, endpoint_b in midpoints:
+            if first_midpoint == second_midpoint or vertex_a != vertex_b:
+                continue
+            pairs.append(
+                (
+                    _line_direction(first_midpoint, second_midpoint, lines),
+                    _line_direction(endpoint_a, endpoint_b, lines),
+                )
+            )
+    return tuple(pairs)
+
+
+def _ray_relations(
+    program: str,
+) -> tuple[
+    set[tuple[str, frozenset[str]]],
+    set[tuple[str, frozenset[str]]],
+]:
+    same_ray: set[tuple[str, frozenset[str]]] = set()
+    opposite_ray: set[tuple[str, frozenset[str]]] = set()
+    for construction in parse_program(program):
+        if construction.operation == "midpoint":
+            first, second = construction.arguments
+            midpoint = construction.name
+            same_ray.add((first, frozenset((midpoint, second))))
+            same_ray.add((second, frozenset((midpoint, first))))
+            opposite_ray.add((midpoint, frozenset((first, second))))
+        elif construction.operation in {"intersection", "line_intersection"}:
+            first, second, third, fourth = construction.arguments
+            opposite_ray.add(
+                (construction.name, frozenset((first, second)))
+            )
+            opposite_ray.add(
+                (construction.name, frozenset((third, fourth)))
+            )
+        elif (
+            construction.operation == "rotate"
+            and len(construction.arguments) == 3
+            and isinstance(construction.arguments[2], (int, float))
+            and float(construction.arguments[2]) % 180.0 == 0.0
+        ):
+            point, center, _ = construction.arguments
+            opposite_ray.add(
+                (center, frozenset((point, construction.name)))
+            )
+    return same_ray, opposite_ray
+
+
+def _direction_class(
+    direction: tuple[str, tuple[str, ...]],
+    parallel_pairs: tuple[
+        tuple[tuple[str, tuple[str, ...]], tuple[str, tuple[str, ...]]], ...
+    ],
+) -> tuple[str, tuple[str, ...]]:
+    neighbors: dict[
+        tuple[str, tuple[str, ...]], set[tuple[str, tuple[str, ...]]]
+    ] = {}
+    for first, second in parallel_pairs:
+        neighbors.setdefault(first, set()).add(second)
+        neighbors.setdefault(second, set()).add(first)
+    found = {direction}
+    pending = [direction]
+    while pending:
+        current = pending.pop()
+        for candidate in neighbors.get(current, ()):
+            if candidate not in found:
+                found.add(candidate)
+                pending.append(candidate)
+    return min(found, key=repr)
+
+
+def _canonical_in_program(claim: Claim, program: str) -> tuple[object, ...]:
+    lines = _construction_lines(program)
+    parallel_pairs = _parallel_direction_pairs(program, lines)
+    same_ray, opposite_ray = _ray_relations(program)
+    args = claim.arguments
+    if claim.predicate == "eq_angle":
+        def ray_orientation(
+            vertex: str,
+            endpoint: str,
+        ) -> tuple[tuple[str, ...], int] | None:
+            matches = sorted(
+                tuple(sorted(pair))
+                for origin, pair in opposite_ray
+                if origin == vertex and endpoint in pair
+            )
+            if len(matches) != 1:
+                return None
+            ordered = matches[0]
+            return ordered, int(endpoint != ordered[0])
+
+        def angle_key(offset: int) -> tuple[object, ...]:
+            first, vertex, second = args[offset : offset + 3]
+            if not all(isinstance(name, str) for name in (first, vertex, second)):
+                return ("angle", args[offset : offset + 3])
+            ray_pair = (vertex, frozenset((first, second)))
+            if ray_pair in same_ray:
+                return ("zero_angle",)
+            if ray_pair in opposite_ray:
+                return ("straight_angle",)
+            first_orientation = ray_orientation(vertex, first)
+            second_orientation = ray_orientation(vertex, second)
+            if first_orientation is not None and second_orientation is not None:
+                oriented = tuple(
+                    sorted((first_orientation, second_orientation), key=repr)
+                )
+                reversed_oriented = tuple(
+                    sorted(
+                        (
+                            (first_orientation[0], 1 - first_orientation[1]),
+                            (second_orientation[0], 1 - second_orientation[1]),
+                        ),
+                        key=repr,
+                    )
+                )
+                return ("oriented_angle", vertex, min(oriented, reversed_oriented, key=repr))
+            return ("angle", vertex, tuple(sorted((first, second))))
+
+        return claim.predicate, tuple(sorted((angle_key(0), angle_key(3)), key=repr))
+    if claim.predicate == "angle_is":
+        first, vertex, second, target = args
+        if isinstance(first, str) and isinstance(vertex, str) and isinstance(second, str):
+            constructions = parse_program(program)
+            circle_members: dict[str, set[str]] = {}
+            diameters: list[tuple[str, str, str]] = []
+            for construction in constructions:
+                if construction.operation == "circumcircle":
+                    circle_members[construction.name] = {
+                        str(name) for name in construction.arguments
+                    }
+                elif construction.operation == "circle_point":
+                    (circle_name,) = construction.arguments
+                    circle_members.setdefault(str(circle_name), set()).add(
+                        construction.name
+                    )
+                elif construction.operation == "antipode":
+                    endpoint, circle_name = construction.arguments
+                    endpoint_pair = (str(endpoint), construction.name)
+                    circle_members.setdefault(str(circle_name), set()).update(
+                        endpoint_pair
+                    )
+                    diameters.append(
+                        (str(circle_name), endpoint_pair[0], endpoint_pair[1])
+                    )
+            if target == 90.0:
+                for circle_name, endpoint_a, endpoint_b in diameters:
+                    if (
+                        {first, second} == {endpoint_a, endpoint_b}
+                        and vertex in circle_members.get(circle_name, set())
+                    ):
+                        return (
+                            "thales_right_angle",
+                            circle_name,
+                            tuple(sorted((endpoint_a, endpoint_b))),
+                        )
+        return claim.predicate, args
+    if claim.predicate == "parallel":
+        first, second, third, fourth = args
+        if all(isinstance(name, str) for name in args):
+            directions = (
+                _direction_class(
+                    _line_direction(first, second, lines), parallel_pairs
+                ),
+                _direction_class(
+                    _line_direction(third, fourth, lines), parallel_pairs
+                ),
+            )
+            return claim.predicate, tuple(sorted(directions, key=repr))
+    return _canonical_claim(claim)
+
+
+def _is_structural_tautology(
+    original: Claim,
+    mutant: Claim,
+    program: str | None = None,
+) -> bool:
     """Detect claim-local tautologies without comparing against verifier results."""
     if original.predicate != mutant.predicate:
+        if program is not None and mutant.predicate == "parallel":
+            first, second, third, fourth = mutant.arguments
+            if all(isinstance(name, str) for name in mutant.arguments):
+                lines = _construction_lines(program)
+                parallel_pairs = _parallel_direction_pairs(program, lines)
+                first_direction = _direction_class(
+                    _line_direction(first, second, lines), parallel_pairs
+                )
+                second_direction = _direction_class(
+                    _line_direction(third, fourth, lines), parallel_pairs
+                )
+                return first_direction == second_direction
         return False
     if original.predicate == "angle_is":
         if original.arguments[3] != mutant.arguments[3]:
@@ -107,7 +368,8 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
             and tuple(sorted((original.arguments[0], original.arguments[2])))
             == tuple(sorted((mutant.arguments[0], mutant.arguments[2])))
         )
-        return identical or arm_reversed
+        if identical or arm_reversed:
+            return True
     if original.predicate == "eq_angle":
         def normalize_angle(arguments: tuple[str | float, ...], offset: int) -> tuple[str, tuple[str, str]]:
             vertex = arguments[offset + 1]
@@ -145,11 +407,36 @@ def _is_structural_tautology(original: Claim, mutant: Claim) -> bool:
         )
         if mutant_sides[0] == mutant_sides[1]:
             return True
+    if program is not None:
+        original_key = _canonical_in_program(original, program)
+        mutant_key = _canonical_in_program(mutant, program)
+        if original_key == mutant_key:
+            return True
+        if (
+            mutant.predicate == "eq_angle"
+            and mutant_key[1][0] == mutant_key[1][1]
+        ):
+            return True
+        if mutant.predicate == "parallel":
+            first, second, third, fourth = mutant.arguments
+            if all(isinstance(name, str) for name in mutant.arguments):
+                lines = _construction_lines(program)
+                parallel_pairs = _parallel_direction_pairs(program, lines)
+                first_direction = _direction_class(
+                    _line_direction(first, second, lines), parallel_pairs
+                )
+                second_direction = _direction_class(
+                    _line_direction(third, fourth, lines), parallel_pairs
+                )
+                if first_direction == second_direction:
+                    return True
     return False
 
 
 def _mutations(
-    claim: Claim, point_names: tuple[str, ...]
+    claim: Claim,
+    point_names: tuple[str, ...],
+    program: str | None = None,
 ) -> dict[str, set[str]]:
     mutations: dict[str, set[str]] = {
         "swap_points": set(),
@@ -158,6 +445,16 @@ def _mutations(
         "numeric_mutants": set(),
     }
     arguments = claim.arguments
+
+    def add_mutation(
+        category: str,
+        predicate: str,
+        changed_arguments: tuple[str | float, ...],
+    ) -> None:
+        mutant = Claim(predicate, changed_arguments)
+        if _is_structural_tautology(claim, mutant, program):
+            return
+        mutations[category].add(_render_claim(predicate, changed_arguments))
 
     for left in range(len(arguments)):
         if not isinstance(arguments[left], str):
@@ -173,9 +470,7 @@ def _mutations(
                 Claim(claim.predicate, tuple(swapped))
             ):
                 continue
-            mutations["swap_points"].add(
-                _render_claim(claim.predicate, tuple(swapped))
-            )
+            add_mutation("swap_points", claim.predicate, tuple(swapped))
 
     vertex_indices = {
         "angle_is": (1,),
@@ -188,9 +483,7 @@ def _mutations(
                 continue
             changed = list(arguments)
             changed[index] = point_name
-            mutations["change_vertex"].add(
-                _render_claim(claim.predicate, tuple(changed))
-            )
+            add_mutation("change_vertex", claim.predicate, tuple(changed))
 
     for name, predicate in PREDICATES.items():
         if name != claim.predicate and predicate.arity == len(arguments):
@@ -210,11 +503,9 @@ def _mutations(
                     and isinstance(arguments[numeric_position], (int, float))
                     and not isinstance(arguments[numeric_position], bool)
                 ):
-                    mutations["swap_predicate"].add(
-                        _render_claim(name, arguments)
-                    )
+                    add_mutation("swap_predicate", name, arguments)
             elif name not in numeric_positions:
-                mutations["swap_predicate"].add(_render_claim(name, arguments))
+                add_mutation("swap_predicate", name, arguments)
 
     if claim.predicate == "angle_is":
         target = arguments[3]
@@ -223,8 +514,10 @@ def _mutations(
                 if 0.0 <= degrees <= 180.0:
                     changed = list(arguments)
                     changed[3] = degrees
-                    mutations["numeric_mutants"].add(
-                        _render_claim(claim.predicate, tuple(changed))
+                    add_mutation(
+                        "numeric_mutants",
+                        claim.predicate,
+                        tuple(changed),
                     )
     if claim.predicate == "length_is":
         target = arguments[2]
@@ -232,8 +525,10 @@ def _mutations(
             for factor in (0.99, 1.01):
                 changed = list(arguments)
                 changed[2] = float(target) * factor
-                mutations["numeric_mutants"].add(
-                    _render_claim(claim.predicate, tuple(changed))
+                add_mutation(
+                    "numeric_mutants",
+                    claim.predicate,
+                    tuple(changed),
                 )
 
     return mutations
@@ -245,6 +540,7 @@ def run_sabotage(
     n: int = 20,
     seed: int = 0,
     tolerance: float = DEFAULT_TOLERANCE,
+    goals_only: bool = False,
 ) -> SabotageReport:
     """Test point, vertex, and predicate perturbations of verified problem claims."""
     category_names = (
@@ -291,9 +587,12 @@ def run_sabotage(
         point_names = tuple(
             name for name, value in figure.items() if isinstance(value, Point)
         )
-        claim_sources = {
-            step["claim"] for step in problem["steps"]
-        } | {problem["goal"]}
+        claim_sources = (
+            {problem["goal"]}
+            if goals_only
+            else {step["claim"] for step in problem["steps"]}
+            | {problem["goal"]}
+        )
         for source in sorted(claim_sources):
             parsed = parse_claim(source)
             original = verify_claim(
@@ -305,11 +604,19 @@ def run_sabotage(
                     f"{original.status}, not verified"
                 )
 
-            for category, candidates in _mutations(parsed, point_names).items():
+            for category, candidates in _mutations(
+                parsed,
+                point_names,
+                program,
+            ).items():
                 for mutated in sorted(candidates):
                     counts[category][2] += 1
                     mutated_claim = parse_claim(mutated)
-                    tautology = _is_structural_tautology(parsed, mutated_claim)
+                    tautology = _is_structural_tautology(
+                        parsed,
+                        mutated_claim,
+                        program,
+                    )
                     try:
                         raw_result = verify_claim(
                             program,
@@ -412,11 +719,21 @@ def main() -> None:
     )
     parser.add_argument("--n", type=int, default=20)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--goals-only",
+        action="store_true",
+        help="audit only each problem's goal claim",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("verify.claims").setLevel(logging.WARNING)
     logging.getLogger("verify.predicates").setLevel(logging.WARNING)
-    run_sabotage(arguments.problems_dir, n=arguments.n, seed=arguments.seed)
+    run_sabotage(
+        arguments.problems_dir,
+        n=arguments.n,
+        seed=arguments.seed,
+        goals_only=arguments.goals_only,
+    )
 
 
 if __name__ == "__main__":

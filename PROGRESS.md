@@ -283,3 +283,25 @@
   - `swap_points: eq_angle(B, A, C, B, A, C)`
   - `swap_points: eq_angle(B, C, A, B, C, A)`
 - `uv run pytest -q` passed (158 tests); `uv run ruff check .` passed.
+
+## 2026-12-22 — Run 10: Canonicalization and final audit
+
+- Audited the 24 accepted mutants from the 30-family pilot on 200 valid
+  configurations each at tolerance `1e-9`: 24 `EQUIVALENT`, 0 `CHECKER_BUG`,
+  and 0 `AMBIGUOUS`. Per-mutant claims, premises, original goals, checker
+  traces, and sample seeds are in `audits/run10_accepted_mutants.json`.
+- Replaced the equivalent cases with structural canonicalization for
+  Thales right angles, vertical/collinear angle triples, and midpoint-line
+  parallel directions; the sabotage gate and thresholds are unchanged.
+- Pilot before canonicalization: 24 accepted mutants. After canonicalization:
+  0 accepts in 279 attempts, with the 24 equivalent forms removed before
+  checking. No remaining accept required classification: 0 `EQUIVALENT`,
+  0 `CHECKER_BUG`, 0 `AMBIGUOUS`.
+- The regenerated 200-claim audit covered 30 families and 1,871 mutations:
+  0 false accepts and 0 unadjudicated accepts. Family splits are train 120,
+  validation 41, and test 39; all 200 manifest hashes were verified.
+- Proof-length histogram: 2 steps 140, 3 steps 21, 4 steps 21, 5 steps 18.
+  Trivial-proof rate: 0/200 (0%). SFT export contains only 120 training
+  families; handwritten, validation, and test examples are excluded.
+- The `0.05` reward-boundary assertion uses tolerance; lower/upper reward
+  bounds are tested in the separate commit `8680fa4`.
