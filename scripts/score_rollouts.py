@@ -54,6 +54,8 @@ def score_rollout_record(
         "unsupported_derived_fraction": (
             breakdown.unsupported_derived_fraction
         ),
+        "proof_chain_fraction": breakdown.proof_chain_fraction,
+        "trivial_proof": breakdown.trivial_proof,
     }
 
 

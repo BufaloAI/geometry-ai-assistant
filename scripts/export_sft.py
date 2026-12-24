@@ -1,25 +1,38 @@
-"""Export verified geometry problems as SFT JSONL."""
+"""Export generated training families as deduplicated SFT JSONL."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+from typing import Iterable
 
 
 def _prompt(problem: dict[str, object]) -> str:
     givens = problem.get("givens", [])
+    objects = problem.get("objects", [])
+    if not isinstance(givens, list):
+        givens = []
+    if not isinstance(objects, list):
+        objects = []
     return "\n".join(
         (
             "Solve this geometry problem.",
-            f"Objects: {', '.join(problem.get('objects', []))}",
+            f"Objects: {', '.join(str(item) for item in objects)}",
             f"Program:\n{problem['program']}",
-            f"Givens: {', '.join(givens) if givens else '(none)'}",
+            f"Givens: {', '.join(str(item) for item in givens) if givens else '(none)'}",
             f"Goal: {problem['goal']}",
             "Return a JSON list of frozen proof steps.",
         )
     )
 
 
-def _problem_files(problems_dir: Path) -> list[Path]:
+def _problem_files(
+    problems_dir: Path,
+    *,
+    splits: tuple[str, ...],
+) -> list[Path]:
+    if not problems_dir.exists():
+        raise FileNotFoundError(f"problem directory does not exist: {problems_dir}")
     paths: list[Path] = []
     for path in sorted(problems_dir.rglob("*.json")):
         if path.name == "manifest.json":
@@ -28,48 +41,86 @@ def _problem_files(problems_dir: Path) -> list[Path]:
             value = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             continue
-        if isinstance(value, dict) and "program" in value and "goal" in value:
+        metadata = value.get("metadata") if isinstance(value, dict) else None
+        if (
+            not isinstance(value, dict)
+            or "program" not in value
+            or "goal" not in value
+            or not isinstance(metadata, dict)
+            or metadata.get("category") != "synthetic"
+            or not isinstance(metadata.get("family"), str)
+        ):
+            continue
+        split = next(
+            (parent.name for parent in path.parents if parent.name in {
+                "train",
+                "validation",
+                "test",
+            }),
+            None,
+        )
+        if split in splits:
             paths.append(path)
     return paths
 
 
+def _record(problem: dict[str, object]) -> dict[str, object]:
+    steps = problem.get("steps", [])
+    prompt = _prompt(problem)
+    response = json.dumps(steps, sort_keys=True)
+    return {
+        "id": str(problem["id"]),
+        "problem": str(problem.get("name", problem["id"])),
+        "prompt": prompt,
+        "response": response,
+        "messages": [
+            {"role": "user", "content": prompt},
+            {"role": "assistant", "content": response},
+        ],
+        "program": problem["program"],
+        "givens": problem.get("givens", []),
+        "goal": problem["goal"],
+        "steps": steps,
+    }
+
+
+def _fingerprint(record: dict[str, object]) -> str:
+    payload = f"{record['prompt']}\0{record['response']}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def export_sft_jsonl(
-    problems_dir: str | Path,
+    problems_dir: str | Path | Iterable[str | Path],
     output_path: str | Path,
+    *,
+    splits: tuple[str, ...] = ("train",),
 ) -> int:
-    """Write one SFT record per JSON problem file."""
-    root = Path(problems_dir)
+    """Write only generated training records; hand-authored problems are excluded."""
+    roots = (
+        [Path(problems_dir)]
+        if isinstance(problems_dir, (str, Path))
+        else [Path(path) for path in problems_dir]
+    )
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    seen: set[str] = set()
+    seen_fingerprints: set[str] = set()
+    seen_ids: set[str] = set()
     count = 0
     with output.open("w", encoding="utf-8") as handle:
-        for path in _problem_files(root):
-            problem = json.loads(path.read_text(encoding="utf-8"))
-            problem_id = str(problem["id"])
-            if problem_id in seen:
-                continue
-            seen.add(problem_id)
-            steps = problem.get("steps", [])
-            record = {
-                "id": problem_id,
-                "problem": str(problem.get("name", problem_id)),
-                "prompt": _prompt(problem),
-                "response": json.dumps(steps, sort_keys=True),
-                "messages": [
-                    {"role": "user", "content": _prompt(problem)},
-                    {
-                        "role": "assistant",
-                        "content": json.dumps(steps, sort_keys=True),
-                    },
-                ],
-                "program": problem["program"],
-                "givens": problem.get("givens", []),
-                "goal": problem["goal"],
-                "steps": steps,
-            }
-            handle.write(json.dumps(record, sort_keys=True) + "\n")
-            count += 1
+        for root in roots:
+            for path in _problem_files(root, splits=splits):
+                problem = json.loads(path.read_text(encoding="utf-8"))
+                record = _record(problem)
+                fingerprint = _fingerprint(record)
+                if (
+                    fingerprint in seen_fingerprints
+                    or record["id"] in seen_ids
+                ):
+                    continue
+                seen_fingerprints.add(fingerprint)
+                seen_ids.add(str(record["id"]))
+                handle.write(json.dumps(record, sort_keys=True) + "\n")
+                count += 1
     return count
 
 
@@ -80,43 +131,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("problems_dir", nargs="+", type=Path)
     parser.add_argument("--output", type=Path, default=Path("data/sft.jsonl"))
+    parser.add_argument(
+        "--split",
+        choices=("train", "validation", "test", "all"),
+        default="train",
+    )
     arguments = parser.parse_args()
-    count = 0
-    if len(arguments.problems_dir) == 1:
-        count = export_sft_jsonl(arguments.problems_dir[0], arguments.output)
-    else:
-        output = arguments.output
-        output.parent.mkdir(parents=True, exist_ok=True)
-        seen: set[str] = set()
-        with output.open("w", encoding="utf-8") as handle:
-            for directory in arguments.problems_dir:
-                for path in _problem_files(directory):
-                    problem = json.loads(path.read_text(encoding="utf-8"))
-                    problem_id = str(problem["id"])
-                    if problem_id in seen:
-                        continue
-                    seen.add(problem_id)
-                    steps = problem.get("steps", [])
-                    record = {
-                        "id": problem_id,
-                        "problem": str(problem.get("name", problem_id)),
-                        "prompt": _prompt(problem),
-                        "response": json.dumps(steps, sort_keys=True),
-                        "messages": [
-                            {"role": "user", "content": _prompt(problem)},
-                            {
-                                "role": "assistant",
-                                "content": json.dumps(steps, sort_keys=True),
-                            },
-                        ],
-                        "program": problem["program"],
-                        "givens": problem.get("givens", []),
-                        "goal": problem["goal"],
-                        "steps": steps,
-                    }
-                    handle.write(json.dumps(record, sort_keys=True) + "\n")
-                    count += 1
-    print(json.dumps({"count": count, "output": str(arguments.output)}))
+    splits = (
+        ("train", "validation", "test")
+        if arguments.split == "all"
+        else (arguments.split,)
+    )
+    count = export_sft_jsonl(
+        arguments.problems_dir,
+        arguments.output,
+        splits=splits,
+    )
+    print(json.dumps({"count": count, "split": arguments.split, "output": str(arguments.output)}))
 
 
 if __name__ == "__main__":

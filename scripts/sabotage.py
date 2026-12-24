@@ -245,6 +245,7 @@ def run_sabotage(
     n: int = 20,
     seed: int = 0,
     tolerance: float = DEFAULT_TOLERANCE,
+    goals_only: bool = False,
 ) -> SabotageReport:
     """Test point, vertex, and predicate perturbations of verified problem claims."""
     category_names = (
@@ -291,9 +292,12 @@ def run_sabotage(
         point_names = tuple(
             name for name, value in figure.items() if isinstance(value, Point)
         )
-        claim_sources = {
-            step["claim"] for step in problem["steps"]
-        } | {problem["goal"]}
+        claim_sources = (
+            {problem["goal"]}
+            if goals_only
+            else {step["claim"] for step in problem["steps"]}
+            | {problem["goal"]}
+        )
         for source in sorted(claim_sources):
             parsed = parse_claim(source)
             original = verify_claim(
@@ -412,11 +416,21 @@ def main() -> None:
     )
     parser.add_argument("--n", type=int, default=20)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--goals-only",
+        action="store_true",
+        help="audit only each problem's goal claim",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("verify.claims").setLevel(logging.WARNING)
     logging.getLogger("verify.predicates").setLevel(logging.WARNING)
-    run_sabotage(arguments.problems_dir, n=arguments.n, seed=arguments.seed)
+    run_sabotage(
+        arguments.problems_dir,
+        n=arguments.n,
+        seed=arguments.seed,
+        goals_only=arguments.goals_only,
+    )
 
 
 if __name__ == "__main__":

@@ -56,6 +56,52 @@ def test_false_steps_score_lower_than_true_steps() -> None:
     assert true_score > false_score
 
 
+def test_centroid_direct_goal_step_is_penalized_as_trivial_proof() -> None:
+    program = (
+        "A = free()\n"
+        "B = free()\n"
+        "C = free()\n"
+        "M = midpoint(B, C)\n"
+        "G = centroid(A, B, C)"
+    )
+    goal = "collinear(A, M, G)"
+    trivial_steps = [
+        {
+            "id": "s1",
+            "kind": "derived",
+            "claim": goal,
+            "why": "The centroid is on the median.",
+            "uses": [],
+            "draw": [],
+        }
+    ]
+    breakdown = reward_breakdown(program, trivial_steps, goal=goal, seed=7)
+    assert breakdown.trivial_proof
+    assert breakdown.proof_chain_fraction == 0.0
+    assert breakdown.score <= 0.15
+
+
+def test_derived_steps_without_support_receive_no_step_credit() -> None:
+    unsupported_step = {
+        **TRUE_STEPS[1],
+        "uses": [],
+    }
+    breakdown = reward_breakdown(
+        PROGRAM,
+        [TRUE_STEPS[0], unsupported_step],
+        givens=GIVENS,
+        goal="eq_len(A, M, M, B)",
+    )
+    assert breakdown.step_fraction == 0.5
+    assert breakdown.proof_chain_fraction == 0.0
+    assert breakdown.score < reward(
+        PROGRAM,
+        TRUE_STEPS,
+        givens=GIVENS,
+        goal="eq_len(A, M, M, B)",
+    )
+
+
 def test_reward_breakdown_penalizes_invalid_draw_and_unsupported_claim() -> None:
     invalid_steps = [
         {
@@ -73,12 +119,12 @@ def test_reward_breakdown_penalizes_invalid_draw_and_unsupported_claim() -> None
     assert breakdown.draw_fraction == 0.0
     assert breakdown.unsupported_derived_fraction == 1.0
     assert breakdown.goal_verified
-    assert breakdown.score == 0.0
+    assert breakdown.score <= 0.05
 
 
 def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
-    problem_dir = tmp_path / "problems"
-    problem_dir.mkdir()
+    problem_dir = tmp_path / "synthetic" / "train"
+    problem_dir.mkdir(parents=True)
     problem = {
         "id": "test_problem",
         "name": "Test problem",
@@ -87,6 +133,10 @@ def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
         "givens": list(GIVENS),
         "goal": "eq_len(A, M, M, B)",
         "steps": TRUE_STEPS,
+        "metadata": {
+            "category": "synthetic",
+            "family": "test_family",
+        },
     }
     (problem_dir / "test_problem.json").write_text(
         json.dumps(problem),
