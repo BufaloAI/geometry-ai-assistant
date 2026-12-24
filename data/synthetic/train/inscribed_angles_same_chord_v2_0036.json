@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Q, D, C, Q, T, C)",
+    "expression": "concyclic(G, S, W, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Q, D, C, Q, T, C)",
+  "goal": "concyclic(G, S, W, F)",
   "id": "inscribed_angles_same_chord_v2_0036",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3823,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3822,
+    "program_hash": "76b70a394d715756fd9c5781068ed1856a19271292102eeaf4b90efa66c0e97c",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 36",
+  "name": "Synthetic cyclic quadrilateral closure 36",
   "objects": [
-    "E",
+    "Z",
+    "O",
+    "W",
+    "H",
+    "B",
+    "U",
+    "G",
+    "J",
     "Q",
-    "C",
+    "M",
+    "S",
+    "V",
     "T",
-    "D"
+    "A",
+    "L",
+    "C",
+    "X",
+    "N",
+    "K",
+    "E",
+    "Y",
+    "R",
+    "D",
+    "F",
+    "I",
+    "P"
   ],
-  "program": "E = free()\nQ = free()\nC = rotate(Q, E, 180)\nT = rotate(Q, E, 60)\nD = rotate(Q, E, 30)",
+  "program": "Z = free()\nO = free()\nW = free()\nH = free()\nB = free()\nU = free()\nG = free()\nJ = free()\nQ = free()\nM = free()\nS = free()\nV = centroid(G, S, W)\nT = circumcenter(G, S, W)\nA = angle_bisector_foot(G, S, W)\nL = circumcircle(G, S, W)\nC = midpoint(G, S)\nX = free()\nN = rotate(X, Q, 180)\nK = midpoint(G, W)\nE = reflection(W, G, S)\nY = orthocenter(G, S, W)\nR = rotate(X, Q, 30)\nD = rotate(X, Q, 60)\nF = circle_point(L)\nI = midpoint(S, W)\nP = foot(W, G, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, D, C, T)",
+      "claim": "collinear(G, C, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Q, D, C, Q, T, C)",
+      "claim": "eq_len(G, C, C, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, K, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, K, K, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, S, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, S, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, S, W, F)",
       "draw": [
         {
           "objs": [
-            "QDC",
-            "QTC"
+            "G",
+            "S",
+            "W",
+            "F"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5",
+        "s6"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(C, K, S, W)",
+      "draw": [
+        {
+          "objs": [
+            "CK",
+            "SW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

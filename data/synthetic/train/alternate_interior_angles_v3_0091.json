@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(E, U, G, E, T, I)",
+    "expression": "eq_angle(V, F, R, M, F, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(T, I, U, G)"
+    "parallel(A, T, O, X)"
   ],
-  "goal": "eq_angle(E, U, G, E, T, I)",
+  "goal": "eq_angle(V, F, R, M, F, R)",
   "id": "alternate_interior_angles_v3_0091",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3658,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3657,
+    "program_hash": "dbd056453acd3be45da291b473829987bddc8183ffb41ce40eee35ec572827df",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 91",
+  "name": "Synthetic angle bisector equal angles 91",
   "objects": [
+    "L",
+    "M",
+    "P",
+    "C",
+    "A",
+    "V",
+    "J",
+    "Q",
+    "D",
     "I",
     "T",
+    "H",
+    "O",
+    "W",
+    "X",
+    "F",
+    "U",
+    "K",
+    "Z",
+    "S",
+    "B",
+    "N",
+    "R",
     "E",
-    "G",
-    "U"
+    "Y",
+    "G"
   ],
-  "program": "I = free()\nT = free()\nE = free()\nG = midpoint(E, I)\nU = midpoint(E, T)",
+  "program": "L = free()\nM = free()\nP = free()\nC = free()\nA = free()\nV = free()\nJ = free()\nQ = free()\nD = free()\nI = free()\nT = free()\nH = free()\nO = midpoint(I, A)\nW = midpoint(V, M)\nX = midpoint(I, T)\nF = free()\nU = midpoint(V, F)\nK = reflection(M, V, F)\nZ = midpoint(F, M)\nS = circumcircle(V, F, M)\nB = foot(M, V, F)\nN = orthocenter(V, F, M)\nR = angle_bisector_foot(V, F, M)\nE = circle_point(S)\nY = circumcenter(V, F, M)\nG = rotate(M, B, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(T, I, U, G)",
+      "claim": "parallel(A, T, O, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(E, U, T)",
+      "claim": "collinear(I, O, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, G, I)",
+      "claim": "collinear(I, X, T)",
       "draw": [
         {
           "objs": [
-            "E",
-            "I"
+            "I",
+            "T"
           ],
           "op": "add_line"
         }
@@ -67,24 +90,76 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(E, U, G, E, T, I)",
+      "claim": "collinear(V, U, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, R, M)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, F, R, M, F, R)",
       "draw": [
         {
           "objs": [
-            "EUG",
-            "ETI"
+            "VFR",
+            "MFR"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(V, M, V, K)",
+      "draw": [
+        {
+          "objs": [
+            "VM",
+            "VK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(I, X, X, T)",
+      "draw": [
+        {
+          "objs": [
+            "IX",
+            "XT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

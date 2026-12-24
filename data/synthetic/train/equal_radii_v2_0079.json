@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, Z, J, Y)",
+    "expression": "eq_len(T, D, T, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, Z, J, Y)",
+  "goal": "eq_len(T, D, T, X)",
   "id": "equal_radii_v2_0079",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2546,
+    "instance_seed": 2545,
+    "program_hash": "a50b869ae3f4e4e9f4e8ab541049de423de008cb29af6ebcbfd63582345bee9a",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 79",
   "objects": [
-    "F",
-    "Z",
-    "N",
-    "M",
     "J",
-    "Y"
+    "R",
+    "U",
+    "I",
+    "D",
+    "H",
+    "Z",
+    "S",
+    "V",
+    "C",
+    "A",
+    "Y",
+    "T",
+    "G",
+    "B",
+    "E",
+    "K",
+    "W",
+    "N",
+    "F",
+    "X",
+    "O",
+    "P",
+    "Q",
+    "L",
+    "M"
   ],
-  "program": "F = free()\nZ = free()\nN = free()\nM = circumcircle(Z, F, N)\nJ = circumcenter(Z, F, N)\nY = circle_point(M)",
+  "program": "J = free()\nR = free()\nU = free()\nI = free()\nD = free()\nH = free()\nZ = free()\nS = midpoint(Z, R)\nV = free()\nC = free()\nA = circumcircle(D, I, C)\nY = free()\nT = circumcenter(D, I, C)\nG = foot(R, Z, Y)\nB = centroid(Z, Y, R)\nE = orthocenter(Z, Y, R)\nK = midpoint(Y, R)\nW = circumcenter(Z, Y, R)\nN = rotate(R, G, 90)\nF = angle_bisector_foot(Z, Y, R)\nX = circle_point(A)\nO = reflection(R, Z, Y)\nP = midpoint(Z, Y)\nQ = circumcircle(Z, Y, R)\nL = rotate(W, Z, 270)\nM = circle_point(Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, F, N, Y)",
+      "claim": "concyclic(D, I, C, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, Z, J, Y)",
+      "claim": "collinear(Z, P, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, P, P, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, S, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, S, S, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(R, G, G, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, P, R, Y)",
       "draw": [
         {
           "objs": [
-            "JZ",
-            "JY"
+            "SP",
+            "RY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(T, D, T, X)",
+      "draw": [
+        {
+          "objs": [
+            "TD",
+            "TX"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "angle_is(R, G, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RG",
+            "GN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

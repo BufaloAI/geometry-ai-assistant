@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, E, E, S)",
+    "expression": "eq_len(X, A, A, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, E, E, S)",
+  "goal": "eq_len(X, A, A, S)",
   "id": "midpoint_equal_halves_v1_0064",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2090,
+    "program_hash": "6bff206f9773ce8fd692d37548860e9646cbc5a92a116bd7577e00fde153bd68",
     "rule": "midpoint_equal_halves",
     "split": "train"
   },
   "name": "Synthetic midpoint equal halves 64",
   "objects": [
+    "Z",
     "X",
+    "M",
     "S",
-    "E"
+    "P",
+    "A",
+    "C",
+    "Y",
+    "D",
+    "E",
+    "V",
+    "B",
+    "K",
+    "L",
+    "I",
+    "U",
+    "F",
+    "H",
+    "T",
+    "Q",
+    "O",
+    "G",
+    "R",
+    "N",
+    "W",
+    "J"
   ],
-  "program": "X = free()\nS = free()\nE = midpoint(X, S)",
+  "program": "Z = free()\nX = free()\nM = free()\nS = free()\nP = free()\nA = midpoint(X, S)\nC = free()\nY = free()\nD = free()\nE = free()\nV = free()\nB = free()\nK = free()\nL = free()\nI = reflection(L, E, C)\nU = midpoint(E, L)\nF = orthocenter(E, C, L)\nH = free()\nT = centroid(E, C, L)\nQ = circumcircle(E, C, L)\nO = midpoint(E, C)\nG = circle_point(Q)\nR = foot(L, E, C)\nN = midpoint(C, L)\nW = angle_bisector_foot(E, C, L)\nJ = circumcenter(E, C, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, E, S)",
+      "claim": "collinear(X, A, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, E, E, S)",
+      "claim": "eq_len(C, L, C, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, L, I, C, I, L)",
       "draw": [
         {
           "objs": [
-            "XE",
-            "ES"
+            "CLI",
+            "CIL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(X, A, A, S)",
+      "draw": [
+        {
+          "objs": [
+            "XA",
+            "AS"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

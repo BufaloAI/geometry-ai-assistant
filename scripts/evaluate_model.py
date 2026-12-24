@@ -112,13 +112,13 @@ def evaluate_model(
     problems_dir: str | Path,
     *,
     client: ModelClient | None = None,
-    baseline: bool = False,
+    oracle: bool = False,
     retry_cap: int = 0,
     n: int = 20,
     seed: int = 0,
     limit_per_split: int | None = None,
 ) -> dict[str, object]:
-    """Run baseline or endpoint evaluation over both required test splits."""
+    """Run oracle or endpoint evaluation over both required test splits."""
     root = Path(problems_dir)
     if limit_per_split is not None and (
         isinstance(limit_per_split, bool)
@@ -126,7 +126,7 @@ def evaluate_model(
         or limit_per_split < 1
     ):
         raise ValueError("limit_per_split must be a positive integer")
-    if not baseline and client is None:
+    if not oracle and client is None:
         client = OpenAICompatibleClient()
 
     split_counts: dict[str, dict[str, int]] = {}
@@ -141,11 +141,11 @@ def evaluate_model(
         counts = _new_counts()
         for problem_index, (_, problem) in enumerate(problems):
             problem_seed = seed + split_index * 1_000_003 + problem_index
-            if baseline:
+            if oracle:
                 raw_steps = problem.get("steps")
                 if not isinstance(raw_steps, list):
                     raise ValueError(
-                        f"baseline problem {problem.get('id')!r} has no steps"
+                        f"oracle problem {problem.get('id')!r} has no steps"
                     )
                 steps = tuple(raw_steps)
             else:
@@ -185,9 +185,9 @@ def evaluate_model(
             except GeometryError:
                 goal_verified = False
 
-            if baseline and (not validation.valid or not goal_verified):
+            if oracle and (not validation.valid or not goal_verified):
                 raise ValueError(
-                    f"baseline proof failed for problem {problem.get('id')!r}"
+                    f"oracle proof failed for problem {problem.get('id')!r}"
                 )
 
             counts["problems"] += 1
@@ -219,7 +219,7 @@ def evaluate_model(
             combined[key] += value
 
     return {
-        "mode": "baseline" if baseline else "model",
+        "mode": "oracle" if oracle else "model",
         "seed": seed,
         "splits": {
             split: _metrics(counts)
@@ -232,7 +232,7 @@ def evaluate_model(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("problems_dir", type=Path, nargs="?", default=Path("data/synthetic"))
-    parser.add_argument("--baseline", action="store_true")
+    parser.add_argument("--oracle", action="store_true")
     parser.add_argument("--base-url")
     parser.add_argument("--api-key")
     parser.add_argument("--model")
@@ -243,7 +243,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     arguments = parser.parse_args()
     client = None
-    if not arguments.baseline:
+    if not arguments.oracle:
         client = OpenAICompatibleClient(
             base_url=arguments.base_url,
             api_key=arguments.api_key,
@@ -252,7 +252,7 @@ def main() -> None:
     report = evaluate_model(
         arguments.problems_dir,
         client=client,
-        baseline=arguments.baseline,
+        oracle=arguments.oracle,
         retry_cap=arguments.retry_cap,
         n=arguments.n,
         seed=arguments.seed,

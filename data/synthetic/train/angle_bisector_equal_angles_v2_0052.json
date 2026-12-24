@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, Z, I, G, Z, I)",
+    "expression": "eq_angle(X, W, Q, D, W, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(P, Z, I, G, Z, I)",
+  "goal": "eq_angle(X, W, Q, D, W, Q)",
   "id": "angle_bisector_equal_angles_v2_0052",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4499,
+    "instance_seed": 4498,
+    "program_hash": "6bd4b7e8a1ef16398860deaff5eeda14d47c4933200a296398710cd838aa43ee",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 52",
   "objects": [
-    "P",
-    "Z",
+    "V",
+    "K",
+    "J",
     "G",
-    "I"
+    "S",
+    "H",
+    "W",
+    "D",
+    "B",
+    "X",
+    "I",
+    "A",
+    "C",
+    "Z",
+    "Q",
+    "N",
+    "Y",
+    "R",
+    "F",
+    "M",
+    "P",
+    "O",
+    "U",
+    "L",
+    "T",
+    "E"
   ],
-  "program": "P = free()\nZ = free()\nG = free()\nI = angle_bisector_foot(P, Z, G)",
+  "program": "V = free()\nK = free()\nJ = free()\nG = free()\nS = free()\nH = free()\nW = free()\nD = free()\nB = midpoint(W, D)\nX = free()\nI = foot(D, X, W)\nA = circumcircle(X, W, D)\nC = free()\nZ = rotate(D, I, 90)\nQ = angle_bisector_foot(X, W, D)\nN = centroid(X, W, D)\nY = midpoint(X, D)\nR = free()\nF = orthocenter(X, W, D)\nM = midpoint(X, W)\nP = circumcenter(X, W, D)\nO = circle_point(A)\nU = free()\nL = rotate(P, X, 270)\nT = angle_bisector_foot(G, R, S)\nE = reflection(D, X, W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, I, G)",
+      "claim": "collinear(X, M, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, Z, I, G, Z, I)",
+      "claim": "perp(D, I, I, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, Q, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, D, X, E)",
       "draw": [
         {
           "objs": [
-            "PZI",
-            "GZI"
+            "XD",
+            "XE"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(X, W, Q, D, W, Q)",
+      "draw": [
+        {
+          "objs": [
+            "XWQ",
+            "DWQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(D, I, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DI",
+            "IZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

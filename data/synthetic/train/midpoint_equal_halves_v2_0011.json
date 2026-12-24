@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(G, J, J, N)",
+    "expression": "parallel(Z, Y, O, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(G, J, J, N)",
+  "goal": "parallel(Z, Y, O, R)",
   "id": "midpoint_equal_halves_v2_0011",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2147,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "de7555d0978093edcb2eaac17391e4db1e2fc0da3fa3792a61a8e787c6425e2d",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 11",
+  "name": "Synthetic triangle midsegment parallel 11",
   "objects": [
-    "G",
+    "F",
+    "V",
+    "D",
+    "J",
     "N",
-    "J"
+    "G",
+    "W",
+    "M",
+    "K",
+    "X",
+    "S",
+    "O",
+    "R",
+    "E",
+    "T",
+    "Y",
+    "B",
+    "H",
+    "I",
+    "L",
+    "U",
+    "Q",
+    "Z",
+    "C",
+    "P",
+    "A"
   ],
-  "program": "G = free()\nN = free()\nJ = midpoint(G, N)",
+  "program": "F = free()\nV = free()\nD = free()\nJ = free()\nN = free()\nG = free()\nW = midpoint(G, N)\nM = free()\nK = free()\nX = free()\nS = free()\nO = free()\nR = free()\nE = centroid(J, O, R)\nT = reflection(R, J, O)\nY = midpoint(J, R)\nB = circumcenter(J, O, R)\nH = foot(R, J, O)\nI = rotate(R, H, 90)\nL = rotate(B, J, 270)\nU = midpoint(O, R)\nQ = orthocenter(J, O, R)\nZ = midpoint(J, O)\nC = circumcircle(J, O, R)\nP = circle_point(C)\nA = angle_bisector_foot(J, O, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(G, J, N)",
+      "claim": "collinear(J, Z, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, J, J, N)",
+      "claim": "eq_len(J, Z, Z, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, Y, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, Y, Y, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Z, Y, O, R)",
       "draw": [
         {
           "objs": [
-            "GJ",
-            "JN"
+            "ZY",
+            "OR"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

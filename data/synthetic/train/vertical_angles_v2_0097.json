@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, U, D, W, U, S)",
+    "expression": "eq_angle(F, N, X, T, N, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, U, D, W, U, S)",
+  "goal": "eq_angle(F, N, X, T, N, X)",
   "id": "vertical_angles_v2_0097",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3224,
-    "rule": "vertical_angles",
+    "instance_seed": 3223,
+    "program_hash": "df461aa1a08a10a0df63c2e103dbb730886b4ebe04a4fb87877f04f4f1c3461e",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 97",
+  "name": "Synthetic angle bisector equal angles 97",
   "objects": [
-    "U",
-    "D",
+    "B",
+    "T",
     "Z",
+    "P",
+    "F",
     "S",
-    "W"
+    "G",
+    "W",
+    "U",
+    "Q",
+    "E",
+    "A",
+    "N",
+    "D",
+    "R",
+    "H",
+    "L",
+    "J",
+    "C",
+    "X",
+    "V",
+    "Y",
+    "M",
+    "O",
+    "I",
+    "K"
   ],
-  "program": "U = free()\nD = free()\nZ = free()\nS = rotate(D, U, 180)\nW = rotate(Z, U, 180)",
+  "program": "B = free()\nT = free()\nZ = free()\nP = free()\nF = free()\nS = free()\nG = free()\nW = rotate(P, S, 180)\nU = free()\nQ = free()\nE = free()\nA = midpoint(F, T)\nN = free()\nD = circumcircle(F, N, T)\nR = free()\nH = rotate(R, S, 180)\nL = orthocenter(F, N, T)\nJ = midpoint(F, N)\nC = midpoint(N, T)\nX = angle_bisector_foot(F, N, T)\nV = foot(T, F, N)\nY = reflection(T, F, N)\nM = circle_point(D)\nO = free()\nI = circumcenter(F, N, T)\nK = centroid(F, N, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, U, W)",
+      "claim": "collinear(P, S, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(D, U, S)",
+      "claim": "collinear(R, S, H)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,107 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, U, D, W, U, S)",
+      "claim": "collinear(F, J, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, J, J, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, A, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, A, A, T)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, X, T)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(A, J, T, N)",
       "draw": [
         {
           "objs": [
-            "ZUD",
-            "WUS"
+            "AJ",
+            "TN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(P, S, R, W, S, H)",
+      "draw": [
+        {
+          "objs": [
+            "PSR",
+            "WSH"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(F, N, X, T, N, X)",
+      "draw": [
+        {
+          "objs": [
+            "FNX",
+            "TNX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

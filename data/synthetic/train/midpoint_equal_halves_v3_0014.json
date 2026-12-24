@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Z, A, A, P)",
+    "expression": "angle_is(O, C, H, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Z, A, A, P)",
+  "goal": "angle_is(O, C, H, 90.0)",
   "id": "midpoint_equal_halves_v3_0014",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
     "instance_seed": 2260,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "25824a285122b968d606e56960662b8c067b93750095303638b422dc1f61e252",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 14",
+  "name": "Synthetic perpendicular right angle 14",
   "objects": [
-    "Z",
     "P",
-    "A"
+    "M",
+    "Z",
+    "X",
+    "Q",
+    "O",
+    "W",
+    "I",
+    "A",
+    "B",
+    "S",
+    "Y",
+    "T",
+    "J",
+    "V",
+    "E",
+    "D",
+    "G",
+    "U",
+    "N",
+    "K",
+    "L",
+    "R",
+    "F",
+    "C",
+    "H"
   ],
-  "program": "Z = free()\nP = free()\nA = midpoint(Z, P)",
+  "program": "P = free()\nM = free()\nZ = free()\nX = free()\nQ = free()\nO = free()\nW = free()\nI = midpoint(Z, P)\nA = free()\nB = free()\nS = free()\nY = angle_bisector_foot(A, Q, O)\nT = reflection(O, A, Q)\nJ = circumcenter(A, Q, O)\nV = orthocenter(A, Q, O)\nE = midpoint(Q, O)\nD = midpoint(A, O)\nG = circumcircle(A, Q, O)\nU = rotate(J, A, 270)\nN = free()\nK = circle_point(G)\nL = midpoint(A, Q)\nR = free()\nF = centroid(A, Q, O)\nC = foot(O, A, Q)\nH = rotate(O, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, A, P)",
+      "claim": "collinear(A, L, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, A, A, P)",
+      "claim": "perp(O, C, C, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, O, A, T)",
       "draw": [
         {
           "objs": [
-            "ZA",
-            "AP"
+            "AO",
+            "AT"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(O, C, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OC",
+            "CH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

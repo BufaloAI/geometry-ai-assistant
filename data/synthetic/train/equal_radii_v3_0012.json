@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(I, W, I, L)",
+    "expression": "eq_angle(S, I, R, S, R, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(I, W, I, L)",
+  "goal": "eq_angle(S, I, R, S, R, I)",
   "id": "equal_radii_v3_0012",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2589,
-    "rule": "equal_radii",
+    "instance_seed": 2588,
+    "program_hash": "6aaece41799a5e1189cc88c2c06bc43fd7250dd879396d53cbb574260aa0a262",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 12",
+  "name": "Synthetic isosceles base angles 12",
   "objects": [
-    "W",
-    "R",
+    "Q",
+    "B",
+    "C",
+    "L",
+    "G",
+    "A",
     "N",
+    "T",
+    "S",
+    "H",
     "I",
+    "R",
     "Y",
-    "L"
+    "W",
+    "D",
+    "F",
+    "P",
+    "K",
+    "E",
+    "J",
+    "V",
+    "X",
+    "O",
+    "Z",
+    "M",
+    "U"
   ],
-  "program": "W = free()\nR = free()\nN = free()\nI = circumcenter(W, N, R)\nY = circumcircle(W, N, R)\nL = circle_point(Y)",
+  "program": "Q = free()\nB = free()\nC = free()\nL = free()\nG = free()\nA = free()\nN = free()\nT = free()\nS = free()\nH = midpoint(C, S)\nI = free()\nR = reflection(I, C, S)\nY = midpoint(S, I)\nW = free()\nD = foot(I, C, S)\nF = circumcircle(C, S, I)\nP = circle_point(F)\nK = circumcenter(C, S, I)\nE = rotate(K, C, 270)\nJ = orthocenter(C, S, I)\nV = midpoint(C, I)\nX = free()\nO = circumcircle(T, X, B)\nZ = circumcenter(T, X, B)\nM = angle_bisector_foot(C, S, I)\nU = circle_point(O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(W, N, R, L)",
+      "claim": "eq_len(S, I, S, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,14 +61,14 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(I, W, I, L)",
+      "claim": "eq_angle(S, I, R, S, R, I)",
       "draw": [
         {
           "objs": [
-            "IW",
-            "IL"
+            "SIR",
+            "SRI"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
       "id": "s2",
@@ -54,7 +76,7 @@
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

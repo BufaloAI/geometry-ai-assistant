@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, H, B, F, O, B)",
+    "expression": "eq_angle(X, I, T, X, T, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, H, B, F, O, B)",
+  "goal": "eq_angle(X, I, T, X, T, I)",
   "id": "inscribed_angles_same_chord_v3_0055",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3952,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3951,
+    "program_hash": "575cbab9a1dc5d7da3b81fe19ac1d25964e104491bf6e0067dee6292cf662bc9",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 55",
+  "name": "Synthetic isosceles base angles 55",
   "objects": [
-    "F",
-    "R",
+    "E",
+    "K",
+    "N",
+    "G",
+    "Z",
     "H",
+    "P",
     "O",
-    "B"
+    "I",
+    "D",
+    "A",
+    "X",
+    "M",
+    "S",
+    "B",
+    "R",
+    "Y",
+    "U",
+    "Q",
+    "L",
+    "C",
+    "T",
+    "F",
+    "W",
+    "J",
+    "V"
   ],
-  "program": "F = free()\nR = free()\nH = rotate(F, R, 30)\nO = rotate(F, R, 60)\nB = rotate(F, R, 180)",
+  "program": "E = free()\nK = free()\nN = free()\nG = free()\nZ = free()\nH = free()\nP = rotate(G, Z, 60)\nO = free()\nI = free()\nD = midpoint(N, I)\nA = free()\nX = free()\nM = centroid(N, X, I)\nS = circumcircle(N, X, I)\nB = angle_bisector_foot(N, X, I)\nR = foot(I, N, X)\nY = rotate(G, Z, 180)\nU = rotate(G, Z, 30)\nQ = orthocenter(N, X, I)\nL = free()\nC = midpoint(N, X)\nT = reflection(I, N, X)\nF = midpoint(X, I)\nW = circle_point(S)\nJ = circumcenter(N, X, I)\nV = rotate(J, N, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(F, H, B, O)",
+      "claim": "concyclic(G, U, Y, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, H, B, F, O, B)",
+      "claim": "collinear(N, C, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, I, X, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, B, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, I, N, T)",
       "draw": [
         {
           "objs": [
-            "FHB",
-            "FOB"
+            "NI",
+            "NT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(N, X, B, I, X, B)",
+      "draw": [
+        {
+          "objs": [
+            "NXB",
+            "IXB"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(X, I, T, X, T, I)",
+      "draw": [
+        {
+          "objs": [
+            "XIT",
+            "XTI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(G, U, Y, G, P, Y)",
+      "draw": [
+        {
+          "objs": [
+            "GUY",
+            "GPY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

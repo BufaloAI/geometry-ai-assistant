@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, Z, J, H)",
+    "expression": "parallel(K, V, D, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, Z, J, H)",
+  "goal": "parallel(K, V, D, W)",
   "id": "reflection_equal_distances_v3_0079",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4966,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4965,
+    "program_hash": "334015afb1be241ee3a77f64cc8894001530088490d7337b6bf63be239d483e3",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 79",
+  "name": "Synthetic triangle midsegment parallel 79",
   "objects": [
-    "A",
-    "Z",
-    "J",
     "L",
-    "H"
+    "W",
+    "C",
+    "Y",
+    "Z",
+    "D",
+    "N",
+    "G",
+    "X",
+    "H",
+    "I",
+    "J",
+    "O",
+    "V",
+    "E",
+    "A",
+    "K",
+    "F",
+    "B",
+    "U",
+    "S",
+    "Q",
+    "R",
+    "P",
+    "T",
+    "M"
   ],
-  "program": "A = free()\nZ = free()\nJ = free()\nL = midpoint(J, A)\nH = reflection(Z, J, A)",
+  "program": "L = free()\nW = free()\nC = free()\nY = free()\nZ = free()\nD = free()\nN = angle_bisector_foot(Y, D, W)\nG = circumcircle(Y, D, W)\nX = midpoint(D, W)\nH = circumcenter(Y, D, W)\nI = free()\nJ = reflection(W, Y, D)\nO = centroid(Y, D, W)\nV = midpoint(Y, W)\nE = free()\nA = free()\nK = midpoint(Y, D)\nF = free()\nB = free()\nU = circle_point(G)\nS = free()\nQ = rotate(H, Y, 270)\nR = free()\nP = foot(W, Y, D)\nT = midpoint(R, F)\nM = reflection(C, R, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, L, A)",
+      "claim": "collinear(R, T, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, Z, J, H)",
+      "claim": "collinear(Y, K, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, K, K, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, V, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, V, V, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, W, D, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, V, D, W)",
       "draw": [
         {
           "objs": [
-            "JZ",
-            "JH"
+            "KV",
+            "DW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(R, C, R, M)",
+      "draw": [
+        {
+          "objs": [
+            "RC",
+            "RM"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(D, W, J, D, J, W)",
+      "draw": [
+        {
+          "objs": [
+            "DWJ",
+            "DJW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

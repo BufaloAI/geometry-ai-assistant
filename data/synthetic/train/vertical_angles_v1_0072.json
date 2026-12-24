@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(G, C, K, Q, C, J)",
+    "expression": "eq_angle(U, Z, I, S, Z, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(G, C, K, Q, C, J)",
+  "goal": "eq_angle(U, Z, I, S, Z, W)",
   "id": "vertical_angles_v1_0072",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3089,
+    "instance_seed": 3088,
+    "program_hash": "652bcb84ef66e88d60cfe5577e964533283b3e22c31a956db1459af984502f40",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 72",
   "objects": [
+    "D",
+    "M",
+    "P",
+    "B",
+    "Z",
+    "U",
     "G",
-    "C",
-    "K",
+    "O",
+    "J",
+    "I",
+    "Y",
     "Q",
-    "J"
+    "W",
+    "K",
+    "S",
+    "H",
+    "N",
+    "F",
+    "T",
+    "L",
+    "E",
+    "A",
+    "X",
+    "V",
+    "R",
+    "C"
   ],
-  "program": "G = free()\nC = free()\nK = free()\nQ = rotate(G, C, 180)\nJ = rotate(K, C, 180)",
+  "program": "D = free()\nM = free()\nP = free()\nB = free()\nZ = free()\nU = free()\nG = free()\nO = free()\nJ = midpoint(M, B)\nI = free()\nY = free()\nQ = free()\nW = rotate(I, Z, 180)\nK = foot(B, Q, M)\nS = rotate(U, Z, 180)\nH = midpoint(Q, B)\nN = circumcenter(Q, M, B)\nF = rotate(N, Q, 270)\nT = midpoint(Q, M)\nL = circumcircle(Q, M, B)\nE = rotate(B, K, 90)\nA = circle_point(L)\nX = centroid(Q, M, B)\nV = angle_bisector_foot(Q, M, B)\nR = free()\nC = reflection(B, Q, M)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(G, C, Q)",
+      "claim": "collinear(I, Z, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(K, C, J)",
+      "claim": "collinear(U, Z, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,21 +70,67 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(G, C, K, Q, C, J)",
+      "claim": "eq_len(M, B, M, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, Z, U, W, Z, S)",
       "draw": [
         {
           "objs": [
-            "GCK",
-            "QCJ"
+            "IZU",
+            "WZS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
+      ],
+      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(M, B, C, M, C, B)",
+      "draw": [
+        {
+          "objs": [
+            "MBC",
+            "MCB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(U, Z, I, S, Z, W)",
+      "draw": [
+        {
+          "objs": [
+            "UZI",
+            "SZW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
     }

@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(L, D, J)",
+    "expression": "concyclic(W, F, Z, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(L, D, J)",
+  "goal": "concyclic(W, F, Z, T)",
   "id": "ceva_medians_concurrent_v1_0006",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5423,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5422,
+    "program_hash": "775dd3c91f3f1aca22498356fb784cfd03b563fe4ef6fc3fae976555ba663ba2",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 6",
+  "name": "Synthetic cyclic quadrilateral closure 6",
   "objects": [
-    "P",
-    "C",
-    "D",
-    "L",
-    "J",
+    "Z",
+    "Q",
+    "N",
+    "R",
+    "O",
+    "W",
     "Y",
-    "R"
+    "C",
+    "E",
+    "F",
+    "G",
+    "K",
+    "A",
+    "V",
+    "M",
+    "D",
+    "I",
+    "U",
+    "J",
+    "S",
+    "T",
+    "L",
+    "X",
+    "H",
+    "P",
+    "B"
   ],
-  "program": "P = free()\nC = free()\nD = midpoint(P, C)\nL = free()\nJ = centroid(P, C, L)\nY = midpoint(C, L)\nR = midpoint(P, L)",
+  "program": "Z = free()\nQ = free()\nN = free()\nR = free()\nO = free()\nW = free()\nY = free()\nC = free()\nE = midpoint(W, Z)\nF = free()\nG = angle_bisector_foot(W, F, Z)\nK = midpoint(C, O)\nA = orthocenter(W, F, Z)\nV = reflection(Z, W, F)\nM = midpoint(W, F)\nD = free()\nI = circumcenter(W, F, Z)\nU = free()\nJ = circumcircle(W, F, Z)\nS = midpoint(C, U)\nT = circle_point(J)\nL = midpoint(F, Z)\nX = midpoint(U, O)\nH = foot(Z, W, F)\nP = rotate(Z, H, 90)\nB = centroid(C, U, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, Y, J)",
+      "claim": "collinear(C, X, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, R, J)",
+      "claim": "collinear(U, K, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -49,24 +70,138 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, D, J)",
+      "claim": "collinear(W, M, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, M, M, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, E, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, E, E, Z)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, F, Z)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, F, T)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, S, B)",
       "draw": [
         {
           "objs": [
-            "L",
-            "D",
-            "J"
+            "O",
+            "S",
+            "B"
           ],
           "op": "highlight"
         }
       ],
-      "id": "s3",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+    },
+    {
+      "claim": "concyclic(W, F, Z, T)",
+      "draw": [
+        {
+          "objs": [
+            "W",
+            "F",
+            "Z",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(E, M, Z, F)",
+      "draw": [
+        {
+          "objs": [
+            "EM",
+            "ZF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(W, Z, W, V)",
+      "draw": [
+        {
+          "objs": [
+            "WZ",
+            "WV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

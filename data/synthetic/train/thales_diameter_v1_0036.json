@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(V, A, G, 90.0)",
+    "expression": "eq_angle(V, J, A, S, J, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(V, A, G, 90.0)",
+  "goal": "eq_angle(V, J, A, S, J, A)",
   "id": "thales_diameter_v1_0036",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4043,
-    "rule": "thales_diameter",
+    "instance_seed": 4042,
+    "program_hash": "575ad4f92ef9ce2b0e1b02825d9998dfada7dfd3844af9c98b6d895fa47fcc98",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 36",
+  "name": "Synthetic angle bisector equal angles 36",
   "objects": [
-    "A",
-    "Z",
     "V",
+    "L",
+    "O",
+    "J",
+    "F",
+    "E",
+    "X",
     "D",
-    "G"
+    "Z",
+    "W",
+    "C",
+    "I",
+    "S",
+    "Y",
+    "Q",
+    "U",
+    "P",
+    "G",
+    "N",
+    "M",
+    "B",
+    "R",
+    "A",
+    "K",
+    "H",
+    "T"
   ],
-  "program": "A = free()\nZ = free()\nV = free()\nD = circumcircle(V, Z, A)\nG = antipode(V, D)",
+  "program": "V = free()\nL = free()\nO = free()\nJ = free()\nF = free()\nE = free()\nX = free()\nD = free()\nZ = free()\nW = free()\nC = free()\nI = midpoint(V, J)\nS = free()\nY = orthocenter(V, J, S)\nQ = circumcenter(V, J, S)\nU = rotate(Q, V, 270)\nP = midpoint(V, S)\nG = circumcircle(V, J, S)\nN = foot(S, V, J)\nM = midpoint(J, S)\nB = reflection(S, V, J)\nR = circumcircle(L, O, X)\nA = angle_bisector_foot(V, J, S)\nK = circle_point(G)\nH = rotate(S, N, 90)\nT = antipode(L, R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(V, Z, A, G)",
+      "claim": "concyclic(L, O, X, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(V, A, G, 90.0)",
+      "claim": "collinear(V, I, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, S, J, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, A, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, S, V, B)",
       "draw": [
         {
           "objs": [
-            "VA",
-            "AG"
+            "VS",
+            "VB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(V, J, A, S, J, A)",
+      "draw": [
+        {
+          "objs": [
+            "VJA",
+            "SJA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(J, S, B, J, B, S)",
+      "draw": [
+        {
+          "objs": [
+            "JSB",
+            "JBS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(L, X, T, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LX",
+            "XT"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

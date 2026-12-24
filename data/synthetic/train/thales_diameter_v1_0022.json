@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, K, Q, 90.0)",
+    "expression": "angle_is(L, Z, K, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, K, Q, 90.0)",
+  "goal": "angle_is(L, Z, K, 90.0)",
   "id": "thales_diameter_v1_0022",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4029,
+    "instance_seed": 4028,
+    "program_hash": "a27593d6f0dabd43b7fee610715bff5b7a1f0882802db3417319cc4607796af0",
     "rule": "thales_diameter",
     "split": "train"
   },
   "name": "Synthetic thales diameter 22",
   "objects": [
-    "A",
-    "K",
+    "H",
     "L",
     "G",
+    "F",
+    "C",
+    "Z",
+    "N",
+    "E",
+    "S",
+    "I",
+    "U",
+    "W",
+    "A",
+    "O",
+    "K",
+    "B",
+    "D",
+    "X",
+    "R",
+    "M",
+    "P",
+    "V",
+    "T",
+    "J",
+    "Y",
     "Q"
   ],
-  "program": "A = free()\nK = free()\nL = free()\nG = circumcircle(L, A, K)\nQ = antipode(L, G)",
+  "program": "H = free()\nL = free()\nG = free()\nF = free()\nC = free()\nZ = free()\nN = free()\nE = free()\nS = free()\nI = midpoint(E, H)\nU = circumcircle(L, C, Z)\nW = free()\nA = free()\nO = circumcenter(A, E, H)\nK = antipode(L, U)\nB = foot(H, A, E)\nD = rotate(H, B, 90)\nX = centroid(A, E, H)\nR = angle_bisector_foot(A, E, H)\nM = circumcircle(A, E, H)\nP = rotate(O, A, 270)\nV = orthocenter(A, E, H)\nT = midpoint(A, E)\nJ = circle_point(M)\nY = midpoint(A, H)\nQ = reflection(H, A, E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, A, K, Q)",
+      "claim": "concyclic(L, C, Z, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, K, Q, 90.0)",
+      "claim": "eq_len(E, H, E, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(E, H, Q, E, Q, H)",
       "draw": [
         {
           "objs": [
-            "LK",
-            "KQ"
+            "EHQ",
+            "EQH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(L, Z, K, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LZ",
+            "ZK"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

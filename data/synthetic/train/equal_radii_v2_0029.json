@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, E, S, Y)",
+    "expression": "eq_angle(O, D, C, S, D, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, E, S, Y)",
+  "goal": "eq_angle(O, D, C, S, D, C)",
   "id": "equal_radii_v2_0029",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2496,
-    "rule": "equal_radii",
+    "instance_seed": 2495,
+    "program_hash": "b5b3a33cbb86081bb607ad24defe3115e554ad1c682d64092db25665e82240e3",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 29",
+  "name": "Synthetic angle bisector equal angles 29",
   "objects": [
     "E",
-    "K",
-    "L",
-    "P",
+    "R",
     "S",
-    "Y"
+    "W",
+    "O",
+    "X",
+    "D",
+    "H",
+    "Z",
+    "L",
+    "A",
+    "U",
+    "I",
+    "M",
+    "C",
+    "J",
+    "P",
+    "F",
+    "V",
+    "K",
+    "T",
+    "B",
+    "Y",
+    "G",
+    "N",
+    "Q"
   ],
-  "program": "E = free()\nK = free()\nL = free()\nP = circumcircle(E, K, L)\nS = circumcenter(E, K, L)\nY = circle_point(P)",
+  "program": "E = free()\nR = free()\nS = free()\nW = free()\nO = free()\nX = midpoint(O, S)\nD = free()\nH = midpoint(D, S)\nZ = free()\nL = circumcircle(O, D, S)\nA = free()\nU = circle_point(L)\nI = centroid(O, D, S)\nM = free()\nC = angle_bisector_foot(O, D, S)\nJ = free()\nP = circumcircle(M, W, A)\nF = orthocenter(O, D, S)\nV = circumcenter(O, D, S)\nK = circumcenter(M, W, A)\nT = midpoint(O, D)\nB = reflection(S, O, D)\nY = circle_point(P)\nG = foot(S, O, D)\nN = rotate(V, O, 270)\nQ = rotate(S, G, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(E, K, L, Y)",
+      "claim": "concyclic(O, D, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, E, S, Y)",
+      "claim": "concyclic(O, D, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, C, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, D, C, S, D, C)",
       "draw": [
         {
           "objs": [
-            "SE",
-            "SY"
+            "ODC",
+            "SDC"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(O, D, S, U)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "D",
+            "S",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

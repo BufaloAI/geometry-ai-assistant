@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(O, I, O, G)",
+    "expression": "eq_len(E, G, E, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(O, I, O, G)",
+  "goal": "eq_len(E, G, E, L)",
   "id": "reflection_equal_distances_v3_0061",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4948,
+    "instance_seed": 4947,
+    "program_hash": "04690d37f1dbe25134c7cdf1f0221be51bba34c15bf02523a10ebe81529f03c8",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 61",
   "objects": [
-    "O",
-    "I",
-    "Y",
+    "E",
+    "N",
     "B",
-    "G"
+    "X",
+    "J",
+    "W",
+    "Z",
+    "G",
+    "V",
+    "L",
+    "K",
+    "F",
+    "Y",
+    "O",
+    "C",
+    "U",
+    "I",
+    "T",
+    "P",
+    "M",
+    "Q",
+    "S",
+    "H",
+    "A",
+    "D",
+    "R"
   ],
-  "program": "O = free()\nI = free()\nY = free()\nB = midpoint(O, Y)\nG = reflection(I, O, Y)",
+  "program": "E = free()\nN = free()\nB = free()\nX = free()\nJ = free()\nW = free()\nZ = free()\nG = free()\nV = free()\nL = reflection(G, E, B)\nK = free()\nF = foot(G, E, B)\nY = midpoint(V, J)\nO = reflection(W, V, J)\nC = free()\nU = midpoint(B, G)\nI = midpoint(E, B)\nT = circumcenter(E, B, G)\nP = midpoint(E, G)\nM = angle_bisector_foot(E, B, G)\nQ = centroid(E, B, G)\nS = rotate(G, F, 90)\nH = circumcircle(E, B, G)\nA = rotate(T, E, 270)\nD = circle_point(H)\nR = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, B, Y)",
+      "claim": "collinear(E, I, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, I, O, G)",
+      "claim": "eq_len(B, G, B, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, B, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, B, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, B, G, D)",
       "draw": [
         {
           "objs": [
-            "OI",
-            "OG"
+            "E",
+            "B",
+            "G",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(B, G, L, B, L, G)",
+      "draw": [
+        {
+          "objs": [
+            "BGL",
+            "BLG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(E, G, E, L)",
+      "draw": [
+        {
+          "objs": [
+            "EG",
+            "EL"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

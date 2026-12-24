@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, P, H, S, P, X)",
+    "expression": "eq_len(M, J, M, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, P, H, S, P, X)",
+  "goal": "eq_len(M, J, M, P)",
   "id": "vertical_angles_v3_0074",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3311,
-    "rule": "vertical_angles",
+    "instance_seed": 3310,
+    "program_hash": "2a21e2bbef5643be68dc9d53ed2bd1dc7d659dabbba8f9be8f3e11f8fad2cb8b",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 74",
+  "name": "Synthetic reflection equal distances 74",
   "objects": [
-    "P",
-    "Y",
+    "G",
+    "Z",
+    "J",
     "S",
-    "H",
-    "X"
+    "M",
+    "K",
+    "X",
+    "T",
+    "R",
+    "Q",
+    "P",
+    "D",
+    "U",
+    "E",
+    "V",
+    "N",
+    "W",
+    "B",
+    "O",
+    "F",
+    "Y",
+    "A",
+    "C",
+    "L",
+    "I",
+    "H"
   ],
-  "program": "P = free()\nY = free()\nS = rotate(Y, P, 180)\nH = free()\nX = rotate(H, P, 180)",
+  "program": "G = free()\nZ = free()\nJ = free()\nS = free()\nM = free()\nK = free()\nX = free()\nT = free()\nR = free()\nQ = midpoint(G, J)\nP = reflection(J, M, G)\nD = midpoint(M, J)\nU = rotate(Z, T, 180)\nE = circumcenter(M, G, J)\nV = free()\nN = foot(J, M, G)\nW = rotate(J, N, 90)\nB = midpoint(M, G)\nO = rotate(E, M, 270)\nF = circumcircle(M, G, J)\nY = rotate(S, T, 180)\nA = free()\nC = orthocenter(M, G, J)\nL = circle_point(F)\nI = free()\nH = angle_bisector_foot(M, G, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, P, S)",
+      "claim": "collinear(M, B, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(H, P, X)",
+      "claim": "eq_len(M, B, B, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, P, H, S, P, X)",
+      "claim": "collinear(M, D, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, D, D, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, J, M, P)",
       "draw": [
         {
           "objs": [
-            "YPH",
-            "SPX"
+            "MJ",
+            "MP"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(D, B, J, G)",
+      "draw": [
+        {
+          "objs": [
+            "DB",
+            "JG"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

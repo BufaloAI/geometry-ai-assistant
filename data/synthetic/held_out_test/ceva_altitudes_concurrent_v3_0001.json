@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(Z, V, S, W)",
+    "expression": "parallel(H, L, F, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(Z, V, S, W)",
+  "goal": "parallel(H, L, F, W)",
   "id": "ceva_altitudes_concurrent_v3_0001",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5468,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5467,
+    "program_hash": "cb5c6a9010b1ede55b6b31ee7577fa71e69a6b6d01df99df81f8c826df8dbc9f",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 1",
+  "name": "Synthetic triangle midsegment parallel 1",
   "objects": [
-    "W",
+    "R",
     "Z",
+    "J",
+    "E",
+    "B",
+    "F",
+    "P",
+    "O",
+    "D",
+    "V",
+    "K",
+    "H",
+    "T",
+    "W",
+    "Y",
+    "G",
+    "U",
+    "Q",
+    "L",
+    "C",
+    "A",
     "S",
-    "V"
+    "X",
+    "M",
+    "I",
+    "N"
   ],
-  "program": "W = free()\nZ = free()\nS = free()\nV = orthocenter(S, W, Z)",
+  "program": "R = free()\nZ = free()\nJ = free()\nE = free()\nB = free()\nF = free()\nP = free()\nO = free()\nD = free()\nV = free()\nK = orthocenter(B, Z, V)\nH = midpoint(D, F)\nT = free()\nW = free()\nY = circumcenter(D, F, W)\nG = orthocenter(D, F, W)\nU = foot(W, D, F)\nQ = circumcircle(D, F, W)\nL = midpoint(D, W)\nC = rotate(Y, D, 270)\nA = reflection(W, D, F)\nS = midpoint(F, W)\nX = rotate(W, U, 90)\nM = angle_bisector_foot(D, F, W)\nI = circle_point(Q)\nN = centroid(D, F, W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(S, V, W, Z)",
+      "claim": "collinear(D, H, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(W, V, S, Z)",
+      "claim": "eq_len(D, H, H, F)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(Z, V, S, W)",
+      "claim": "collinear(D, L, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, L, L, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(W, U, U, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(L, H, W, F)",
       "draw": [
         {
           "objs": [
-            "ZV",
-            "VS"
+            "LH",
+            "WF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(W, U, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WU",
+            "UX"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s3",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(H, L, F, W)",
+      "draw": [
+        {
+          "objs": [
+            "HL",
+            "FW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(N, T, Z, 90.0)",
+    "expression": "eq_angle(U, O, E, Q, O, E)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(N, T, Z, 90.0)",
+  "goal": "eq_angle(U, O, E, Q, O, E)",
   "id": "thales_diameter_v3_0039",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4266,
-    "rule": "thales_diameter",
+    "instance_seed": 4265,
+    "program_hash": "4499200f9c5459364b12a9a0d7c4923f18f11b5cb85d69f8f7e4fcdd36f4514f",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 39",
+  "name": "Synthetic angle bisector equal angles 39",
   "objects": [
-    "O",
+    "V",
+    "U",
     "T",
+    "S",
+    "W",
+    "R",
     "N",
+    "Q",
+    "M",
+    "A",
     "B",
+    "J",
+    "O",
+    "X",
+    "E",
+    "D",
+    "I",
+    "Y",
+    "G",
+    "C",
+    "F",
+    "P",
+    "K",
+    "H",
+    "L",
     "Z"
   ],
-  "program": "O = free()\nT = free()\nN = free()\nB = circumcircle(N, O, T)\nZ = antipode(N, B)",
+  "program": "V = free()\nU = free()\nT = free()\nS = free()\nW = free()\nR = free()\nN = free()\nQ = free()\nM = midpoint(U, Q)\nA = free()\nB = free()\nJ = free()\nO = free()\nX = circumcircle(J, B, S)\nE = angle_bisector_foot(U, O, Q)\nD = midpoint(U, O)\nI = circumcenter(U, O, Q)\nY = foot(Q, U, O)\nG = rotate(I, U, 270)\nC = midpoint(O, Q)\nF = rotate(Q, Y, 90)\nP = circumcircle(U, O, Q)\nK = reflection(Q, U, O)\nH = orthocenter(U, O, Q)\nL = circle_point(P)\nZ = antipode(J, X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, O, T, Z)",
+      "claim": "collinear(U, D, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,100 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(N, T, Z, 90.0)",
+      "claim": "eq_len(U, D, D, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, M, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, M, M, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, E, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(M, D, Q, O)",
       "draw": [
         {
           "objs": [
-            "NT",
-            "TZ"
+            "MD",
+            "QO"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(U, O, E, Q, O, E)",
+      "draw": [
+        {
+          "objs": [
+            "UOE",
+            "QOE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(D, M, O, Q)",
+      "draw": [
+        {
+          "objs": [
+            "DM",
+            "OQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

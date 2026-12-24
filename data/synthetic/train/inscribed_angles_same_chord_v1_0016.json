@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, R, Z, K, A, Z)",
+    "expression": "eq_angle(B, A, D, B, O, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, R, Z, K, A, Z)",
+  "goal": "eq_angle(B, A, D, B, O, D)",
   "id": "inscribed_angles_same_chord_v1_0016",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3693,
+    "instance_seed": 3692,
+    "program_hash": "17bb9c88b5a1716d321df239bc718d158b1be0ed4b96f66b412f2dcb63060a2c",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 16",
   "objects": [
-    "Q",
+    "G",
+    "V",
+    "M",
+    "B",
     "K",
-    "A",
+    "H",
+    "L",
+    "J",
+    "X",
+    "F",
+    "P",
+    "T",
+    "C",
+    "S",
+    "E",
+    "I",
+    "U",
     "Z",
-    "R"
+    "N",
+    "O",
+    "Q",
+    "D",
+    "Y",
+    "A",
+    "R",
+    "W"
   ],
-  "program": "Q = free()\nK = free()\nA = rotate(K, Q, 60)\nZ = rotate(K, Q, 180)\nR = rotate(K, Q, 30)",
+  "program": "G = free()\nV = free()\nM = free()\nB = free()\nK = free()\nH = free()\nL = free()\nJ = free()\nX = free()\nF = free()\nP = free()\nT = midpoint(G, V)\nC = midpoint(P, V)\nS = circumcenter(P, G, V)\nE = reflection(V, P, G)\nI = circumcircle(P, G, V)\nU = midpoint(P, G)\nZ = orthocenter(P, G, V)\nN = free()\nO = rotate(B, X, 60)\nQ = circle_point(I)\nD = rotate(B, X, 180)\nY = angle_bisector_foot(P, G, V)\nA = rotate(B, X, 30)\nR = foot(V, P, G)\nW = rotate(V, R, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, R, Z, A)",
+      "claim": "concyclic(B, A, D, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, R, Z, K, A, Z)",
+      "claim": "collinear(P, U, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, U, U, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, C, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, C, C, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(C, U, V, G)",
       "draw": [
         {
           "objs": [
-            "KRZ",
-            "KAZ"
+            "CU",
+            "VG"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(B, A, D, B, O, D)",
+      "draw": [
+        {
+          "objs": [
+            "BAD",
+            "BOD"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "eq_len(P, V, P, E)",
+      "draw": [
+        {
+          "objs": [
+            "PV",
+            "PE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

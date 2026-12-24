@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, O, X, H, O, C)",
+    "expression": "eq_angle(R, E, X, I, E, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, O, X, H, O, C)",
+  "goal": "eq_angle(R, E, X, I, E, J)",
   "id": "vertical_angles_v2_0016",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3143,
+    "instance_seed": 3142,
+    "program_hash": "0bcad0f412b0825a5c5773c44d77ab41609dca21c3eec618d3d1d5d88cef6112",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 16",
   "objects": [
+    "M",
+    "Q",
+    "P",
+    "K",
+    "E",
+    "Y",
+    "N",
+    "R",
+    "T",
+    "I",
     "X",
-    "B",
+    "G",
+    "C",
     "O",
+    "S",
+    "B",
+    "D",
+    "Z",
+    "U",
+    "L",
+    "A",
+    "V",
     "H",
-    "C"
+    "W",
+    "F",
+    "J"
   ],
-  "program": "X = free()\nB = free()\nO = free()\nH = rotate(B, O, 180)\nC = rotate(X, O, 180)",
+  "program": "M = free()\nQ = free()\nP = free()\nK = free()\nE = free()\nY = free()\nN = free()\nR = free()\nT = free()\nI = rotate(R, E, 180)\nX = free()\nG = free()\nC = foot(K, Q, G)\nO = angle_bisector_foot(Q, G, K)\nS = centroid(Q, G, K)\nB = circumcenter(Q, G, K)\nD = midpoint(Q, G)\nZ = reflection(K, Q, G)\nU = orthocenter(Q, G, K)\nL = rotate(K, C, 90)\nA = midpoint(Q, K)\nV = midpoint(G, K)\nH = rotate(B, Q, 270)\nW = circumcircle(Q, G, K)\nF = circle_point(W)\nJ = rotate(X, E, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, O, H)",
+      "claim": "collinear(R, E, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(X, O, C)",
+      "claim": "collinear(X, E, J)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,56 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, O, X, H, O, C)",
+      "claim": "concyclic(Q, G, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, G, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, G, K, F)",
       "draw": [
         {
           "objs": [
-            "BOX",
-            "HOC"
+            "Q",
+            "G",
+            "K",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(R, E, X, I, E, J)",
+      "draw": [
+        {
+          "objs": [
+            "REX",
+            "IEJ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",

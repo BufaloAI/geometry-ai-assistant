@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, J, U, O)",
+    "expression": "eq_angle(K, R, A, K, A, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, J, U, O)",
+  "goal": "eq_angle(K, R, A, K, A, R)",
   "id": "reflection_equal_distances_v3_0109",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4996,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4995,
+    "program_hash": "6d77e52b58f616227f14b5d33e86f0978d11a025116e5283e17636e5371a5a88",
+    "rule": "isosceles_base_angles",
     "split": "in_family_test"
   },
-  "name": "Synthetic reflection equal distances 109",
+  "name": "Synthetic isosceles base angles 109",
   "objects": [
-    "Q",
     "U",
-    "J",
+    "S",
+    "P",
+    "L",
+    "R",
+    "K",
     "O",
-    "S"
+    "V",
+    "J",
+    "B",
+    "E",
+    "G",
+    "N",
+    "M",
+    "A",
+    "T",
+    "D",
+    "W",
+    "Q",
+    "Y",
+    "X",
+    "Z",
+    "H",
+    "I",
+    "F",
+    "C"
   ],
-  "program": "Q = free()\nU = free()\nJ = free()\nO = reflection(J, U, Q)\nS = midpoint(U, Q)",
+  "program": "U = free()\nS = free()\nP = free()\nL = free()\nR = free()\nK = free()\nO = free()\nV = midpoint(K, R)\nJ = centroid(S, K, R)\nB = free()\nE = free()\nG = free()\nN = free()\nM = midpoint(S, K)\nA = reflection(R, S, K)\nT = circumcenter(S, K, R)\nD = midpoint(S, R)\nW = free()\nQ = foot(R, S, K)\nY = rotate(T, S, 270)\nX = circumcircle(S, K, R)\nZ = circle_point(X)\nH = rotate(R, Q, 90)\nI = free()\nF = reflection(E, I, O)\nC = midpoint(I, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, S, Q)",
+      "claim": "collinear(I, C, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, J, U, O)",
+      "claim": "eq_len(K, R, K, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(R, Q, Q, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(R, Q, H, 90.0)",
       "draw": [
         {
           "objs": [
-            "UJ",
-            "UO"
+            "RQ",
+            "QH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(I, C, C, O)",
+      "draw": [
+        {
+          "objs": [
+            "IC",
+            "CO"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(K, R, A, K, A, R)",
+      "draw": [
+        {
+          "objs": [
+            "KRA",
+            "KAR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

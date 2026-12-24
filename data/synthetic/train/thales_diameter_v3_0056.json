@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(I, H, X, 90.0)",
+    "expression": "eq_len(X, Y, X, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(I, H, X, 90.0)",
+  "goal": "eq_len(X, Y, X, V)",
   "id": "thales_diameter_v3_0056",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4283,
-    "rule": "thales_diameter",
+    "instance_seed": 4282,
+    "program_hash": "2aaf71ef00aa904a8680fdf9969378599d86fb81ff6d5466a159a2f4c8ac4078",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 56",
+  "name": "Synthetic reflection equal distances 56",
   "objects": [
+    "X",
+    "M",
+    "D",
+    "A",
+    "C",
+    "Y",
+    "B",
+    "G",
+    "F",
+    "P",
     "H",
-    "U",
-    "I",
+    "K",
+    "J",
+    "V",
     "R",
-    "X"
+    "Q",
+    "O",
+    "S",
+    "T",
+    "E",
+    "U",
+    "N",
+    "I",
+    "Z",
+    "W",
+    "L"
   ],
-  "program": "H = free()\nU = free()\nI = free()\nR = circumcircle(I, U, H)\nX = antipode(I, R)",
+  "program": "X = free()\nM = free()\nD = free()\nA = free()\nC = free()\nY = free()\nB = midpoint(D, Y)\nG = angle_bisector_foot(X, D, Y)\nF = circumcenter(X, D, Y)\nP = free()\nH = centroid(X, D, Y)\nK = free()\nJ = free()\nV = reflection(Y, X, D)\nR = free()\nQ = free()\nO = foot(Y, X, D)\nS = circumcircle(R, K, P)\nT = orthocenter(X, D, Y)\nE = circumcircle(X, D, Y)\nU = midpoint(X, Y)\nN = rotate(Y, O, 90)\nI = free()\nZ = circle_point(E)\nW = antipode(R, S)\nL = midpoint(X, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, U, H, X)",
+      "claim": "concyclic(R, K, P, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(I, H, X, 90.0)",
+      "claim": "collinear(X, L, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, Y, X, V)",
       "draw": [
         {
           "objs": [
-            "IH",
-            "HX"
+            "XY",
+            "XV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(R, P, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RP",
+            "PW"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

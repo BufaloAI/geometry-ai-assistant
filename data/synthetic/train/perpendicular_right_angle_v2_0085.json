@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(V, Y, G, 90.0)",
+    "expression": "angle_is(M, A, H, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(V, Y, G, 90.0)",
+  "goal": "angle_is(M, A, H, 90.0)",
   "id": "perpendicular_right_angle_v2_0085",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2882,
+    "instance_seed": 2881,
+    "program_hash": "6de542fc24e3eadba08523b738bc64d8692397077128f8227709256954eeef3a",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 85",
   "objects": [
-    "Y",
+    "I",
+    "M",
+    "N",
+    "B",
+    "C",
+    "X",
     "V",
-    "G"
+    "G",
+    "T",
+    "Z",
+    "S",
+    "A",
+    "J",
+    "R",
+    "D",
+    "K",
+    "F",
+    "Y",
+    "E",
+    "O",
+    "W",
+    "U",
+    "Q",
+    "L",
+    "P",
+    "H"
   ],
-  "program": "Y = free()\nV = free()\nG = rotate(V, Y, 90)",
+  "program": "I = free()\nM = free()\nN = free()\nB = free()\nC = free()\nX = free()\nV = free()\nG = free()\nT = free()\nZ = free()\nS = free()\nA = foot(M, X, Z)\nJ = orthocenter(X, Z, M)\nR = centroid(X, Z, M)\nD = circumcircle(X, Z, M)\nK = rotate(C, S, 90)\nF = circumcenter(X, Z, M)\nY = circle_point(D)\nE = midpoint(X, Z)\nO = midpoint(X, M)\nW = free()\nU = reflection(M, X, Z)\nQ = midpoint(Z, M)\nL = angle_bisector_foot(X, Z, M)\nP = rotate(F, X, 270)\nH = rotate(M, A, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(V, Y, Y, G)",
+      "claim": "collinear(X, E, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,124 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(V, Y, G, 90.0)",
+      "claim": "eq_len(X, E, E, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, O, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, O, O, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, M, Z, U)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, A, A, H)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Z, M, U, Z, U, M)",
       "draw": [
         {
           "objs": [
-            "VY",
-            "YG"
+            "ZMU",
+            "ZUM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(M, A, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MA",
+            "AH"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(X, M, X, U)",
+      "draw": [
+        {
+          "objs": [
+            "XM",
+            "XU"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(E, O, Z, M)",
+      "draw": [
+        {
+          "objs": [
+            "EO",
+            "ZM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

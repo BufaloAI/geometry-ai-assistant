@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, U, M, J, U, M)",
+    "expression": "eq_len(D, V, D, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, U, M, J, U, M)",
+  "goal": "eq_len(D, V, D, O)",
   "id": "angle_bisector_equal_angles_v3_0090",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4647,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4646,
+    "program_hash": "ad907c048e35f41b139d0fa7ba640c013a84ca5f8e85d13e129239088efee828",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 90",
+  "name": "Synthetic reflection equal distances 90",
   "objects": [
-    "U",
-    "B",
+    "W",
+    "Q",
+    "S",
+    "R",
+    "V",
+    "G",
     "J",
-    "M"
+    "E",
+    "Z",
+    "T",
+    "H",
+    "I",
+    "F",
+    "P",
+    "C",
+    "D",
+    "N",
+    "U",
+    "K",
+    "B",
+    "A",
+    "O",
+    "X",
+    "M",
+    "L",
+    "Y"
   ],
-  "program": "U = free()\nB = free()\nJ = free()\nM = angle_bisector_foot(B, U, J)",
+  "program": "W = free()\nQ = free()\nS = free()\nR = free()\nV = free()\nG = free()\nJ = free()\nE = free()\nZ = free()\nT = free()\nH = free()\nI = free()\nF = free()\nP = midpoint(F, V)\nC = angle_bisector_foot(T, R, Z)\nD = free()\nN = orthocenter(D, F, V)\nU = circumcircle(D, F, V)\nK = midpoint(D, V)\nB = centroid(D, F, V)\nA = circle_point(U)\nO = reflection(V, D, F)\nX = circumcenter(D, F, V)\nM = foot(V, D, F)\nL = rotate(X, D, 270)\nY = midpoint(D, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, M, J)",
+      "claim": "collinear(D, Y, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, U, M, J, U, M)",
+      "claim": "concyclic(D, F, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, F, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, F, V, A)",
       "draw": [
         {
           "objs": [
-            "BUM",
-            "JUM"
+            "D",
+            "F",
+            "V",
+            "A"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(D, V, D, O)",
+      "draw": [
+        {
+          "objs": [
+            "DV",
+            "DO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

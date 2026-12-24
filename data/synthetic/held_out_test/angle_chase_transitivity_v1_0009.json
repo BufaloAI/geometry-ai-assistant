@@ -1,75 +1,130 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, I, V, H, A, S)",
+    "expression": "eq_len(F, R, F, G)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(U, I, V, M, Z, P)",
-    "eq_angle(M, Z, P, H, A, S)"
-  ],
-  "goal": "eq_angle(U, I, V, H, A, S)",
+  "givens": [],
+  "goal": "eq_len(F, R, F, G)",
   "id": "angle_chase_transitivity_v1_0009",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5606,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5605,
+    "program_hash": "cbd6eb7912ef50e3328e8a5ff14ef09c65c0cbf5f52303e582741d76e04a8102",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 9",
+  "name": "Synthetic reflection equal distances 9",
   "objects": [
     "D",
+    "F",
+    "R",
+    "E",
+    "L",
+    "N",
     "U",
-    "I",
+    "W",
     "A",
-    "V",
+    "B",
+    "T",
+    "K",
+    "C",
+    "H",
+    "X",
     "P",
-    "Z",
+    "Y",
     "S",
+    "Z",
     "M",
-    "H"
+    "G",
+    "J",
+    "I",
+    "V",
+    "Q",
+    "O"
   ],
-  "program": "D = free()\nU = free()\nI = rotate(U, D, 31)\nA = rotate(I, D, 146)\nV = rotate(U, D, 97)\nP = rotate(V, D, 73)\nZ = rotate(I, D, 73)\nS = rotate(V, D, 146)\nM = rotate(U, D, 73)\nH = rotate(U, D, 146)",
+  "program": "D = free()\nF = free()\nR = free()\nE = free()\nL = midpoint(F, R)\nN = free()\nU = rotate(E, D, 146)\nW = rotate(E, D, 73)\nA = free()\nB = rotate(E, D, 31)\nT = rotate(E, D, 97)\nK = foot(R, F, A)\nC = rotate(T, D, 146)\nH = circumcircle(F, A, R)\nX = angle_bisector_foot(F, A, R)\nP = midpoint(A, R)\nY = rotate(B, D, 73)\nS = circle_point(H)\nZ = orthocenter(F, A, R)\nM = midpoint(F, A)\nG = reflection(R, F, A)\nJ = rotate(R, K, 90)\nI = rotate(T, D, 73)\nV = circumcenter(F, A, R)\nQ = rotate(V, F, 270)\nO = rotate(B, D, 146)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(U, I, V, M, Z, P)",
+      "claim": "collinear(F, M, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(M, Z, P, H, A, S)",
+      "claim": "eq_len(F, M, M, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, I, V, H, A, S)",
+      "claim": "collinear(F, L, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, L, L, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, R, F, G)",
       "draw": [
         {
           "objs": [
-            "UIV",
-            "HAS"
+            "FR",
+            "FG"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(M, L, A, R)",
+      "draw": [
+        {
+          "objs": [
+            "ML",
+            "AR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

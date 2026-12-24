@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(D, O, U, 90.0)",
+    "expression": "eq_len(J, E, J, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(D, O, U, 90.0)",
+  "goal": "eq_len(J, E, J, I)",
   "id": "thales_diameter_v3_0076",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4303,
-    "rule": "thales_diameter",
+    "instance_seed": 4302,
+    "program_hash": "f838c782a80d29d806a96a54288ac73f26f1ddf69ccaf01a28c81112afc0fd36",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 76",
+  "name": "Synthetic reflection equal distances 76",
   "objects": [
-    "H",
-    "O",
-    "D",
+    "N",
+    "C",
+    "L",
+    "K",
+    "E",
+    "F",
+    "J",
+    "Y",
     "W",
-    "U"
+    "S",
+    "Q",
+    "Z",
+    "P",
+    "A",
+    "U",
+    "V",
+    "O",
+    "B",
+    "M",
+    "G",
+    "D",
+    "T",
+    "I",
+    "R",
+    "H",
+    "X"
   ],
-  "program": "H = free()\nO = free()\nD = free()\nW = circumcircle(D, H, O)\nU = antipode(D, W)",
+  "program": "N = free()\nC = free()\nL = free()\nK = free()\nE = free()\nF = free()\nJ = free()\nY = circumcenter(J, N, E)\nW = free()\nS = midpoint(J, E)\nQ = orthocenter(J, N, E)\nZ = circumcircle(J, N, E)\nP = free()\nA = free()\nU = angle_bisector_foot(J, N, E)\nV = circle_point(Z)\nO = centroid(J, N, E)\nB = free()\nM = midpoint(N, E)\nG = circumcircle(A, L, B)\nD = antipode(A, G)\nT = foot(E, J, N)\nI = reflection(E, J, N)\nR = rotate(Y, J, 270)\nH = rotate(E, T, 90)\nX = midpoint(J, N)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(D, H, O, U)",
+      "claim": "concyclic(A, L, B, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,131 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(D, O, U, 90.0)",
+      "claim": "collinear(J, X, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, X, X, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, S, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, S, S, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, N, E)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, N, V)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, X, E, N)",
       "draw": [
         {
           "objs": [
-            "DO",
-            "OU"
+            "SX",
+            "EN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(J, N, E, V)",
+      "draw": [
+        {
+          "objs": [
+            "J",
+            "N",
+            "E",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(J, E, J, I)",
+      "draw": [
+        {
+          "objs": [
+            "JE",
+            "JI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(A, B, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AB",
+            "BD"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s11",
       "kind": "derived",
       "uses": [
         "s1"

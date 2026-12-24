@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(V, M, A, W, M, Q)",
+    "expression": "eq_angle(F, D, R, F, R, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(V, M, A, W, M, Q)",
+  "goal": "eq_angle(F, D, R, F, R, D)",
   "id": "vertical_angles_v2_0014",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3141,
-    "rule": "vertical_angles",
+    "instance_seed": 3140,
+    "program_hash": "5240e37c38b9c5fac08242d09185d3f71847101ded003894bc8dfab14bf7ff40",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 14",
+  "name": "Synthetic isosceles base angles 14",
   "objects": [
-    "V",
-    "A",
+    "K",
+    "Z",
+    "F",
     "M",
+    "L",
+    "U",
+    "G",
+    "A",
+    "H",
     "W",
-    "Q"
+    "B",
+    "D",
+    "N",
+    "Y",
+    "P",
+    "T",
+    "J",
+    "V",
+    "C",
+    "R",
+    "S",
+    "O",
+    "I",
+    "Q",
+    "X",
+    "E"
   ],
-  "program": "V = free()\nA = free()\nM = free()\nW = rotate(V, M, 180)\nQ = rotate(A, M, 180)",
+  "program": "K = free()\nZ = free()\nF = free()\nM = free()\nL = free()\nU = free()\nG = free()\nA = midpoint(L, F)\nH = free()\nW = free()\nB = free()\nD = free()\nN = circumcenter(L, F, D)\nY = foot(D, L, F)\nP = free()\nT = rotate(K, P, 180)\nJ = midpoint(L, D)\nV = circumcircle(L, F, D)\nC = rotate(U, P, 180)\nR = reflection(D, L, F)\nS = midpoint(F, D)\nO = centroid(L, F, D)\nI = rotate(N, L, 270)\nQ = angle_bisector_foot(L, F, D)\nX = orthocenter(L, F, D)\nE = circle_point(V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, M, W)",
+      "claim": "collinear(U, P, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, M, Q)",
+      "claim": "collinear(K, P, T)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,104 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(V, M, A, W, M, Q)",
+      "claim": "collinear(L, A, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, D, F, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, Q, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, P, U, T, P, C)",
       "draw": [
         {
           "objs": [
-            "VMA",
-            "WMQ"
+            "KPU",
+            "TPC"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_len(L, D, L, R)",
+      "draw": [
+        {
+          "objs": [
+            "LD",
+            "LR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(L, F, Q, D, F, Q)",
+      "draw": [
+        {
+          "objs": [
+            "LFQ",
+            "DFQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(F, D, R, F, R, D)",
+      "draw": [
+        {
+          "objs": [
+            "FDR",
+            "FRD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

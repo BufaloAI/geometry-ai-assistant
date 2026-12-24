@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, S, X, I)",
+    "expression": "eq_angle(I, K, U, I, U, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, S, X, I)",
+  "goal": "eq_angle(I, K, U, I, U, K)",
   "id": "equal_radii_v3_0039",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2616,
-    "rule": "equal_radii",
+    "instance_seed": 2615,
+    "program_hash": "22dcab9befc7284e8b8889963619c1db2350d7c62d73b5b74956b03c5d9cb952",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 39",
+  "name": "Synthetic isosceles base angles 39",
   "objects": [
-    "S",
-    "K",
+    "Q",
     "T",
+    "I",
+    "K",
+    "N",
+    "C",
+    "E",
+    "Z",
+    "L",
     "X",
+    "S",
+    "H",
+    "A",
+    "P",
+    "B",
+    "U",
+    "F",
+    "J",
+    "R",
+    "V",
+    "W",
     "M",
-    "I"
+    "O",
+    "Y",
+    "D",
+    "G"
   ],
-  "program": "S = free()\nK = free()\nT = free()\nX = circumcenter(S, T, K)\nM = circumcircle(S, T, K)\nI = circle_point(M)",
+  "program": "Q = free()\nT = free()\nI = free()\nK = free()\nN = angle_bisector_foot(Q, I, K)\nC = orthocenter(Q, I, K)\nE = centroid(Q, I, K)\nZ = free()\nL = midpoint(Q, I)\nX = circumcircle(Q, I, K)\nS = free()\nH = free()\nA = free()\nP = circumcircle(T, A, Z)\nB = foot(K, Q, I)\nU = reflection(K, Q, I)\nF = midpoint(Q, K)\nJ = circle_point(X)\nR = circumcenter(Q, I, K)\nV = midpoint(I, K)\nW = rotate(R, Q, 270)\nM = circumcenter(T, A, Z)\nO = free()\nY = free()\nD = free()\nG = circle_point(P)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(S, T, K, I)",
+      "claim": "eq_len(I, K, I, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, S, X, I)",
+      "claim": "concyclic(Q, I, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, I, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, N, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, K, U, I, U, K)",
       "draw": [
         {
           "objs": [
-            "XS",
-            "XI"
+            "IKU",
+            "IUK"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(Q, I, N, K, I, N)",
+      "draw": [
+        {
+          "objs": [
+            "QIN",
+            "KIN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(Q, I, K, J)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "I",
+            "K",
+            "J"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

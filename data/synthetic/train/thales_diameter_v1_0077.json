@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(U, R, H, 90.0)",
+    "expression": "concyclic(L, R, J, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(U, R, H, 90.0)",
+  "goal": "concyclic(L, R, J, X)",
   "id": "thales_diameter_v1_0077",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4084,
-    "rule": "thales_diameter",
+    "instance_seed": 4083,
+    "program_hash": "9eb5a31b1a1a937e6c3cd5341b97cc57877dd0d03a50dd54b962642ad5acbce2",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 77",
+  "name": "Synthetic cyclic quadrilateral closure 77",
   "objects": [
+    "Q",
+    "Y",
     "U",
-    "R",
-    "D",
+    "H",
     "C",
-    "H"
+    "G",
+    "B",
+    "I",
+    "S",
+    "J",
+    "L",
+    "R",
+    "M",
+    "E",
+    "T",
+    "N",
+    "V",
+    "K",
+    "P",
+    "A",
+    "F",
+    "O",
+    "W",
+    "Z",
+    "D",
+    "X"
   ],
-  "program": "U = free()\nR = free()\nD = free()\nC = circumcircle(U, D, R)\nH = antipode(U, C)",
+  "program": "Q = free()\nY = free()\nU = free()\nH = free()\nC = free()\nG = free()\nB = free()\nI = free()\nS = free()\nJ = free()\nL = free()\nR = free()\nM = reflection(J, L, R)\nE = centroid(L, R, J)\nT = circumcenter(L, R, J)\nN = midpoint(R, J)\nV = midpoint(L, R)\nK = foot(J, L, R)\nP = rotate(T, L, 270)\nA = free()\nF = midpoint(L, J)\nO = rotate(J, K, 90)\nW = circumcircle(Q, A, B)\nZ = antipode(Q, W)\nD = circumcircle(L, R, J)\nX = circle_point(D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, D, R, H)",
+      "claim": "collinear(L, V, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(U, R, H, 90.0)",
+      "claim": "concyclic(L, R, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, R, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(J, K, K, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(J, K, O, 90.0)",
       "draw": [
         {
           "objs": [
-            "UR",
-            "RH"
+            "JK",
+            "KO"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(L, J, L, M)",
+      "draw": [
+        {
+          "objs": [
+            "LJ",
+            "LM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(L, R, J, X)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "R",
+            "J",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

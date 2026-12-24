@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Q, R, R, A)",
+    "expression": "eq_len(T, O, O, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Q, R, R, A)",
+  "goal": "eq_len(T, O, O, R)",
   "id": "midpoint_equal_halves_v3_0092",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2339,
+    "instance_seed": 2338,
+    "program_hash": "963cd8e9e942fbd6055f78fe4fc76cab94d88fe2a6daab17812e7645bec3ef07",
     "rule": "midpoint_equal_halves",
     "split": "train"
   },
   "name": "Synthetic midpoint equal halves 92",
   "objects": [
-    "Q",
+    "W",
+    "L",
+    "K",
+    "Y",
+    "H",
+    "P",
+    "I",
     "A",
-    "R"
+    "T",
+    "X",
+    "D",
+    "R",
+    "S",
+    "G",
+    "C",
+    "Z",
+    "J",
+    "F",
+    "E",
+    "V",
+    "O",
+    "Q",
+    "N",
+    "B",
+    "U",
+    "M"
   ],
-  "program": "Q = free()\nA = free()\nR = midpoint(Q, A)",
+  "program": "W = free()\nL = free()\nK = free()\nY = free()\nH = free()\nP = free()\nI = free()\nA = free()\nT = free()\nX = free()\nD = free()\nR = free()\nS = free()\nG = midpoint(D, K)\nC = circumcenter(A, D, K)\nZ = midpoint(A, K)\nJ = orthocenter(A, D, K)\nF = reflection(K, A, D)\nE = circumcircle(A, D, K)\nV = free()\nO = midpoint(T, R)\nQ = circle_point(E)\nN = midpoint(A, D)\nB = foot(K, A, D)\nU = angle_bisector_foot(A, D, K)\nM = rotate(K, B, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, R, A)",
+      "claim": "collinear(T, O, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, R, R, A)",
+      "claim": "collinear(A, N, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(K, B, B, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(K, B, M, 90.0)",
       "draw": [
         {
           "objs": [
-            "QR",
-            "RA"
+            "KB",
+            "BM"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(A, K, A, F)",
+      "draw": [
+        {
+          "objs": [
+            "AK",
+            "AF"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(T, O, O, R)",
+      "draw": [
+        {
+          "objs": [
+            "TO",
+            "OR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"

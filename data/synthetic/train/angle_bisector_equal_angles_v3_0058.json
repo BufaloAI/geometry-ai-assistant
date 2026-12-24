@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, B, W, N, B, W)",
+    "expression": "eq_angle(D, Q, O, X, Q, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(R, B, W, N, B, W)",
+  "goal": "eq_angle(D, Q, O, X, Q, O)",
   "id": "angle_bisector_equal_angles_v3_0058",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4615,
+    "instance_seed": 4614,
+    "program_hash": "c12132de8d667485a0b6b63ae02e9e8f9ee30cefb8257ac6405310218b6d1c99",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 58",
   "objects": [
+    "I",
+    "Z",
+    "F",
     "B",
+    "T",
+    "J",
+    "D",
+    "M",
+    "L",
+    "X",
     "N",
+    "K",
+    "Y",
+    "W",
+    "U",
+    "Q",
+    "O",
+    "H",
+    "S",
     "R",
-    "W"
+    "A",
+    "C",
+    "V",
+    "G",
+    "P",
+    "E"
   ],
-  "program": "B = free()\nN = free()\nR = free()\nW = angle_bisector_foot(R, B, N)",
+  "program": "I = free()\nZ = free()\nF = free()\nB = free()\nT = free()\nJ = free()\nD = free()\nM = free()\nL = free()\nX = free()\nN = free()\nK = midpoint(D, X)\nY = free()\nW = angle_bisector_foot(B, L, Y)\nU = free()\nQ = free()\nO = angle_bisector_foot(D, Q, X)\nH = midpoint(D, Q)\nS = orthocenter(D, Q, X)\nR = reflection(X, D, Q)\nA = foot(X, D, Q)\nC = circumcenter(D, Q, X)\nV = circumcircle(D, Q, X)\nG = circle_point(V)\nP = rotate(C, D, 270)\nE = midpoint(Q, X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, W, N)",
+      "claim": "collinear(B, W, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(R, B, W, N, B, W)",
+      "claim": "collinear(D, H, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, Q, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, Q, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, O, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(B, L, W, Y, L, W)",
       "draw": [
         {
           "objs": [
-            "RBW",
-            "NBW"
+            "BLW",
+            "YLW"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(D, Q, X, G)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "Q",
+            "X",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(D, Q, O, X, Q, O)",
+      "draw": [
+        {
+          "objs": [
+            "DQO",
+            "XQO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(D, X, D, R)",
+      "draw": [
+        {
+          "objs": [
+            "DX",
+            "DR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

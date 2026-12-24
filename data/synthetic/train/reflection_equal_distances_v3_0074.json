@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(M, V, M, C)",
+    "expression": "eq_len(M, E, M, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(M, V, M, C)",
+  "goal": "eq_len(M, E, M, A)",
   "id": "reflection_equal_distances_v3_0074",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4961,
+    "instance_seed": 4960,
+    "program_hash": "fa52a9bb3ad4b3c4ea189b6dd3d7b19ff02602d1280933637a84aa775f999c6d",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 74",
   "objects": [
-    "V",
-    "B",
+    "U",
+    "N",
     "M",
+    "T",
+    "L",
+    "R",
+    "Q",
+    "P",
+    "B",
+    "S",
+    "E",
+    "K",
     "C",
-    "U"
+    "X",
+    "W",
+    "Y",
+    "O",
+    "Z",
+    "I",
+    "D",
+    "J",
+    "A",
+    "F",
+    "V",
+    "G",
+    "H"
   ],
-  "program": "V = free()\nB = free()\nM = free()\nC = reflection(V, M, B)\nU = midpoint(M, B)",
+  "program": "U = free()\nN = free()\nM = free()\nT = free()\nL = free()\nR = free()\nQ = free()\nP = free()\nB = free()\nS = free()\nE = free()\nK = circumcenter(M, N, E)\nC = midpoint(N, E)\nX = circumcircle(M, N, E)\nW = free()\nY = rotate(K, M, 270)\nO = midpoint(W, T)\nZ = midpoint(M, N)\nI = midpoint(M, E)\nD = reflection(P, W, T)\nJ = angle_bisector_foot(M, N, E)\nA = reflection(E, M, N)\nF = foot(E, M, N)\nV = orthocenter(M, N, E)\nG = circle_point(X)\nH = rotate(E, F, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(M, U, B)",
+      "claim": "collinear(W, O, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(M, V, M, C)",
+      "claim": "collinear(M, Z, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, Z, Z, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, I, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, I, I, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, E, M, A)",
       "draw": [
         {
           "objs": [
-            "MV",
-            "MC"
+            "ME",
+            "MA"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(W, O, O, T)",
+      "draw": [
+        {
+          "objs": [
+            "WO",
+            "OT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(W, P, W, D)",
+      "draw": [
+        {
+          "objs": [
+            "WP",
+            "WD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Z, I, N, E)",
+      "draw": [
+        {
+          "objs": [
+            "ZI",
+            "NE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

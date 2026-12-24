@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, U, K, M, U, K)",
+    "expression": "eq_angle(I, E, N, P, E, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, U, K, M, U, K)",
+  "goal": "eq_angle(I, E, N, P, E, N)",
   "id": "angle_bisector_equal_angles_v2_0014",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4461,
+    "instance_seed": 4460,
+    "program_hash": "6137712e8a8332ed5ffd92d5cee0fe95590ea4543dca61947a56dc578ef5bfaa",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 14",
   "objects": [
+    "T",
+    "K",
+    "J",
+    "V",
+    "L",
+    "Y",
+    "D",
+    "H",
+    "I",
+    "Q",
+    "B",
     "U",
+    "Z",
+    "G",
     "M",
+    "P",
+    "F",
+    "W",
+    "O",
     "S",
-    "K"
+    "E",
+    "R",
+    "A",
+    "X",
+    "N",
+    "C"
   ],
-  "program": "U = free()\nM = free()\nS = free()\nK = angle_bisector_foot(S, U, M)",
+  "program": "T = free()\nK = free()\nJ = free()\nV = free()\nL = foot(T, K, V)\nY = midpoint(K, V)\nD = circumcircle(K, V, T)\nH = free()\nI = free()\nQ = orthocenter(K, V, T)\nB = midpoint(K, T)\nU = centroid(K, V, T)\nZ = circumcenter(K, V, T)\nG = circle_point(D)\nM = free()\nP = free()\nF = rotate(Z, K, 270)\nW = free()\nO = rotate(T, L, 90)\nS = free()\nE = free()\nR = free()\nA = free()\nX = reflection(T, K, V)\nN = angle_bisector_foot(I, E, P)\nC = midpoint(V, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, K, M)",
+      "claim": "collinear(I, N, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, U, K, M, U, K)",
+      "claim": "collinear(K, Y, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, Y, Y, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, B, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, B, B, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, T, V, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, E, N, P, E, N)",
       "draw": [
         {
           "objs": [
-            "SUK",
-            "MUK"
+            "IEN",
+            "PEN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(Y, B, V, T)",
+      "draw": [
+        {
+          "objs": [
+            "YB",
+            "VT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(V, T, X, V, X, T)",
+      "draw": [
+        {
+          "objs": [
+            "VTX",
+            "VXT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

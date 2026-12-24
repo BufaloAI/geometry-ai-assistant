@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, F, O, A, L, V)",
+    "expression": "parallel(M, N, W, S)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(L, V, F, O)"
-  ],
-  "goal": "eq_angle(A, F, O, A, L, V)",
+  "givens": [],
+  "goal": "parallel(M, N, W, S)",
   "id": "alternate_interior_angles_v2_0034",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3491,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3490,
+    "program_hash": "76e5146867f69d91bd2a083478b98f3dbafd4ada7e160120393e3df97d04c2d5",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 34",
+  "name": "Synthetic triangle midsegment parallel 34",
   "objects": [
+    "Y",
+    "F",
+    "J",
+    "D",
+    "S",
+    "R",
+    "C",
+    "U",
+    "E",
+    "Z",
+    "K",
+    "Q",
+    "W",
+    "B",
+    "G",
+    "M",
     "A",
-    "V",
-    "L",
+    "T",
+    "P",
     "O",
-    "F"
+    "I",
+    "V",
+    "N",
+    "L",
+    "H",
+    "X"
   ],
-  "program": "A = free()\nV = free()\nL = free()\nO = midpoint(A, V)\nF = midpoint(A, L)",
+  "program": "Y = free()\nF = free()\nJ = free()\nD = free()\nS = free()\nR = free()\nC = free()\nU = free()\nE = free()\nZ = midpoint(C, J)\nK = free()\nQ = midpoint(C, F)\nW = free()\nB = circumcircle(R, W, S)\nG = orthocenter(R, W, S)\nM = midpoint(R, W)\nA = midpoint(W, S)\nT = circle_point(B)\nP = foot(S, R, W)\nO = circumcenter(R, W, S)\nI = angle_bisector_foot(R, W, S)\nV = rotate(S, P, 90)\nN = midpoint(R, S)\nL = centroid(R, W, S)\nH = reflection(S, R, W)\nX = rotate(O, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(L, V, F, O)",
+      "claim": "collinear(R, M, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, F, L)",
+      "claim": "eq_len(R, M, M, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,82 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, O, V)",
-      "draw": [
-        {
-          "objs": [
-            "A",
-            "V"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "collinear(R, N, S)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, F, O, A, L, V)",
+      "claim": "eq_len(R, N, N, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(M, N, W, S)",
       "draw": [
         {
           "objs": [
-            "AFO",
-            "ALV"
+            "MN",
+            "WS"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
         "s2",
-        "s3"
+        "s3",
+        "s4"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(R, S, R, H)",
+      "draw": [
+        {
+          "objs": [
+            "RS",
+            "RH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(N, M, S, W)",
+      "draw": [
+        {
+          "objs": [
+            "NM",
+            "SW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

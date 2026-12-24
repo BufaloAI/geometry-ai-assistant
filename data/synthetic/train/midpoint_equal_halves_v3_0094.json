@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(L, K, K, P)",
+    "expression": "parallel(V, K, M, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(L, K, K, P)",
+  "goal": "parallel(V, K, M, Q)",
   "id": "midpoint_equal_halves_v3_0094",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2341,
-    "rule": "midpoint_equal_halves",
+    "instance_seed": 2340,
+    "program_hash": "923966b2a2cf453f1eee9f6f0bfeca693ef0d1edf4f7e080db63a875cc3f0cb2",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 94",
+  "name": "Synthetic triangle midsegment parallel 94",
   "objects": [
+    "A",
+    "W",
+    "X",
     "P",
+    "B",
+    "I",
+    "Q",
+    "Y",
+    "U",
+    "S",
+    "M",
+    "J",
+    "T",
+    "H",
+    "C",
+    "F",
+    "K",
+    "Z",
+    "N",
     "L",
-    "K"
+    "R",
+    "O",
+    "D",
+    "G",
+    "V",
+    "E"
   ],
-  "program": "P = free()\nL = free()\nK = midpoint(L, P)",
+  "program": "A = free()\nW = free()\nX = free()\nP = free()\nB = free()\nI = free()\nQ = free()\nY = free()\nU = midpoint(A, I)\nS = free()\nM = free()\nJ = free()\nT = circumcircle(J, M, Q)\nH = free()\nC = foot(Q, J, M)\nF = rotate(Q, C, 90)\nK = midpoint(J, Q)\nZ = centroid(J, M, Q)\nN = orthocenter(J, M, Q)\nL = circle_point(T)\nR = angle_bisector_foot(J, M, Q)\nO = midpoint(M, Q)\nD = reflection(Q, J, M)\nG = circumcenter(J, M, Q)\nV = midpoint(J, M)\nE = rotate(G, J, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, K, P)",
+      "claim": "collinear(J, V, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, K, K, P)",
+      "claim": "eq_len(J, V, V, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, K, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, K, K, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, Q, J, D)",
       "draw": [
         {
           "objs": [
-            "LK",
-            "KP"
+            "JQ",
+            "JD"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(K, V, Q, M)",
+      "draw": [
+        {
+          "objs": [
+            "KV",
+            "QM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(V, K, M, Q)",
+      "draw": [
+        {
+          "objs": [
+            "VK",
+            "MQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

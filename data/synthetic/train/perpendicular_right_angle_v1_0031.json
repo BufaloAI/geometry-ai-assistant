@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(S, Z, T, 90.0)",
+    "expression": "concyclic(F, K, B, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(S, Z, T, 90.0)",
+  "goal": "concyclic(F, K, B, Z)",
   "id": "perpendicular_right_angle_v1_0031",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2718,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2717,
+    "program_hash": "f669e7110c1ab2043e8b2451dc9199ae09767915758da6e04653fbb500f4d4a9",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 31",
+  "name": "Synthetic cyclic quadrilateral closure 31",
   "objects": [
+    "D",
+    "Q",
+    "O",
+    "P",
+    "K",
+    "E",
+    "W",
+    "F",
+    "B",
+    "H",
+    "X",
+    "I",
+    "L",
+    "V",
+    "Y",
     "S",
+    "T",
     "Z",
-    "T"
+    "M",
+    "R",
+    "C",
+    "J",
+    "N",
+    "A",
+    "G",
+    "U"
   ],
-  "program": "S = free()\nZ = free()\nT = rotate(S, Z, 90)",
+  "program": "D = free()\nQ = free()\nO = free()\nP = free()\nK = free()\nE = free()\nW = free()\nF = free()\nB = free()\nH = foot(B, F, K)\nX = free()\nI = centroid(F, K, B)\nL = circumcircle(F, K, B)\nV = free()\nY = reflection(B, F, K)\nS = orthocenter(F, K, B)\nT = free()\nZ = circle_point(L)\nM = rotate(B, H, 90)\nR = angle_bisector_foot(F, K, B)\nC = midpoint(F, K)\nJ = midpoint(K, B)\nN = circumcenter(F, K, B)\nA = rotate(N, F, 270)\nG = midpoint(F, B)\nU = rotate(D, P, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(S, Z, Z, T)",
+      "claim": "perp(D, P, P, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(S, Z, T, 90.0)",
+      "claim": "eq_len(K, B, K, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, K, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, K, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, R, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, B, Y, K, Y, B)",
       "draw": [
         {
           "objs": [
-            "SZ",
-            "ZT"
+            "KBY",
+            "KYB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(F, K, R, B, K, R)",
+      "draw": [
+        {
+          "objs": [
+            "FKR",
+            "BKR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(F, K, B, Z)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "K",
+            "B",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(D, P, U, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DP",
+            "PU"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

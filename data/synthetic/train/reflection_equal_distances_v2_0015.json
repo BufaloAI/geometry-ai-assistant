@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(K, A, K, L)",
+    "expression": "eq_len(R, I, I, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(K, A, K, L)",
+  "goal": "eq_len(R, I, I, H)",
   "id": "reflection_equal_distances_v2_0015",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4792,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4791,
+    "program_hash": "655efd26478830432ff52eb0f2ef4f2b909c25ae9e1dff4b6767488732cb8c93",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 15",
+  "name": "Synthetic midpoint equal halves 15",
   "objects": [
-    "Q",
-    "K",
+    "E",
+    "T",
+    "B",
+    "V",
+    "R",
+    "Y",
+    "C",
+    "H",
+    "I",
+    "O",
+    "Z",
+    "W",
+    "M",
     "A",
     "L",
-    "F"
+    "P",
+    "J",
+    "Q",
+    "U",
+    "F",
+    "K",
+    "G",
+    "S",
+    "N",
+    "D",
+    "X"
   ],
-  "program": "Q = free()\nK = free()\nA = free()\nL = reflection(A, K, Q)\nF = midpoint(K, Q)",
+  "program": "E = free()\nT = free()\nB = free()\nV = free()\nR = free()\nY = free()\nC = free()\nH = free()\nI = midpoint(R, H)\nO = free()\nZ = free()\nW = midpoint(C, T)\nM = reflection(O, R, H)\nA = free()\nL = reflection(T, C, A)\nP = circumcenter(C, A, T)\nJ = circumcircle(C, A, T)\nQ = angle_bisector_foot(C, A, T)\nU = rotate(P, C, 270)\nF = orthocenter(C, A, T)\nK = foot(T, C, A)\nG = centroid(C, A, T)\nS = midpoint(C, A)\nN = circle_point(J)\nD = midpoint(A, T)\nX = rotate(T, K, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, F, Q)",
+      "claim": "collinear(R, I, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,35 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(K, A, K, L)",
+      "claim": "eq_len(R, I, I, H)",
       "draw": [
         {
           "objs": [
-            "KA",
-            "KL"
+            "RI",
+            "IH"
           ],
           "op": "mark_equal_len"
         }
       ],
       "id": "s2",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(R, O, R, M)",
+      "draw": [
+        {
+          "objs": [
+            "RO",
+            "RM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"

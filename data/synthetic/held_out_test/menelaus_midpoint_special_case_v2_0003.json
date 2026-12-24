@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(X, S, V, P)",
+    "expression": "eq_len(Z, N, Z, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(X, S, V, P)",
+  "goal": "eq_len(Z, N, Z, K)",
   "id": "menelaus_midpoint_special_case_v2_0003",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5490,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5489,
+    "program_hash": "9dbc548711e8dab3de513d86e3b32f7345f97d0a7f9a6c100f420012abe3fd03",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 3",
+  "name": "Synthetic reflection equal distances 3",
   "objects": [
+    "X",
+    "B",
+    "T",
+    "U",
+    "S",
+    "N",
+    "E",
+    "C",
     "W",
+    "Z",
     "V",
     "P",
-    "X",
-    "S"
+    "I",
+    "K",
+    "D",
+    "A",
+    "R",
+    "H",
+    "O",
+    "G",
+    "Y",
+    "J",
+    "F",
+    "Q",
+    "M",
+    "L"
   ],
-  "program": "W = free()\nV = free()\nP = free()\nX = midpoint(W, V)\nS = midpoint(W, P)",
+  "program": "X = free()\nB = free()\nT = free()\nU = free()\nS = free()\nN = free()\nE = midpoint(B, N)\nC = free()\nW = free()\nZ = free()\nV = foot(N, Z, B)\nP = free()\nI = angle_bisector_foot(Z, B, N)\nK = reflection(N, Z, B)\nD = orthocenter(Z, B, N)\nA = circumcircle(Z, B, N)\nR = free()\nH = circle_point(A)\nO = free()\nG = midpoint(Z, B)\nY = midpoint(Z, N)\nJ = free()\nF = midpoint(U, S)\nQ = circumcenter(Z, B, N)\nM = midpoint(U, W)\nL = rotate(Q, Z, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, X, V)",
+      "claim": "collinear(Z, G, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(W, X, X, V)",
+      "claim": "eq_len(Z, G, G, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(W, S, P)",
+      "claim": "collinear(Z, Y, N)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(W, S, S, P)",
+      "claim": "eq_len(Z, Y, Y, N)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,26 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(X, S, V, P)",
+      "claim": "eq_len(B, N, B, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(G, Y, B, N)",
       "draw": [
         {
           "objs": [
-            "XS",
-            "VP"
+            "GY",
+            "BN"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
@@ -83,7 +115,43 @@
         "s3",
         "s4"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(B, N, K, B, K, N)",
+      "draw": [
+        {
+          "objs": [
+            "BNK",
+            "BKN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(Z, N, Z, K)",
+      "draw": [
+        {
+          "objs": [
+            "ZN",
+            "ZK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, E, S, F, O, S)",
+    "expression": "eq_angle(K, R, V, K, P, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, E, S, F, O, S)",
+  "goal": "eq_angle(K, R, V, K, P, V)",
   "id": "inscribed_angles_same_chord_v2_0014",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3801,
+    "instance_seed": 3800,
+    "program_hash": "2cf20120378b4219c33e8ae581db46d4724e73c33acb3abab792f0c3fa4ef927",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 14",
   "objects": [
-    "F",
-    "P",
-    "S",
+    "G",
+    "Z",
+    "A",
+    "H",
+    "T",
+    "L",
     "O",
-    "E"
+    "F",
+    "M",
+    "U",
+    "K",
+    "N",
+    "R",
+    "C",
+    "P",
+    "I",
+    "W",
+    "V",
+    "D",
+    "E",
+    "S",
+    "J",
+    "X",
+    "Q",
+    "B",
+    "Y"
   ],
-  "program": "F = free()\nP = free()\nS = rotate(F, P, 180)\nO = rotate(F, P, 60)\nE = rotate(F, P, 30)",
+  "program": "G = free()\nZ = free()\nA = free()\nH = free()\nT = free()\nL = free()\nO = free()\nF = free()\nM = centroid(F, H, O)\nU = circumcenter(F, H, O)\nK = free()\nN = reflection(O, F, H)\nR = rotate(K, A, 30)\nC = orthocenter(F, H, O)\nP = rotate(K, A, 60)\nI = free()\nW = rotate(U, F, 270)\nV = rotate(K, A, 180)\nD = angle_bisector_foot(F, H, O)\nE = foot(O, F, H)\nS = midpoint(F, O)\nJ = midpoint(F, H)\nX = midpoint(H, O)\nQ = circumcircle(F, H, O)\nB = rotate(O, E, 90)\nY = circle_point(Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(F, E, S, O)",
+      "claim": "concyclic(K, R, V, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, E, S, F, O, S)",
+      "claim": "eq_len(H, O, H, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(O, E, E, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, D, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, R, V, K, P, V)",
       "draw": [
         {
           "objs": [
-            "FES",
-            "FOS"
+            "KRV",
+            "KPV"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "eq_angle(H, O, N, H, N, O)",
+      "draw": [
+        {
+          "objs": [
+            "HON",
+            "HNO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(O, E, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OE",
+            "EB"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(F, H, D, O, H, D)",
+      "draw": [
+        {
+          "objs": [
+            "FHD",
+            "OHD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

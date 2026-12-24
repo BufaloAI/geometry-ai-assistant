@@ -1,6 +1,7 @@
 """Generate multi-step synthetic geometry proofs with certified rules."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import random
@@ -9,7 +10,10 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+from dsl.evaluate import evaluate_program
 from dsl.parser import parse_construction
+from errors import DegenerateGeometryError
+from scripts.program_hash import canonical_program_hash
 from scripts.sabotage import run_sabotage
 from verify.rules import (
     RULES,
@@ -107,6 +111,116 @@ def _randomize_construction_order(program: str, *, seed: int) -> str:
     return "\n".join(ordered)
 
 
+def _compose_scene(
+    base_program: str,
+    *,
+    seed: int,
+) -> tuple[str, tuple[str, ...]]:
+    """Append a varied construction scene and its construction-proven facts."""
+    used = set(re.findall(r"\b[A-Z]\b", base_program))
+    available = [name for name in string.ascii_uppercase if name not in used]
+    core_names = ("X", "Y", "Z", "M", "N", "P", "F", "R", "O", "C", "D")
+    if len(available) < len(core_names) + 3:
+        raise ValueError("the rule sample leaves too few point names for v4")
+    names = dict(
+        zip(core_names, available[: len(core_names)], strict=True)
+    )
+    optional_names = ("Q", "I", "G", "H", "T")
+    randomizer = random.Random(seed)
+    optional_count = randomizer.randint(3, min(5, len(available) - len(core_names)))
+    selected_optional = set(randomizer.sample(optional_names, optional_count))
+    optional_slots = available[len(core_names) : len(core_names) + optional_count]
+    names.update(
+        zip(
+            (name for name in optional_names if name in selected_optional),
+            optional_slots,
+            strict=True,
+        )
+    )
+    extra_names = available[len(core_names) + optional_count :]
+
+    x, y, z = (names[key] for key in ("X", "Y", "Z"))
+    midpoint_xy, midpoint_xz, midpoint_yz = (
+        names[key] for key in ("M", "N", "P")
+    )
+    foot, reflected, center, circle, circle_point = (
+        names[key] for key in ("F", "R", "O", "C", "D")
+    )
+    constructions = [
+        f"{x} = free()",
+        f"{y} = free()",
+        f"{z} = free()",
+        f"{midpoint_xy} = midpoint({x}, {y})",
+        f"{midpoint_xz} = midpoint({x}, {z})",
+        f"{midpoint_yz} = midpoint({y}, {z})",
+        f"{foot} = foot({z}, {x}, {y})",
+        f"{reflected} = reflection({z}, {x}, {y})",
+        f"{center} = circumcenter({x}, {y}, {z})",
+        f"{circle} = circumcircle({x}, {y}, {z})",
+        f"{circle_point} = circle_point({circle})",
+    ]
+    for optional in optional_names:
+        if optional not in selected_optional:
+            continue
+        point_name = names[optional]
+        if optional == "Q":
+            constructions.append(f"{point_name} = rotate({z}, {foot}, 90)")
+        elif optional == "I":
+            constructions.append(
+                f"{point_name} = angle_bisector_foot({x}, {y}, {z})"
+            )
+        elif optional == "G":
+            constructions.append(
+                f"{point_name} = centroid({x}, {y}, {z})"
+            )
+        elif optional == "H":
+            constructions.append(
+                f"{point_name} = orthocenter({x}, {y}, {z})"
+            )
+        elif optional == "T":
+            constructions.append(f"{point_name} = rotate({center}, {x}, 270)")
+    constructions.extend(f"{name} = free()" for name in extra_names)
+
+    facts = [
+        f"collinear({x}, {midpoint_xy}, {y})",
+        f"eq_len({x}, {midpoint_xy}, {midpoint_xy}, {y})",
+        f"collinear({x}, {midpoint_xz}, {z})",
+        f"eq_len({x}, {midpoint_xz}, {midpoint_xz}, {z})",
+        f"collinear({y}, {midpoint_yz}, {z})",
+        f"eq_len({y}, {midpoint_yz}, {midpoint_yz}, {z})",
+        f"collinear({x}, {foot}, {y})",
+        f"perp({z}, {foot}, {x}, {y})",
+        f"eq_len({y}, {z}, {y}, {reflected})",
+        f"concyclic({x}, {y}, {z})",
+        f"concyclic({x}, {y}, {circle_point})",
+    ]
+    if "Q" in selected_optional:
+        facts.append(f"perp({z}, {foot}, {foot}, {names['Q']})")
+    if "I" in selected_optional:
+        facts.append(f"collinear({x}, {names['I']}, {z})")
+    if "G" in selected_optional:
+        centroid = names["G"]
+        facts.extend(
+            (
+                f"collinear({x}, {midpoint_yz}, {centroid})",
+                f"collinear({y}, {midpoint_xz}, {centroid})",
+                f"collinear({z}, {midpoint_xy}, {centroid})",
+            )
+        )
+    if "H" in selected_optional:
+        orthocenter = names["H"]
+        facts.extend(
+            (
+                f"perp({x}, {orthocenter}, {y}, {z})",
+                f"perp({y}, {orthocenter}, {x}, {z})",
+                f"perp({z}, {orthocenter}, {x}, {y})",
+            )
+        )
+    if "T" in selected_optional:
+        facts.append(f"tangent({circle}, {x}, {names['T']})")
+    return "\n".join(constructions), tuple(facts)
+
+
 def _draw_for_claim(claim: str) -> list[dict[str, object]]:
     from verify.claims import parse_claim
 
@@ -163,14 +277,16 @@ def _problem_steps(
     rule_name: str,
     program: str,
     premise_claims: tuple[str, ...],
+    construction_claims: tuple[str, ...],
     *,
     n: int,
     seed: int,
-) -> tuple[list[dict[str, object]], list[str], str]:
+) -> tuple[list[dict[str, object]], list[str], str, str]:
+    from verify.claims import parse_claim
+
     rule = _certified_rules()[rule_name]
     proposed_indexes = set(rule.auxiliary_premise_indexes)
     steps: list[dict[str, object]] = []
-    givens: list[str] = []
     facts: list[RuleFact] = []
 
     for premise_index, claim in enumerate(premise_claims):
@@ -206,32 +322,102 @@ def _problem_steps(
                 "uses": [],
                 "draw": [],
             }
-            givens.append(claim)
         steps.append(step)
         facts.append(RuleFact(step_id, claim))
 
-    applications = apply_rule(
-        rule,
-        facts,
-        program,
-        n=n,
-        seed=seed,
-    )
-    if not applications:
-        raise RuntimeError(
-            f"verified rule {rule_name!r} did not apply to its generated facts"
+    for claim in construction_claims:
+        step_id = f"s{len(steps) + 1}"
+        steps.append(
+            {
+                "id": step_id,
+                "kind": "given",
+                "source": "construction",
+                "claim": claim,
+                "why": "Verified from the construction.",
+                "uses": [],
+                "draw": [],
+            }
         )
-    application = applications[0]
-    conclusion = {
-        "id": f"s{len(steps) + 1}",
-        "kind": "derived",
-        "claim": application.claim,
-        "why": f"rule: {application.rule_name} — {application.justification}",
-        "uses": list(application.premise_step_ids),
-        "draw": _draw_for_claim(application.claim),
+        facts.append(RuleFact(step_id, claim))
+
+    known_claims = {parse_claim(fact.claim) for fact in facts}
+    applications = []
+    seen_conclusions = set()
+    for candidate_rule in RULES:
+        for application in apply_rule(
+            candidate_rule,
+            facts,
+            program,
+            n=n,
+            seed=seed,
+        ):
+            parsed_conclusion = parse_claim(application.claim)
+            if (
+                parsed_conclusion not in known_claims
+                and parsed_conclusion not in seen_conclusions
+            ):
+                applications.append(application)
+                seen_conclusions.add(parsed_conclusion)
+    if not applications:
+        raise RuntimeError("no certified rule derived a non-given scene claim")
+
+    randomizer = random.Random(seed)
+    randomizer.shuffle(applications)
+    selected_count = randomizer.randint(1, min(4, len(applications)))
+    selected_applications = applications[:selected_count]
+
+    steps_by_id = {step["id"]: step for step in steps}
+    required_ids = {
+        step_id
+        for application in selected_applications
+        for step_id in application.premise_step_ids
     }
-    steps.append(conclusion)
-    return steps, givens, application.claim
+    pending = list(required_ids)
+    while pending:
+        step_id = pending.pop()
+        for used_id in steps_by_id[step_id]["uses"]:
+            if used_id not in required_ids:
+                required_ids.add(used_id)
+                pending.append(used_id)
+
+    retained_steps = [step for step in steps if step["id"] in required_ids]
+    id_map = {
+        step["id"]: f"s{index + 1}"
+        for index, step in enumerate(retained_steps)
+    }
+    result_steps = []
+    for step in retained_steps:
+        result_step = dict(step)
+        result_step["id"] = id_map[step["id"]]
+        result_step["uses"] = [id_map[used_id] for used_id in step["uses"]]
+        result_steps.append(result_step)
+    givens = [
+        step["claim"]
+        for step in result_steps
+        if step["kind"] == "given" and step.get("source") != "construction"
+    ]
+
+    for application in selected_applications:
+        result_steps.append(
+            {
+                "id": f"s{len(result_steps) + 1}",
+                "kind": "derived",
+                "claim": application.claim,
+                "why": (
+                    f"rule: {application.rule_name} — "
+                    f"{application.justification}"
+                ),
+                "uses": [id_map[step_id] for step_id in application.premise_step_ids],
+                "draw": _draw_for_claim(application.claim),
+            }
+        )
+    goal_application = randomizer.choice(selected_applications)
+    return (
+        result_steps,
+        givens,
+        goal_application.claim,
+        goal_application.rule_name,
+    )
 
 
 def generate_problem(
@@ -248,20 +434,30 @@ def generate_problem(
     instance_seed = seed + number if instance_seed is None else instance_seed
     raw_program = rule.sample.program
     raw_premises = rule.sample.premises
-    joined = "\n".join((raw_program, *raw_premises))
+    scene_program, raw_construction_claims = _compose_scene(
+        raw_program,
+        seed=instance_seed + variant * 1019,
+    )
+    raw_program_lines = (*raw_program.splitlines(), *scene_program.splitlines())
+    joined = "\n".join(
+        (*raw_program_lines, *raw_premises, *raw_construction_claims)
+    )
     renamed = _rename_symbols(joined, seed=instance_seed + variant * 1009)
     renamed_parts = renamed.splitlines()
     program = _randomize_construction_order(
-        "\n".join(renamed_parts[: len(raw_program.splitlines())]),
+        "\n".join(renamed_parts[: len(raw_program_lines)]),
         seed=instance_seed + variant * 1013,
     )
-    premise_claims = tuple(
-        renamed_parts[len(raw_program.splitlines()) :]
-    )
-    steps, givens, goal = _problem_steps(
+    premise_start = len(raw_program_lines)
+    premise_end = premise_start + len(raw_premises)
+    premise_claims = tuple(renamed_parts[premise_start:premise_end])
+    construction_claims = tuple(renamed_parts[premise_end:])
+    evaluate_program(program, seed=instance_seed)
+    steps, givens, goal, goal_rule = _problem_steps(
         rule.name,
         program,
         premise_claims,
+        construction_claims,
         n=n,
         seed=instance_seed,
     )
@@ -290,7 +486,7 @@ def generate_problem(
     )
     return {
         "id": f"{family}_{number:04d}",
-        "name": f"Synthetic {rule.name.replace('_', ' ')} {number}",
+        "name": f"Synthetic {goal_rule.replace('_', ' ')} {number}",
         "review_status": "needs_human_review",
         "shape": "general",
         "objects": list(objects),
@@ -301,10 +497,12 @@ def generate_problem(
         "metadata": {
             "category": "synthetic",
             "family": family,
-            "rule": rule.name,
+            "rule": goal_rule,
+            "base_rule": rule.name,
             "family_variant": variant,
             "generator_seed": seed,
             "instance_seed": instance_seed,
+            "program_hash": canonical_program_hash(program),
         },
         "expected_answer": {
             "expression": goal,
@@ -338,7 +536,7 @@ def generate_synthetic_dataset(
         **dict.fromkeys(NEW_FAMILIES, "held_out_test"),
     }
     problems: list[dict[str, object]] = []
-    fingerprints: set[bytes] = set()
+    program_hashes: set[str] = set()
     next_instance_seed = seed
 
     def generate_unique(
@@ -348,18 +546,23 @@ def generate_synthetic_dataset(
     ) -> dict[str, object]:
         nonlocal next_instance_seed
         for _ in range(1000):
-            problem = generate_problem(
-                family,
-                family_number,
-                seed=seed,
-                n=n,
-                instance_seed=next_instance_seed,
-            )
+            try:
+                problem = generate_problem(
+                    family,
+                    family_number,
+                    seed=seed,
+                    n=n,
+                    instance_seed=next_instance_seed,
+                )
+            except DegenerateGeometryError:
+                next_instance_seed += 1
+                continue
             next_instance_seed += 1
             problem["metadata"]["split"] = split
-            fingerprint = _canonical_problem_bytes(problem)
-            if fingerprint not in fingerprints:
-                fingerprints.add(fingerprint)
+            program_hash = canonical_program_hash(problem["program"])
+            if program_hash not in program_hashes:
+                program_hashes.add(program_hash)
+                problem["metadata"]["program_hash"] = program_hash
                 return problem
         raise RuntimeError(
             f"could not generate a unique example for {family!r}"
@@ -381,27 +584,6 @@ def generate_synthetic_dataset(
                 generate_unique(family, family_number, "held_out_test")
             )
     return problems, family_roles
-
-
-def _canonical_problem_bytes(problem: dict[str, object]) -> bytes:
-    normalized = {
-        key: value
-        for key, value in problem.items()
-        if key not in {"id", "name"}
-    }
-    metadata = normalized.get("metadata")
-    if isinstance(metadata, dict):
-        normalized["metadata"] = {
-            key: value
-            for key, value in metadata.items()
-            if key not in {"generator_seed", "instance_seed"}
-        }
-    return json.dumps(
-        normalized,
-        sort_keys=True,
-        separators=(",", ":"),
-        ensure_ascii=False,
-    ).encode("utf-8")
 
 
 def _remove_previous_manifest_files(root: Path) -> None:
@@ -446,7 +628,7 @@ def write_synthetic_dataset(
     seed: int = 0,
     n: int = 20,
 ) -> dict[str, object]:
-    """Write deduplicated v3 splits and a per-file hash manifest."""
+    """Write v4 splits, enforcing canonical program uniqueness and diversity."""
     problems, family_roles = generate_synthetic_dataset(
         train_per_family,
         in_family_test_per_family=in_family_test_per_family,
@@ -456,47 +638,95 @@ def write_synthetic_dataset(
     )
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
-    _remove_previous_manifest_files(root)
     split_names = ("train", "in_family_test", "held_out_test")
-    for split in split_names:
-        (root / split).mkdir(parents=True, exist_ok=True)
-
     entries: list[dict[str, object]] = []
     counts = dict.fromkeys(split_names, 0)
-    fingerprints: set[bytes] = set()
+    hashes_by_split: dict[str, set[str]] = {
+        split: set() for split in split_names
+    }
+    all_hashes: set[str] = set()
+    family_hashes: dict[str, set[str]] = {}
+    proof_lengths: Counter[str] = Counter()
+    rule_frequency: Counter[str] = Counter()
     for problem in problems:
-        fingerprint = _canonical_problem_bytes(problem)
-        if fingerprint in fingerprints:
-            continue
-        fingerprints.add(fingerprint)
         metadata = problem["metadata"]
         family = str(metadata["family"])
         split = str(metadata["split"])
+        program_hash = canonical_program_hash(problem["program"])
+        if metadata.get("program_hash") != program_hash:
+            raise RuntimeError(f"canonical hash mismatch for {problem['id']!r}")
+        if program_hash in all_hashes:
+            raise RuntimeError(
+                f"duplicate canonical program hash in {split!r}: {program_hash}"
+            )
+        all_hashes.add(program_hash)
+        hashes_by_split[split].add(program_hash)
+        family_hashes.setdefault(family, set()).add(program_hash)
         counts[split] += 1
+        proof_lengths[str(len(problem["steps"]))] += 1
+        rule_frequency[str(metadata["rule"])] += 1
         problem_id = str(problem["id"])
         relative = Path(split) / f"{problem_id}.json"
-        path = root / relative
-        path.write_text(
-            json.dumps(problem, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
         entries.append(
             {
                 "id": problem_id,
                 "family": family,
                 "rule": problem["metadata"]["rule"],
                 "split": split,
+                "canonical_program_hash": program_hash,
                 "path": relative.as_posix(),
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
         )
 
-    if len(entries) != len(problems):
-        raise RuntimeError(
-            f"deduplication left {len(entries)} of {len(problems)} requested problems"
+    expected_counts = {
+        "train": train_per_family * len(EXISTING_FAMILIES),
+        "in_family_test": in_family_test_per_family * len(EXISTING_FAMILIES),
+        "held_out_test": held_out_test_per_family * len(NEW_FAMILIES),
+    }
+    thresholds = {
+        "train": min(1500, expected_counts["train"]),
+        "in_family_test": min(200, expected_counts["in_family_test"]),
+        "held_out_test": min(200, expected_counts["held_out_test"]),
+    }
+    if len(entries) != sum(expected_counts.values()):
+        raise RuntimeError("generated split counts do not match requested counts")
+    for split in split_names:
+        if len(hashes_by_split[split]) < thresholds[split]:
+            raise RuntimeError(
+                f"{split} has {len(hashes_by_split[split])} distinct programs; "
+                f"requires {thresholds[split]}"
+            )
+    if any(
+        hashes_by_split[left] & hashes_by_split[right]
+        for index, left in enumerate(split_names)
+        for right in split_names[index + 1 :]
+    ):
+        raise RuntimeError("canonical program hashes overlap between splits")
+    if any(
+        len(family_hashes.get(family, set())) != expected
+        for family, expected in {
+            **dict.fromkeys(
+                EXISTING_FAMILIES,
+                train_per_family + in_family_test_per_family,
+            ),
+            **dict.fromkeys(NEW_FAMILIES, held_out_test_per_family),
+        }.items()
+    ):
+        raise RuntimeError("a family has fewer distinct programs than requested")
+
+    _remove_previous_manifest_files(root)
+    for split in split_names:
+        (root / split).mkdir(parents=True, exist_ok=True)
+    for entry, problem in zip(entries, problems, strict=True):
+        path = root / str(entry["path"])
+        path.write_text(
+            json.dumps(problem, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
         )
+        entry["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
 
     manifest = {
+        "generator_version": 4,
         "seed": seed,
         "count": len(entries),
         "counts": counts,
@@ -508,6 +738,21 @@ def write_synthetic_dataset(
             "train": train_per_family,
             "in_family_test": in_family_test_per_family,
             "held_out_test": held_out_test_per_family,
+        },
+        "diversity_report": {
+            "minimum_distinct_programs": thresholds,
+            "distinct_programs_by_split": {
+                split: len(hashes_by_split[split]) for split in split_names
+            },
+            "program_hashes_by_split": {
+                split: sorted(hashes_by_split[split]) for split in split_names
+            },
+            "distinct_programs_per_family": {
+                family: len(hashes)
+                for family, hashes in sorted(family_hashes.items())
+            },
+            "proof_length_histogram": dict(sorted(proof_lengths.items())),
+            "rule_frequency": dict(sorted(rule_frequency.items())),
         },
         "files": entries,
     }

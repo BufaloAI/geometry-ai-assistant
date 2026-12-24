@@ -1,37 +1,58 @@
 {
   "expected_answer": {
-    "expression": "collinear(M, A, S)",
+    "expression": "parallel(J, Y, O, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "collinear(M, A, S)",
+  "goal": "parallel(J, Y, O, N)",
   "id": "ceva_medians_concurrent_v3_0008",
   "metadata": {
+    "base_rule": "ceva_medians_concurrent",
     "category": "synthetic",
     "family": "ceva_medians_concurrent_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5445,
-    "rule": "ceva_medians_concurrent",
+    "instance_seed": 5444,
+    "program_hash": "5e21229fd4361f73083a814da8ca63461653a0654d7eb7b89a47547bed4ab18d",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva medians concurrent 8",
+  "name": "Synthetic triangle midsegment parallel 8",
   "objects": [
-    "M",
-    "J",
+    "Q",
     "I",
-    "K",
-    "S",
+    "X",
+    "M",
+    "O",
+    "P",
     "W",
-    "A"
+    "J",
+    "N",
+    "R",
+    "Y",
+    "Z",
+    "G",
+    "F",
+    "K",
+    "H",
+    "A",
+    "B",
+    "C",
+    "U",
+    "L",
+    "S",
+    "T",
+    "V",
+    "E",
+    "D"
   ],
-  "program": "M = free()\nJ = free()\nI = midpoint(J, M)\nK = free()\nS = centroid(K, J, M)\nW = midpoint(K, M)\nA = midpoint(K, J)",
+  "program": "Q = free()\nI = free()\nX = free()\nM = free()\nO = free()\nP = midpoint(I, X)\nW = free()\nJ = midpoint(Q, O)\nN = free()\nR = midpoint(O, N)\nY = midpoint(Q, N)\nZ = reflection(N, Q, O)\nG = free()\nF = centroid(Q, O, N)\nK = angle_bisector_foot(Q, O, N)\nH = midpoint(I, G)\nA = free()\nB = foot(N, Q, O)\nC = midpoint(X, G)\nU = centroid(I, X, G)\nL = circumcircle(Q, O, N)\nS = circumcenter(Q, O, N)\nT = rotate(S, Q, 270)\nV = circle_point(L)\nE = orthocenter(Q, O, N)\nD = rotate(N, B, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, I, S)",
+      "claim": "collinear(Q, J, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -40,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(J, W, S)",
+      "claim": "eq_len(Q, J, J, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -49,24 +70,43 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(M, A, S)",
+      "claim": "collinear(Q, Y, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, Y, Y, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, Y, O, N)",
       "draw": [
         {
           "objs": [
-            "M",
-            "A",
-            "S"
+            "JY",
+            "ON"
           ],
-          "op": "highlight"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

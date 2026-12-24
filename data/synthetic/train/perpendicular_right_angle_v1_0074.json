@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, P, N, 90.0)",
+    "expression": "angle_is(G, X, A, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, P, N, 90.0)",
+  "goal": "angle_is(G, X, A, 90.0)",
   "id": "perpendicular_right_angle_v1_0074",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2761,
+    "instance_seed": 2760,
+    "program_hash": "ea808e7594258dace47b556dc81fb1fbe979bbce1c36e9e77bee1d87da61c460",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 74",
   "objects": [
-    "Y",
+    "X",
+    "S",
+    "V",
+    "Q",
+    "W",
+    "B",
+    "I",
+    "M",
+    "Z",
+    "D",
+    "G",
+    "E",
+    "A",
+    "L",
+    "H",
+    "O",
+    "K",
     "P",
-    "N"
+    "N",
+    "C",
+    "F",
+    "R",
+    "J",
+    "U",
+    "T",
+    "Y"
   ],
-  "program": "Y = free()\nP = free()\nN = rotate(Y, P, 90)",
+  "program": "X = free()\nS = free()\nV = free()\nQ = free()\nW = free()\nB = free()\nI = free()\nM = free()\nZ = free()\nD = free()\nG = free()\nE = free()\nA = rotate(G, X, 90)\nL = midpoint(Q, E)\nH = free()\nO = free()\nK = orthocenter(O, Q, E)\nP = circumcircle(O, Q, E)\nN = midpoint(O, Q)\nC = circumcenter(O, Q, E)\nF = circle_point(P)\nR = midpoint(O, E)\nJ = foot(E, O, Q)\nU = rotate(C, O, 270)\nT = reflection(E, O, Q)\nY = angle_bisector_foot(O, Q, E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Y, P, P, N)",
+      "claim": "perp(G, X, X, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, P, N, 90.0)",
+      "claim": "collinear(O, N, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(G, X, A, 90.0)",
       "draw": [
         {
           "objs": [
-            "YP",
-            "PN"
+            "GX",
+            "XA"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(O, E, O, T)",
+      "draw": [
+        {
+          "objs": [
+            "OE",
+            "OT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

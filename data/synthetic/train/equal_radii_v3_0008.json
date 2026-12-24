@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(I, J, I, E)",
+    "expression": "angle_is(C, U, W, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(I, J, I, E)",
+  "goal": "angle_is(C, U, W, 90.0)",
   "id": "equal_radii_v3_0008",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2585,
-    "rule": "equal_radii",
+    "instance_seed": 2584,
+    "program_hash": "6d66a55f855f2dcd0cee2b75127601bf9fbd3afd9d883324d7479592b4c541c1",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic equal radii 8",
+  "name": "Synthetic perpendicular right angle 8",
   "objects": [
+    "M",
+    "K",
+    "L",
+    "S",
     "J",
-    "W",
+    "N",
+    "G",
+    "C",
+    "Y",
+    "H",
+    "E",
+    "T",
+    "Z",
+    "P",
+    "O",
     "U",
-    "I",
+    "D",
     "V",
-    "E"
+    "X",
+    "W",
+    "A",
+    "B",
+    "Q",
+    "F",
+    "I",
+    "R"
   ],
-  "program": "J = free()\nW = free()\nU = free()\nI = circumcenter(J, U, W)\nV = circumcircle(J, U, W)\nE = circle_point(V)",
+  "program": "M = free()\nK = free()\nL = free()\nS = free()\nJ = midpoint(M, S)\nN = free()\nG = free()\nC = free()\nY = free()\nH = free()\nE = reflection(C, M, S)\nT = circumcenter(M, S, C)\nZ = midpoint(S, C)\nP = circumcircle(K, H, N)\nO = circle_point(P)\nU = foot(C, M, S)\nD = circumcircle(M, S, C)\nV = circumcenter(K, H, N)\nX = free()\nW = rotate(C, U, 90)\nA = orthocenter(M, S, C)\nB = angle_bisector_foot(M, S, C)\nQ = centroid(M, S, C)\nF = midpoint(M, C)\nI = circle_point(D)\nR = rotate(T, M, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(J, U, W, E)",
+      "claim": "eq_len(S, C, S, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(I, J, I, E)",
+      "claim": "concyclic(M, S, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, S, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(C, U, U, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(S, C, E, S, E, C)",
       "draw": [
         {
           "objs": [
-            "IJ",
-            "IE"
+            "SCE",
+            "SEC"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(C, U, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CU",
+            "UW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(M, S, C, I)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "S",
+            "C",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

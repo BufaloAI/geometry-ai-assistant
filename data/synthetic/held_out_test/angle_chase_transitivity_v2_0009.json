@@ -1,43 +1,61 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, E, W, T, G, R)",
+    "expression": "concyclic(X, Z, K, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_angle(K, E, W, D, U, Y)",
-    "eq_angle(D, U, Y, T, G, R)"
+    "eq_angle(W, R, G, T, I, Q)",
+    "eq_angle(T, I, Q, E, L, M)"
   ],
-  "goal": "eq_angle(K, E, W, T, G, R)",
+  "goal": "concyclic(X, Z, K, U)",
   "id": "angle_chase_transitivity_v2_0009",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5616,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5615,
+    "program_hash": "36eca88af043bd49496ce7d6023a04ec696d5b6c0d46669f88771241e18e5c04",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 9",
+  "name": "Synthetic cyclic quadrilateral closure 9",
   "objects": [
+    "V",
+    "Z",
     "K",
-    "Q",
-    "D",
-    "T",
-    "E",
+    "P",
     "W",
-    "U",
-    "R",
     "G",
-    "Y"
+    "F",
+    "M",
+    "T",
+    "Q",
+    "R",
+    "E",
+    "I",
+    "X",
+    "L",
+    "O",
+    "N",
+    "Y",
+    "A",
+    "H",
+    "D",
+    "B",
+    "U",
+    "C",
+    "S",
+    "J"
   ],
-  "program": "K = free()\nQ = free()\nD = rotate(K, Q, 73)\nT = rotate(K, Q, 146)\nE = rotate(K, Q, 31)\nW = rotate(K, Q, 97)\nU = rotate(E, Q, 73)\nR = rotate(W, Q, 146)\nG = rotate(E, Q, 146)\nY = rotate(W, Q, 73)",
+  "program": "V = free()\nZ = free()\nK = free()\nP = midpoint(Z, K)\nW = free()\nG = rotate(W, V, 97)\nF = free()\nM = rotate(G, V, 146)\nT = rotate(W, V, 73)\nQ = rotate(G, V, 73)\nR = rotate(W, V, 31)\nE = rotate(W, V, 146)\nI = rotate(R, V, 73)\nX = free()\nL = rotate(R, V, 146)\nO = midpoint(X, Z)\nN = midpoint(X, K)\nY = circumcenter(X, Z, K)\nA = foot(K, X, Z)\nH = reflection(K, X, Z)\nD = rotate(K, A, 90)\nB = circumcircle(X, Z, K)\nU = circle_point(B)\nC = rotate(Y, X, 270)\nS = angle_bisector_foot(X, Z, K)\nJ = orthocenter(X, Z, K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(K, E, W, D, U, Y)",
+      "claim": "eq_angle(W, R, G, T, I, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -45,7 +63,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(D, U, Y, T, G, R)",
+      "claim": "eq_angle(T, I, Q, E, L, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -53,23 +71,119 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(K, E, W, T, G, R)",
+      "claim": "collinear(X, O, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, O, O, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, N, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, N, N, K)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, Z, K)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, Z, U)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(W, R, G, E, L, M)",
       "draw": [
         {
           "objs": [
-            "KEW",
-            "TGR"
+            "WRG",
+            "ELM"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+    },
+    {
+      "claim": "concyclic(X, Z, K, U)",
+      "draw": [
+        {
+          "objs": [
+            "X",
+            "Z",
+            "K",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(O, N, Z, K)",
+      "draw": [
+        {
+          "objs": [
+            "ON",
+            "ZK"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

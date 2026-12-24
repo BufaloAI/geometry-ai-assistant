@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, B, E, P, A, D)",
+    "expression": "eq_len(F, J, J, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(A, D, B, E)"
+    "parallel(A, M, J, C)"
   ],
-  "goal": "eq_angle(P, B, E, P, A, D)",
+  "goal": "eq_len(F, J, J, A)",
   "id": "alternate_interior_angles_v3_0078",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3645,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3644,
+    "program_hash": "9b442beed3f6b7f9142ac020ae3f00065e26909922e8723a526826ef3337972c",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 78",
+  "name": "Synthetic midpoint equal halves 78",
   "objects": [
-    "D",
-    "A",
-    "P",
+    "L",
+    "Z",
+    "U",
+    "N",
     "B",
-    "E"
+    "R",
+    "Y",
+    "H",
+    "T",
+    "A",
+    "K",
+    "M",
+    "G",
+    "X",
+    "F",
+    "D",
+    "S",
+    "W",
+    "V",
+    "P",
+    "I",
+    "C",
+    "J",
+    "Q",
+    "E",
+    "O"
   ],
-  "program": "D = free()\nA = free()\nP = free()\nB = midpoint(P, A)\nE = midpoint(P, D)",
+  "program": "L = free()\nZ = free()\nU = free()\nN = free()\nB = free()\nR = free()\nY = circumcircle(Z, B, U)\nH = foot(U, Z, B)\nT = circle_point(Y)\nA = free()\nK = free()\nM = free()\nG = midpoint(Z, B)\nX = reflection(U, Z, B)\nF = free()\nD = free()\nS = free()\nW = midpoint(Z, U)\nV = midpoint(B, U)\nP = orthocenter(Z, B, U)\nI = free()\nC = midpoint(F, M)\nJ = midpoint(F, A)\nQ = circumcenter(Z, B, U)\nE = centroid(Z, B, U)\nO = rotate(Q, Z, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(A, D, B, E)",
+      "claim": "parallel(A, M, J, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(P, B, A)",
+      "claim": "collinear(F, J, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, E, D)",
+      "claim": "collinear(F, C, M)",
       "draw": [
         {
           "objs": [
-            "P",
-            "D"
+            "F",
+            "M"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,74 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(P, B, E, P, A, D)",
+      "claim": "concyclic(Z, B, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, B, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, B, U, T)",
       "draw": [
         {
           "objs": [
-            "PBE",
-            "PAD"
+            "Z",
+            "B",
+            "U",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(F, J, J, A)",
+      "draw": [
+        {
+          "objs": [
+            "FJ",
+            "JA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(F, J, C, F, A, M)",
+      "draw": [
+        {
+          "objs": [
+            "FJC",
+            "FAM"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

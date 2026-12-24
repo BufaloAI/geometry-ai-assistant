@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, N, X, K, I, X)",
+    "expression": "eq_angle(F, H, N, F, N, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, N, X, K, I, X)",
+  "goal": "eq_angle(F, H, N, F, N, H)",
   "id": "inscribed_angles_same_chord_v1_0002",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3679,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3678,
+    "program_hash": "c68ee8a23ebe90d2ae59da6f6fe498316cc3f61c2d6e6039110a3e6f916203eb",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 2",
+  "name": "Synthetic isosceles base angles 2",
   "objects": [
-    "M",
-    "K",
-    "X",
     "I",
-    "N"
+    "F",
+    "T",
+    "D",
+    "J",
+    "H",
+    "U",
+    "E",
+    "R",
+    "Z",
+    "Y",
+    "P",
+    "C",
+    "G",
+    "S",
+    "K",
+    "W",
+    "V",
+    "M",
+    "N",
+    "B",
+    "X",
+    "O",
+    "A",
+    "Q",
+    "L"
   ],
-  "program": "M = free()\nK = free()\nX = rotate(K, M, 180)\nI = rotate(K, M, 60)\nN = rotate(K, M, 30)",
+  "program": "I = free()\nF = free()\nT = free()\nD = free()\nJ = free()\nH = free()\nU = free()\nE = free()\nR = circumcircle(E, F, H)\nZ = midpoint(E, H)\nY = circle_point(R)\nP = angle_bisector_foot(E, F, H)\nC = free()\nG = circumcenter(E, F, H)\nS = free()\nK = free()\nW = rotate(D, C, 60)\nV = rotate(D, C, 30)\nM = centroid(E, F, H)\nN = reflection(H, E, F)\nB = foot(H, E, F)\nX = free()\nO = rotate(G, E, 270)\nA = midpoint(F, H)\nQ = midpoint(E, F)\nL = rotate(D, C, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, N, X, I)",
+      "claim": "collinear(E, Q, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, N, X, K, I, X)",
+      "claim": "eq_len(E, Q, Q, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, Z, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, Z, Z, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, H, F, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, H, N, F, N, H)",
       "draw": [
         {
           "objs": [
-            "KNX",
-            "KIX"
+            "FHN",
+            "FNH"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(Q, Z, F, H)",
+      "draw": [
+        {
+          "objs": [
+            "QZ",
+            "FH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

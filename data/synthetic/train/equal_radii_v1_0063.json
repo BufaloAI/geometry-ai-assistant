@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(A, U, A, G)",
+    "expression": "parallel(E, R, Q, W)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(A, U, A, G)",
+  "goal": "parallel(E, R, Q, W)",
   "id": "equal_radii_v1_0063",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2420,
-    "rule": "equal_radii",
+    "instance_seed": 2419,
+    "program_hash": "18db3eb68c54e5f3ef5d6e24e62c96a52155d439bf2bf9a9adebbe0cb877706a",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic equal radii 63",
+  "name": "Synthetic triangle midsegment parallel 63",
   "objects": [
+    "I",
+    "W",
+    "X",
+    "L",
+    "P",
+    "R",
+    "F",
+    "O",
+    "Q",
+    "B",
+    "J",
+    "G",
+    "V",
+    "C",
+    "E",
+    "T",
+    "N",
     "D",
     "U",
+    "A",
+    "M",
+    "S",
     "Z",
-    "R",
-    "G",
-    "A"
+    "Y",
+    "K",
+    "H"
   ],
-  "program": "D = free()\nU = free()\nZ = free()\nR = circumcircle(U, Z, D)\nG = circle_point(R)\nA = circumcenter(U, Z, D)",
+  "program": "I = free()\nW = free()\nX = free()\nL = free()\nP = free()\nR = midpoint(P, W)\nF = free()\nO = free()\nQ = free()\nB = free()\nJ = free()\nG = foot(W, P, Q)\nV = reflection(W, P, Q)\nC = circumcircle(P, Q, W)\nE = midpoint(P, Q)\nT = free()\nN = circumcircle(X, L, F)\nD = circle_point(N)\nU = orthocenter(P, Q, W)\nA = rotate(W, G, 90)\nM = free()\nS = circumcenter(X, L, F)\nZ = midpoint(Q, W)\nY = circle_point(C)\nK = circumcenter(P, Q, W)\nH = rotate(K, P, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, Z, D, G)",
+      "claim": "collinear(P, E, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,109 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(A, U, A, G)",
+      "claim": "eq_len(P, E, E, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, R, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, R, R, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, Q, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, Q, Y)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(E, R, Q, W)",
       "draw": [
         {
           "objs": [
-            "AU",
-            "AG"
+            "ER",
+            "QW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(P, W, P, V)",
+      "draw": [
+        {
+          "objs": [
+            "PW",
+            "PV"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(P, Q, W, Y)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "Q",
+            "W",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

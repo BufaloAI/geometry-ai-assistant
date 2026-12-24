@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, J, X, Y, T, X)",
+    "expression": "eq_angle(N, E, F, O, E, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, J, X, Y, T, X)",
+  "goal": "eq_angle(N, E, F, O, E, F)",
   "id": "inscribed_angles_same_chord_v1_0018",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3695,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3694,
+    "program_hash": "f1727752bd46ea04c6838d570f39dc1ba54ec1a6dd9bb2845e8ed568a57c7a71",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 18",
+  "name": "Synthetic angle bisector equal angles 18",
   "objects": [
-    "F",
     "Y",
+    "O",
+    "N",
+    "W",
+    "L",
+    "T",
+    "R",
+    "M",
+    "I",
+    "E",
+    "C",
+    "B",
+    "A",
+    "Q",
+    "P",
+    "Z",
+    "D",
+    "V",
+    "S",
+    "F",
+    "K",
     "J",
+    "H",
     "X",
-    "T"
+    "U",
+    "G"
   ],
-  "program": "F = free()\nY = free()\nJ = rotate(Y, F, 30)\nX = rotate(Y, F, 180)\nT = rotate(Y, F, 60)",
+  "program": "Y = free()\nO = free()\nN = free()\nW = free()\nL = free()\nT = free()\nR = free()\nM = free()\nI = midpoint(N, O)\nE = free()\nC = midpoint(N, E)\nB = foot(O, N, E)\nA = free()\nQ = midpoint(E, O)\nP = orthocenter(N, E, O)\nZ = free()\nD = circumcircle(N, E, O)\nV = free()\nS = rotate(Z, A, 30)\nF = angle_bisector_foot(N, E, O)\nK = rotate(Z, A, 60)\nJ = rotate(Z, A, 180)\nH = circumcenter(N, E, O)\nX = reflection(O, N, E)\nU = circle_point(D)\nG = rotate(H, N, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Y, J, X, T)",
+      "claim": "collinear(N, C, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, J, X, Y, T, X)",
+      "claim": "eq_len(N, C, C, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, I, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, I, I, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, F, O)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, E, F, O, E, F)",
       "draw": [
         {
           "objs": [
-            "YJX",
-            "YTX"
+            "NEF",
+            "OEF"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(I, C, O, E)",
+      "draw": [
+        {
+          "objs": [
+            "IC",
+            "OE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

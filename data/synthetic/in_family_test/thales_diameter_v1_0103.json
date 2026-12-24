@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(P, V, H, 90.0)",
+    "expression": "angle_is(K, Z, V, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(P, V, H, 90.0)",
+  "goal": "angle_is(K, Z, V, 90.0)",
   "id": "thales_diameter_v1_0103",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4110,
-    "rule": "thales_diameter",
+    "instance_seed": 4109,
+    "program_hash": "d9a88ba09645d235e703fe4edbdd5a38b6f7d3eeb8ab43f8c5b8753575f6d53e",
+    "rule": "perpendicular_right_angle",
     "split": "in_family_test"
   },
-  "name": "Synthetic thales diameter 103",
+  "name": "Synthetic perpendicular right angle 103",
   "objects": [
+    "F",
+    "W",
+    "O",
+    "H",
+    "L",
+    "K",
+    "X",
+    "I",
+    "T",
+    "Q",
+    "D",
     "U",
-    "V",
+    "S",
+    "A",
+    "N",
+    "C",
+    "G",
     "P",
+    "M",
+    "Y",
+    "B",
     "E",
-    "H"
+    "J",
+    "R",
+    "Z",
+    "V"
   ],
-  "program": "U = free()\nV = free()\nP = free()\nE = circumcircle(P, U, V)\nH = antipode(P, E)",
+  "program": "F = free()\nW = free()\nO = free()\nH = free()\nL = free()\nK = free()\nX = free()\nI = free()\nT = free()\nQ = free()\nD = midpoint(W, K)\nU = free()\nS = angle_bisector_foot(W, T, K)\nA = circumcircle(W, T, K)\nN = free()\nC = midpoint(W, T)\nG = free()\nP = circumcircle(G, F, N)\nM = circumcenter(W, T, K)\nY = midpoint(T, K)\nB = antipode(G, P)\nE = rotate(M, W, 270)\nJ = circle_point(A)\nR = reflection(K, W, T)\nZ = foot(K, W, T)\nV = rotate(K, Z, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(P, U, V, H)",
+      "claim": "eq_len(T, K, T, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(P, V, H, 90.0)",
+      "claim": "perp(K, Z, Z, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(K, Z, V, 90.0)",
       "draw": [
         {
           "objs": [
-            "PV",
-            "VH"
+            "KZ",
+            "ZV"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(T, K, R, T, R, K)",
+      "draw": [
+        {
+          "objs": [
+            "TKR",
+            "TRK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

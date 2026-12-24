@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Z, U, S, 90.0)",
+    "expression": "parallel(H, B, Z, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Z, U, S, 90.0)",
+  "goal": "parallel(H, B, Z, X)",
   "id": "perpendicular_right_angle_v1_0093",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2780,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2779,
+    "program_hash": "8cfc08d577449d58f83feabd70743bec961baa173214d38457776af20d70713f",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 93",
+  "name": "Synthetic triangle midsegment parallel 93",
   "objects": [
+    "C",
+    "O",
+    "X",
+    "P",
+    "W",
+    "L",
+    "T",
+    "A",
     "Z",
+    "F",
+    "I",
+    "R",
+    "Q",
+    "H",
+    "B",
+    "K",
+    "D",
+    "V",
+    "G",
     "U",
+    "J",
+    "N",
+    "M",
+    "E",
+    "Y",
     "S"
   ],
-  "program": "Z = free()\nU = free()\nS = rotate(Z, U, 90)",
+  "program": "C = free()\nO = free()\nX = free()\nP = free()\nW = free()\nL = free()\nT = free()\nA = free()\nZ = free()\nF = free()\nI = free()\nR = angle_bisector_foot(I, X, Z)\nQ = centroid(I, X, Z)\nH = midpoint(I, Z)\nB = midpoint(I, X)\nK = orthocenter(I, X, Z)\nD = free()\nV = foot(Z, I, X)\nG = rotate(Z, V, 90)\nU = reflection(Z, I, X)\nJ = circumcircle(I, X, Z)\nN = circle_point(J)\nM = circumcenter(I, X, Z)\nE = rotate(M, I, 270)\nY = rotate(D, C, 90)\nS = midpoint(X, Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Z, U, U, S)",
+      "claim": "collinear(I, B, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,20 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Z, U, S, 90.0)",
+      "claim": "eq_len(I, B, B, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, H, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, H, H, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Z, V, V, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(H, B, Z, X)",
       "draw": [
         {
           "objs": [
-            "ZU",
-            "US"
+            "HB",
+            "ZX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(B, H, X, Z)",
+      "draw": [
+        {
+          "objs": [
+            "BH",
+            "XZ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(Z, V, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ZV",
+            "VG"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }

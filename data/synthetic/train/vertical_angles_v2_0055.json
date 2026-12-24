@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, S, C, F, S, G)",
+    "expression": "parallel(V, P, M, B)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, S, C, F, S, G)",
+  "goal": "parallel(V, P, M, B)",
   "id": "vertical_angles_v2_0055",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3182,
-    "rule": "vertical_angles",
+    "instance_seed": 3181,
+    "program_hash": "c681c025deacb3854f34dc6327260cd9c730e4e40d52b5d9803b410fdca67b25",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 55",
+  "name": "Synthetic triangle midsegment parallel 55",
   "objects": [
+    "Q",
+    "G",
+    "C",
+    "R",
+    "F",
+    "M",
+    "K",
+    "H",
+    "B",
+    "N",
+    "E",
+    "J",
+    "U",
     "Y",
     "S",
-    "C",
-    "F",
-    "G"
+    "T",
+    "V",
+    "L",
+    "D",
+    "Z",
+    "O",
+    "A",
+    "P",
+    "X",
+    "W",
+    "I"
   ],
-  "program": "Y = free()\nS = free()\nC = free()\nF = rotate(Y, S, 180)\nG = rotate(C, S, 180)",
+  "program": "Q = free()\nG = free()\nC = free()\nR = free()\nF = free()\nM = free()\nK = free()\nH = free()\nB = free()\nN = free()\nE = centroid(N, M, B)\nJ = midpoint(M, B)\nU = foot(B, N, M)\nY = angle_bisector_foot(N, M, B)\nS = circumcenter(N, M, B)\nT = reflection(B, N, M)\nV = midpoint(N, M)\nL = free()\nD = free()\nZ = orthocenter(N, M, B)\nO = circumcircle(N, M, B)\nA = rotate(K, L, 180)\nP = midpoint(N, B)\nX = rotate(D, L, 180)\nW = circle_point(O)\nI = rotate(S, N, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, S, F)",
+      "claim": "collinear(N, V, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, S, G)",
+      "claim": "eq_len(N, V, V, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,109 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, S, C, F, S, G)",
+      "claim": "collinear(N, P, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, P, P, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, B, M, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, B, T, M, T, B)",
       "draw": [
         {
           "objs": [
-            "YSC",
-            "FSG"
+            "MBT",
+            "MTB"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(P, V, B, M)",
+      "draw": [
+        {
+          "objs": [
+            "PV",
+            "BM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(N, B, N, T)",
+      "draw": [
+        {
+          "objs": [
+            "NB",
+            "NT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(V, P, M, B)",
+      "draw": [
+        {
+          "objs": [
+            "VP",
+            "MB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

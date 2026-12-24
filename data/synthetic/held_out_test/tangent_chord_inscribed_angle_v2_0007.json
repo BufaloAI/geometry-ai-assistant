@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, N, S, N, U, S)",
+    "expression": "concyclic(I, P, Q, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, N, S, N, U, S)",
+  "goal": "concyclic(I, P, Q, U)",
   "id": "tangent_chord_inscribed_angle_v2_0007",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5374,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5373,
+    "program_hash": "087dc00e5293f88c9551d2645f26589acc23a5ec49120147947ee0cff644f0e1",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 7",
+  "name": "Synthetic cyclic quadrilateral closure 7",
   "objects": [
-    "N",
-    "R",
+    "O",
     "I",
+    "J",
+    "R",
+    "Z",
+    "Q",
+    "G",
+    "B",
+    "E",
+    "M",
+    "P",
+    "V",
+    "L",
+    "A",
+    "C",
+    "D",
+    "H",
+    "K",
+    "X",
+    "N",
+    "Y",
     "S",
-    "U",
-    "Z"
+    "F",
+    "W",
+    "T",
+    "U"
   ],
-  "program": "N = free()\nR = free()\nI = rotate(R, N, 270)\nS = rotate(N, R, 47)\nU = rotate(N, R, 131)\nZ = circumcircle(N, S, U)",
+  "program": "O = free()\nI = free()\nJ = free()\nR = free()\nZ = rotate(O, J, 47)\nQ = free()\nG = free()\nB = rotate(J, O, 270)\nE = free()\nM = rotate(O, J, 131)\nP = free()\nV = foot(Q, I, P)\nL = free()\nA = centroid(I, P, Q)\nC = midpoint(I, Q)\nD = circumcircle(I, P, Q)\nH = circumcenter(I, P, Q)\nK = free()\nX = midpoint(I, P)\nN = midpoint(P, Q)\nY = free()\nS = rotate(H, I, 270)\nF = reflection(Q, I, P)\nW = circumcircle(O, Z, M)\nT = rotate(Q, V, 90)\nU = circle_point(D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(Z, N, I)",
+      "claim": "eq_len(P, Q, P, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(N, S, U)",
+      "claim": "concyclic(I, P, Q)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, N, S, N, U, S)",
+      "claim": "concyclic(I, P, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Q, V, V, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(P, Q, F, P, F, Q)",
       "draw": [
         {
           "objs": [
-            "INS",
-            "NUS"
+            "PQF",
+            "PFQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(I, P, Q, U)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "P",
+            "Q",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(Q, V, T, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QV",
+            "VT"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

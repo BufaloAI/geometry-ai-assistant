@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, E, R, S, P, K)",
+    "expression": "parallel(S, E, W, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(P, K, E, R)"
+    "parallel(D, B, O, Y)"
   ],
-  "goal": "eq_angle(S, E, R, S, P, K)",
+  "goal": "parallel(S, E, W, V)",
   "id": "alternate_interior_angles_v1_0092",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3439,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3438,
+    "program_hash": "9208309f8aac8cb3f8f444e6c2e7748a5b4fa2fe4919e82805e325027dbdb252",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 92",
+  "name": "Synthetic triangle midsegment parallel 92",
   "objects": [
-    "P",
-    "S",
-    "E",
+    "M",
+    "Z",
     "K",
-    "R"
+    "X",
+    "R",
+    "D",
+    "P",
+    "V",
+    "E",
+    "B",
+    "G",
+    "W",
+    "L",
+    "Q",
+    "A",
+    "T",
+    "C",
+    "I",
+    "N",
+    "F",
+    "H",
+    "S",
+    "U",
+    "O",
+    "J",
+    "Y"
   ],
-  "program": "P = free()\nS = free()\nE = midpoint(S, P)\nK = free()\nR = midpoint(S, K)",
+  "program": "M = free()\nZ = free()\nK = free()\nX = free()\nR = free()\nD = free()\nP = free()\nV = free()\nE = midpoint(M, V)\nB = free()\nG = free()\nW = free()\nL = midpoint(W, V)\nQ = orthocenter(M, W, V)\nA = circumcircle(M, W, V)\nT = foot(V, M, W)\nC = free()\nI = reflection(V, M, W)\nN = angle_bisector_foot(M, W, V)\nF = rotate(V, T, 90)\nH = circumcenter(M, W, V)\nS = midpoint(M, W)\nU = free()\nO = midpoint(U, D)\nJ = circle_point(A)\nY = midpoint(U, B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(P, K, E, R)",
+      "claim": "parallel(D, B, O, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(S, E, P)",
+      "claim": "collinear(U, O, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(S, R, K)",
+      "claim": "collinear(U, Y, B)",
       "draw": [
         {
           "objs": [
-            "S",
-            "K"
+            "U",
+            "B"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,74 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(S, E, R, S, P, K)",
+      "claim": "collinear(M, S, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, S, S, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, E, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, E, E, V)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, E, W, V)",
       "draw": [
         {
           "objs": [
-            "SER",
-            "SPK"
+            "SE",
+            "WV"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(U, O, Y, U, D, B)",
+      "draw": [
+        {
+          "objs": [
+            "UOY",
+            "UDB"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(O, J, O, M)",
+    "expression": "eq_angle(A, Y, C, A, C, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(O, J, O, M)",
+  "goal": "eq_angle(A, Y, C, A, C, Y)",
   "id": "equal_radii_v1_0074",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2431,
-    "rule": "equal_radii",
+    "instance_seed": 2430,
+    "program_hash": "223a086e21d5fbb25e6d2cbd8fc6edd9674e264084b2b2701268801cc55ccc5e",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 74",
+  "name": "Synthetic isosceles base angles 74",
   "objects": [
-    "W",
-    "J",
-    "N",
+    "G",
+    "B",
+    "A",
+    "E",
+    "T",
     "O",
     "I",
-    "M"
+    "S",
+    "Y",
+    "V",
+    "R",
+    "Z",
+    "K",
+    "F",
+    "M",
+    "W",
+    "D",
+    "X",
+    "N",
+    "C",
+    "Q",
+    "H",
+    "J",
+    "P",
+    "L",
+    "U"
   ],
-  "program": "W = free()\nJ = free()\nN = free()\nO = circumcenter(J, N, W)\nI = circumcircle(J, N, W)\nM = circle_point(I)",
+  "program": "G = free()\nB = free()\nA = free()\nE = free()\nT = free()\nO = free()\nI = free()\nS = free()\nY = free()\nV = midpoint(A, Y)\nR = free()\nZ = circumcircle(G, A, Y)\nK = midpoint(G, Y)\nF = free()\nM = circumcenter(G, A, Y)\nW = free()\nD = centroid(G, A, Y)\nX = circle_point(Z)\nN = rotate(M, G, 270)\nC = reflection(Y, G, A)\nQ = foot(Y, G, A)\nH = circumcenter(E, O, B)\nJ = circumcircle(E, O, B)\nP = midpoint(G, A)\nL = rotate(Y, Q, 90)\nU = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(J, N, W, M)",
+      "claim": "collinear(G, P, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, J, O, M)",
+      "claim": "eq_len(A, Y, A, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(A, Y, C, A, C, Y)",
       "draw": [
         {
           "objs": [
-            "OJ",
-            "OM"
+            "AYC",
+            "ACY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(G, Y, G, C)",
+      "draw": [
+        {
+          "objs": [
+            "GY",
+            "GC"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

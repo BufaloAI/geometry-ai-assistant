@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from scripts.export_sft import export_sft_jsonl
+from scripts.program_hash import canonical_program_hash
 from scripts.score_rollouts import score_rollout_record, score_rollouts
 from verify.reward import reward, reward_breakdown
 
@@ -155,10 +156,36 @@ def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
         "metadata": {
             "category": "synthetic",
             "family": "test_family",
+            "rule": "midpoint_equal_halves",
         },
     }
     (problem_dir / "test_problem.json").write_text(
         json.dumps(problem),
+        encoding="utf-8",
+    )
+    renamed_problem = {
+        **problem,
+        "id": "test_problem_renamed",
+        "objects": ["X", "Y", "N"],
+        "program": (
+            "X = point(0, 0)\n"
+            "Y = point(2, 0)\n"
+            "N = midpoint(X, Y)\n"
+        ),
+        "givens": ["collinear(X, N, Y)"],
+        "goal": "eq_len(X, N, N, Y)",
+        "steps": [
+            {**TRUE_STEPS[0], "claim": "collinear(X, N, Y)"},
+            {
+                **TRUE_STEPS[1],
+                "claim": "eq_len(X, N, N, Y)",
+                "why": "N is the midpoint",
+                "draw": [{"op": "mark_equal_len", "objs": ["XN", "NY"]}],
+            },
+        ],
+    }
+    (problem_dir / "test_problem_renamed.json").write_text(
+        json.dumps(renamed_problem),
         encoding="utf-8",
     )
     output = tmp_path / "train.jsonl"
@@ -166,6 +193,10 @@ def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
     record = json.loads(output.read_text(encoding="utf-8").splitlines()[0])
     assert record["prompt"]
     assert "midpoint_equal_halves:" in record["prompt"]
+    assert record["program_hash"] == canonical_program_hash(PROGRAM)
+    assert 6 <= sum(
+        line.startswith("- ") for line in record["prompt"].splitlines()
+    ) <= 8
     assert record["messages"][1]["role"] == "assistant"
 
     scored = score_rollout_record(record)

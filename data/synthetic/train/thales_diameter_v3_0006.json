@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, K, S, 90.0)",
+    "expression": "eq_angle(O, U, L, Q, U, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, K, S, 90.0)",
+  "goal": "eq_angle(O, U, L, Q, U, L)",
   "id": "thales_diameter_v3_0006",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4233,
-    "rule": "thales_diameter",
+    "instance_seed": 4232,
+    "program_hash": "64d8f286141b1b2c6caa30e13f1c71ae8e32aba466930c1709b4327b90262eb4",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 6",
+  "name": "Synthetic angle bisector equal angles 6",
   "objects": [
+    "O",
+    "Q",
+    "S",
+    "V",
     "K",
-    "W",
-    "L",
+    "P",
+    "N",
+    "T",
+    "D",
+    "R",
+    "U",
     "B",
-    "S"
+    "E",
+    "A",
+    "I",
+    "L",
+    "J",
+    "C",
+    "G",
+    "Y",
+    "W",
+    "X",
+    "F",
+    "M",
+    "H",
+    "Z"
   ],
-  "program": "K = free()\nW = free()\nL = free()\nB = circumcircle(L, W, K)\nS = antipode(L, B)",
+  "program": "O = free()\nQ = free()\nS = free()\nV = free()\nK = free()\nP = free()\nN = free()\nT = free()\nD = free()\nR = free()\nU = free()\nB = midpoint(U, Q)\nE = orthocenter(O, U, Q)\nA = free()\nI = circumcircle(O, U, Q)\nL = angle_bisector_foot(O, U, Q)\nJ = foot(Q, O, U)\nC = centroid(O, U, Q)\nG = circumcenter(O, U, Q)\nY = rotate(G, O, 270)\nW = reflection(Q, O, U)\nX = midpoint(O, Q)\nF = midpoint(O, U)\nM = circle_point(I)\nH = circumcircle(V, N, S)\nZ = antipode(V, H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, W, K, S)",
+      "claim": "concyclic(V, N, S, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, K, S, 90.0)",
+      "claim": "collinear(O, L, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, U, L, Q, U, L)",
       "draw": [
         {
           "objs": [
-            "LK",
-            "KS"
+            "OUL",
+            "QUL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(V, S, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VS",
+            "SZ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

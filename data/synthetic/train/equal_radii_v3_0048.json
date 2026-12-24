@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Z, T, Z, O)",
+    "expression": "eq_angle(R, V, X, D, V, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Z, T, Z, O)",
+  "goal": "eq_angle(R, V, X, D, V, X)",
   "id": "equal_radii_v3_0048",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2625,
-    "rule": "equal_radii",
+    "instance_seed": 2624,
+    "program_hash": "626b4a228887a0447881818827b17bdd329910a5a10a67cc99ee0be12c760948",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 48",
+  "name": "Synthetic angle bisector equal angles 48",
   "objects": [
-    "C",
-    "X",
-    "T",
-    "E",
+    "J",
     "O",
-    "Z"
+    "V",
+    "I",
+    "F",
+    "L",
+    "Y",
+    "D",
+    "E",
+    "R",
+    "P",
+    "K",
+    "Q",
+    "T",
+    "Z",
+    "N",
+    "S",
+    "H",
+    "X",
+    "A",
+    "W",
+    "G",
+    "U",
+    "M",
+    "B",
+    "C"
   ],
-  "program": "C = free()\nX = free()\nT = free()\nE = circumcircle(T, C, X)\nO = circle_point(E)\nZ = circumcenter(T, C, X)",
+  "program": "J = free()\nO = free()\nV = free()\nI = free()\nF = free()\nL = free()\nY = free()\nD = free()\nE = circumcenter(Y, F, I)\nR = free()\nP = circumcircle(R, V, D)\nK = reflection(D, R, V)\nQ = free()\nT = circumcircle(Y, F, I)\nZ = orthocenter(R, V, D)\nN = foot(D, R, V)\nS = midpoint(V, D)\nH = free()\nX = angle_bisector_foot(R, V, D)\nA = midpoint(R, V)\nW = midpoint(R, D)\nG = circumcenter(R, V, D)\nU = circle_point(P)\nM = rotate(G, R, 270)\nB = rotate(D, N, 90)\nC = circle_point(T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(T, C, X, O)",
+      "claim": "collinear(R, A, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,145 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Z, T, Z, O)",
+      "claim": "eq_len(R, A, A, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, W, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, W, W, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, D, V, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, V, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, V, U)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, X, D)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, D, K, V, K, D)",
       "draw": [
         {
           "objs": [
-            "ZT",
-            "ZO"
+            "VDK",
+            "VKD"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(R, V, X, D, V, X)",
+      "draw": [
+        {
+          "objs": [
+            "RVX",
+            "DVX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(W, A, D, V)",
+      "draw": [
+        {
+          "objs": [
+            "WA",
+            "DV"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(R, V, D, U)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "V",
+            "D",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

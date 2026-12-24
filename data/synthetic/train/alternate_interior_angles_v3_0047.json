@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, X, K, L, P, N)",
+    "expression": "eq_len(R, B, B, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(P, N, X, K)"
+    "parallel(K, L, B, E)"
   ],
-  "goal": "eq_angle(L, X, K, L, P, N)",
+  "goal": "eq_len(R, B, B, K)",
   "id": "alternate_interior_angles_v3_0047",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3614,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3613,
+    "program_hash": "6d8e35004824f2d35e942915b1539eb12ea7219e035aba89f8d6e63c7bdf931c",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 47",
+  "name": "Synthetic midpoint equal halves 47",
   "objects": [
+    "Q",
+    "U",
+    "Z",
+    "C",
+    "J",
+    "K",
+    "A",
     "L",
-    "P",
     "N",
+    "W",
+    "M",
     "X",
-    "K"
+    "S",
+    "H",
+    "V",
+    "G",
+    "R",
+    "D",
+    "I",
+    "F",
+    "B",
+    "E",
+    "T",
+    "Y",
+    "P",
+    "O"
   ],
-  "program": "L = free()\nP = free()\nN = free()\nX = midpoint(L, P)\nK = midpoint(L, N)",
+  "program": "Q = free()\nU = free()\nZ = free()\nC = free()\nJ = free()\nK = free()\nA = free()\nL = free()\nN = free()\nW = free()\nM = angle_bisector_foot(U, C, W)\nX = foot(W, U, C)\nS = midpoint(C, W)\nH = midpoint(U, C)\nV = circumcenter(U, C, W)\nG = centroid(U, C, W)\nR = free()\nD = midpoint(U, W)\nI = free()\nF = orthocenter(U, C, W)\nB = midpoint(R, K)\nE = midpoint(R, L)\nT = reflection(W, U, C)\nY = rotate(V, U, 270)\nP = circumcircle(U, C, W)\nO = circle_point(P)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(P, N, X, K)",
+      "claim": "parallel(K, L, B, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(L, X, P)",
+      "claim": "collinear(R, B, K)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(L, K, N)",
+      "claim": "collinear(R, E, L)",
       "draw": [
         {
           "objs": [
-            "L",
-            "N"
+            "R",
+            "L"
           ],
           "op": "add_line"
         }
@@ -67,24 +90,67 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(L, X, K, L, P, N)",
+      "claim": "eq_len(C, W, C, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, W, T, C, T, W)",
       "draw": [
         {
           "objs": [
-            "LXK",
-            "LPN"
+            "CWT",
+            "CTW"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(R, E, E, L)",
+      "draw": [
+        {
+          "objs": [
+            "RE",
+            "EL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(R, B, B, K)",
+      "draw": [
+        {
+          "objs": [
+            "RB",
+            "BK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
     }
   ]
 }

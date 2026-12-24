@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, G, A, S, Y, A)",
+    "expression": "eq_len(G, H, G, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, G, A, S, Y, A)",
+  "goal": "eq_len(G, H, G, R)",
   "id": "inscribed_angles_same_chord_v3_0095",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3992,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3991,
+    "program_hash": "2e4e7d009de48a53b6d4cf7f5cc23f4697c620e93d7b16b038ffd9801317231e",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 95",
+  "name": "Synthetic reflection equal distances 95",
   "objects": [
-    "R",
-    "S",
+    "G",
+    "W",
+    "P",
+    "T",
+    "U",
+    "H",
+    "C",
+    "Q",
     "A",
+    "J",
+    "Z",
+    "I",
+    "B",
+    "R",
+    "E",
+    "F",
+    "O",
     "Y",
-    "G"
+    "K",
+    "X",
+    "M",
+    "V",
+    "D",
+    "N",
+    "S",
+    "L"
   ],
-  "program": "R = free()\nS = free()\nA = rotate(S, R, 180)\nY = rotate(S, R, 60)\nG = rotate(S, R, 30)",
+  "program": "G = free()\nW = free()\nP = midpoint(G, W)\nT = free()\nU = free()\nH = free()\nC = free()\nQ = midpoint(W, H)\nA = orthocenter(G, W, H)\nJ = centroid(G, W, H)\nZ = free()\nI = rotate(C, Z, 60)\nB = midpoint(G, H)\nR = reflection(H, G, W)\nE = free()\nF = free()\nO = circumcenter(G, W, H)\nY = rotate(C, Z, 180)\nK = free()\nX = rotate(O, G, 270)\nM = circumcircle(G, W, H)\nV = circle_point(M)\nD = foot(H, G, W)\nN = rotate(C, Z, 30)\nS = angle_bisector_foot(G, W, H)\nL = rotate(H, D, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(S, G, A, Y)",
+      "claim": "collinear(G, P, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, G, A, S, Y, A)",
+      "claim": "eq_len(G, P, P, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, B, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, B, B, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, H, G, R)",
       "draw": [
         {
           "objs": [
-            "SGA",
-            "SYA"
+            "GH",
+            "GR"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(B, P, H, W)",
+      "draw": [
+        {
+          "objs": [
+            "BP",
+            "HW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

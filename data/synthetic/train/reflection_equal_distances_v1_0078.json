@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, A, H, B)",
+    "expression": "concyclic(Q, P, Y, E)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, A, H, B)",
+  "goal": "concyclic(Q, P, Y, E)",
   "id": "reflection_equal_distances_v1_0078",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4745,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4744,
+    "program_hash": "8f2d8f2c5a4d0c29b436da3551699c2436ad5232af9045b1b2447e9214531d13",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 78",
+  "name": "Synthetic cyclic quadrilateral closure 78",
   "objects": [
-    "E",
-    "H",
-    "P",
+    "T",
+    "Q",
     "A",
-    "B"
+    "U",
+    "P",
+    "W",
+    "Y",
+    "R",
+    "V",
+    "X",
+    "J",
+    "D",
+    "N",
+    "I",
+    "K",
+    "O",
+    "H",
+    "G",
+    "F",
+    "C",
+    "B",
+    "L",
+    "S",
+    "M",
+    "E",
+    "Z"
   ],
-  "program": "E = free()\nH = free()\nP = midpoint(H, E)\nA = free()\nB = reflection(A, H, E)",
+  "program": "T = free()\nQ = free()\nA = free()\nU = free()\nP = free()\nW = free()\nY = free()\nR = midpoint(P, Y)\nV = circumcenter(Q, P, Y)\nX = midpoint(Q, P)\nJ = midpoint(Q, Y)\nD = midpoint(A, T)\nN = rotate(V, Q, 270)\nI = foot(Y, Q, P)\nK = free()\nO = free()\nH = orthocenter(Q, P, Y)\nG = free()\nF = centroid(Q, P, Y)\nC = free()\nB = angle_bisector_foot(Q, P, Y)\nL = reflection(Y, Q, P)\nS = circumcircle(Q, P, Y)\nM = rotate(Y, I, 90)\nE = circle_point(S)\nZ = reflection(G, A, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, P, E)",
+      "claim": "concyclic(Q, P, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, A, H, B)",
+      "claim": "concyclic(Q, P, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, P, Y, E)",
       "draw": [
         {
           "objs": [
-            "HA",
-            "HB"
+            "Q",
+            "P",
+            "Y",
+            "E"
           ],
-          "op": "mark_equal_len"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

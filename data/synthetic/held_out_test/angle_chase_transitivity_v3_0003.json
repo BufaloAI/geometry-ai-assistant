@@ -1,43 +1,61 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, D, N, Z, X, J)",
+    "expression": "eq_angle(C, B, O, R, T, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_angle(R, D, N, S, V, K)",
-    "eq_angle(S, V, K, Z, X, J)"
+    "eq_angle(C, B, O, N, I, U)",
+    "eq_angle(N, I, U, R, T, D)"
   ],
-  "goal": "eq_angle(R, D, N, Z, X, J)",
+  "goal": "eq_angle(C, B, O, R, T, D)",
   "id": "angle_chase_transitivity_v3_0003",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5620,
+    "instance_seed": 5619,
+    "program_hash": "75895b369ccb902ced61a5bf38b2ea9f63955478f96a24743cce3e107678f0f3",
     "rule": "angle_chase_transitivity",
     "split": "held_out_test"
   },
   "name": "Synthetic angle chase transitivity 3",
   "objects": [
-    "R",
-    "P",
-    "D",
+    "Q",
     "X",
-    "N",
     "S",
-    "Z",
+    "Y",
+    "H",
+    "C",
+    "B",
+    "O",
+    "D",
+    "T",
+    "U",
+    "I",
+    "N",
+    "R",
+    "A",
+    "F",
+    "P",
     "V",
+    "L",
+    "K",
+    "M",
+    "W",
     "J",
-    "K"
+    "E",
+    "Z",
+    "G"
   ],
-  "program": "R = free()\nP = free()\nD = rotate(R, P, 31)\nX = rotate(D, P, 146)\nN = rotate(R, P, 97)\nS = rotate(R, P, 73)\nZ = rotate(R, P, 146)\nV = rotate(D, P, 73)\nJ = rotate(N, P, 146)\nK = rotate(N, P, 73)",
+  "program": "Q = free()\nX = free()\nS = midpoint(X, Q)\nY = free()\nH = free()\nC = free()\nB = rotate(C, Y, 31)\nO = rotate(C, Y, 97)\nD = rotate(O, Y, 146)\nT = rotate(B, Y, 146)\nU = rotate(O, Y, 73)\nI = rotate(B, Y, 73)\nN = rotate(C, Y, 73)\nR = rotate(C, Y, 146)\nA = free()\nF = angle_bisector_foot(X, Q, A)\nP = circumcenter(X, Q, A)\nV = reflection(A, X, Q)\nL = orthocenter(X, Q, A)\nK = midpoint(Q, A)\nM = foot(A, X, Q)\nW = rotate(A, M, 90)\nJ = midpoint(X, A)\nE = centroid(X, Q, A)\nZ = circumcircle(X, Q, A)\nG = circle_point(Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(R, D, N, S, V, K)",
+      "claim": "eq_angle(C, B, O, N, I, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -45,7 +63,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(S, V, K, Z, X, J)",
+      "claim": "eq_angle(N, I, U, R, T, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -53,23 +71,89 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(R, D, N, Z, X, J)",
+      "claim": "concyclic(X, Q, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, Q, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, F, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, B, O, R, T, D)",
       "draw": [
         {
           "objs": [
-            "RDN",
-            "ZXJ"
+            "CBO",
+            "RTD"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+    },
+    {
+      "claim": "eq_angle(X, Q, F, A, Q, F)",
+      "draw": [
+        {
+          "objs": [
+            "XQF",
+            "AQF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(X, Q, A, G)",
+      "draw": [
+        {
+          "objs": [
+            "X",
+            "Q",
+            "A",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

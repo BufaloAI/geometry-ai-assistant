@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, J, T, F, H, T)",
+    "expression": "eq_len(K, H, K, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, J, T, F, H, T)",
+  "goal": "eq_len(K, H, K, L)",
   "id": "inscribed_angles_same_chord_v2_0024",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3811,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3810,
+    "program_hash": "59aaf426ca7523ab22dfda54b2820e58dc156144b3d67b2ac2d1561a35347052",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 24",
+  "name": "Synthetic reflection equal distances 24",
   "objects": [
-    "F",
-    "D",
-    "T",
+    "J",
     "H",
-    "J"
+    "R",
+    "N",
+    "B",
+    "D",
+    "S",
+    "K",
+    "Z",
+    "A",
+    "M",
+    "G",
+    "F",
+    "O",
+    "E",
+    "C",
+    "P",
+    "Q",
+    "X",
+    "V",
+    "Y",
+    "I",
+    "U",
+    "L",
+    "T",
+    "W"
   ],
-  "program": "F = free()\nD = free()\nT = rotate(F, D, 180)\nH = rotate(F, D, 60)\nJ = rotate(F, D, 30)",
+  "program": "J = free()\nH = free()\nR = free()\nN = free()\nB = free()\nD = free()\nS = free()\nK = free()\nZ = orthocenter(K, S, H)\nA = midpoint(K, H)\nM = free()\nG = midpoint(S, H)\nF = circumcircle(K, S, H)\nO = free()\nE = free()\nC = circumcenter(K, S, H)\nP = midpoint(K, S)\nQ = angle_bisector_foot(K, S, H)\nX = rotate(B, O, 180)\nV = circle_point(F)\nY = centroid(K, S, H)\nI = rotate(B, O, 30)\nU = foot(H, K, S)\nL = reflection(H, K, S)\nT = rotate(B, O, 60)\nW = rotate(H, U, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(F, J, T, H)",
+      "claim": "concyclic(B, I, X, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, J, T, F, H, T)",
+      "claim": "collinear(K, P, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, H, K, L)",
       "draw": [
         {
           "objs": [
-            "FJT",
-            "FHT"
+            "KH",
+            "KL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(B, I, X, B, T, X)",
+      "draw": [
+        {
+          "objs": [
+            "BIX",
+            "BTX"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

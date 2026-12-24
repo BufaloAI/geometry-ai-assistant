@@ -194,7 +194,14 @@ def _prompt(
     givens = problem.get("givens", [])
     metadata = problem.get("metadata")
     rule_name = metadata.get("rule") if isinstance(metadata, dict) else None
-    rule_descriptions = relevant_rule_descriptions(rule_name)
+    seed = (
+        metadata.get("instance_seed", 0)
+        if isinstance(metadata, dict)
+        else 0
+    )
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        seed = 0
+    rule_descriptions = relevant_rule_descriptions(rule_name, seed=seed)
     lines = [
         "Solve the geometry problem and return only a JSON list of proof steps.",
         "Use the frozen step schema:",

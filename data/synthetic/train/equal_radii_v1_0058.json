@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(R, N, R, U)",
+    "expression": "angle_is(F, C, J, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(R, N, R, U)",
+  "goal": "angle_is(F, C, J, 90.0)",
   "id": "equal_radii_v1_0058",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2415,
-    "rule": "equal_radii",
+    "instance_seed": 2414,
+    "program_hash": "f50599748f485a1e37ea9973b24f682966b73dbbf034043418dda2e723c4a0ac",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic equal radii 58",
+  "name": "Synthetic perpendicular right angle 58",
   "objects": [
+    "O",
+    "Z",
+    "G",
+    "Y",
+    "X",
+    "U",
     "N",
-    "I",
-    "C",
-    "R",
     "W",
-    "U"
+    "R",
+    "E",
+    "F",
+    "H",
+    "T",
+    "P",
+    "Q",
+    "B",
+    "I",
+    "L",
+    "A",
+    "D",
+    "K",
+    "S",
+    "C",
+    "M",
+    "J",
+    "V"
   ],
-  "program": "N = free()\nI = free()\nC = free()\nR = circumcenter(N, C, I)\nW = circumcircle(N, C, I)\nU = circle_point(W)",
+  "program": "O = free()\nZ = free()\nG = free()\nY = free()\nX = free()\nU = free()\nN = free()\nW = free()\nR = free()\nE = midpoint(W, N)\nF = free()\nH = midpoint(W, F)\nT = circumcircle(W, N, F)\nP = centroid(W, N, F)\nQ = midpoint(N, F)\nB = free()\nI = angle_bisector_foot(W, N, F)\nL = reflection(F, W, N)\nA = circumcenter(W, N, F)\nD = circle_point(T)\nK = circumcenter(Z, B, O)\nS = circumcircle(Z, B, O)\nC = foot(F, W, N)\nM = circle_point(S)\nJ = rotate(F, C, 90)\nV = orthocenter(W, N, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, C, I, U)",
+      "claim": "eq_len(N, F, N, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(R, N, R, U)",
+      "claim": "perp(F, C, C, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, F, L, N, L, F)",
       "draw": [
         {
           "objs": [
-            "RN",
-            "RU"
+            "NFL",
+            "NLF"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(F, C, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FC",
+            "CJ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

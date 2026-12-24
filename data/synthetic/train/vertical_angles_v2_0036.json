@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(D, X, U, W, X, L)",
+    "expression": "eq_angle(N, I, L, E, I, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(D, X, U, W, X, L)",
+  "goal": "eq_angle(N, I, L, E, I, Z)",
   "id": "vertical_angles_v2_0036",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3163,
+    "instance_seed": 3162,
+    "program_hash": "be4f7768eca24052a614d747002cec5949e41dce368878ae4baa52c6b16501d5",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 36",
   "objects": [
+    "I",
+    "N",
+    "E",
+    "T",
+    "C",
+    "F",
+    "B",
+    "L",
+    "K",
+    "Y",
+    "S",
+    "V",
+    "O",
+    "M",
+    "G",
+    "D",
+    "H",
+    "W",
+    "A",
     "U",
     "X",
-    "D",
-    "L",
-    "W"
+    "P",
+    "J",
+    "Z",
+    "R",
+    "Q"
   ],
-  "program": "U = free()\nX = free()\nD = free()\nL = rotate(U, X, 180)\nW = rotate(D, X, 180)",
+  "program": "I = free()\nN = free()\nE = rotate(N, I, 180)\nT = free()\nC = free()\nF = free()\nB = free()\nL = free()\nK = free()\nY = free()\nS = midpoint(K, C)\nV = free()\nO = free()\nM = midpoint(O, K)\nG = foot(C, O, K)\nD = rotate(C, G, 90)\nH = angle_bisector_foot(O, K, C)\nW = circumcenter(O, K, C)\nA = circumcircle(O, K, C)\nU = midpoint(O, C)\nX = circle_point(A)\nP = centroid(O, K, C)\nJ = reflection(C, O, K)\nZ = rotate(L, I, 180)\nR = rotate(W, O, 270)\nQ = orthocenter(O, K, C)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(D, X, W)",
+      "claim": "collinear(N, I, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(U, X, L)",
+      "claim": "collinear(L, I, Z)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(D, X, U, W, X, L)",
+      "claim": "collinear(O, M, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, M, M, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, U, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, U, U, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, I, L, E, I, Z)",
       "draw": [
         {
           "objs": [
-            "DXU",
-            "WXL"
+            "NIL",
+            "EIZ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(M, U, K, C)",
+      "draw": [
+        {
+          "objs": [
+            "MU",
+            "KC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

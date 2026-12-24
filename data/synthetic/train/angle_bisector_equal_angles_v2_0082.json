@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(H, Z, F, G, Z, F)",
+    "expression": "eq_angle(Z, H, K, N, H, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(H, Z, F, G, Z, F)",
+  "goal": "eq_angle(Z, H, K, N, H, K)",
   "id": "angle_bisector_equal_angles_v2_0082",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4529,
+    "instance_seed": 4528,
+    "program_hash": "957bd642d1ce5a740da93f4e917db2a76c2daaae8644925213a0c1bc671dc60c",
     "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
   "name": "Synthetic angle bisector equal angles 82",
   "objects": [
-    "H",
+    "Q",
+    "L",
+    "X",
+    "N",
+    "C",
+    "W",
+    "T",
+    "R",
     "Z",
-    "G",
-    "F"
+    "H",
+    "M",
+    "V",
+    "E",
+    "B",
+    "P",
+    "K",
+    "A",
+    "Y",
+    "U",
+    "O",
+    "I",
+    "S",
+    "D",
+    "F",
+    "J",
+    "G"
   ],
-  "program": "H = free()\nZ = free()\nG = free()\nF = angle_bisector_foot(H, Z, G)",
+  "program": "Q = free()\nL = free()\nX = free()\nN = free()\nC = free()\nW = free()\nT = free()\nR = free()\nZ = free()\nH = free()\nM = reflection(R, X, T)\nV = orthocenter(X, T, R)\nE = circumcenter(X, T, R)\nB = free()\nP = midpoint(T, R)\nK = angle_bisector_foot(Z, H, N)\nA = circumcircle(X, T, R)\nY = free()\nU = free()\nO = rotate(E, X, 270)\nI = centroid(X, T, R)\nS = foot(R, X, T)\nD = circle_point(A)\nF = midpoint(X, R)\nJ = midpoint(X, T)\nG = rotate(R, S, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, F, G)",
+      "claim": "collinear(Z, K, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,17 +61,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(H, Z, F, G, Z, F)",
+      "claim": "collinear(X, J, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, J, J, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, F, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, F, F, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, F, T, R)",
       "draw": [
         {
           "objs": [
-            "HZF",
-            "GZF"
+            "JF",
+            "TR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(Z, H, K, N, H, K)",
+      "draw": [
+        {
+          "objs": [
+            "ZHK",
+            "NHK"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

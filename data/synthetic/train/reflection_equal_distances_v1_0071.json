@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(D, G, D, W)",
+    "expression": "eq_len(R, X, X, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(D, G, D, W)",
+  "goal": "eq_len(R, X, X, K)",
   "id": "reflection_equal_distances_v1_0071",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4738,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4737,
+    "program_hash": "11aa13112d3ecde8b8ccd73ac1cbe2ad22626acd1c930d5bd67bd2a6e4a7885e",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 71",
+  "name": "Synthetic midpoint equal halves 71",
   "objects": [
-    "G",
-    "C",
+    "R",
+    "N",
     "D",
+    "C",
+    "V",
+    "F",
+    "B",
+    "G",
+    "H",
+    "P",
+    "K",
+    "Z",
+    "M",
+    "U",
+    "E",
+    "S",
+    "I",
     "X",
-    "W"
+    "O",
+    "W",
+    "L",
+    "A",
+    "J",
+    "T",
+    "Q",
+    "Y"
   ],
-  "program": "G = free()\nC = free()\nD = free()\nX = midpoint(D, C)\nW = reflection(G, D, C)",
+  "program": "R = free()\nN = free()\nD = free()\nC = free()\nV = free()\nF = free()\nB = free()\nG = free()\nH = free()\nP = free()\nK = free()\nZ = reflection(D, R, K)\nM = free()\nU = free()\nE = midpoint(P, M)\nS = foot(M, H, P)\nI = midpoint(H, M)\nX = midpoint(R, K)\nO = angle_bisector_foot(H, P, M)\nW = midpoint(H, P)\nL = circumcircle(H, P, M)\nA = reflection(M, H, P)\nJ = orthocenter(H, P, M)\nT = circle_point(L)\nQ = circumcenter(H, P, M)\nY = rotate(Q, H, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(D, X, C)",
+      "claim": "collinear(R, X, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(D, G, D, W)",
+      "claim": "eq_len(P, M, P, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, P, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, P, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, P, M, T)",
       "draw": [
         {
           "objs": [
-            "DG",
-            "DW"
+            "H",
+            "P",
+            "M",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(R, X, X, K)",
+      "draw": [
+        {
+          "objs": [
+            "RX",
+            "XK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(R, D, R, Z)",
+      "draw": [
+        {
+          "objs": [
+            "RD",
+            "RZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(P, M, A, P, A, M)",
+      "draw": [
+        {
+          "objs": [
+            "PMA",
+            "PAM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

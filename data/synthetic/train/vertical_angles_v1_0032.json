@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, U, H, O, U, G)",
+    "expression": "parallel(R, L, K, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, U, H, O, U, G)",
+  "goal": "parallel(R, L, K, F)",
   "id": "vertical_angles_v1_0032",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3049,
-    "rule": "vertical_angles",
+    "instance_seed": 3048,
+    "program_hash": "454fbdb090c83396acfb50659e7cd794e82e5f78b28547661bf073a825ba1078",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 32",
+  "name": "Synthetic triangle midsegment parallel 32",
   "objects": [
-    "K",
-    "H",
-    "U",
+    "O",
+    "S",
+    "I",
     "G",
-    "O"
+    "D",
+    "C",
+    "M",
+    "N",
+    "K",
+    "V",
+    "E",
+    "W",
+    "U",
+    "R",
+    "F",
+    "Z",
+    "H",
+    "X",
+    "L",
+    "A",
+    "J",
+    "Y",
+    "B",
+    "P",
+    "T",
+    "Q"
   ],
-  "program": "K = free()\nH = free()\nU = free()\nG = rotate(H, U, 180)\nO = rotate(K, U, 180)",
+  "program": "O = free()\nS = free()\nI = free()\nG = free()\nD = free()\nC = free()\nM = free()\nN = free()\nK = free()\nV = rotate(D, N, 180)\nE = free()\nW = rotate(O, N, 180)\nU = free()\nR = midpoint(I, K)\nF = free()\nZ = midpoint(K, F)\nH = foot(F, I, K)\nX = circumcenter(I, K, F)\nL = midpoint(I, F)\nA = free()\nJ = centroid(I, K, F)\nY = reflection(F, I, K)\nB = circumcircle(I, K, F)\nP = orthocenter(I, K, F)\nT = circle_point(B)\nQ = angle_bisector_foot(I, K, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, U, O)",
+      "claim": "collinear(O, N, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(H, U, G)",
+      "claim": "collinear(D, N, V)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, U, H, O, U, G)",
+      "claim": "collinear(I, R, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, R, R, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, L, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, L, L, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, N, D, W, N, V)",
       "draw": [
         {
           "objs": [
-            "KUH",
-            "OUG"
+            "OND",
+            "WNV"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(R, L, K, F)",
+      "draw": [
+        {
+          "objs": [
+            "RL",
+            "KF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

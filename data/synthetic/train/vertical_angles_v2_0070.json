@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(O, W, X, P, W, B)",
+    "expression": "eq_len(U, B, U, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(O, W, X, P, W, B)",
+  "goal": "eq_len(U, B, U, H)",
   "id": "vertical_angles_v2_0070",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3197,
-    "rule": "vertical_angles",
+    "instance_seed": 3196,
+    "program_hash": "09d6db39054df894778364015db52db80bb547499a1e0f7e70ee9c2f1ab5e974",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 70",
+  "name": "Synthetic reflection equal distances 70",
   "objects": [
-    "O",
+    "K",
+    "G",
+    "F",
+    "D",
+    "Y",
+    "U",
+    "Z",
     "X",
-    "W",
+    "N",
+    "J",
     "B",
-    "P"
+    "V",
+    "E",
+    "P",
+    "C",
+    "M",
+    "A",
+    "T",
+    "L",
+    "S",
+    "I",
+    "H",
+    "R",
+    "Q",
+    "O",
+    "W"
   ],
-  "program": "O = free()\nX = free()\nW = free()\nB = rotate(X, W, 180)\nP = rotate(O, W, 180)",
+  "program": "K = free()\nG = free()\nF = free()\nD = free()\nY = free()\nU = free()\nZ = free()\nX = free()\nN = free()\nJ = rotate(D, F, 180)\nB = free()\nV = midpoint(U, B)\nE = free()\nP = orthocenter(U, E, B)\nC = foot(B, U, E)\nM = free()\nA = circumcenter(U, E, B)\nT = centroid(U, E, B)\nL = midpoint(U, E)\nS = rotate(N, F, 180)\nI = midpoint(E, B)\nH = reflection(B, U, E)\nR = rotate(A, U, 270)\nQ = circumcircle(U, E, B)\nO = rotate(B, C, 90)\nW = circle_point(Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, W, P)",
+      "claim": "collinear(U, L, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(X, W, B)",
+      "claim": "perp(B, C, C, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,40 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(O, W, X, P, W, B)",
+      "claim": "angle_is(B, C, O, 90.0)",
       "draw": [
         {
           "objs": [
-            "OWX",
-            "PWB"
+            "BC",
+            "CO"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
       "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(U, B, U, H)",
+      "draw": [
+        {
+          "objs": [
+            "UB",
+            "UH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

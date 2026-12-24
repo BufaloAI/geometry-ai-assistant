@@ -1,73 +1,112 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(G, W, A, B, K, T)",
+    "expression": "parallel(A, M, L, K)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(W, A, G, K, T, B)",
-    "eq_angle(A, G, W, T, B, K)"
-  ],
-  "goal": "eq_angle(G, W, A, B, K, T)",
+  "givens": [],
+  "goal": "parallel(A, M, L, K)",
   "id": "similar_triangles_aa_v2_0000",
   "metadata": {
+    "base_rule": "similar_triangles_aa",
     "category": "synthetic",
     "family": "similar_triangles_aa_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5397,
-    "rule": "similar_triangles_aa",
+    "instance_seed": 5396,
+    "program_hash": "39d7f401914217bdf265714695e839ae459020de2267ad13f13ab096715b66b7",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic similar triangles aa 0",
+  "name": "Synthetic triangle midsegment parallel 0",
   "objects": [
-    "N",
-    "I",
-    "W",
-    "A",
-    "T",
+    "D",
     "K",
+    "J",
+    "Y",
+    "I",
+    "P",
+    "E",
+    "R",
+    "L",
+    "T",
+    "M",
+    "B",
+    "V",
     "G",
-    "B"
+    "C",
+    "N",
+    "O",
+    "A",
+    "H",
+    "Z",
+    "F",
+    "X",
+    "U",
+    "Q",
+    "W",
+    "S"
   ],
-  "program": "N = free()\nI = free()\nW = free()\nA = rotate(W, I, 47)\nT = reflection(A, I, N)\nK = reflection(W, I, N)\nG = rotate(W, I, 131)\nB = reflection(G, I, N)",
+  "program": "D = free()\nK = free()\nJ = free()\nY = free()\nI = free()\nP = free()\nE = rotate(P, I, 131)\nR = free()\nL = free()\nT = reflection(E, I, J)\nM = midpoint(R, K)\nB = circumcircle(R, L, K)\nV = rotate(P, I, 47)\nG = reflection(P, I, J)\nC = reflection(V, I, J)\nN = circle_point(B)\nO = centroid(R, L, K)\nA = midpoint(R, L)\nH = reflection(K, R, L)\nZ = midpoint(L, K)\nF = circumcenter(R, L, K)\nX = foot(K, R, L)\nU = rotate(K, X, 90)\nQ = orthocenter(R, L, K)\nW = rotate(F, R, 270)\nS = angle_bisector_foot(R, L, K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(W, A, G, K, T, B)",
+      "claim": "collinear(R, A, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, G, W, T, B, K)",
+      "claim": "eq_len(R, A, A, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(G, W, A, B, K, T)",
+      "claim": "collinear(R, M, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, M, M, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(A, M, L, K)",
       "draw": [
         {
           "objs": [
-            "GWA",
-            "BKT"
+            "AM",
+            "LK"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: similar_triangles_aa \u2014 Two pairs of equal corresponding angles imply the third pair is equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

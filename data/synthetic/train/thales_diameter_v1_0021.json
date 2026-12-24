@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, Z, K, 90.0)",
+    "expression": "eq_angle(Q, P, F, N, P, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, Z, K, 90.0)",
+  "goal": "eq_angle(Q, P, F, N, P, F)",
   "id": "thales_diameter_v1_0021",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4028,
-    "rule": "thales_diameter",
+    "instance_seed": 4027,
+    "program_hash": "75d61b8211bd40999fa76043033e533fdb7116d1d4342a0884efd78d9eab7717",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 21",
+  "name": "Synthetic angle bisector equal angles 21",
   "objects": [
-    "L",
-    "C",
     "Z",
+    "Y",
     "A",
-    "K"
+    "M",
+    "U",
+    "X",
+    "N",
+    "Q",
+    "D",
+    "P",
+    "S",
+    "H",
+    "B",
+    "E",
+    "W",
+    "G",
+    "K",
+    "L",
+    "R",
+    "V",
+    "F",
+    "J",
+    "O",
+    "T",
+    "C",
+    "I"
   ],
-  "program": "L = free()\nC = free()\nZ = free()\nA = circumcircle(L, C, Z)\nK = antipode(L, A)",
+  "program": "Z = free()\nY = free()\nA = free()\nM = free()\nU = free()\nX = free()\nN = free()\nQ = free()\nD = free()\nP = free()\nS = midpoint(Q, N)\nH = midpoint(Q, P)\nB = free()\nE = free()\nW = circumcircle(Q, P, N)\nG = free()\nK = circle_point(W)\nL = circumcenter(Q, P, N)\nR = orthocenter(Q, P, N)\nV = reflection(N, Q, P)\nF = angle_bisector_foot(Q, P, N)\nJ = circumcircle(M, Y, X)\nO = antipode(M, J)\nT = midpoint(P, N)\nC = foot(N, Q, P)\nI = rotate(N, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, C, Z, K)",
+      "claim": "collinear(Q, H, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,124 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, Z, K, 90.0)",
+      "claim": "eq_len(Q, H, H, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, S, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, S, S, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, N, P, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, F, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, H, N, P)",
       "draw": [
         {
           "objs": [
-            "LZ",
-            "ZK"
+            "SH",
+            "NP"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(Q, P, F, N, P, F)",
+      "draw": [
+        {
+          "objs": [
+            "QPF",
+            "NPF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(P, N, V, P, V, N)",
+      "draw": [
+        {
+          "objs": [
+            "PNV",
+            "PVN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(Q, N, Q, V)",
+      "draw": [
+        {
+          "objs": [
+            "QN",
+            "QV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

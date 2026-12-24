@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(V, E, X, N)",
+    "expression": "concyclic(J, D, E, Y)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(V, E, X, N)",
+  "goal": "concyclic(J, D, E, Y)",
   "id": "triangle_midsegment_parallel_v2_0058",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5165,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5164,
+    "program_hash": "47c771034d2faf8643607084fc17b1b0fb4c03c26310183b352ea9fa9f91f75c",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 58",
+  "name": "Synthetic cyclic quadrilateral closure 58",
   "objects": [
-    "N",
-    "Y",
+    "M",
+    "L",
+    "F",
+    "E",
+    "I",
+    "D",
+    "H",
+    "A",
+    "G",
+    "Q",
+    "J",
+    "Z",
+    "K",
+    "T",
+    "S",
+    "U",
+    "C",
+    "P",
+    "R",
+    "B",
+    "O",
     "X",
     "V",
-    "E"
+    "Y",
+    "N",
+    "W"
   ],
-  "program": "N = free()\nY = free()\nX = free()\nV = midpoint(Y, X)\nE = midpoint(Y, N)",
+  "program": "M = free()\nL = free()\nF = free()\nE = free()\nI = free()\nD = free()\nH = free()\nA = free()\nG = free()\nQ = free()\nJ = free()\nZ = reflection(E, J, D)\nK = angle_bisector_foot(J, D, E)\nT = foot(E, J, D)\nS = orthocenter(J, D, E)\nU = midpoint(J, E)\nC = circumcenter(J, D, E)\nP = free()\nR = circumcircle(J, D, E)\nB = midpoint(D, E)\nO = rotate(E, T, 90)\nX = free()\nV = midpoint(Q, P)\nY = circle_point(R)\nN = midpoint(J, D)\nW = midpoint(Q, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, V, X)",
+      "claim": "collinear(J, N, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, V, V, X)",
+      "claim": "eq_len(D, E, D, Z)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, E, N)",
+      "claim": "concyclic(J, D, E)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, E, E, N)",
+      "claim": "concyclic(J, D, Y)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,25 +88,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(V, E, X, N)",
+      "claim": "concyclic(J, D, E, Y)",
       "draw": [
         {
           "objs": [
-            "VE",
-            "XN"
+            "J",
+            "D",
+            "E",
+            "Y"
           ],
-          "op": "mark_parallel"
+          "op": "highlight"
         }
       ],
       "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3",
         "s4"
       ],
-      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(J, E, J, Z)",
+      "draw": [
+        {
+          "objs": [
+            "JE",
+            "JZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(D, E, Z, D, Z, E)",
+      "draw": [
+        {
+          "objs": [
+            "DEZ",
+            "DZE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(H, K, H, W)",
+    "expression": "concyclic(M, B, W, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(H, K, H, W)",
+  "goal": "concyclic(M, B, W, N)",
   "id": "reflection_equal_distances_v2_0029",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4806,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4805,
+    "program_hash": "c1690d04131c9b12d575b7b5b948db2b2b2e6031afe40163edd032198cd62b16",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 29",
+  "name": "Synthetic cyclic quadrilateral closure 29",
   "objects": [
-    "K",
+    "M",
+    "V",
     "H",
+    "T",
+    "X",
+    "Y",
+    "B",
+    "R",
+    "J",
+    "D",
+    "U",
     "P",
     "W",
-    "I"
+    "O",
+    "I",
+    "E",
+    "A",
+    "S",
+    "K",
+    "C",
+    "G",
+    "L",
+    "Z",
+    "F",
+    "N",
+    "Q"
   ],
-  "program": "K = free()\nH = free()\nP = free()\nW = reflection(K, H, P)\nI = midpoint(H, P)",
+  "program": "M = free()\nV = free()\nH = free()\nT = free()\nX = free()\nY = free()\nB = free()\nR = free()\nJ = free()\nD = free()\nU = reflection(D, T, H)\nP = midpoint(T, H)\nW = free()\nO = foot(W, M, B)\nI = angle_bisector_foot(M, B, W)\nE = centroid(M, B, W)\nA = orthocenter(M, B, W)\nS = midpoint(M, B)\nK = midpoint(M, W)\nC = circumcircle(M, B, W)\nG = circumcenter(M, B, W)\nL = rotate(W, O, 90)\nZ = rotate(G, M, 270)\nF = midpoint(B, W)\nN = circle_point(C)\nQ = reflection(W, M, B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, I, P)",
+      "claim": "collinear(M, S, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,145 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(H, K, H, W)",
+      "claim": "eq_len(M, S, S, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, K, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, K, K, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, W, B, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, B, W)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, B, N)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, I, W)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, B, W, N)",
       "draw": [
         {
           "objs": [
-            "HK",
-            "HW"
+            "M",
+            "B",
+            "W",
+            "N"
           ],
-          "op": "mark_equal_len"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s6",
+        "s7"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(K, S, W, B)",
+      "draw": [
+        {
+          "objs": [
+            "KS",
+            "WB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(M, B, I, W, B, I)",
+      "draw": [
+        {
+          "objs": [
+            "MBI",
+            "WBI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(B, W, Q, B, Q, W)",
+      "draw": [
+        {
+          "objs": [
+            "BWQ",
+            "BQW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

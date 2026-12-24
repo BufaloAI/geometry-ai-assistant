@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, A, A, Z)",
+    "expression": "parallel(L, F, V, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, A, A, Z)",
+  "goal": "parallel(L, F, V, O)",
   "id": "midpoint_equal_halves_v3_0077",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2324,
-    "rule": "midpoint_equal_halves",
+    "instance_seed": 2323,
+    "program_hash": "e8a3ff4ed3b78f3608ac994b3f2212f7c390477c992722a2644df6e33b9e495c",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 77",
+  "name": "Synthetic triangle midsegment parallel 77",
   "objects": [
+    "C",
+    "E",
+    "Q",
+    "J",
+    "D",
+    "H",
+    "R",
+    "O",
+    "X",
+    "V",
+    "G",
     "U",
+    "I",
+    "N",
     "Z",
-    "A"
+    "S",
+    "F",
+    "K",
+    "A",
+    "W",
+    "B",
+    "T",
+    "Y",
+    "M",
+    "P",
+    "L"
   ],
-  "program": "U = free()\nZ = free()\nA = midpoint(U, Z)",
+  "program": "C = free()\nE = free()\nQ = free()\nJ = free()\nD = free()\nH = free()\nR = free()\nO = free()\nX = free()\nV = free()\nG = midpoint(O, V)\nU = circumcircle(E, O, V)\nI = angle_bisector_foot(E, O, V)\nN = circumcenter(E, O, V)\nZ = circle_point(U)\nS = midpoint(R, D)\nF = midpoint(E, O)\nK = free()\nA = centroid(E, O, V)\nW = rotate(N, E, 270)\nB = foot(V, E, O)\nT = orthocenter(E, O, V)\nY = rotate(V, B, 90)\nM = free()\nP = reflection(V, E, O)\nL = midpoint(E, V)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, A, Z)",
+      "claim": "collinear(E, F, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, A, A, Z)",
+      "claim": "eq_len(E, F, F, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, L, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, L, L, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, B, B, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(V, B, Y, 90.0)",
       "draw": [
         {
           "objs": [
-            "UA",
-            "AZ"
+            "VB",
+            "BY"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(E, V, E, P)",
+      "draw": [
+        {
+          "objs": [
+            "EV",
+            "EP"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(L, F, V, O)",
+      "draw": [
+        {
+          "objs": [
+            "LF",
+            "VO"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

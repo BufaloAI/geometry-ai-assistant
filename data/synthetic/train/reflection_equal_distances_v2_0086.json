@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(P, F, P, A)",
+    "expression": "parallel(M, B, Z, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(P, F, P, A)",
+  "goal": "parallel(M, B, Z, D)",
   "id": "reflection_equal_distances_v2_0086",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4863,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4862,
+    "program_hash": "64e0aca40b4c2fc7efe1c1d7dbbcd2498dd0c8878224fc7315102a07b03737e3",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 86",
+  "name": "Synthetic triangle midsegment parallel 86",
   "objects": [
-    "P",
-    "F",
+    "W",
     "O",
+    "H",
+    "Z",
+    "J",
+    "N",
+    "Y",
+    "D",
+    "V",
+    "C",
+    "B",
+    "U",
+    "E",
+    "P",
+    "M",
+    "T",
+    "R",
+    "L",
+    "X",
+    "G",
+    "I",
+    "F",
+    "S",
     "A",
-    "R"
+    "K",
+    "Q"
   ],
-  "program": "P = free()\nF = free()\nO = free()\nA = reflection(F, P, O)\nR = midpoint(P, O)",
+  "program": "W = free()\nO = free()\nH = free()\nZ = free()\nJ = free()\nN = free()\nY = free()\nD = free()\nV = centroid(N, Z, D)\nC = foot(D, N, Z)\nB = midpoint(N, D)\nU = free()\nE = reflection(D, N, Z)\nP = free()\nM = midpoint(N, Z)\nT = orthocenter(N, Z, D)\nR = circumcircle(N, Z, D)\nL = free()\nX = midpoint(L, P)\nG = circle_point(R)\nI = circumcenter(N, Z, D)\nF = rotate(D, C, 90)\nS = rotate(I, N, 270)\nA = free()\nK = reflection(H, L, P)\nQ = midpoint(Z, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, R, O)",
+      "claim": "collinear(L, X, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, F, P, A)",
+      "claim": "collinear(N, M, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, M, M, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, B, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, B, B, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, C, C, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, H, L, K)",
       "draw": [
         {
           "objs": [
-            "PF",
-            "PA"
+            "LH",
+            "LK"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(M, B, Z, D)",
+      "draw": [
+        {
+          "objs": [
+            "MB",
+            "ZD"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(D, C, F, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DC",
+            "CF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

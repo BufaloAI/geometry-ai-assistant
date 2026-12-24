@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(G, N, B, 90.0)",
+    "expression": "eq_len(B, P, B, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(G, N, B, 90.0)",
+  "goal": "eq_len(B, P, B, F)",
   "id": "thales_diameter_v1_0102",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4109,
-    "rule": "thales_diameter",
+    "instance_seed": 4108,
+    "program_hash": "26cd244772843542fdf79e01a0214fa2fda0d5352e2cf93d866ac6e59e70a3c4",
+    "rule": "reflection_equal_distances",
     "split": "in_family_test"
   },
-  "name": "Synthetic thales diameter 102",
+  "name": "Synthetic reflection equal distances 102",
   "objects": [
-    "G",
+    "B",
+    "M",
+    "J",
+    "X",
+    "T",
+    "Z",
+    "E",
     "N",
-    "F",
+    "O",
+    "P",
+    "H",
+    "I",
+    "V",
+    "L",
+    "K",
+    "G",
+    "Q",
+    "C",
+    "A",
+    "U",
+    "D",
     "W",
-    "B"
+    "S",
+    "R",
+    "F",
+    "Y"
   ],
-  "program": "G = free()\nN = free()\nF = free()\nW = circumcircle(G, F, N)\nB = antipode(G, W)",
+  "program": "B = free()\nM = free()\nJ = free()\nX = free()\nT = free()\nZ = free()\nE = free()\nN = free()\nO = free()\nP = free()\nH = midpoint(B, P)\nI = free()\nV = circumcircle(I, J, O)\nL = free()\nK = antipode(I, V)\nG = foot(P, B, L)\nQ = midpoint(B, L)\nC = circumcircle(B, L, P)\nA = centroid(B, L, P)\nU = angle_bisector_foot(B, L, P)\nD = circle_point(C)\nW = circumcenter(B, L, P)\nS = rotate(W, B, 270)\nR = midpoint(L, P)\nF = reflection(P, B, L)\nY = rotate(P, G, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(G, F, N, B)",
+      "claim": "collinear(B, Q, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,14 +61,14 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(G, N, B, 90.0)",
+      "claim": "eq_len(B, P, B, F)",
       "draw": [
         {
           "objs": [
-            "GN",
-            "NB"
+            "BP",
+            "BF"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
       "id": "s2",
@@ -53,7 +76,7 @@
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

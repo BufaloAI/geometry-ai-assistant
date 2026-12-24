@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(C, D, C, N)",
+    "expression": "parallel(O, C, Y, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(C, D, C, N)",
+  "goal": "parallel(O, C, Y, S)",
   "id": "reflection_equal_distances_v1_0043",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4710,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4709,
+    "program_hash": "9ad6c3f0f1b9595ff44061a25a6caa02de9db7ba401ca654993d51929cdda2f3",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 43",
+  "name": "Synthetic triangle midsegment parallel 43",
   "objects": [
-    "C",
+    "T",
     "D",
-    "Z",
+    "Y",
+    "N",
+    "M",
+    "H",
+    "X",
+    "P",
     "R",
-    "N"
+    "J",
+    "B",
+    "U",
+    "O",
+    "S",
+    "C",
+    "W",
+    "Q",
+    "G",
+    "A",
+    "L",
+    "I",
+    "V",
+    "F",
+    "Z",
+    "K",
+    "E"
   ],
-  "program": "C = free()\nD = free()\nZ = free()\nR = midpoint(C, Z)\nN = reflection(D, C, Z)",
+  "program": "T = free()\nD = free()\nY = free()\nN = free()\nM = free()\nH = free()\nX = free()\nP = free()\nR = free()\nJ = free()\nB = free()\nU = midpoint(B, P)\nO = midpoint(D, Y)\nS = free()\nC = midpoint(D, S)\nW = orthocenter(D, Y, S)\nQ = foot(S, D, Y)\nG = reflection(S, D, Y)\nA = circumcircle(D, Y, S)\nL = circle_point(A)\nI = centroid(D, Y, S)\nV = free()\nF = rotate(S, Q, 90)\nZ = reflection(V, B, P)\nK = midpoint(Y, S)\nE = circumcenter(D, Y, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(C, R, Z)",
+      "claim": "collinear(B, U, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,92 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(C, D, C, N)",
+      "claim": "collinear(D, O, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, O, O, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, C, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, C, C, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, S, D, G)",
       "draw": [
         {
           "objs": [
-            "CD",
-            "CN"
+            "DS",
+            "DG"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(O, C, Y, S)",
+      "draw": [
+        {
+          "objs": [
+            "OC",
+            "YS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(B, V, B, Z)",
+      "draw": [
+        {
+          "objs": [
+            "BV",
+            "BZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

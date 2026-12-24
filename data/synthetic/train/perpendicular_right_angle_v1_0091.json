@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(S, X, B, 90.0)",
+    "expression": "eq_len(U, M, U, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(S, X, B, 90.0)",
+  "goal": "eq_len(U, M, U, I)",
   "id": "perpendicular_right_angle_v1_0091",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2778,
-    "rule": "perpendicular_right_angle",
+    "instance_seed": 2777,
+    "program_hash": "6726f0b780b1d8c67dd051cc6637148d89eebcc34bba3af71253c35f472beadc",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic perpendicular right angle 91",
+  "name": "Synthetic reflection equal distances 91",
   "objects": [
-    "X",
+    "U",
+    "G",
+    "A",
+    "L",
+    "P",
     "S",
-    "B"
+    "E",
+    "C",
+    "M",
+    "Q",
+    "H",
+    "F",
+    "V",
+    "O",
+    "Y",
+    "I",
+    "Z",
+    "T",
+    "X",
+    "D",
+    "W",
+    "N",
+    "K",
+    "R",
+    "B",
+    "J"
   ],
-  "program": "X = free()\nS = free()\nB = rotate(S, X, 90)",
+  "program": "U = free()\nG = free()\nA = free()\nL = free()\nP = free()\nS = free()\nE = free()\nC = free()\nM = free()\nQ = midpoint(U, M)\nH = free()\nF = rotate(A, E, 90)\nV = free()\nO = free()\nY = free()\nI = reflection(M, U, Y)\nZ = angle_bisector_foot(U, Y, M)\nT = midpoint(U, Y)\nX = circumcircle(U, Y, M)\nD = centroid(U, Y, M)\nW = midpoint(Y, M)\nN = foot(M, U, Y)\nK = orthocenter(U, Y, M)\nR = rotate(M, N, 90)\nB = circumcenter(U, Y, M)\nJ = circle_point(X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(S, X, X, B)",
+      "claim": "perp(A, E, E, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(S, X, B, 90.0)",
+      "claim": "collinear(U, T, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, N, N, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, Z, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(A, E, F, 90.0)",
       "draw": [
         {
           "objs": [
-            "SX",
-            "XB"
+            "AE",
+            "EF"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(M, N, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MN",
+            "NR"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(U, Y, Z, M, Y, Z)",
+      "draw": [
+        {
+          "objs": [
+            "UYZ",
+            "MYZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(U, M, U, I)",
+      "draw": [
+        {
+          "objs": [
+            "UM",
+            "UI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

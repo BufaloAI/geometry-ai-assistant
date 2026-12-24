@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, F, V, L, K, V)",
+    "expression": "eq_angle(G, R, P, Z, R, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(L, F, V, L, K, V)",
+  "goal": "eq_angle(G, R, P, Z, R, P)",
   "id": "inscribed_angles_same_chord_v2_0000",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3787,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3786,
+    "program_hash": "d192da3e273a1ebf05970181034fc90af2089ec122db6755850ffe25566da8e3",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 0",
+  "name": "Synthetic angle bisector equal angles 0",
   "objects": [
-    "L",
+    "Y",
+    "B",
+    "J",
     "C",
+    "R",
+    "O",
+    "E",
+    "Z",
+    "G",
     "F",
+    "P",
     "K",
-    "V"
+    "H",
+    "L",
+    "A",
+    "N",
+    "M",
+    "X",
+    "U",
+    "W",
+    "V",
+    "D",
+    "I",
+    "T",
+    "Q",
+    "S"
   ],
-  "program": "L = free()\nC = free()\nF = rotate(L, C, 30)\nK = rotate(L, C, 60)\nV = rotate(L, C, 180)",
+  "program": "Y = free()\nB = free()\nJ = free()\nC = free()\nR = free()\nO = free()\nE = rotate(Y, O, 180)\nZ = free()\nG = free()\nF = centroid(G, R, Z)\nP = angle_bisector_foot(G, R, Z)\nK = midpoint(R, Z)\nH = circumcenter(G, R, Z)\nL = reflection(Z, G, R)\nA = midpoint(G, R)\nN = circumcircle(G, R, Z)\nM = rotate(H, G, 270)\nX = rotate(Y, O, 60)\nU = midpoint(G, Z)\nW = orthocenter(G, R, Z)\nV = circle_point(N)\nD = free()\nI = rotate(Y, O, 30)\nT = free()\nQ = foot(Z, G, R)\nS = rotate(Z, Q, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, F, V, K)",
+      "claim": "concyclic(G, R, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(L, F, V, L, K, V)",
+      "claim": "concyclic(G, R, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Z, Q, Q, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, P, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(G, R, P, Z, R, P)",
       "draw": [
         {
           "objs": [
-            "LFV",
-            "LKV"
+            "GRP",
+            "ZRP"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s4"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(G, R, Z, V)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "R",
+            "Z",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(Z, Q, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ZQ",
+            "QS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

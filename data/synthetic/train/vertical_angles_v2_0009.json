@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(H, C, E, D, C, G)",
+    "expression": "eq_angle(H, S, X, A, S, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(H, C, E, D, C, G)",
+  "goal": "eq_angle(H, S, X, A, S, U)",
   "id": "vertical_angles_v2_0009",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3136,
+    "instance_seed": 3135,
+    "program_hash": "20c596dd00f010cb24e1126ed38c278cebdf4fe9daa5ea8860c376b065880d65",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 9",
   "objects": [
-    "E",
     "H",
+    "X",
+    "Y",
+    "T",
     "C",
+    "K",
+    "P",
+    "B",
+    "S",
+    "R",
+    "U",
+    "A",
+    "W",
+    "E",
+    "L",
+    "Q",
+    "G",
+    "M",
+    "Z",
     "D",
-    "G"
+    "F",
+    "O",
+    "N",
+    "J",
+    "V",
+    "I"
   ],
-  "program": "E = free()\nH = free()\nC = free()\nD = rotate(H, C, 180)\nG = rotate(E, C, 180)",
+  "program": "H = free()\nX = free()\nY = free()\nT = free()\nC = free()\nK = free()\nP = free()\nB = free()\nS = free()\nR = midpoint(B, T)\nU = rotate(X, S, 180)\nA = rotate(H, S, 180)\nW = free()\nE = orthocenter(W, B, T)\nL = midpoint(W, B)\nQ = centroid(W, B, T)\nG = midpoint(W, T)\nM = circumcenter(W, B, T)\nZ = circumcircle(W, B, T)\nD = circle_point(Z)\nF = rotate(M, W, 270)\nO = reflection(T, W, B)\nN = free()\nJ = angle_bisector_foot(W, B, T)\nV = foot(T, W, B)\nI = rotate(T, V, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(H, C, D)",
+      "claim": "collinear(H, S, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(E, C, G)",
+      "claim": "collinear(X, S, U)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,63 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(H, C, E, D, C, G)",
+      "claim": "perp(T, V, V, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(X, S, H, U, S, A)",
       "draw": [
         {
           "objs": [
-            "HCE",
-            "DCG"
+            "XSH",
+            "USA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s1"
+      ],
+      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "angle_is(T, V, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "TV",
+            "VI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(H, S, X, A, S, U)",
+      "draw": [
+        {
+          "objs": [
+            "HSX",
+            "ASU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",

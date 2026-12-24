@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, R, H, Y, R, V)",
+    "expression": "eq_angle(M, T, H, J, T, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(J, R, H, Y, R, V)",
+  "goal": "eq_angle(M, T, H, J, T, H)",
   "id": "vertical_angles_v3_0096",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3333,
-    "rule": "vertical_angles",
+    "instance_seed": 3332,
+    "program_hash": "8d2dbd58ddc4cbb55466d13a0f5097d0693b30d6d708358d027bd909f0f31347",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 96",
+  "name": "Synthetic angle bisector equal angles 96",
   "objects": [
-    "J",
-    "H",
-    "R",
+    "E",
+    "T",
+    "M",
+    "B",
+    "C",
+    "O",
+    "W",
+    "P",
     "Y",
-    "V"
+    "R",
+    "J",
+    "G",
+    "H",
+    "A",
+    "S",
+    "X",
+    "Q",
+    "N",
+    "I",
+    "Z",
+    "K",
+    "U",
+    "V",
+    "F",
+    "D",
+    "L"
   ],
-  "program": "J = free()\nH = free()\nR = free()\nY = rotate(J, R, 180)\nV = rotate(H, R, 180)",
+  "program": "E = free()\nT = free()\nM = free()\nB = free()\nC = free()\nO = free()\nW = free()\nP = free()\nY = rotate(E, P, 180)\nR = rotate(O, P, 180)\nJ = free()\nG = centroid(M, T, J)\nH = angle_bisector_foot(M, T, J)\nA = midpoint(M, T)\nS = circumcircle(M, T, J)\nX = circle_point(S)\nQ = free()\nN = reflection(J, M, T)\nI = foot(J, M, T)\nZ = free()\nK = circumcenter(M, T, J)\nU = midpoint(M, J)\nV = free()\nF = midpoint(T, J)\nD = orthocenter(M, T, J)\nL = rotate(J, I, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, R, Y)",
+      "claim": "collinear(M, A, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(H, R, V)",
+      "claim": "eq_len(M, A, A, T)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(J, R, H, Y, R, V)",
+      "claim": "collinear(M, U, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, U, U, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, H, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, T, H, J, T, H)",
       "draw": [
         {
           "objs": [
-            "JRH",
-            "YRV"
+            "MTH",
+            "JTH"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(U, A, J, T)",
+      "draw": [
+        {
+          "objs": [
+            "UA",
+            "JT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(M, J, M, N)",
+      "draw": [
+        {
+          "objs": [
+            "MJ",
+            "MN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

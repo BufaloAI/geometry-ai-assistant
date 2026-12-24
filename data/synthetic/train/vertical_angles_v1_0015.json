@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, F, A, V, F, S)",
+    "expression": "concyclic(H, S, G, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(P, F, A, V, F, S)",
+  "goal": "concyclic(H, S, G, P)",
   "id": "vertical_angles_v1_0015",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3032,
-    "rule": "vertical_angles",
+    "instance_seed": 3031,
+    "program_hash": "98dd153e588e88bc26187e47387995180957005aad4e3dab321eab08a34abb92",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 15",
+  "name": "Synthetic cyclic quadrilateral closure 15",
   "objects": [
-    "P",
+    "U",
+    "R",
+    "G",
+    "S",
+    "K",
+    "T",
+    "H",
+    "E",
     "F",
+    "M",
+    "Q",
+    "L",
+    "Y",
+    "B",
+    "P",
+    "C",
+    "X",
+    "N",
+    "D",
+    "W",
     "V",
+    "I",
+    "O",
+    "Z",
     "A",
-    "S"
+    "J"
   ],
-  "program": "P = free()\nF = free()\nV = rotate(P, F, 180)\nA = free()\nS = rotate(A, F, 180)",
+  "program": "U = free()\nR = free()\nG = free()\nS = free()\nK = free()\nT = free()\nH = free()\nE = free()\nF = circumcircle(H, S, G)\nM = angle_bisector_foot(H, S, G)\nQ = foot(G, H, S)\nL = orthocenter(H, S, G)\nY = reflection(G, H, S)\nB = midpoint(H, S)\nP = circle_point(F)\nC = free()\nX = free()\nN = centroid(H, S, G)\nD = free()\nW = free()\nV = midpoint(S, G)\nI = midpoint(H, G)\nO = rotate(E, U, 180)\nZ = circumcenter(H, S, G)\nA = rotate(G, Q, 90)\nJ = rotate(D, U, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, F, V)",
+      "claim": "concyclic(H, S, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, F, S)",
+      "claim": "concyclic(H, S, P)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,14 +70,16 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, F, A, V, F, S)",
+      "claim": "concyclic(H, S, G, P)",
       "draw": [
         {
           "objs": [
-            "PFA",
-            "VFS"
+            "H",
+            "S",
+            "G",
+            "P"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
       "id": "s3",
@@ -63,7 +88,7 @@
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

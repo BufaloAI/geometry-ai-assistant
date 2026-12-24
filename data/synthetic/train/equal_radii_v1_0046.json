@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Y, C, Y, D)",
+    "expression": "eq_angle(H, E, U, S, E, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Y, C, Y, D)",
+  "goal": "eq_angle(H, E, U, S, E, U)",
   "id": "equal_radii_v1_0046",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2403,
-    "rule": "equal_radii",
+    "instance_seed": 2402,
+    "program_hash": "b74d39d2ce1a909297830b77fd922273acf51eb4b87c1dbe54cded4df2fc8fde",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 46",
+  "name": "Synthetic angle bisector equal angles 46",
   "objects": [
-    "Z",
+    "G",
+    "B",
     "C",
-    "W",
-    "Q",
+    "E",
+    "J",
+    "H",
+    "F",
+    "S",
+    "M",
+    "T",
+    "R",
+    "O",
     "Y",
-    "D"
+    "P",
+    "I",
+    "U",
+    "N",
+    "Z",
+    "V",
+    "K",
+    "W",
+    "X",
+    "D",
+    "A",
+    "L",
+    "Q"
   ],
-  "program": "Z = free()\nC = free()\nW = free()\nQ = circumcircle(C, Z, W)\nY = circumcenter(C, Z, W)\nD = circle_point(Q)",
+  "program": "G = free()\nB = free()\nC = free()\nE = free()\nJ = free()\nH = free()\nF = free()\nS = free()\nM = centroid(H, E, S)\nT = orthocenter(H, E, S)\nR = circumcircle(H, E, S)\nO = free()\nY = free()\nP = circle_point(R)\nI = free()\nU = angle_bisector_foot(H, E, S)\nN = midpoint(H, S)\nZ = circumcenter(H, E, S)\nV = midpoint(E, S)\nK = rotate(Z, H, 270)\nW = midpoint(H, E)\nX = circumcircle(F, Y, O)\nD = circumcenter(F, Y, O)\nA = circle_point(X)\nL = reflection(S, H, E)\nQ = foot(S, H, E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, Z, W, D)",
+      "claim": "collinear(H, W, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,127 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, C, Y, D)",
+      "claim": "eq_len(H, W, W, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, N, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, N, N, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, S, E, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, U, S)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(E, S, L, E, L, S)",
       "draw": [
         {
           "objs": [
-            "YC",
-            "YD"
+            "ESL",
+            "ELS"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(N, W, S, E)",
+      "draw": [
+        {
+          "objs": [
+            "NW",
+            "SE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(H, E, U, S, E, U)",
+      "draw": [
+        {
+          "objs": [
+            "HEU",
+            "SEU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(W, N, E, S)",
+      "draw": [
+        {
+          "objs": [
+            "WN",
+            "ES"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

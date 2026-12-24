@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, A, T, I, E, B)",
+    "expression": "eq_len(L, K, K, U)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(E, B, A, T)"
-  ],
-  "goal": "eq_angle(I, A, T, I, E, B)",
+  "givens": [],
+  "goal": "eq_len(L, K, K, U)",
   "id": "alternate_interior_angles_v2_0061",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3518,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3517,
+    "program_hash": "b894d90a97f59bf25f5375393f0fa8b736c88e7909d60ba00595d6640311cc89",
+    "rule": "midpoint_equal_halves",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 61",
+  "name": "Synthetic midpoint equal halves 61",
   "objects": [
+    "X",
+    "U",
+    "Q",
+    "V",
+    "R",
+    "H",
+    "Z",
+    "F",
+    "L",
+    "G",
+    "K",
     "B",
-    "E",
-    "I",
+    "T",
     "A",
-    "T"
+    "J",
+    "D",
+    "M",
+    "S",
+    "O",
+    "E",
+    "N",
+    "W",
+    "Y",
+    "P",
+    "C",
+    "I"
   ],
-  "program": "B = free()\nE = free()\nI = free()\nA = midpoint(I, E)\nT = midpoint(I, B)",
+  "program": "X = free()\nU = free()\nQ = free()\nV = free()\nR = free()\nH = free()\nZ = free()\nF = free()\nL = free()\nG = midpoint(L, Q)\nK = midpoint(L, U)\nB = free()\nT = free()\nA = free()\nJ = angle_bisector_foot(R, T, A)\nD = midpoint(R, A)\nM = reflection(A, R, T)\nS = midpoint(R, T)\nO = foot(A, R, T)\nE = orthocenter(R, T, A)\nN = circumcenter(R, T, A)\nW = rotate(A, O, 90)\nY = rotate(N, R, 270)\nP = midpoint(T, A)\nC = circumcircle(R, T, A)\nI = circle_point(C)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(E, B, A, T)",
+      "claim": "collinear(L, K, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, A, E)",
+      "claim": "concyclic(R, T, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, T, B)",
-      "draw": [
-        {
-          "objs": [
-            "I",
-            "B"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "concyclic(R, T, I)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, A, T, I, E, B)",
+      "claim": "eq_len(L, K, K, U)",
       "draw": [
         {
           "objs": [
-            "IAT",
-            "IEB"
+            "LK",
+            "KU"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
       "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "concyclic(R, T, A, I)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "T",
+            "A",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
         "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

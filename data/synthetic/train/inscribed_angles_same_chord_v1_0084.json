@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, M, A, I, O, A)",
+    "expression": "eq_angle(I, R, J, S, R, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, M, A, I, O, A)",
+  "goal": "eq_angle(I, R, J, S, R, J)",
   "id": "inscribed_angles_same_chord_v1_0084",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3761,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3760,
+    "program_hash": "a3d74996df6fe59d09f7d73ffcf07aa5e93c6e8c37460544d71b71e6142d8319",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 84",
+  "name": "Synthetic angle bisector equal angles 84",
   "objects": [
-    "I",
+    "H",
     "Z",
-    "M",
+    "I",
+    "N",
+    "Y",
+    "R",
+    "T",
+    "C",
+    "K",
+    "F",
+    "S",
+    "L",
+    "X",
+    "A",
+    "D",
+    "Q",
     "O",
-    "A"
+    "M",
+    "W",
+    "P",
+    "B",
+    "J",
+    "U",
+    "V",
+    "G",
+    "E"
   ],
-  "program": "I = free()\nZ = free()\nM = rotate(I, Z, 30)\nO = rotate(I, Z, 60)\nA = rotate(I, Z, 180)",
+  "program": "H = free()\nZ = free()\nI = free()\nN = free()\nY = free()\nR = free()\nT = free()\nC = free()\nK = free()\nF = free()\nS = free()\nL = rotate(K, Y, 180)\nX = rotate(K, Y, 30)\nA = foot(S, I, R)\nD = midpoint(I, R)\nQ = midpoint(R, S)\nO = reflection(S, I, R)\nM = rotate(S, A, 90)\nW = midpoint(I, S)\nP = rotate(K, Y, 60)\nB = circumcenter(I, R, S)\nJ = angle_bisector_foot(I, R, S)\nU = rotate(B, I, 270)\nV = orthocenter(I, R, S)\nG = circumcircle(I, R, S)\nE = circle_point(G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, M, A, O)",
+      "claim": "collinear(I, D, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, M, A, I, O, A)",
+      "claim": "concyclic(I, R, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, R, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, J, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, S, I, O)",
       "draw": [
         {
           "objs": [
-            "IMA",
-            "IOA"
+            "IS",
+            "IO"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(I, R, S, E)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "R",
+            "S",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(I, R, J, S, R, J)",
+      "draw": [
+        {
+          "objs": [
+            "IRJ",
+            "SRJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

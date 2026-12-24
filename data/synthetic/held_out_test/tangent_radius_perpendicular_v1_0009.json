@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(W, V, V, L)",
+    "expression": "perp(I, K, K, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(W, V, V, L)",
+  "goal": "perp(I, K, K, D)",
   "id": "tangent_radius_perpendicular_v1_0009",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5336,
+    "instance_seed": 5335,
+    "program_hash": "6609e4fb5d9936586769ac45e93d9f735f267ffd356461efcb1fe7ecd6a0ce45",
     "rule": "tangent_radius_perpendicular",
     "split": "held_out_test"
   },
   "name": "Synthetic tangent radius perpendicular 9",
   "objects": [
-    "V",
     "W",
-    "N",
+    "B",
+    "K",
+    "C",
+    "I",
+    "P",
+    "S",
+    "Q",
+    "U",
+    "X",
+    "Z",
+    "E",
+    "M",
+    "G",
+    "F",
+    "J",
     "L",
+    "Y",
+    "D",
     "H",
-    "D"
+    "N",
+    "V",
+    "R",
+    "A",
+    "T",
+    "O"
   ],
-  "program": "V = free()\nW = free()\nN = rotate(V, W, 131)\nL = rotate(W, V, 270)\nH = rotate(V, W, 47)\nD = circumcircle(V, H, N)",
+  "program": "W = free()\nB = free()\nK = free()\nC = free()\nI = free()\nP = free()\nS = free()\nQ = angle_bisector_foot(B, W, S)\nU = circumcenter(B, W, S)\nX = midpoint(W, S)\nZ = rotate(K, I, 131)\nE = foot(S, B, W)\nM = free()\nG = midpoint(B, S)\nF = circumcircle(B, W, S)\nJ = rotate(U, B, 270)\nL = circle_point(F)\nY = orthocenter(B, W, S)\nD = rotate(I, K, 270)\nH = free()\nN = free()\nV = free()\nR = midpoint(B, W)\nA = rotate(K, I, 47)\nT = circumcircle(K, A, Z)\nO = reflection(S, B, W)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(D, V, L)",
+      "claim": "tangent(T, K, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(W, V, V, L)",
+      "claim": "collinear(B, R, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, R, R, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, G, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, G, G, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, S, W, O)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(W, S, O, W, O, S)",
       "draw": [
         {
           "objs": [
-            "WV",
-            "VV"
+            "WSO",
+            "WOS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(G, R, S, W)",
+      "draw": [
+        {
+          "objs": [
+            "GR",
+            "SW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "perp(I, K, K, D)",
+      "draw": [
+        {
+          "objs": [
+            "IK",
+            "KK"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Q, B, Q, R)",
+    "expression": "angle_is(P, W, U, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Q, B, Q, R)",
+  "goal": "angle_is(P, W, U, 90.0)",
   "id": "reflection_equal_distances_v1_0007",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4674,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4673,
+    "program_hash": "a38dc484f12d690bba5f4d8b0dc344ab5785ecd13b6b419ca56a888c514b5b6a",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 7",
+  "name": "Synthetic perpendicular right angle 7",
   "objects": [
-    "W",
-    "Q",
+    "X",
+    "L",
+    "Z",
     "S",
+    "Q",
+    "P",
+    "W",
+    "V",
+    "H",
+    "M",
     "B",
-    "R"
+    "J",
+    "K",
+    "C",
+    "O",
+    "R",
+    "N",
+    "U",
+    "Y",
+    "E",
+    "D",
+    "A",
+    "T",
+    "G",
+    "I",
+    "F"
   ],
-  "program": "W = free()\nQ = free()\nS = midpoint(Q, W)\nB = free()\nR = reflection(B, Q, W)",
+  "program": "X = free()\nL = free()\nZ = free()\nS = free()\nQ = free()\nP = free()\nW = foot(P, Z, Q)\nV = midpoint(Z, Q)\nH = reflection(P, Z, Q)\nM = circumcenter(Z, Q, P)\nB = free()\nJ = free()\nK = free()\nC = orthocenter(Z, Q, P)\nO = angle_bisector_foot(Z, Q, P)\nR = midpoint(X, S)\nN = free()\nU = rotate(P, W, 90)\nY = midpoint(Q, P)\nE = reflection(J, X, S)\nD = circumcircle(Z, Q, P)\nA = midpoint(Z, P)\nT = circle_point(D)\nG = free()\nI = rotate(M, Z, 270)\nF = centroid(Z, Q, P)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, S, W)",
+      "claim": "collinear(Z, V, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,106 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, B, Q, R)",
+      "claim": "eq_len(Z, V, V, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, A, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, A, A, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, P, Q, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(P, W, W, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Q, P, H, Q, H, P)",
       "draw": [
         {
           "objs": [
-            "QB",
-            "QR"
+            "QPH",
+            "QHP"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(P, W, U, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PW",
+            "WU"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(V, A, Q, P)",
+      "draw": [
+        {
+          "objs": [
+            "VA",
+            "QP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

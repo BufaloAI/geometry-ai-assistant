@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(B, H, O, P)",
+    "expression": "concyclic(R, Y, O, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(B, H, O, P)",
+  "goal": "concyclic(R, Y, O, I)",
   "id": "triangle_midsegment_parallel_v1_0094",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5091,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5090,
+    "program_hash": "c6e4bc280b246018caf645a2144a0cae51862b816cc18991277c6aa0884102e3",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 94",
+  "name": "Synthetic cyclic quadrilateral closure 94",
   "objects": [
+    "M",
+    "D",
+    "K",
+    "N",
     "O",
-    "J",
-    "B",
+    "R",
+    "T",
+    "A",
     "P",
-    "H"
+    "V",
+    "F",
+    "E",
+    "Q",
+    "H",
+    "B",
+    "Y",
+    "L",
+    "Z",
+    "U",
+    "J",
+    "S",
+    "W",
+    "X",
+    "C",
+    "G",
+    "I"
   ],
-  "program": "O = free()\nJ = free()\nB = midpoint(J, O)\nP = free()\nH = midpoint(J, P)",
+  "program": "M = free()\nD = free()\nK = free()\nN = free()\nO = free()\nR = free()\nT = free()\nA = free()\nP = midpoint(D, A)\nV = free()\nF = free()\nE = midpoint(R, O)\nQ = midpoint(D, F)\nH = free()\nB = free()\nY = free()\nL = midpoint(R, Y)\nZ = orthocenter(R, Y, O)\nU = centroid(R, Y, O)\nJ = foot(O, R, Y)\nS = rotate(O, J, 90)\nW = reflection(O, R, Y)\nX = circumcenter(R, Y, O)\nC = circumcircle(R, Y, O)\nG = midpoint(Y, O)\nI = circle_point(C)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(J, B, O)",
+      "claim": "collinear(R, L, Y)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, B, B, O)",
+      "claim": "eq_len(R, L, L, Y)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(J, H, P)",
+      "claim": "collinear(R, E, O)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, H, H, P)",
+      "claim": "eq_len(R, E, E, O)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(B, H, O, P)",
+      "claim": "concyclic(R, Y, O)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, Y, I)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, Y, O, I)",
       "draw": [
         {
           "objs": [
-            "BH",
-            "OP"
+            "R",
+            "Y",
+            "O",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(R, O, R, W)",
+      "draw": [
+        {
+          "objs": [
+            "RO",
+            "RW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(L, E, Y, O)",
+      "draw": [
+        {
+          "objs": [
+            "LE",
+            "YO"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",

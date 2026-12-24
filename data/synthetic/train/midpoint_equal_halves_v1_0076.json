@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(K, C, C, O)",
+    "expression": "concyclic(C, V, S, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(K, C, C, O)",
+  "goal": "concyclic(C, V, S, R)",
   "id": "midpoint_equal_halves_v1_0076",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2102,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "003adf1f6e005ed73037ae9e5dfc3201556e292b6d9e59bf8874b8391f3da4aa",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 76",
+  "name": "Synthetic cyclic quadrilateral closure 76",
   "objects": [
+    "D",
+    "S",
+    "C",
+    "F",
     "K",
+    "L",
+    "Q",
+    "M",
+    "V",
+    "P",
+    "N",
+    "I",
+    "A",
+    "T",
+    "Y",
+    "G",
+    "B",
+    "Z",
+    "X",
+    "W",
+    "E",
+    "U",
     "O",
-    "C"
+    "J",
+    "H",
+    "R"
   ],
-  "program": "K = free()\nO = free()\nC = midpoint(K, O)",
+  "program": "D = free()\nS = free()\nC = free()\nF = midpoint(C, S)\nK = free()\nL = free()\nQ = free()\nM = free()\nV = free()\nP = orthocenter(C, V, S)\nN = free()\nI = circumcenter(C, V, S)\nA = free()\nT = angle_bisector_foot(C, V, S)\nY = rotate(I, C, 270)\nG = circumcircle(C, V, S)\nB = free()\nZ = foot(S, C, V)\nX = midpoint(C, V)\nW = centroid(C, V, S)\nE = rotate(S, Z, 90)\nU = reflection(S, C, V)\nO = free()\nJ = midpoint(K, O)\nH = midpoint(V, S)\nR = circle_point(G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, C, O)",
+      "claim": "collinear(C, X, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(K, C, C, O)",
+      "claim": "concyclic(C, V, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, V, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, Z, Z, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, T, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, V, S, R)",
       "draw": [
         {
           "objs": [
-            "KC",
-            "CO"
+            "C",
+            "V",
+            "S",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(C, V, T, S, V, T)",
+      "draw": [
+        {
+          "objs": [
+            "CVT",
+            "SVT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(S, Z, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SZ",
+            "ZE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(C, S, C, U)",
+      "draw": [
+        {
+          "objs": [
+            "CS",
+            "CU"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

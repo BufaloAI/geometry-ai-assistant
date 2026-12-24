@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, Q, I, A, Z, L)",
+    "expression": "concyclic(P, A, T, Y)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(Z, L, Q, I)"
-  ],
-  "goal": "eq_angle(A, Q, I, A, Z, L)",
+  "givens": [],
+  "goal": "concyclic(P, A, T, Y)",
   "id": "alternate_interior_angles_v3_0082",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3649,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3648,
+    "program_hash": "42c0a0ab9c188ce5daecc1350f26a8fcab55796432e4f758313321668c64d42f",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 82",
+  "name": "Synthetic cyclic quadrilateral closure 82",
   "objects": [
     "A",
-    "Z",
-    "L",
     "I",
-    "Q"
+    "Q",
+    "G",
+    "J",
+    "S",
+    "H",
+    "T",
+    "C",
+    "X",
+    "V",
+    "W",
+    "F",
+    "P",
+    "O",
+    "E",
+    "D",
+    "U",
+    "L",
+    "Y",
+    "Z",
+    "B",
+    "K",
+    "N",
+    "R",
+    "M"
   ],
-  "program": "A = free()\nZ = free()\nL = free()\nI = midpoint(A, L)\nQ = midpoint(A, Z)",
+  "program": "A = free()\nI = free()\nQ = free()\nG = free()\nJ = free()\nS = free()\nH = free()\nT = free()\nC = free()\nX = free()\nV = midpoint(A, T)\nW = midpoint(X, Q)\nF = midpoint(X, J)\nP = free()\nO = reflection(T, P, A)\nE = orthocenter(P, A, T)\nD = circumcenter(P, A, T)\nU = circumcircle(P, A, T)\nL = rotate(D, P, 270)\nY = circle_point(U)\nZ = midpoint(P, T)\nB = angle_bisector_foot(P, A, T)\nK = centroid(P, A, T)\nN = foot(T, P, A)\nR = midpoint(P, A)\nM = rotate(T, N, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(Z, L, Q, I)",
+      "claim": "concyclic(P, A, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, Q, Z)",
+      "claim": "concyclic(P, A, Y)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, I, L)",
-      "draw": [
-        {
-          "objs": [
-            "A",
-            "L"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "perp(T, N, N, M)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, Q, I, A, Z, L)",
+      "claim": "angle_is(T, N, M, 90.0)",
       "draw": [
         {
           "objs": [
-            "AQI",
-            "AZL"
+            "TN",
+            "NM"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
       "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(P, A, T, Y)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "A",
+            "T",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(K, O, I, 90.0)",
+    "expression": "concyclic(E, P, T, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(K, O, I, 90.0)",
+  "goal": "concyclic(E, P, T, Q)",
   "id": "thales_diameter_v2_0061",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4178,
-    "rule": "thales_diameter",
+    "instance_seed": 4177,
+    "program_hash": "27b976cabda051325e362874ce6d37aa88cbfafac8e17d645c5ae9d7adf2a7fa",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 61",
+  "name": "Synthetic cyclic quadrilateral closure 61",
   "objects": [
-    "C",
+    "G",
+    "J",
+    "F",
+    "E",
+    "R",
+    "U",
+    "I",
     "K",
-    "O",
+    "N",
+    "D",
+    "P",
+    "L",
+    "T",
+    "Y",
     "A",
-    "I"
+    "W",
+    "C",
+    "B",
+    "M",
+    "X",
+    "O",
+    "V",
+    "Z",
+    "Q",
+    "H",
+    "S"
   ],
-  "program": "C = free()\nK = free()\nO = free()\nA = circumcircle(K, C, O)\nI = antipode(K, A)",
+  "program": "G = free()\nJ = free()\nF = free()\nE = free()\nR = free()\nU = free()\nI = free()\nK = free()\nN = free()\nD = circumcircle(K, I, F)\nP = free()\nL = antipode(K, D)\nT = free()\nY = midpoint(E, P)\nA = circumcenter(E, P, T)\nW = circumcircle(E, P, T)\nC = midpoint(E, T)\nB = orthocenter(E, P, T)\nM = foot(T, E, P)\nX = reflection(T, E, P)\nO = rotate(T, M, 90)\nV = midpoint(P, T)\nZ = rotate(A, E, 270)\nQ = circle_point(W)\nH = centroid(E, P, T)\nS = angle_bisector_foot(E, P, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, C, O, I)",
+      "claim": "concyclic(K, I, F, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(K, O, I, 90.0)",
+      "claim": "collinear(E, Y, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, P, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, P, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, P, T, Q)",
       "draw": [
         {
           "objs": [
-            "KO",
-            "OI"
+            "E",
+            "P",
+            "T",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(E, T, E, X)",
+      "draw": [
+        {
+          "objs": [
+            "ET",
+            "EX"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(K, F, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "KF",
+            "FL"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

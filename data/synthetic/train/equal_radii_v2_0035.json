@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, K, S, R)",
+    "expression": "angle_is(X, Y, U, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, K, S, R)",
+  "goal": "angle_is(X, Y, U, 90.0)",
   "id": "equal_radii_v2_0035",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2502,
-    "rule": "equal_radii",
+    "instance_seed": 2501,
+    "program_hash": "27bb6c912ccbb3f879a9fe07f8492ddfa44cfc1e6bbdf20fb36482fd2065e378",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic equal radii 35",
+  "name": "Synthetic perpendicular right angle 35",
   "objects": [
-    "J",
-    "K",
     "V",
-    "S",
+    "K",
+    "D",
     "O",
-    "R"
+    "Z",
+    "X",
+    "J",
+    "G",
+    "P",
+    "Q",
+    "C",
+    "Y",
+    "W",
+    "L",
+    "H",
+    "N",
+    "T",
+    "S",
+    "I",
+    "M",
+    "R",
+    "A",
+    "U",
+    "E",
+    "F",
+    "B"
   ],
-  "program": "J = free()\nK = free()\nV = free()\nS = circumcenter(K, J, V)\nO = circumcircle(K, J, V)\nR = circle_point(O)",
+  "program": "V = free()\nK = free()\nD = free()\nO = free()\nZ = free()\nX = free()\nJ = free()\nG = free()\nP = midpoint(K, X)\nQ = circumcircle(G, J, V)\nC = free()\nY = foot(X, C, K)\nW = centroid(C, K, X)\nL = angle_bisector_foot(C, K, X)\nH = reflection(X, C, K)\nN = circumcenter(C, K, X)\nT = circumcenter(G, J, V)\nS = free()\nI = orthocenter(C, K, X)\nM = circle_point(Q)\nR = midpoint(C, K)\nA = midpoint(C, X)\nU = rotate(X, Y, 90)\nE = rotate(N, C, 270)\nF = circumcircle(C, K, X)\nB = circle_point(F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, J, V, R)",
+      "claim": "concyclic(C, K, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, K, S, R)",
+      "claim": "concyclic(C, K, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, Y, Y, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(X, Y, U, 90.0)",
       "draw": [
         {
           "objs": [
-            "SK",
-            "SR"
+            "XY",
+            "YU"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(C, K, X, B)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "K",
+            "X",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

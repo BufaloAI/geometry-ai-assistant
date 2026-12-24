@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(W, T, A, R, T, G)",
+    "expression": "parallel(Y, O, Q, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(W, T, A, R, T, G)",
+  "goal": "parallel(Y, O, Q, J)",
   "id": "vertical_angles_v3_0078",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3315,
-    "rule": "vertical_angles",
+    "instance_seed": 3314,
+    "program_hash": "937c700fbda3806a8dd553312356687da4aa78a6f7ad265baa2903ebe0b89c0c",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 78",
+  "name": "Synthetic triangle midsegment parallel 78",
   "objects": [
+    "J",
+    "F",
+    "C",
+    "M",
+    "H",
     "W",
+    "E",
+    "P",
+    "N",
+    "Q",
+    "K",
     "T",
-    "R",
+    "B",
+    "Y",
+    "S",
     "A",
-    "G"
+    "O",
+    "I",
+    "Z",
+    "G",
+    "V",
+    "D",
+    "X",
+    "L",
+    "U",
+    "R"
   ],
-  "program": "W = free()\nT = free()\nR = rotate(W, T, 180)\nA = free()\nG = rotate(A, T, 180)",
+  "program": "J = free()\nF = free()\nC = free()\nM = free()\nH = free()\nW = free()\nE = free()\nP = rotate(C, H, 180)\nN = free()\nQ = free()\nK = midpoint(J, Q)\nT = free()\nB = circumcircle(M, J, Q)\nY = midpoint(M, Q)\nS = orthocenter(M, J, Q)\nA = free()\nO = midpoint(M, J)\nI = angle_bisector_foot(M, J, Q)\nZ = free()\nG = rotate(N, H, 180)\nV = reflection(Q, M, J)\nD = circle_point(B)\nX = circumcenter(M, J, Q)\nL = foot(Q, M, J)\nU = rotate(X, M, 270)\nR = rotate(Q, L, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(W, T, R)",
+      "claim": "collinear(M, O, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(A, T, G)",
+      "claim": "eq_len(M, O, O, J)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,43 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(W, T, A, R, T, G)",
+      "claim": "collinear(M, Y, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, Y, Y, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Y, O, Q, J)",
       "draw": [
         {
           "objs": [
-            "WTA",
-            "RTG"
+            "YO",
+            "QJ"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

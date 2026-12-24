@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(O, Y, W, E, Y, X)",
+    "expression": "eq_angle(T, R, V, M, R, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(O, Y, W, E, Y, X)",
+  "goal": "eq_angle(T, R, V, M, R, N)",
   "id": "vertical_angles_v3_0072",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3309,
+    "instance_seed": 3308,
+    "program_hash": "fe551485a362db49c5ca87978c0c0645ab8a525470cd58f1e6fc90d87dae03ee",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 72",
   "objects": [
-    "O",
-    "Y",
-    "W",
+    "A",
+    "T",
+    "Q",
+    "P",
+    "C",
+    "V",
+    "B",
+    "K",
+    "F",
+    "L",
+    "I",
+    "J",
+    "D",
+    "H",
+    "Z",
+    "E",
+    "R",
+    "N",
+    "M",
     "X",
-    "E"
+    "Y",
+    "U",
+    "S",
+    "O",
+    "W",
+    "G"
   ],
-  "program": "O = free()\nY = free()\nW = free()\nX = rotate(W, Y, 180)\nE = rotate(O, Y, 180)",
+  "program": "A = free()\nT = free()\nQ = free()\nP = free()\nC = free()\nV = free()\nB = free()\nK = midpoint(Q, B)\nF = free()\nL = free()\nI = midpoint(L, B)\nJ = midpoint(L, Q)\nD = reflection(B, L, Q)\nH = free()\nZ = orthocenter(L, Q, B)\nE = foot(B, L, Q)\nR = free()\nN = rotate(V, R, 180)\nM = rotate(T, R, 180)\nX = circumcenter(L, Q, B)\nY = angle_bisector_foot(L, Q, B)\nU = centroid(L, Q, B)\nS = circumcircle(L, Q, B)\nO = rotate(B, E, 90)\nW = rotate(X, L, 270)\nG = circle_point(S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, Y, E)",
+      "claim": "collinear(V, R, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(W, Y, X)",
+      "claim": "collinear(T, R, M)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,89 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(O, Y, W, E, Y, X)",
+      "claim": "collinear(L, J, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, Q, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, Q, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(T, R, V, M, R, N)",
       "draw": [
         {
           "objs": [
-            "OYW",
-            "EYX"
+            "TRV",
+            "MRN"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "concyclic(L, Q, B, G)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "Q",
+            "B",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(L, B, L, D)",
+      "draw": [
+        {
+          "objs": [
+            "LB",
+            "LD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

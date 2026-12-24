@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(M, C, Z, R)",
+    "expression": "eq_len(G, A, G, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(M, C, Z, R)",
+  "goal": "eq_len(G, A, G, T)",
   "id": "ceva_altitudes_concurrent_v3_0004",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5471,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5470,
+    "program_hash": "504fb9709dfbe9dfa2c238724cc283f538a841f272272d1b60cfcd9b7a76fcef",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 4",
+  "name": "Synthetic reflection equal distances 4",
   "objects": [
-    "Z",
+    "G",
+    "F",
+    "X",
+    "L",
+    "A",
     "R",
+    "I",
+    "S",
+    "P",
     "M",
-    "C"
+    "O",
+    "K",
+    "V",
+    "N",
+    "B",
+    "E",
+    "J",
+    "D",
+    "Z",
+    "W",
+    "T",
+    "C",
+    "Y",
+    "Q",
+    "U",
+    "H"
   ],
-  "program": "Z = free()\nR = free()\nM = free()\nC = orthocenter(Z, R, M)",
+  "program": "G = free()\nF = free()\nX = free()\nL = free()\nA = free()\nR = midpoint(G, A)\nI = free()\nS = free()\nP = free()\nM = free()\nO = free()\nK = foot(A, G, O)\nV = angle_bisector_foot(G, O, A)\nN = free()\nB = orthocenter(G, O, A)\nE = centroid(G, O, A)\nJ = circumcenter(G, O, A)\nD = midpoint(O, A)\nZ = free()\nW = midpoint(G, O)\nT = reflection(A, G, O)\nC = circumcircle(G, O, A)\nY = rotate(A, K, 90)\nQ = circle_point(C)\nU = orthocenter(M, I, Z)\nH = rotate(J, G, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(Z, C, R, M)",
+      "claim": "collinear(G, W, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(R, C, Z, M)",
+      "claim": "eq_len(G, W, W, O)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(M, C, Z, R)",
+      "claim": "collinear(G, R, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, R, R, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, V, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, A, G, T)",
       "draw": [
         {
           "objs": [
-            "MC",
-            "CZ"
+            "GA",
+            "GT"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(G, O, V, A, O, V)",
+      "draw": [
+        {
+          "objs": [
+            "GOV",
+            "AOV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(W, R, O, A)",
+      "draw": [
+        {
+          "objs": [
+            "WR",
+            "OA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

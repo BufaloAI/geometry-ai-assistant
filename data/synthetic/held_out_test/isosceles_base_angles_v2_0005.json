@@ -1,36 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Q, W, F, Q, F, W)",
+    "expression": "eq_angle(A, U, D, A, D, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_len(Q, W, Q, F)"
+    "eq_len(S, I, S, G)"
   ],
-  "goal": "eq_angle(Q, W, F, Q, F, W)",
+  "goal": "eq_angle(A, U, D, A, D, U)",
   "id": "isosceles_base_angles_v2_0005",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5582,
+    "instance_seed": 5581,
+    "program_hash": "555150352131742bd41d00c3326bbb289c22f9259bab6bc43a721376f8e699e7",
     "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
   "name": "Synthetic isosceles base angles 5",
   "objects": [
-    "W",
-    "Q",
+    "R",
+    "M",
+    "X",
+    "Z",
+    "S",
+    "O",
+    "V",
+    "Y",
+    "I",
+    "G",
+    "B",
+    "A",
+    "H",
+    "U",
     "J",
-    "F"
+    "L",
+    "Q",
+    "N",
+    "K",
+    "C",
+    "E",
+    "D",
+    "W",
+    "F",
+    "P",
+    "T"
   ],
-  "program": "W = free()\nQ = free()\nJ = free()\nF = reflection(W, J, Q)",
+  "program": "R = free()\nM = free()\nX = free()\nZ = free()\nS = free()\nO = free()\nV = free()\nY = free()\nI = free()\nG = reflection(I, V, S)\nB = free()\nA = free()\nH = free()\nU = free()\nJ = free()\nL = midpoint(A, U)\nQ = circumcircle(J, A, U)\nN = circle_point(Q)\nK = foot(U, J, A)\nC = midpoint(J, A)\nE = centroid(J, A, U)\nD = reflection(U, J, A)\nW = orthocenter(J, A, U)\nF = circumcenter(J, A, U)\nP = rotate(U, K, 90)\nT = midpoint(J, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(Q, W, Q, F)",
+      "claim": "eq_len(S, I, S, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,20 +62,74 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(Q, W, F, Q, F, W)",
+      "claim": "eq_len(A, U, A, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, K, K, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(U, K, P, 90.0)",
       "draw": [
         {
           "objs": [
-            "QWF",
-            "QFW"
+            "UK",
+            "KP"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(S, I, G, S, G, I)",
+      "draw": [
+        {
+          "objs": [
+            "SIG",
+            "SGI"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(A, U, D, A, D, U)",
+      "draw": [
+        {
+          "objs": [
+            "AUD",
+            "ADU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
       ],
       "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }

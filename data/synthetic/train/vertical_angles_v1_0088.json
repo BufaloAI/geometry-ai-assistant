@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(L, M, C, R, M, K)",
+    "expression": "eq_angle(Z, Q, P, Z, P, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(L, M, C, R, M, K)",
+  "goal": "eq_angle(Z, Q, P, Z, P, Q)",
   "id": "vertical_angles_v1_0088",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3105,
-    "rule": "vertical_angles",
+    "instance_seed": 3104,
+    "program_hash": "bb5b3ef64cca33dd6bc9481addd9d8333790f235f778d65fe61e8f6f0495024b",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 88",
+  "name": "Synthetic isosceles base angles 88",
   "objects": [
+    "D",
+    "E",
+    "Q",
+    "N",
+    "X",
+    "H",
+    "T",
+    "U",
+    "O",
+    "B",
+    "J",
     "M",
+    "V",
+    "I",
+    "S",
+    "Z",
     "L",
-    "R",
+    "K",
+    "F",
     "C",
-    "K"
+    "W",
+    "G",
+    "R",
+    "Y",
+    "A",
+    "P"
   ],
-  "program": "M = free()\nL = free()\nR = rotate(L, M, 180)\nC = free()\nK = rotate(C, M, 180)",
+  "program": "D = free()\nE = free()\nQ = free()\nN = free()\nX = free()\nH = free()\nT = free()\nU = free()\nO = midpoint(T, Q)\nB = free()\nJ = free()\nM = free()\nV = rotate(N, M, 180)\nI = rotate(D, M, 180)\nS = free()\nZ = free()\nL = orthocenter(T, Z, Q)\nK = circumcircle(T, Z, Q)\nF = foot(Q, T, Z)\nC = circumcenter(T, Z, Q)\nW = midpoint(Z, Q)\nG = circle_point(K)\nR = angle_bisector_foot(T, Z, Q)\nY = rotate(C, T, 270)\nA = midpoint(T, Z)\nP = reflection(Q, T, Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, M, R)",
+      "claim": "collinear(N, M, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(C, M, K)",
+      "claim": "collinear(D, M, I)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(L, M, C, R, M, K)",
+      "claim": "collinear(T, A, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, A, A, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, O, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, O, O, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, Q, Z, P)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(A, O, Z, Q)",
       "draw": [
         {
           "objs": [
-            "LMC",
-            "RMK"
+            "AO",
+            "ZQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(Z, Q, P, Z, P, Q)",
+      "draw": [
+        {
+          "objs": [
+            "ZQP",
+            "ZPQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(N, M, D, V, M, I)",
+      "draw": [
+        {
+          "objs": [
+            "NMD",
+            "VMI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1",

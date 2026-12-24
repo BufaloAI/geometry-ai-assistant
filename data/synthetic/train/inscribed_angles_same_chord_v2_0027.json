@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, A, F, U, L, F)",
+    "expression": "parallel(F, B, Z, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, A, F, U, L, F)",
+  "goal": "parallel(F, B, Z, X)",
   "id": "inscribed_angles_same_chord_v2_0027",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3814,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3813,
+    "program_hash": "b5e69d58a951d61ea8383125c07306603e98113fa5e0719f4fe9b40eae1cd2f5",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 27",
+  "name": "Synthetic triangle midsegment parallel 27",
   "objects": [
-    "O",
-    "U",
-    "L",
+    "I",
+    "Z",
+    "G",
     "A",
-    "F"
+    "V",
+    "T",
+    "S",
+    "X",
+    "M",
+    "Q",
+    "L",
+    "Y",
+    "W",
+    "R",
+    "O",
+    "F",
+    "E",
+    "D",
+    "U",
+    "N",
+    "H",
+    "J",
+    "P",
+    "K",
+    "B",
+    "C"
   ],
-  "program": "O = free()\nU = free()\nL = rotate(U, O, 60)\nA = rotate(U, O, 30)\nF = rotate(U, O, 180)",
+  "program": "I = free()\nZ = free()\nG = free()\nA = free()\nV = free()\nT = free()\nS = rotate(T, V, 30)\nX = free()\nM = rotate(T, V, 60)\nQ = free()\nL = rotate(T, V, 180)\nY = free()\nW = free()\nR = centroid(Q, X, Z)\nO = circumcircle(Q, X, Z)\nF = midpoint(Q, Z)\nE = circumcenter(Q, X, Z)\nD = foot(Z, Q, X)\nU = rotate(E, Q, 270)\nN = midpoint(X, Z)\nH = angle_bisector_foot(Q, X, Z)\nJ = circle_point(O)\nP = reflection(Z, Q, X)\nK = rotate(Z, D, 90)\nB = midpoint(Q, X)\nC = orthocenter(Q, X, Z)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, A, F, L)",
+      "claim": "collinear(Q, B, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, A, F, U, L, F)",
+      "claim": "eq_len(Q, B, B, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, F, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, F, F, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, Z, X, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, Z, Q, P)",
       "draw": [
         {
           "objs": [
-            "UAF",
-            "ULF"
+            "QZ",
+            "QP"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(F, B, Z, X)",
+      "draw": [
+        {
+          "objs": [
+            "FB",
+            "ZX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(X, Z, P, X, P, Z)",
+      "draw": [
+        {
+          "objs": [
+            "XZP",
+            "XPZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(W, C, S, W, I, S)",
+    "expression": "concyclic(K, E, V, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(W, C, S, W, I, S)",
+  "goal": "concyclic(K, E, V, Z)",
   "id": "inscribed_angles_same_chord_v1_0069",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3746,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3745,
+    "program_hash": "87e44a051dcd202572fcf927207fc4fd29d46d72b2ea19c1e578831fd0be930c",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 69",
+  "name": "Synthetic cyclic quadrilateral closure 69",
   "objects": [
+    "L",
+    "E",
+    "K",
     "W",
+    "V",
+    "N",
+    "O",
+    "Q",
+    "G",
     "M",
+    "A",
+    "D",
+    "S",
+    "F",
+    "J",
+    "Z",
+    "X",
     "C",
+    "H",
     "I",
-    "S"
+    "T",
+    "P",
+    "Y",
+    "B",
+    "R",
+    "U"
   ],
-  "program": "W = free()\nM = free()\nC = rotate(W, M, 30)\nI = rotate(W, M, 60)\nS = rotate(W, M, 180)",
+  "program": "L = free()\nE = free()\nK = free()\nW = free()\nV = free()\nN = free()\nO = circumcenter(K, E, V)\nQ = circumcircle(K, E, V)\nG = rotate(O, K, 270)\nM = midpoint(K, E)\nA = orthocenter(K, E, V)\nD = free()\nS = midpoint(E, V)\nF = free()\nJ = midpoint(K, V)\nZ = circle_point(Q)\nX = centroid(K, E, V)\nC = rotate(W, N, 180)\nH = free()\nI = angle_bisector_foot(K, E, V)\nT = foot(V, K, E)\nP = rotate(V, T, 90)\nY = rotate(W, N, 30)\nB = reflection(V, K, E)\nR = free()\nU = rotate(W, N, 60)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(W, C, S, I)",
+      "claim": "eq_len(E, V, E, B)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(W, C, S, W, I, S)",
+      "claim": "concyclic(K, E, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, E, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, T, T, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(V, T, P, 90.0)",
       "draw": [
         {
           "objs": [
-            "WCS",
-            "WIS"
+            "VT",
+            "TP"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(K, E, V, Z)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "E",
+            "V",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(E, V, B, E, B, V)",
+      "draw": [
+        {
+          "objs": [
+            "EVB",
+            "EBV"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

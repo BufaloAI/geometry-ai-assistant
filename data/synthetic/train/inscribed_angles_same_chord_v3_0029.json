@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, F, N, I, G, N)",
+    "expression": "eq_len(R, Z, R, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, F, N, I, G, N)",
+  "goal": "eq_len(R, Z, R, L)",
   "id": "inscribed_angles_same_chord_v3_0029",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3926,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3925,
+    "program_hash": "56fcd57cde9442e645d8b05f5c11f00f0997baed08fc045ddff0479494b322d7",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 29",
+  "name": "Synthetic reflection equal distances 29",
   "objects": [
-    "I",
+    "H",
+    "P",
+    "E",
+    "O",
+    "F",
+    "Z",
     "Q",
+    "M",
+    "R",
+    "K",
+    "I",
+    "Y",
     "N",
+    "B",
+    "J",
+    "S",
+    "T",
+    "L",
     "G",
-    "F"
+    "V",
+    "W",
+    "X",
+    "U",
+    "C",
+    "A",
+    "D"
   ],
-  "program": "I = free()\nQ = free()\nN = rotate(I, Q, 180)\nG = rotate(I, Q, 60)\nF = rotate(I, Q, 30)",
+  "program": "H = free()\nP = free()\nE = free()\nO = free()\nF = free()\nZ = free()\nQ = free()\nM = rotate(Q, E, 30)\nR = free()\nK = circumcircle(R, F, Z)\nI = rotate(Q, E, 60)\nY = midpoint(R, F)\nN = foot(Z, R, F)\nB = circumcenter(R, F, Z)\nJ = centroid(R, F, Z)\nS = rotate(Q, E, 180)\nT = free()\nL = reflection(Z, R, F)\nG = angle_bisector_foot(R, F, Z)\nV = midpoint(R, Z)\nW = rotate(Z, N, 90)\nX = midpoint(F, Z)\nU = orthocenter(R, F, Z)\nC = free()\nA = circle_point(K)\nD = rotate(B, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, F, N, G)",
+      "claim": "collinear(R, Y, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,76 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, F, N, I, G, N)",
+      "claim": "perp(Z, N, N, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, G, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Z, R, L)",
       "draw": [
         {
           "objs": [
-            "IFN",
-            "IGN"
+            "RZ",
+            "RL"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(R, F, G, Z, F, G)",
+      "draw": [
+        {
+          "objs": [
+            "RFG",
+            "ZFG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(Z, N, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ZN",
+            "NW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

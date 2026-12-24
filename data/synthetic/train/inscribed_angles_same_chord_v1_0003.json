@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Q, G, D, Q, L, D)",
+    "expression": "parallel(Q, T, L, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Q, G, D, Q, L, D)",
+  "goal": "parallel(Q, T, L, P)",
   "id": "inscribed_angles_same_chord_v1_0003",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3680,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3679,
+    "program_hash": "9d80cdbe54d683da6184aa4f8d37878b12e886c2e0f8c08bbc5d1560cdaa7957",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 3",
+  "name": "Synthetic triangle midsegment parallel 3",
   "objects": [
-    "Q",
-    "K",
+    "J",
+    "Y",
     "G",
+    "M",
+    "B",
+    "K",
     "L",
+    "N",
+    "I",
+    "X",
+    "P",
+    "C",
+    "R",
+    "Q",
+    "O",
+    "F",
+    "W",
+    "Z",
+    "S",
+    "T",
+    "U",
+    "V",
+    "A",
+    "E",
+    "H",
     "D"
   ],
-  "program": "Q = free()\nK = free()\nG = rotate(Q, K, 30)\nL = rotate(Q, K, 60)\nD = rotate(Q, K, 180)",
+  "program": "J = free()\nY = free()\nG = free()\nM = free()\nB = free()\nK = free()\nL = free()\nN = rotate(K, J, 30)\nI = rotate(K, J, 60)\nX = rotate(K, J, 180)\nP = free()\nC = free()\nR = circumcenter(M, P, L)\nQ = midpoint(M, L)\nO = orthocenter(M, P, L)\nF = foot(L, M, P)\nW = angle_bisector_foot(M, P, L)\nZ = reflection(L, M, P)\nS = circumcircle(M, P, L)\nT = midpoint(M, P)\nU = midpoint(P, L)\nV = free()\nA = rotate(L, F, 90)\nE = circle_point(S)\nH = rotate(R, M, 270)\nD = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, G, D, L)",
+      "claim": "concyclic(K, N, X, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,145 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Q, G, D, Q, L, D)",
+      "claim": "collinear(M, T, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, T, T, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, Q, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, Q, Q, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, P, L)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, P, E)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(L, F, F, A)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, N, X, K, I, X)",
       "draw": [
         {
           "objs": [
-            "QGD",
-            "QLD"
+            "KNX",
+            "KIX"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "parallel(Q, T, L, P)",
+      "draw": [
+        {
+          "objs": [
+            "QT",
+            "LP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(M, P, L, E)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "P",
+            "L",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(L, F, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LF",
+            "FA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

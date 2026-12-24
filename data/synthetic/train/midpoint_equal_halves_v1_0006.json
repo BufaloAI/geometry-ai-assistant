@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(Q, G, G, P)",
+    "expression": "eq_angle(G, F, H, J, F, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(Q, G, G, P)",
+  "goal": "eq_angle(G, F, H, J, F, H)",
   "id": "midpoint_equal_halves_v1_0006",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2032,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "e3ae799ccbf78056282c03fcc75ceff89e607598566f911f612f20baa405128c",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 6",
+  "name": "Synthetic angle bisector equal angles 6",
   "objects": [
-    "Q",
+    "Z",
+    "J",
     "P",
-    "G"
+    "F",
+    "T",
+    "V",
+    "Y",
+    "C",
+    "M",
+    "G",
+    "N",
+    "K",
+    "I",
+    "H",
+    "A",
+    "Q",
+    "W",
+    "U",
+    "X",
+    "B",
+    "D",
+    "L",
+    "E",
+    "S",
+    "O",
+    "R"
   ],
-  "program": "Q = free()\nP = free()\nG = midpoint(Q, P)",
+  "program": "Z = free()\nJ = free()\nP = free()\nF = free()\nT = free()\nV = free()\nY = free()\nC = free()\nM = free()\nG = free()\nN = circumcenter(G, F, J)\nK = foot(J, G, F)\nI = midpoint(G, J)\nH = angle_bisector_foot(G, F, J)\nA = rotate(J, K, 90)\nQ = free()\nW = midpoint(F, J)\nU = rotate(N, G, 270)\nX = midpoint(G, F)\nB = free()\nD = orthocenter(G, F, J)\nL = circumcircle(G, F, J)\nE = midpoint(Q, P)\nS = reflection(J, G, F)\nO = centroid(G, F, J)\nR = circle_point(L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Q, G, P)",
+      "claim": "concyclic(G, F, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Q, G, G, P)",
+      "claim": "concyclic(G, F, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, H, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(G, F, H, J, F, H)",
       "draw": [
         {
           "objs": [
-            "QG",
-            "GP"
+            "GFH",
+            "JFH"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(G, F, J, R)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "F",
+            "J",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

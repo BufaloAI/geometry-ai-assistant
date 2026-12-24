@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, L, K, C, L, T)",
+    "expression": "eq_angle(O, K, P, R, K, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, L, K, C, L, T)",
+  "goal": "eq_angle(O, K, P, R, K, T)",
   "id": "vertical_angles_v2_0013",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3140,
+    "instance_seed": 3139,
+    "program_hash": "5fecedd64a09518629e28b98142115a4575f883b833d9fb18a973e714e6a23bd",
     "rule": "vertical_angles",
     "split": "train"
   },
   "name": "Synthetic vertical angles 13",
   "objects": [
+    "P",
+    "H",
+    "M",
+    "O",
+    "F",
+    "X",
     "K",
-    "L",
-    "T",
     "U",
-    "C"
+    "T",
+    "E",
+    "B",
+    "J",
+    "L",
+    "Q",
+    "A",
+    "Z",
+    "R",
+    "Y",
+    "C",
+    "S",
+    "D",
+    "I",
+    "N",
+    "G",
+    "V",
+    "W"
   ],
-  "program": "K = free()\nL = free()\nT = rotate(K, L, 180)\nU = free()\nC = rotate(U, L, 180)",
+  "program": "P = free()\nH = free()\nM = free()\nO = free()\nF = free()\nX = free()\nK = free()\nU = free()\nT = rotate(P, K, 180)\nE = free()\nB = midpoint(H, F)\nJ = circumcenter(H, F, E)\nL = angle_bisector_foot(H, F, E)\nQ = midpoint(H, E)\nA = free()\nZ = reflection(E, H, F)\nR = rotate(O, K, 180)\nY = free()\nC = rotate(J, H, 270)\nS = midpoint(F, E)\nD = orthocenter(H, F, E)\nI = free()\nN = foot(E, H, F)\nG = circumcircle(H, F, E)\nV = circle_point(G)\nW = rotate(E, N, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, L, C)",
+      "claim": "collinear(P, K, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(K, L, T)",
+      "claim": "collinear(O, K, R)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,116 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, L, K, C, L, T)",
+      "claim": "collinear(H, B, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, E, F, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, F, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, F, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, F, E, V)",
       "draw": [
         {
           "objs": [
-            "ULK",
-            "CLT"
+            "H",
+            "F",
+            "E",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(O, K, P, R, K, T)",
+      "draw": [
+        {
+          "objs": [
+            "OKP",
+            "RKT"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(F, E, Z, F, Z, E)",
+      "draw": [
+        {
+          "objs": [
+            "FEZ",
+            "FZE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(H, E, H, Z)",
+      "draw": [
+        {
+          "objs": [
+            "HE",
+            "HZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(R, F, F, X)",
+    "expression": "concyclic(D, J, L, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(R, F, F, X)",
+  "goal": "concyclic(D, J, L, G)",
   "id": "tangent_radius_perpendicular_v2_0000",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5337,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5336,
+    "program_hash": "233541d4533a9902d4c7b19cdb88fb2f9aea7370c595e0abc87eb98b9e92a0c5",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 0",
+  "name": "Synthetic cyclic quadrilateral closure 0",
   "objects": [
+    "E",
+    "D",
+    "I",
+    "J",
+    "C",
+    "Z",
+    "V",
+    "Y",
+    "L",
     "R",
-    "F",
-    "X",
-    "S",
+    "T",
+    "N",
+    "H",
     "B",
-    "K"
+    "A",
+    "M",
+    "F",
+    "K",
+    "W",
+    "Q",
+    "P",
+    "U",
+    "G",
+    "O",
+    "X",
+    "S"
   ],
-  "program": "R = free()\nF = free()\nX = rotate(R, F, 270)\nS = rotate(F, R, 131)\nB = rotate(F, R, 47)\nK = circumcircle(F, B, S)",
+  "program": "E = free()\nD = free()\nI = free()\nJ = free()\nC = free()\nZ = free()\nV = midpoint(D, J)\nY = free()\nL = free()\nR = midpoint(J, L)\nT = free()\nN = centroid(D, J, L)\nH = foot(L, D, J)\nB = angle_bisector_foot(D, J, L)\nA = circumcenter(D, J, L)\nM = free()\nF = rotate(A, D, 270)\nK = midpoint(D, L)\nW = free()\nQ = rotate(W, C, 47)\nP = reflection(L, D, J)\nU = circumcircle(D, J, L)\nG = circle_point(U)\nO = rotate(C, W, 270)\nX = rotate(W, C, 131)\nS = circumcircle(W, Q, X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(K, F, X)",
+      "claim": "collinear(D, V, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,91 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(R, F, F, X)",
+      "claim": "eq_len(D, V, V, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, K, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, K, K, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, J, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, J, G)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, V, L, J)",
       "draw": [
         {
           "objs": [
-            "RF",
-            "FF"
+            "KV",
+            "LJ"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(D, J, L, G)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "J",
+            "L",
+            "G"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

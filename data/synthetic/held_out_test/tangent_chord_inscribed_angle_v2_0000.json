@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, D, W, D, X, W)",
+    "expression": "perp(O, K, K, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(P, D, W, D, X, W)",
+  "goal": "perp(O, K, K, N)",
   "id": "tangent_chord_inscribed_angle_v2_0000",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5367,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5366,
+    "program_hash": "bfd26d3432cb6adb2805cf79249b0e6946c2c953033111659c5f9a5b74bbf9a7",
+    "rule": "tangent_radius_perpendicular",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 0",
+  "name": "Synthetic tangent radius perpendicular 0",
   "objects": [
-    "G",
+    "S",
+    "A",
+    "B",
+    "O",
+    "E",
+    "K",
+    "H",
     "D",
+    "R",
     "X",
-    "W",
+    "T",
     "U",
-    "P"
+    "I",
+    "N",
+    "F",
+    "Z",
+    "P",
+    "J",
+    "M",
+    "Q",
+    "L",
+    "C",
+    "W",
+    "V",
+    "G",
+    "Y"
   ],
-  "program": "G = free()\nD = free()\nX = rotate(D, G, 131)\nW = rotate(D, G, 47)\nU = circumcircle(D, W, X)\nP = rotate(G, D, 270)",
+  "program": "S = free()\nA = free()\nB = free()\nO = free()\nE = free()\nK = free()\nH = free()\nD = free()\nR = free()\nX = foot(A, D, E)\nT = rotate(K, O, 47)\nU = midpoint(D, A)\nI = reflection(A, D, E)\nN = rotate(O, K, 270)\nF = midpoint(D, E)\nZ = circumcircle(D, E, A)\nP = free()\nJ = midpoint(E, A)\nM = rotate(A, X, 90)\nQ = centroid(D, E, A)\nL = rotate(K, O, 131)\nC = circumcircle(K, T, L)\nW = circle_point(Z)\nV = angle_bisector_foot(D, E, A)\nG = circumcenter(D, E, A)\nY = rotate(G, D, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(U, D, P)",
+      "claim": "tangent(C, K, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(D, W, X)",
+      "claim": "collinear(D, F, E)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(P, D, W, D, X, W)",
+      "claim": "eq_len(D, F, F, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, U, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, U, U, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, A, E, I)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(U, F, A, E)",
       "draw": [
         {
           "objs": [
-            "PDW",
-            "DXW"
+            "UF",
+            "AE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "perp(O, K, K, N)",
+      "draw": [
+        {
+          "objs": [
+            "OK",
+            "KK"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+    },
+    {
+      "claim": "parallel(F, U, E, A)",
+      "draw": [
+        {
+          "objs": [
+            "FU",
+            "EA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(E, A, I, E, I, A)",
+      "draw": [
+        {
+          "objs": [
+            "EAI",
+            "EIA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s10",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s6"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

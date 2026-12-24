@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(P, R, G, P, S, N)",
+    "expression": "angle_is(T, X, G, 90.0)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(S, N, R, G)"
-  ],
-  "goal": "eq_angle(P, R, G, P, S, N)",
+  "givens": [],
+  "goal": "angle_is(T, X, G, 90.0)",
   "id": "alternate_interior_angles_v1_0086",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3433,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3432,
+    "program_hash": "99e62a7e52d142e56deeeaf0ad8303464438f8b22b551c46877bab5f867b33e2",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 86",
+  "name": "Synthetic perpendicular right angle 86",
   "objects": [
+    "H",
+    "E",
+    "T",
+    "D",
+    "U",
+    "B",
+    "A",
+    "Q",
+    "M",
+    "J",
+    "C",
+    "I",
     "P",
-    "N",
-    "G",
+    "R",
     "S",
-    "R"
+    "W",
+    "Z",
+    "O",
+    "L",
+    "X",
+    "F",
+    "N",
+    "Y",
+    "G",
+    "V",
+    "K"
   ],
-  "program": "P = free()\nN = free()\nG = midpoint(P, N)\nS = free()\nR = midpoint(P, S)",
+  "program": "H = free()\nE = free()\nT = free()\nD = circumcircle(E, H, T)\nU = reflection(T, E, H)\nB = midpoint(H, T)\nA = circle_point(D)\nQ = free()\nM = orthocenter(E, H, T)\nJ = free()\nC = circumcenter(E, H, T)\nI = free()\nP = free()\nR = free()\nS = free()\nW = free()\nZ = midpoint(E, H)\nO = free()\nL = rotate(C, E, 270)\nX = foot(T, E, H)\nF = midpoint(E, T)\nN = midpoint(O, W)\nY = free()\nG = rotate(T, X, 90)\nV = centroid(E, H, T)\nK = midpoint(O, Q)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(S, N, R, G)",
+      "claim": "eq_len(H, T, H, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, R, S)",
+      "claim": "perp(T, X, X, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,40 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, G, N)",
+      "claim": "eq_angle(H, T, U, H, U, T)",
       "draw": [
         {
           "objs": [
-            "P",
-            "N"
+            "HTU",
+            "HUT"
           ],
-          "op": "add_line"
+          "op": "mark_equal_angle"
         }
       ],
       "id": "s3",
-      "kind": "proposed",
+      "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     },
     {
-      "claim": "eq_angle(P, R, G, P, S, N)",
+      "claim": "angle_is(T, X, G, 90.0)",
       "draw": [
         {
           "objs": [
-            "PRG",
-            "PSN"
+            "TX",
+            "XG"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
       "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
-        "s3"
+        "s2"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

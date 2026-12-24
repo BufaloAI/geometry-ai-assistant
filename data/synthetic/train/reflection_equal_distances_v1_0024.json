@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(L, R, L, X)",
+    "expression": "eq_angle(V, X, I, V, I, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(L, R, L, X)",
+  "goal": "eq_angle(V, X, I, V, I, X)",
   "id": "reflection_equal_distances_v1_0024",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4691,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4690,
+    "program_hash": "12ec8196a0646b55e659c9dd94418a55c10901dceceb169e8539fca947fe8bd6",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 24",
+  "name": "Synthetic isosceles base angles 24",
   "objects": [
-    "L",
-    "R",
+    "F",
+    "Z",
     "B",
-    "W",
-    "X"
+    "U",
+    "L",
+    "D",
+    "K",
+    "O",
+    "S",
+    "E",
+    "X",
+    "M",
+    "C",
+    "J",
+    "V",
+    "P",
+    "Y",
+    "H",
+    "N",
+    "R",
+    "Q",
+    "G",
+    "A",
+    "I",
+    "T",
+    "W"
   ],
-  "program": "L = free()\nR = free()\nB = free()\nW = midpoint(L, B)\nX = reflection(R, L, B)",
+  "program": "F = free()\nZ = free()\nB = free()\nU = free()\nL = free()\nD = free()\nK = free()\nO = free()\nS = free()\nE = free()\nX = free()\nM = free()\nC = midpoint(E, X)\nJ = midpoint(Z, B)\nV = free()\nP = reflection(M, Z, B)\nY = circumcircle(E, V, X)\nH = circle_point(Y)\nN = foot(X, E, V)\nR = circumcenter(E, V, X)\nQ = rotate(R, E, 270)\nG = rotate(X, N, 90)\nA = angle_bisector_foot(E, V, X)\nI = reflection(X, E, V)\nT = midpoint(E, V)\nW = midpoint(V, X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(L, W, B)",
+      "claim": "eq_len(V, X, V, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(L, R, L, X)",
+      "claim": "perp(X, N, N, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, X, I, V, I, X)",
       "draw": [
         {
           "objs": [
-            "LR",
-            "LX"
+            "VXI",
+            "VIX"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(X, N, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "XN",
+            "NG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

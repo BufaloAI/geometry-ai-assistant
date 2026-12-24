@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(M, G, R, 90.0)",
+    "expression": "eq_angle(C, U, M, V, U, M)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(M, G, R, 90.0)",
+  "goal": "eq_angle(C, U, M, V, U, M)",
   "id": "thales_diameter_v1_0086",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4093,
-    "rule": "thales_diameter",
+    "instance_seed": 4092,
+    "program_hash": "4d5a40833ca5190772c3bfc9feef758dc8c360094598cce8528fffc2ccb46e5f",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 86",
+  "name": "Synthetic angle bisector equal angles 86",
   "objects": [
-    "M",
-    "G",
-    "H",
+    "V",
+    "I",
+    "E",
+    "R",
+    "Y",
     "U",
-    "R"
+    "B",
+    "L",
+    "X",
+    "C",
+    "M",
+    "K",
+    "T",
+    "J",
+    "H",
+    "P",
+    "Z",
+    "N",
+    "Q",
+    "G",
+    "D",
+    "S",
+    "W",
+    "F",
+    "A",
+    "O"
   ],
-  "program": "M = free()\nG = free()\nH = free()\nU = circumcircle(M, H, G)\nR = antipode(M, U)",
+  "program": "V = free()\nI = free()\nE = free()\nR = free()\nY = free()\nU = free()\nB = free()\nL = free()\nX = free()\nC = free()\nM = angle_bisector_foot(C, U, V)\nK = free()\nT = free()\nJ = midpoint(C, U)\nH = circumcircle(C, U, V)\nP = circumcenter(C, U, V)\nZ = reflection(V, C, U)\nN = circle_point(H)\nQ = midpoint(C, V)\nG = midpoint(U, V)\nD = circumcircle(B, Y, T)\nS = foot(V, C, U)\nW = rotate(P, C, 270)\nF = rotate(V, S, 90)\nA = antipode(B, D)\nO = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(M, H, G, R)",
+      "claim": "concyclic(C, U, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(M, G, R, 90.0)",
+      "claim": "concyclic(C, U, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, M, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, U, V, N)",
       "draw": [
         {
           "objs": [
-            "MG",
-            "GR"
+            "C",
+            "U",
+            "V",
+            "N"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(C, U, M, V, U, M)",
+      "draw": [
+        {
+          "objs": [
+            "CUM",
+            "VUM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

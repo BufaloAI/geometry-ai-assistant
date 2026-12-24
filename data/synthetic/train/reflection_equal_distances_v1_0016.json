@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(S, W, S, N)",
+    "expression": "eq_angle(E, T, F, E, F, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(S, W, S, N)",
+  "goal": "eq_angle(E, T, F, E, F, T)",
   "id": "reflection_equal_distances_v1_0016",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4683,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4682,
+    "program_hash": "8b6205c17195fe5327c9a5125856187cdd5796535a654d6c645efbe24763ec22",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic reflection equal distances 16",
+  "name": "Synthetic isosceles base angles 16",
   "objects": [
-    "W",
-    "S",
+    "E",
     "T",
+    "A",
+    "Y",
+    "I",
+    "P",
+    "L",
+    "C",
+    "J",
+    "M",
+    "W",
+    "H",
+    "Q",
+    "S",
+    "D",
+    "Z",
     "N",
-    "R"
+    "U",
+    "F",
+    "X",
+    "K",
+    "V",
+    "B",
+    "O",
+    "R",
+    "G"
   ],
-  "program": "W = free()\nS = free()\nT = free()\nN = reflection(W, S, T)\nR = midpoint(S, T)",
+  "program": "E = free()\nT = free()\nA = free()\nY = midpoint(E, T)\nI = free()\nP = free()\nL = free()\nC = free()\nJ = free()\nM = free()\nW = free()\nH = midpoint(W, E)\nQ = midpoint(W, T)\nS = centroid(W, E, T)\nD = angle_bisector_foot(W, E, T)\nZ = orthocenter(W, E, T)\nN = free()\nU = midpoint(A, L)\nF = reflection(T, W, E)\nX = circumcenter(W, E, T)\nK = rotate(X, W, 270)\nV = foot(T, W, E)\nB = rotate(T, V, 90)\nO = reflection(I, A, L)\nR = circumcircle(W, E, T)\nG = circle_point(R)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(S, R, T)",
+      "claim": "collinear(A, U, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(S, W, S, N)",
+      "claim": "collinear(W, H, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, H, H, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, Q, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, Q, Q, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, T, E, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Q, H, T, E)",
       "draw": [
         {
           "objs": [
-            "SW",
-            "SN"
+            "QH",
+            "TE"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(E, T, F, E, F, T)",
+      "draw": [
+        {
+          "objs": [
+            "ETF",
+            "EFT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(A, I, A, O)",
+      "draw": [
+        {
+          "objs": [
+            "AI",
+            "AO"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

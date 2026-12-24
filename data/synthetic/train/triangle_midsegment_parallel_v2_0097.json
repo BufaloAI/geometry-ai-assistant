@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(U, Y, R, L)",
+    "expression": "eq_angle(Z, I, H, Z, H, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(U, Y, R, L)",
+  "goal": "eq_angle(Z, I, H, Z, H, I)",
   "id": "triangle_midsegment_parallel_v2_0097",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5204,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5203,
+    "program_hash": "a946ebd4e69984e476f63c525ee33ef2e12f584d67b734d311b66a9262fb05da",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 97",
+  "name": "Synthetic isosceles base angles 97",
   "objects": [
-    "R",
+    "N",
+    "Z",
+    "V",
+    "X",
+    "D",
     "T",
+    "B",
+    "G",
+    "Q",
+    "M",
+    "E",
+    "K",
+    "J",
+    "I",
+    "H",
+    "W",
     "U",
+    "O",
     "L",
-    "Y"
+    "P",
+    "R",
+    "S",
+    "A",
+    "C",
+    "Y",
+    "F"
   ],
-  "program": "R = free()\nT = free()\nU = midpoint(T, R)\nL = free()\nY = midpoint(T, L)",
+  "program": "N = free()\nZ = free()\nV = free()\nX = free()\nD = free()\nT = free()\nB = midpoint(T, Z)\nG = free()\nQ = midpoint(V, X)\nM = free()\nE = free()\nK = midpoint(V, M)\nJ = free()\nI = free()\nH = reflection(I, T, Z)\nW = angle_bisector_foot(T, Z, I)\nU = circumcenter(T, Z, I)\nO = midpoint(T, I)\nL = orthocenter(T, Z, I)\nP = circumcircle(T, Z, I)\nR = centroid(T, Z, I)\nS = circle_point(P)\nA = midpoint(Z, I)\nC = rotate(U, T, 270)\nY = foot(I, T, Z)\nF = rotate(I, Y, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, U, R)",
+      "claim": "collinear(T, B, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, U, U, R)",
+      "claim": "eq_len(T, B, B, Z)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(T, Y, L)",
+      "claim": "collinear(T, O, I)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, Y, Y, L)",
+      "claim": "eq_len(T, O, O, I)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,25 +88,118 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(U, Y, R, L)",
+      "claim": "eq_len(Z, I, Z, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, Z, I)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, Z, S)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(I, Y, Y, F)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(I, Y, F, 90.0)",
       "draw": [
         {
           "objs": [
-            "UY",
-            "RL"
+            "IY",
+            "YF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(O, B, I, Z)",
+      "draw": [
+        {
+          "objs": [
+            "OB",
+            "IZ"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s10",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
         "s3",
-        "s4"
+        "s4",
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(T, Z, I, S)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "Z",
+            "I",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(Z, I, H, Z, H, I)",
+      "draw": [
+        {
+          "objs": [
+            "ZIH",
+            "ZHI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

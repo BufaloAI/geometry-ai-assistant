@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, J, L, J, X, L)",
+    "expression": "perp(Z, L, L, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, J, L, J, X, L)",
+  "goal": "perp(Z, L, L, N)",
   "id": "tangent_chord_inscribed_angle_v1_0001",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5358,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5357,
+    "program_hash": "374f22e41727300da2682a46dbe268e27155f809f80f1dfcc26bb5a16a38feba",
+    "rule": "tangent_radius_perpendicular",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 1",
+  "name": "Synthetic tangent radius perpendicular 1",
   "objects": [
-    "G",
-    "J",
-    "Y",
     "X",
+    "J",
+    "U",
+    "R",
+    "Z",
+    "Y",
     "L",
-    "B"
+    "N",
+    "T",
+    "I",
+    "P",
+    "C",
+    "M",
+    "B",
+    "K",
+    "S",
+    "H",
+    "F",
+    "V",
+    "Q",
+    "G",
+    "D",
+    "A",
+    "W",
+    "O",
+    "E"
   ],
-  "program": "G = free()\nJ = free()\nY = rotate(G, J, 270)\nX = rotate(J, G, 131)\nL = rotate(J, G, 47)\nB = circumcircle(J, L, X)",
+  "program": "X = free()\nJ = free()\nU = free()\nR = free()\nZ = free()\nY = free()\nL = free()\nN = rotate(Z, L, 270)\nT = rotate(L, Z, 131)\nI = free()\nP = midpoint(I, J)\nC = rotate(L, Z, 47)\nM = free()\nB = circumcenter(I, J, M)\nK = midpoint(I, M)\nS = foot(M, I, J)\nH = centroid(I, J, M)\nF = circumcircle(L, C, T)\nV = midpoint(J, M)\nQ = reflection(M, I, J)\nG = circumcircle(I, J, M)\nD = circle_point(G)\nA = orthocenter(I, J, M)\nW = rotate(M, S, 90)\nO = rotate(B, I, 270)\nE = angle_bisector_foot(I, J, M)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(B, J, Y)",
+      "claim": "tangent(F, L, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(J, L, X)",
+      "claim": "perp(M, S, S, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,40 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, J, L, J, X, L)",
+      "claim": "angle_is(M, S, W, 90.0)",
       "draw": [
         {
           "objs": [
-            "YJL",
-            "JXL"
+            "MS",
+            "SW"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
       "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1",
         "s2"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "perp(Z, L, L, N)",
+      "draw": [
+        {
+          "objs": [
+            "ZL",
+            "LL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
     }
   ]
 }

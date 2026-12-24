@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(P, V, V, W)",
+    "expression": "angle_is(B, R, G, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(P, V, V, W)",
+  "goal": "angle_is(B, R, G, 90.0)",
   "id": "midpoint_equal_halves_v2_0014",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2150,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "385eae9749faf900174e740ee3c6c91dd73cfd5b729b7decfabe14aec86b65c5",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 14",
+  "name": "Synthetic perpendicular right angle 14",
   "objects": [
+    "O",
+    "H",
+    "K",
+    "C",
+    "N",
+    "Q",
+    "B",
+    "V",
+    "I",
+    "S",
+    "L",
+    "Z",
+    "E",
+    "D",
     "P",
+    "X",
+    "M",
+    "F",
+    "A",
+    "J",
     "W",
-    "V"
+    "T",
+    "U",
+    "R",
+    "Y",
+    "G"
   ],
-  "program": "P = free()\nW = free()\nV = midpoint(P, W)",
+  "program": "O = free()\nH = free()\nK = free()\nC = free()\nN = free()\nQ = free()\nB = free()\nV = free()\nI = reflection(B, V, O)\nS = centroid(V, O, B)\nL = midpoint(O, B)\nZ = circumcenter(V, O, B)\nE = midpoint(V, O)\nD = free()\nP = free()\nX = circumcircle(V, O, B)\nM = free()\nF = rotate(Z, V, 270)\nA = angle_bisector_foot(V, O, B)\nJ = midpoint(V, B)\nW = free()\nT = circle_point(X)\nU = orthocenter(V, O, B)\nR = foot(B, V, O)\nY = midpoint(P, W)\nG = rotate(B, R, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(P, V, W)",
+      "claim": "collinear(P, Y, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,98 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, V, V, W)",
+      "claim": "collinear(V, E, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, B, O, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(B, R, R, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, B, V, I)",
       "draw": [
         {
           "objs": [
-            "PV",
-            "VW"
+            "VB",
+            "VI"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, B, I, O, I, B)",
+      "draw": [
+        {
+          "objs": [
+            "OBI",
+            "OIB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(B, R, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "BR",
+            "RG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(P, Y, Y, W)",
+      "draw": [
+        {
+          "objs": [
+            "PY",
+            "YW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

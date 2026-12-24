@@ -50,14 +50,14 @@ def _write_test_problem(root: Path, split: str) -> None:
     )
 
 
-def test_baseline_evaluates_both_test_splits_with_all_metrics(
+def test_oracle_evaluates_both_test_splits_with_all_metrics(
     tmp_path: Path,
 ) -> None:
     for split in ("in_family_test", "held_out_test"):
         _write_test_problem(tmp_path, split)
 
-    report = evaluate_model(tmp_path, baseline=True, n=20, seed=7)
-    assert report["mode"] == "baseline"
+    report = evaluate_model(tmp_path, oracle=True, n=20, seed=7)
+    assert report["mode"] == "oracle"
     assert set(report["splits"]) == {"in_family_test", "held_out_test"}
     for metrics in (*report["splits"].values(), report["overall"]):
         expected_count = 2 if metrics is report["overall"] else 1
@@ -120,6 +120,12 @@ def test_openai_compatible_evaluation_uses_rules_and_calls_both_splits(
         in prompt
         for prompt in MockHandler.prompts
     )
+    for prompt in MockHandler.prompts:
+        rule_lines = [
+            line for line in prompt.splitlines()
+            if line.startswith("- ")
+        ]
+        assert 6 <= len(rule_lines) <= 8
     assert report["mode"] == "model"
     assert report["overall"]["goal_accuracy"] == 1.0
     assert report["overall"]["rule_name_validity"] == 1.0

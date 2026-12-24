@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(C, M, V, C, W, V)",
+    "expression": "eq_len(M, I, M, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(C, M, V, C, W, V)",
+  "goal": "eq_len(M, I, M, O)",
   "id": "inscribed_angles_same_chord_v1_0078",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3755,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3754,
+    "program_hash": "a8445d05972c4c4930375cff17b78115a47c31fdb0a401109293a7b5649b0ba4",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 78",
+  "name": "Synthetic reflection equal distances 78",
   "objects": [
-    "Q",
-    "C",
+    "D",
+    "U",
     "M",
+    "V",
+    "Y",
+    "S",
+    "N",
+    "P",
+    "I",
+    "Z",
+    "B",
+    "A",
+    "R",
+    "H",
+    "X",
+    "Q",
+    "O",
+    "E",
     "W",
-    "V"
+    "G",
+    "C",
+    "K",
+    "T",
+    "L",
+    "J",
+    "F"
   ],
-  "program": "Q = free()\nC = free()\nM = rotate(C, Q, 30)\nW = rotate(C, Q, 60)\nV = rotate(C, Q, 180)",
+  "program": "D = free()\nU = free()\nM = free()\nV = free()\nY = free()\nS = free()\nN = free()\nP = free()\nI = free()\nZ = midpoint(V, I)\nB = midpoint(M, V)\nA = free()\nR = angle_bisector_foot(M, V, I)\nH = free()\nX = free()\nQ = circumcircle(M, V, I)\nO = reflection(I, M, V)\nE = rotate(H, P, 60)\nW = rotate(H, P, 30)\nG = circle_point(Q)\nC = foot(I, M, V)\nK = circumcenter(M, V, I)\nT = rotate(H, P, 180)\nL = rotate(K, M, 270)\nJ = rotate(I, C, 90)\nF = midpoint(M, I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, M, V, W)",
+      "claim": "collinear(M, B, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(C, M, V, C, W, V)",
+      "claim": "eq_len(M, B, B, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, F, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, F, F, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(I, C, C, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, I, M, O)",
       "draw": [
         {
           "objs": [
-            "CMV",
-            "CWV"
+            "MI",
+            "MO"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(F, B, I, V)",
+      "draw": [
+        {
+          "objs": [
+            "FB",
+            "IV"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(I, C, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "IC",
+            "CJ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

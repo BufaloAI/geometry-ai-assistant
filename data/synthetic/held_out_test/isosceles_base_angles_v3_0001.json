@@ -1,59 +1,94 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(J, N, I, J, I, N)",
+    "expression": "concyclic(O, M, Q, C)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_len(J, N, J, I)"
-  ],
-  "goal": "eq_angle(J, N, I, J, I, N)",
+  "givens": [],
+  "goal": "concyclic(O, M, Q, C)",
   "id": "isosceles_base_angles_v3_0001",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5588,
-    "rule": "isosceles_base_angles",
+    "instance_seed": 5587,
+    "program_hash": "a0e8a3f790c9d14a33218ae9b239bb34faa9b1316964450f53ee87bb4adc7117",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic isosceles base angles 1",
+  "name": "Synthetic cyclic quadrilateral closure 1",
   "objects": [
     "N",
-    "C",
+    "Y",
+    "R",
+    "O",
+    "W",
+    "A",
+    "K",
+    "L",
+    "Q",
+    "I",
+    "M",
+    "T",
+    "Z",
+    "U",
+    "V",
+    "P",
+    "F",
+    "S",
+    "X",
+    "B",
+    "G",
     "J",
-    "I"
+    "E",
+    "D",
+    "H",
+    "C"
   ],
-  "program": "N = free()\nC = free()\nJ = free()\nI = reflection(N, C, J)",
+  "program": "N = free()\nY = free()\nR = free()\nO = free()\nW = free()\nA = free()\nK = free()\nL = free()\nQ = free()\nI = free()\nM = free()\nT = circumcenter(O, M, Q)\nZ = centroid(O, M, Q)\nU = reflection(Q, O, M)\nV = orthocenter(O, M, Q)\nP = midpoint(O, M)\nF = midpoint(O, Q)\nS = midpoint(M, Q)\nX = free()\nB = rotate(T, O, 270)\nG = free()\nJ = foot(Q, O, M)\nE = rotate(Q, J, 90)\nD = reflection(X, K, W)\nH = circumcircle(O, M, Q)\nC = circle_point(H)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(J, N, J, I)",
+      "claim": "concyclic(O, M, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(J, N, I, J, I, N)",
+      "claim": "concyclic(O, M, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, M, Q, C)",
       "draw": [
         {
           "objs": [
-            "JNI",
-            "JIN"
+            "O",
+            "M",
+            "Q",
+            "C"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(J, T, J, Q)",
+    "expression": "eq_angle(N, D, C, N, C, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(J, T, J, Q)",
+  "goal": "eq_angle(N, D, C, N, C, D)",
   "id": "equal_radii_v3_0060",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2637,
-    "rule": "equal_radii",
+    "instance_seed": 2636,
+    "program_hash": "cdbf3fe6ef7e91488fe2f9e2980ec0066bdd2d2c07b232b332fde0303ce2013e",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 60",
+  "name": "Synthetic isosceles base angles 60",
   "objects": [
+    "Z",
+    "N",
+    "G",
     "T",
-    "W",
+    "O",
+    "Y",
+    "L",
     "M",
-    "J",
+    "W",
+    "K",
+    "S",
+    "Q",
+    "D",
+    "V",
+    "P",
     "H",
-    "Q"
+    "U",
+    "I",
+    "E",
+    "A",
+    "J",
+    "C",
+    "R",
+    "F",
+    "X",
+    "B"
   ],
-  "program": "T = free()\nW = free()\nM = free()\nJ = circumcenter(T, W, M)\nH = circumcircle(T, W, M)\nQ = circle_point(H)",
+  "program": "Z = free()\nN = free()\nG = free()\nT = free()\nO = free()\nY = midpoint(Z, N)\nL = free()\nM = free()\nW = free()\nK = free()\nS = circumcenter(T, G, W)\nQ = free()\nD = free()\nV = circumcircle(T, G, W)\nP = circle_point(V)\nH = midpoint(Z, D)\nU = foot(D, Z, N)\nI = circumcenter(Z, N, D)\nE = orthocenter(Z, N, D)\nA = rotate(I, Z, 270)\nJ = midpoint(N, D)\nC = reflection(D, Z, N)\nR = circumcircle(Z, N, D)\nF = circle_point(R)\nX = rotate(D, U, 90)\nB = centroid(Z, N, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(T, W, M, Q)",
+      "claim": "concyclic(T, G, W, P)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,17 +61,71 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(J, T, J, Q)",
+      "claim": "collinear(Z, Y, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, D, N, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, D, Z, C)",
       "draw": [
         {
           "objs": [
-            "JT",
-            "JQ"
+            "ZD",
+            "ZC"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(N, D, C, N, C, D)",
+      "draw": [
+        {
+          "objs": [
+            "NDC",
+            "NCD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(S, T, S, P)",
+      "draw": [
+        {
+          "objs": [
+            "ST",
+            "SP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"

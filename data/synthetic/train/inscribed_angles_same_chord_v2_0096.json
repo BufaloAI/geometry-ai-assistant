@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, Q, W, U, R, W)",
+    "expression": "eq_angle(F, A, Y, F, Y, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, Q, W, U, R, W)",
+  "goal": "eq_angle(F, A, Y, F, Y, A)",
   "id": "inscribed_angles_same_chord_v2_0096",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3883,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3882,
+    "program_hash": "f341ec4f309fae6df064651d2fb1873d4bbd41d9077077e77f0e36d28c07fea1",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 96",
+  "name": "Synthetic isosceles base angles 96",
   "objects": [
+    "G",
+    "A",
+    "N",
     "U",
-    "D",
-    "W",
+    "J",
+    "K",
+    "O",
     "Q",
-    "R"
+    "P",
+    "W",
+    "F",
+    "Z",
+    "I",
+    "D",
+    "C",
+    "S",
+    "Y",
+    "V",
+    "X",
+    "E",
+    "B",
+    "R",
+    "M",
+    "T",
+    "L",
+    "H"
   ],
-  "program": "U = free()\nD = free()\nW = rotate(U, D, 180)\nQ = rotate(U, D, 30)\nR = rotate(U, D, 60)",
+  "program": "G = free()\nA = free()\nN = free()\nU = free()\nJ = free()\nK = free()\nO = free()\nQ = free()\nP = midpoint(Q, A)\nW = free()\nF = free()\nZ = centroid(Q, F, A)\nI = free()\nD = foot(A, Q, F)\nC = free()\nS = circumcircle(Q, F, A)\nY = reflection(A, Q, F)\nV = midpoint(Q, F)\nX = orthocenter(Q, F, A)\nE = circumcenter(Q, F, A)\nB = circle_point(S)\nR = rotate(U, C, 180)\nM = rotate(E, Q, 270)\nT = rotate(U, C, 30)\nL = midpoint(F, A)\nH = rotate(U, C, 60)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(U, Q, W, R)",
+      "claim": "collinear(Q, V, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, Q, W, U, R, W)",
+      "claim": "eq_len(Q, V, V, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, P, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, P, P, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, A, F, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, A, Q, Y)",
       "draw": [
         {
           "objs": [
-            "UQW",
-            "URW"
+            "QA",
+            "QY"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(F, A, Y, F, Y, A)",
+      "draw": [
+        {
+          "objs": [
+            "FAY",
+            "FYA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(V, P, F, A)",
+      "draw": [
+        {
+          "objs": [
+            "VP",
+            "FA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

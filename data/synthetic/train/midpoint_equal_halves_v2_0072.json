@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(O, A, A, Q)",
+    "expression": "eq_len(A, U, A, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(O, A, A, Q)",
+  "goal": "eq_len(A, U, A, N)",
   "id": "midpoint_equal_halves_v2_0072",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2208,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "abc707574f954b4d11082812546360a37c2fad8f71895d646f4d59db17c7162e",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 72",
+  "name": "Synthetic reflection equal distances 72",
   "objects": [
-    "Q",
+    "I",
+    "L",
+    "E",
+    "S",
+    "A",
+    "F",
     "O",
-    "A"
+    "Q",
+    "X",
+    "G",
+    "K",
+    "D",
+    "P",
+    "U",
+    "R",
+    "V",
+    "H",
+    "B",
+    "J",
+    "Y",
+    "W",
+    "N",
+    "Z",
+    "T",
+    "M",
+    "C"
   ],
-  "program": "Q = free()\nO = free()\nA = midpoint(O, Q)",
+  "program": "I = free()\nL = free()\nE = free()\nS = free()\nA = free()\nF = free()\nO = free()\nQ = free()\nX = free()\nG = free()\nK = midpoint(A, F)\nD = free()\nP = midpoint(O, Q)\nU = free()\nR = midpoint(F, U)\nV = angle_bisector_foot(A, F, U)\nH = circumcenter(A, F, U)\nB = orthocenter(A, F, U)\nJ = rotate(H, A, 270)\nY = centroid(A, F, U)\nW = foot(U, A, F)\nN = reflection(U, A, F)\nZ = midpoint(A, U)\nT = free()\nM = circumcircle(A, F, U)\nC = circle_point(M)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, A, Q)",
+      "claim": "collinear(A, K, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, A, A, Q)",
+      "claim": "eq_len(A, K, K, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, Z, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, Z, Z, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, U, A, N)",
       "draw": [
         {
           "objs": [
-            "OA",
-            "AQ"
+            "AU",
+            "AN"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Z, K, U, F)",
+      "draw": [
+        {
+          "objs": [
+            "ZK",
+            "UF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

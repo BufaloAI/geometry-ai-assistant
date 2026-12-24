@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, L, O, H, L, O)",
+    "expression": "angle_is(J, V, S, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, L, O, H, L, O)",
+  "goal": "angle_is(J, V, S, 90.0)",
   "id": "angle_bisector_equal_angles_v2_0036",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4483,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4482,
+    "program_hash": "a9a537b68d27adb77972bb2f7c69205d52164e346dba044fd1b5109cc6752f2a",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 36",
+  "name": "Synthetic perpendicular right angle 36",
   "objects": [
+    "Q",
+    "N",
+    "F",
+    "M",
+    "T",
+    "C",
+    "J",
+    "Z",
     "H",
+    "O",
+    "D",
+    "X",
+    "I",
+    "E",
+    "V",
+    "Y",
+    "R",
+    "G",
+    "A",
+    "S",
     "K",
+    "P",
     "L",
-    "O"
+    "U",
+    "W",
+    "B"
   ],
-  "program": "H = free()\nK = free()\nL = free()\nO = angle_bisector_foot(K, L, H)",
+  "program": "Q = free()\nN = free()\nF = free()\nM = free()\nT = free()\nC = free()\nJ = free()\nZ = free()\nH = free()\nO = free()\nD = angle_bisector_foot(F, T, N)\nX = free()\nI = free()\nE = free()\nV = foot(J, H, E)\nY = angle_bisector_foot(H, E, J)\nR = circumcircle(H, E, J)\nG = midpoint(H, J)\nA = midpoint(E, J)\nS = rotate(J, V, 90)\nK = reflection(J, H, E)\nP = circle_point(R)\nL = midpoint(H, E)\nU = circumcenter(H, E, J)\nW = rotate(U, H, 270)\nB = orthocenter(H, E, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, O, H)",
+      "claim": "collinear(H, L, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, L, O, H, L, O)",
+      "claim": "eq_len(E, J, E, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, E, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, E, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(J, V, V, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, E, J, P)",
       "draw": [
         {
           "objs": [
-            "KLO",
-            "HLO"
+            "H",
+            "E",
+            "J",
+            "P"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(E, J, K, E, K, J)",
+      "draw": [
+        {
+          "objs": [
+            "EJK",
+            "EKJ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(J, V, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "JV",
+            "VS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(H, J, H, K)",
+      "draw": [
+        {
+          "objs": [
+            "HJ",
+            "HK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

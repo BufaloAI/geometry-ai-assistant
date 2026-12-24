@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(L, X, T, 90.0)",
+    "expression": "eq_angle(Y, N, J, K, N, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(L, X, T, 90.0)",
+  "goal": "eq_angle(Y, N, J, K, N, J)",
   "id": "thales_diameter_v1_0035",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4042,
-    "rule": "thales_diameter",
+    "instance_seed": 4041,
+    "program_hash": "ffb6d32c45985d83bef966f14f57e1561538dd91c59c1db27de1f5efcc32a80d",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 35",
+  "name": "Synthetic angle bisector equal angles 35",
   "objects": [
-    "X",
-    "L",
+    "Y",
+    "I",
+    "G",
+    "A",
+    "N",
+    "K",
+    "S",
+    "F",
+    "R",
+    "Z",
+    "J",
+    "M",
+    "P",
+    "B",
+    "D",
+    "Q",
     "O",
+    "W",
+    "E",
+    "L",
+    "T",
+    "C",
+    "X",
+    "U",
     "V",
-    "T"
+    "H"
   ],
-  "program": "X = free()\nL = free()\nO = free()\nV = circumcircle(L, O, X)\nT = antipode(L, V)",
+  "program": "Y = free()\nI = free()\nG = free()\nA = free()\nN = free()\nK = free()\nS = free()\nF = circumcenter(Y, N, K)\nR = centroid(Y, N, K)\nZ = free()\nJ = angle_bisector_foot(Y, N, K)\nM = free()\nP = midpoint(Y, N)\nB = circumcircle(Y, N, K)\nD = free()\nQ = orthocenter(Y, N, K)\nO = free()\nW = reflection(K, Y, N)\nE = foot(K, Y, N)\nL = circumcircle(I, A, Z)\nT = midpoint(Y, K)\nC = free()\nX = free()\nU = midpoint(N, K)\nV = circle_point(B)\nH = antipode(I, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(L, O, X, T)",
+      "claim": "collinear(Y, P, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(L, X, T, 90.0)",
+      "claim": "eq_len(Y, P, P, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, T, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, T, T, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, J, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, T, N, K)",
       "draw": [
         {
           "objs": [
-            "LX",
-            "XT"
+            "PT",
+            "NK"
           ],
-          "op": "mark_right"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(Y, N, J, K, N, J)",
+      "draw": [
+        {
+          "objs": [
+            "YNJ",
+            "KNJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(H, K, R, 90.0)",
+    "expression": "angle_is(T, N, C, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(H, K, R, 90.0)",
+  "goal": "angle_is(T, N, C, 90.0)",
   "id": "perpendicular_right_angle_v3_0034",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 2941,
+    "instance_seed": 2940,
+    "program_hash": "4508df64abb171699673e90f321119d2ecd3192ee1addfddb09374e837036001",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 34",
   "objects": [
+    "X",
+    "D",
+    "F",
+    "J",
+    "V",
+    "Y",
+    "T",
+    "R",
     "H",
+    "L",
+    "W",
+    "A",
+    "N",
+    "C",
+    "O",
+    "P",
+    "I",
     "K",
-    "R"
+    "Q",
+    "M",
+    "B",
+    "G",
+    "Z",
+    "S",
+    "E",
+    "U"
   ],
-  "program": "H = free()\nK = free()\nR = rotate(H, K, 90)",
+  "program": "X = free()\nD = free()\nF = free()\nJ = free()\nV = free()\nY = free()\nT = free()\nR = midpoint(Y, T)\nH = midpoint(D, T)\nL = angle_bisector_foot(Y, D, T)\nW = free()\nA = midpoint(Y, D)\nN = foot(T, Y, D)\nC = rotate(T, N, 90)\nO = reflection(T, Y, D)\nP = free()\nI = free()\nK = free()\nQ = centroid(Y, D, T)\nM = free()\nB = circumcircle(Y, D, T)\nG = rotate(F, V, 90)\nZ = free()\nS = circle_point(B)\nE = circumcenter(Y, D, T)\nU = rotate(E, Y, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(H, K, K, R)",
+      "claim": "collinear(Y, A, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(H, K, R, 90.0)",
+      "claim": "eq_len(D, T, D, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(T, N, N, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, L, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(T, N, C, 90.0)",
       "draw": [
         {
           "objs": [
-            "HK",
-            "KR"
+            "TN",
+            "NC"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(D, T, O, D, O, T)",
+      "draw": [
+        {
+          "objs": [
+            "DTO",
+            "DOT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(Y, T, Y, O)",
+      "draw": [
+        {
+          "objs": [
+            "YT",
+            "YO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(Y, D, L, T, D, L)",
+      "draw": [
+        {
+          "objs": [
+            "YDL",
+            "TDL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

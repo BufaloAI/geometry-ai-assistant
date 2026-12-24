@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(O, Q, A, 90.0)",
+    "expression": "angle_is(F, Z, O, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(O, Q, A, 90.0)",
+  "goal": "angle_is(F, Z, O, 90.0)",
   "id": "thales_diameter_v2_0073",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4190,
-    "rule": "thales_diameter",
+    "instance_seed": 4189,
+    "program_hash": "809f736d1014943d33af927af7c15e06586292462ef5404801eb1d94c5efcc6e",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 73",
+  "name": "Synthetic perpendicular right angle 73",
   "objects": [
-    "O",
-    "Q",
+    "F",
+    "M",
+    "C",
+    "J",
+    "T",
+    "R",
     "W",
+    "P",
     "Y",
-    "A"
+    "H",
+    "U",
+    "G",
+    "E",
+    "S",
+    "V",
+    "K",
+    "A",
+    "N",
+    "Q",
+    "Z",
+    "B",
+    "O",
+    "I",
+    "X",
+    "L",
+    "D"
   ],
-  "program": "O = free()\nQ = free()\nW = free()\nY = circumcircle(O, W, Q)\nA = antipode(O, Y)",
+  "program": "F = free()\nM = free()\nC = free()\nJ = free()\nT = free()\nR = free()\nW = free()\nP = free()\nY = midpoint(W, F)\nH = free()\nU = free()\nG = circumcircle(M, H, U)\nE = free()\nS = free()\nV = orthocenter(S, W, F)\nK = circumcircle(S, W, F)\nA = midpoint(S, F)\nN = reflection(F, S, W)\nQ = antipode(M, G)\nZ = foot(F, S, W)\nB = circle_point(K)\nO = rotate(F, Z, 90)\nI = circumcenter(S, W, F)\nX = midpoint(S, W)\nL = angle_bisector_foot(S, W, F)\nD = centroid(S, W, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(O, W, Q, A)",
+      "claim": "concyclic(M, H, U, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(O, Q, A, 90.0)",
+      "claim": "collinear(S, X, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(F, Z, Z, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(S, L, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(M, U, Q, 90.0)",
       "draw": [
         {
           "objs": [
-            "OQ",
-            "QA"
+            "MU",
+            "UQ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_angle(S, W, L, F, W, L)",
+      "draw": [
+        {
+          "objs": [
+            "SWL",
+            "FWL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(F, Z, O, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FZ",
+            "ZO"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(S, F, S, N)",
+      "draw": [
+        {
+          "objs": [
+            "SF",
+            "SN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

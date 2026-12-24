@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, S, G, L, S, Y)",
+    "expression": "parallel(E, W, L, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, S, G, L, S, Y)",
+  "goal": "parallel(E, W, L, P)",
   "id": "vertical_angles_v1_0034",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3051,
-    "rule": "vertical_angles",
+    "instance_seed": 3050,
+    "program_hash": "aca995c4f5296520c8a1dea52c6c114b565d8c8c0cce49e9231fd25de1237598",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 34",
+  "name": "Synthetic triangle midsegment parallel 34",
   "objects": [
-    "B",
-    "S",
     "G",
+    "P",
+    "H",
+    "Q",
+    "U",
+    "L",
+    "A",
+    "D",
+    "O",
+    "Z",
+    "X",
+    "V",
     "Y",
-    "L"
+    "E",
+    "B",
+    "K",
+    "F",
+    "S",
+    "C",
+    "T",
+    "W",
+    "M",
+    "N",
+    "I",
+    "J",
+    "R"
   ],
-  "program": "B = free()\nS = free()\nG = free()\nY = rotate(G, S, 180)\nL = rotate(B, S, 180)",
+  "program": "G = free()\nP = free()\nH = free()\nQ = free()\nU = free()\nL = free()\nA = free()\nD = free()\nO = rotate(Q, A, 180)\nZ = free()\nX = midpoint(L, P)\nV = free()\nY = free()\nE = midpoint(Y, L)\nB = angle_bisector_foot(Y, L, P)\nK = orthocenter(Y, L, P)\nF = free()\nS = circumcenter(Y, L, P)\nC = rotate(F, A, 180)\nT = free()\nW = midpoint(Y, P)\nM = foot(P, Y, L)\nN = reflection(P, Y, L)\nI = rotate(P, M, 90)\nJ = circumcircle(Y, L, P)\nR = circle_point(J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(B, S, L)",
+      "claim": "collinear(Q, A, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(G, S, Y)",
+      "claim": "collinear(F, A, C)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,80 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, S, G, L, S, Y)",
+      "claim": "collinear(Y, E, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, E, E, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, W, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, W, W, P)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, A, Q, C, A, O)",
       "draw": [
         {
           "objs": [
-            "BSG",
-            "LSY"
+            "FAQ",
+            "CAO"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s2",
+        "s1"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "parallel(E, W, L, P)",
+      "draw": [
+        {
+          "objs": [
+            "EW",
+            "LP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

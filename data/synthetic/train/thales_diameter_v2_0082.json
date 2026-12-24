@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Q, G, C, 90.0)",
+    "expression": "angle_is(L, P, U, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Q, G, C, 90.0)",
+  "goal": "angle_is(L, P, U, 90.0)",
   "id": "thales_diameter_v2_0082",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4199,
-    "rule": "thales_diameter",
+    "instance_seed": 4198,
+    "program_hash": "e8cd5aa00c7101f961f7f5eb544f2580a955bb8ff1368dd363b02892b0303e64",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 82",
+  "name": "Synthetic perpendicular right angle 82",
   "objects": [
-    "X",
-    "Q",
+    "V",
+    "F",
+    "W",
+    "A",
+    "L",
+    "Y",
+    "R",
+    "B",
     "G",
     "P",
-    "C"
+    "U",
+    "D",
+    "T",
+    "K",
+    "N",
+    "C",
+    "M",
+    "S",
+    "Q",
+    "H",
+    "X",
+    "I",
+    "O",
+    "Z",
+    "E",
+    "J"
   ],
-  "program": "X = free()\nQ = free()\nG = free()\nP = circumcircle(Q, X, G)\nC = antipode(Q, P)",
+  "program": "V = free()\nF = free()\nW = free()\nA = free()\nL = free()\nY = free()\nR = free()\nB = free()\nG = free()\nP = foot(L, F, G)\nU = rotate(L, P, 90)\nD = free()\nT = orthocenter(F, G, L)\nK = centroid(F, G, L)\nN = free()\nC = midpoint(F, L)\nM = midpoint(F, G)\nS = midpoint(G, L)\nQ = circumcircle(F, G, L)\nH = circle_point(Q)\nX = circumcircle(D, R, B)\nI = reflection(L, F, G)\nO = circumcenter(F, G, L)\nZ = free()\nE = antipode(D, X)\nJ = rotate(O, F, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Q, X, G, C)",
+      "claim": "concyclic(D, R, B, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Q, G, C, 90.0)",
+      "claim": "perp(L, P, P, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(L, P, U, 90.0)",
       "draw": [
         {
           "objs": [
-            "QG",
-            "GC"
+            "LP",
+            "PU"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(D, B, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DB",
+            "BE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

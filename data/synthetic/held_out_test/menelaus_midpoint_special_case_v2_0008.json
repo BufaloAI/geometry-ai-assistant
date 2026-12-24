@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(I, F, W, V)",
+    "expression": "eq_angle(Z, Q, N, Z, N, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(I, F, W, V)",
+  "goal": "eq_angle(Z, Q, N, Z, N, Q)",
   "id": "menelaus_midpoint_special_case_v2_0008",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5495,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5494,
+    "program_hash": "60d2e0cb87ed199b3919224970de5f080e64dba5eaada8c4a9404ae342162ca0",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 8",
+  "name": "Synthetic isosceles base angles 8",
   "objects": [
+    "U",
+    "M",
+    "S",
+    "B",
+    "P",
+    "Q",
+    "G",
+    "Z",
+    "I",
+    "N",
     "C",
+    "H",
     "W",
-    "V",
+    "T",
     "F",
-    "I"
+    "O",
+    "J",
+    "L",
+    "X",
+    "R",
+    "A",
+    "Y",
+    "E",
+    "K",
+    "V",
+    "D"
   ],
-  "program": "C = free()\nW = free()\nV = free()\nF = midpoint(C, V)\nI = midpoint(C, W)",
+  "program": "U = free()\nM = free()\nS = free()\nB = free()\nP = free()\nQ = free()\nG = midpoint(U, Q)\nZ = free()\nI = foot(Q, U, Z)\nN = reflection(Q, U, Z)\nC = midpoint(U, Z)\nH = rotate(Q, I, 90)\nW = free()\nT = free()\nF = circumcircle(U, Z, Q)\nO = free()\nJ = midpoint(M, B)\nL = circumcenter(U, Z, Q)\nX = free()\nR = rotate(L, U, 270)\nA = angle_bisector_foot(U, Z, Q)\nY = free()\nE = midpoint(Z, Q)\nK = midpoint(M, Y)\nV = circle_point(F)\nD = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(C, I, W)",
+      "claim": "eq_len(Z, Q, Z, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,52 +61,22 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(C, I, I, W)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(C, F, V)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(C, F, F, V)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "parallel(I, F, W, V)",
+      "claim": "eq_angle(Z, Q, N, Z, N, Q)",
       "draw": [
         {
           "objs": [
-            "IF",
-            "WV"
+            "ZQN",
+            "ZNQ"
           ],
-          "op": "mark_parallel"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s5",
+      "id": "s2",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
+        "s1"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

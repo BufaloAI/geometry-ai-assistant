@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(X, P, X, V)",
+    "expression": "eq_len(M, V, M, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(X, P, X, V)",
+  "goal": "eq_len(M, V, M, S)",
   "id": "reflection_equal_distances_v2_0008",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4785,
+    "instance_seed": 4784,
+    "program_hash": "4bf863f97cfe97f5a036f82f4bbfa449ac4387765282c7bf1d763e96da5b97db",
     "rule": "reflection_equal_distances",
     "split": "train"
   },
   "name": "Synthetic reflection equal distances 8",
   "objects": [
-    "X",
-    "U",
     "A",
+    "V",
+    "Y",
+    "M",
+    "H",
+    "Z",
+    "E",
+    "U",
+    "W",
+    "C",
+    "T",
+    "N",
+    "R",
     "P",
-    "V"
+    "F",
+    "L",
+    "O",
+    "D",
+    "Q",
+    "S",
+    "G",
+    "K",
+    "I",
+    "X",
+    "B",
+    "J"
   ],
-  "program": "X = free()\nU = free()\nA = midpoint(X, U)\nP = free()\nV = reflection(P, X, U)",
+  "program": "A = free()\nV = free()\nY = free()\nM = free()\nH = free()\nZ = free()\nE = free()\nU = free()\nW = free()\nC = free()\nT = free()\nN = centroid(C, U, A)\nR = midpoint(U, A)\nP = circumcircle(C, U, A)\nF = reflection(A, C, U)\nL = midpoint(M, T)\nO = circumcenter(C, U, A)\nD = midpoint(C, U)\nQ = foot(A, C, U)\nS = reflection(V, M, T)\nG = free()\nK = circle_point(P)\nI = midpoint(C, A)\nX = rotate(A, Q, 90)\nB = free()\nJ = orthocenter(C, U, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(X, A, U)",
+      "claim": "collinear(M, L, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(X, P, X, V)",
+      "claim": "concyclic(C, U, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, U, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, Q, Q, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, U, A, K)",
       "draw": [
         {
           "objs": [
-            "XP",
-            "XV"
+            "C",
+            "U",
+            "A",
+            "K"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(M, V, M, S)",
+      "draw": [
+        {
+          "objs": [
+            "MV",
+            "MS"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(A, Q, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AQ",
+            "QX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

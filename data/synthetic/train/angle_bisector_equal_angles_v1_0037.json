@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, F, W, P, F, W)",
+    "expression": "concyclic(A, B, T, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(U, F, W, P, F, W)",
+  "goal": "concyclic(A, B, T, K)",
   "id": "angle_bisector_equal_angles_v1_0037",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4374,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4373,
+    "program_hash": "0e1e1df8625355eda3555db66747f9df3950f1c9a51dcf8a3968719af39fef4e",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 37",
+  "name": "Synthetic cyclic quadrilateral closure 37",
   "objects": [
+    "Z",
     "F",
-    "U",
+    "V",
+    "B",
+    "A",
+    "H",
+    "I",
+    "C",
+    "W",
+    "O",
+    "R",
     "P",
-    "W"
+    "T",
+    "X",
+    "U",
+    "G",
+    "L",
+    "N",
+    "S",
+    "M",
+    "E",
+    "Q",
+    "Y",
+    "K",
+    "D",
+    "J"
   ],
-  "program": "F = free()\nU = free()\nP = free()\nW = angle_bisector_foot(U, F, P)",
+  "program": "Z = free()\nF = free()\nV = free()\nB = free()\nA = free()\nH = free()\nI = angle_bisector_foot(F, H, Z)\nC = free()\nW = free()\nO = midpoint(A, B)\nR = free()\nP = free()\nT = free()\nX = angle_bisector_foot(A, B, T)\nU = midpoint(A, T)\nG = centroid(A, B, T)\nL = free()\nN = orthocenter(A, B, T)\nS = midpoint(B, T)\nM = reflection(T, A, B)\nE = foot(T, A, B)\nQ = circumcircle(A, B, T)\nY = rotate(T, E, 90)\nK = circle_point(Q)\nD = circumcenter(A, B, T)\nJ = rotate(D, A, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, W, P)",
+      "claim": "concyclic(A, B, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(U, F, W, P, F, W)",
+      "claim": "concyclic(A, B, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, B, T, K)",
       "draw": [
         {
           "objs": [
-            "UFW",
-            "PFW"
+            "A",
+            "B",
+            "T",
+            "K"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

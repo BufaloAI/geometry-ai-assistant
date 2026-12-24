@@ -1,37 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, D, A, I, T, F)",
+    "expression": "eq_len(C, D, C, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "parallel(T, F, D, A)"
+    "parallel(L, V, F, O)"
   ],
-  "goal": "eq_angle(I, D, A, I, T, F)",
+  "goal": "eq_len(C, D, C, P)",
   "id": "alternate_interior_angles_v2_0035",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3492,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3491,
+    "program_hash": "81dbd48937e73c88aecc8a46fb42879b237390d25183316e9868417f0737723c",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic alternate interior angles 35",
+  "name": "Synthetic reflection equal distances 35",
   "objects": [
-    "F",
-    "I",
-    "T",
     "A",
-    "D"
+    "L",
+    "C",
+    "X",
+    "Z",
+    "B",
+    "I",
+    "H",
+    "D",
+    "F",
+    "Q",
+    "J",
+    "M",
+    "P",
+    "K",
+    "U",
+    "T",
+    "E",
+    "G",
+    "N",
+    "V",
+    "W",
+    "R",
+    "Y",
+    "O",
+    "S"
   ],
-  "program": "F = free()\nI = free()\nT = free()\nA = midpoint(I, F)\nD = midpoint(I, T)",
+  "program": "A = free()\nL = free()\nC = free()\nX = free()\nZ = free()\nB = free()\nI = free()\nH = free()\nD = free()\nF = midpoint(A, L)\nQ = free()\nJ = free()\nM = free()\nP = reflection(D, C, Q)\nK = angle_bisector_foot(C, Q, D)\nU = foot(D, C, Q)\nT = midpoint(C, Q)\nE = midpoint(Q, D)\nG = centroid(C, Q, D)\nN = circumcircle(C, Q, D)\nV = free()\nW = rotate(D, U, 90)\nR = midpoint(C, D)\nY = circle_point(N)\nO = midpoint(A, V)\nS = circumcenter(C, Q, D)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(T, F, D, A)",
+      "claim": "parallel(L, V, F, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +62,7 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "collinear(I, D, T)",
+      "claim": "collinear(A, F, L)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,12 +71,12 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(I, A, F)",
+      "claim": "collinear(A, O, V)",
       "draw": [
         {
           "objs": [
-            "I",
-            "F"
+            "A",
+            "V"
           ],
           "op": "add_line"
         }
@@ -67,17 +90,62 @@
       "why": "Proposed auxiliary construction for alternate_interior_angles."
     },
     {
-      "claim": "eq_angle(I, D, A, I, T, F)",
+      "claim": "collinear(C, T, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, D, Q, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, U, U, W)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Q, D, P, Q, P, D)",
       "draw": [
         {
           "objs": [
-            "IDA",
-            "ITF"
+            "QDP",
+            "QPD"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s4",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(A, F, O, A, L, V)",
+      "draw": [
+        {
+          "objs": [
+            "AFO",
+            "ALV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",
@@ -85,6 +153,42 @@
         "s3"
       ],
       "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "angle_is(D, U, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DU",
+            "UW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(C, D, C, P)",
+      "draw": [
+        {
+          "objs": [
+            "CD",
+            "CP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

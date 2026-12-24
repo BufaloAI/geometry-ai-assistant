@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, K, U, L)",
+    "expression": "eq_angle(G, I, S, L, I, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, K, U, L)",
+  "goal": "eq_angle(G, I, S, L, I, S)",
   "id": "reflection_equal_distances_v2_0103",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4880,
-    "rule": "reflection_equal_distances",
+    "instance_seed": 4879,
+    "program_hash": "01851fad2636bf4d022c4240b29ad4c631fe770e8dad534284aba2a3f1a10c65",
+    "rule": "angle_bisector_equal_angles",
     "split": "in_family_test"
   },
-  "name": "Synthetic reflection equal distances 103",
+  "name": "Synthetic angle bisector equal angles 103",
   "objects": [
-    "K",
-    "U",
-    "Y",
+    "F",
+    "R",
+    "G",
+    "J",
+    "D",
+    "L",
+    "W",
+    "A",
+    "N",
+    "C",
     "I",
-    "L"
+    "P",
+    "Z",
+    "B",
+    "E",
+    "K",
+    "O",
+    "S",
+    "V",
+    "U",
+    "T",
+    "Y",
+    "M",
+    "H",
+    "Q",
+    "X"
   ],
-  "program": "K = free()\nU = free()\nY = free()\nI = midpoint(U, Y)\nL = reflection(K, U, Y)",
+  "program": "F = free()\nR = free()\nG = free()\nJ = free()\nD = free()\nL = free()\nW = free()\nA = free()\nN = midpoint(G, L)\nC = free()\nI = free()\nP = free()\nZ = foot(L, G, I)\nB = circumcircle(G, I, L)\nE = reflection(L, G, I)\nK = midpoint(I, L)\nO = centroid(G, I, L)\nS = angle_bisector_foot(G, I, L)\nV = free()\nU = circumcenter(G, I, L)\nT = midpoint(G, I)\nY = midpoint(V, J)\nM = orthocenter(G, I, L)\nH = reflection(A, V, J)\nQ = rotate(U, G, 270)\nX = circle_point(B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, I, Y)",
+      "claim": "collinear(G, T, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, K, U, L)",
+      "claim": "eq_len(G, T, T, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, N, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, N, N, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, S, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(G, I, S, L, I, S)",
       "draw": [
         {
           "objs": [
-            "UK",
-            "UL"
+            "GIS",
+            "LIS"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(T, N, I, L)",
+      "draw": [
+        {
+          "objs": [
+            "TN",
+            "IL"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

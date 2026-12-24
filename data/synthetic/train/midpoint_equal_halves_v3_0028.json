@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(D, A, A, I)",
+    "expression": "eq_angle(A, Q, F, L, Q, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(D, A, A, I)",
+  "goal": "eq_angle(A, Q, F, L, Q, F)",
   "id": "midpoint_equal_halves_v3_0028",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v3",
     "family_variant": 3,
     "generator_seed": 2026,
     "instance_seed": 2274,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "84f80adc5ff4ceb02d32ebe2c5ffca9c34abcd73e733ae9989bb87e0f2d18ed2",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 28",
+  "name": "Synthetic angle bisector equal angles 28",
   "objects": [
-    "D",
+    "V",
+    "Q",
+    "C",
+    "A",
+    "Z",
     "I",
-    "A"
+    "D",
+    "P",
+    "T",
+    "Y",
+    "X",
+    "H",
+    "N",
+    "L",
+    "S",
+    "M",
+    "K",
+    "W",
+    "O",
+    "U",
+    "R",
+    "E",
+    "B",
+    "F",
+    "G",
+    "J"
   ],
-  "program": "D = free()\nI = free()\nA = midpoint(D, I)",
+  "program": "V = free()\nQ = free()\nC = free()\nA = free()\nZ = free()\nI = free()\nD = free()\nP = free()\nT = midpoint(A, Q)\nY = free()\nX = midpoint(D, I)\nH = free()\nN = free()\nL = free()\nS = reflection(L, A, Q)\nM = orthocenter(A, Q, L)\nK = foot(L, A, Q)\nW = circumcircle(A, Q, L)\nO = midpoint(Q, L)\nU = circumcenter(A, Q, L)\nR = circle_point(W)\nE = centroid(A, Q, L)\nB = rotate(U, A, 270)\nF = angle_bisector_foot(A, Q, L)\nG = midpoint(A, L)\nJ = rotate(L, K, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(D, A, I)",
+      "claim": "perp(L, K, K, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(D, A, A, I)",
+      "claim": "collinear(A, F, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(L, K, J, 90.0)",
       "draw": [
         {
           "objs": [
-            "DA",
-            "AI"
+            "LK",
+            "KJ"
           ],
-          "op": "mark_equal_len"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(A, Q, F, L, Q, F)",
+      "draw": [
+        {
+          "objs": [
+            "AQF",
+            "LQF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

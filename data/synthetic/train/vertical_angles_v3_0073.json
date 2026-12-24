@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, M, S, U, M, Y)",
+    "expression": "eq_len(Y, C, Y, I)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, M, S, U, M, Y)",
+  "goal": "eq_len(Y, C, Y, I)",
   "id": "vertical_angles_v3_0073",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3310,
-    "rule": "vertical_angles",
+    "instance_seed": 3309,
+    "program_hash": "2c42f92144f29adb001ff80a8568e11d4229adc645eb3142fd97c6fa76a84bc5",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 73",
+  "name": "Synthetic reflection equal distances 73",
   "objects": [
-    "Z",
-    "S",
-    "M",
     "Y",
-    "U"
+    "W",
+    "U",
+    "H",
+    "R",
+    "B",
+    "T",
+    "O",
+    "C",
+    "M",
+    "Q",
+    "Z",
+    "G",
+    "N",
+    "X",
+    "A",
+    "J",
+    "F",
+    "S",
+    "L",
+    "I",
+    "P",
+    "E",
+    "K",
+    "D",
+    "V"
   ],
-  "program": "Z = free()\nS = free()\nM = free()\nY = rotate(S, M, 180)\nU = rotate(Z, M, 180)",
+  "program": "Y = free()\nW = free()\nU = free()\nH = free()\nR = free()\nB = free()\nT = free()\nO = free()\nC = free()\nM = free()\nQ = foot(C, Y, M)\nZ = rotate(C, Q, 90)\nG = angle_bisector_foot(Y, M, C)\nN = free()\nX = rotate(W, B, 180)\nA = midpoint(Y, C)\nJ = orthocenter(Y, M, C)\nF = centroid(Y, M, C)\nS = midpoint(M, C)\nL = circumcenter(Y, M, C)\nI = reflection(C, Y, M)\nP = rotate(L, Y, 270)\nE = rotate(O, B, 180)\nK = circumcircle(Y, M, C)\nD = circle_point(K)\nV = midpoint(Y, M)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Z, M, U)",
+      "claim": "collinear(Y, V, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(S, M, Y)",
+      "claim": "concyclic(Y, M, C)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, M, S, U, M, Y)",
+      "claim": "concyclic(Y, M, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, G, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, C, Y, I)",
       "draw": [
         {
           "objs": [
-            "ZMS",
-            "UMY"
+            "YC",
+            "YI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(Y, M, G, C, M, G)",
+      "draw": [
+        {
+          "objs": [
+            "YMG",
+            "CMG"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s4"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(Y, M, C, D)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "M",
+            "C",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

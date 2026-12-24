@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, J, H, J, R, H)",
+    "expression": "parallel(Z, E, Y, N)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(S, J, H, J, R, H)",
+  "goal": "parallel(Z, E, Y, N)",
   "id": "tangent_chord_inscribed_angle_v2_0002",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5369,
-    "rule": "tangent_chord_inscribed_angle",
+    "instance_seed": 5368,
+    "program_hash": "f9459c4b386efe6e1e5b086d4e278483cd33edc0f4da599eec65b9920c59bc3a",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent chord inscribed angle 2",
+  "name": "Synthetic triangle midsegment parallel 2",
   "objects": [
-    "K",
-    "J",
+    "Y",
+    "X",
+    "M",
+    "P",
+    "O",
     "R",
+    "Z",
+    "N",
+    "J",
+    "T",
+    "W",
+    "Q",
+    "I",
     "S",
+    "F",
+    "G",
+    "E",
+    "K",
+    "V",
     "H",
-    "B"
+    "L",
+    "U",
+    "D",
+    "A",
+    "B",
+    "C"
   ],
-  "program": "K = free()\nJ = free()\nR = rotate(J, K, 131)\nS = rotate(K, J, 270)\nH = rotate(J, K, 47)\nB = circumcircle(J, H, R)",
+  "program": "Y = free()\nX = free()\nM = free()\nP = free()\nO = free()\nR = free()\nZ = midpoint(R, Y)\nN = free()\nJ = foot(Y, R, N)\nT = reflection(Y, R, N)\nW = midpoint(N, Y)\nQ = centroid(R, N, Y)\nI = free()\nS = circumcircle(R, N, Y)\nF = orthocenter(R, N, Y)\nG = circle_point(S)\nE = midpoint(R, N)\nK = angle_bisector_foot(R, N, Y)\nV = rotate(P, I, 47)\nH = rotate(Y, J, 90)\nL = free()\nU = rotate(P, I, 131)\nD = rotate(I, P, 270)\nA = circumcircle(P, V, U)\nB = circumcenter(R, N, Y)\nC = rotate(B, R, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(B, J, S)",
+      "claim": "collinear(R, E, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(J, H, R)",
+      "claim": "eq_len(R, E, E, N)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,43 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, J, H, J, R, H)",
+      "claim": "collinear(R, Z, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Z, Z, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Z, E, Y, N)",
       "draw": [
         {
           "objs": [
-            "SJH",
-            "JRH"
+            "ZE",
+            "YN"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s3",
+      "id": "s5",
       "kind": "derived",
       "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

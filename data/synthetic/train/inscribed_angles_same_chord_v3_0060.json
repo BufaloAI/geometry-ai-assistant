@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Z, X, W, Z, L, W)",
+    "expression": "parallel(R, K, O, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Z, X, W, Z, L, W)",
+  "goal": "parallel(R, K, O, A)",
   "id": "inscribed_angles_same_chord_v3_0060",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3957,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3956,
+    "program_hash": "b0502374be2d3338c4dd75d95dfd5285258df5ed3b9301515c57b0a6afa388fe",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 60",
+  "name": "Synthetic triangle midsegment parallel 60",
   "objects": [
+    "P",
+    "B",
+    "H",
+    "O",
+    "G",
     "Z",
-    "T",
+    "D",
+    "I",
     "W",
+    "A",
+    "E",
+    "Y",
+    "V",
+    "N",
+    "J",
     "X",
+    "C",
+    "K",
+    "R",
+    "S",
+    "U",
+    "Q",
+    "F",
+    "M",
+    "T",
     "L"
   ],
-  "program": "Z = free()\nT = free()\nW = rotate(Z, T, 180)\nX = rotate(Z, T, 30)\nL = rotate(Z, T, 60)",
+  "program": "P = free()\nB = free()\nH = free()\nO = free()\nG = free()\nZ = free()\nD = free()\nI = rotate(G, H, 180)\nW = free()\nA = free()\nE = midpoint(O, A)\nY = free()\nV = free()\nN = rotate(G, H, 60)\nJ = rotate(G, H, 30)\nX = free()\nC = foot(A, X, O)\nK = midpoint(X, A)\nR = midpoint(X, O)\nS = reflection(A, X, O)\nU = circumcenter(X, O, A)\nQ = rotate(U, X, 270)\nF = orthocenter(X, O, A)\nM = circumcircle(X, O, A)\nT = circle_point(M)\nL = rotate(A, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Z, X, W, L)",
+      "claim": "collinear(X, R, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Z, X, W, Z, L, W)",
+      "claim": "eq_len(X, R, R, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, K, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, K, K, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, C, C, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(A, C, L, 90.0)",
       "draw": [
         {
           "objs": [
-            "ZXW",
-            "ZLW"
+            "AC",
+            "CL"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(R, K, O, A)",
+      "draw": [
+        {
+          "objs": [
+            "RK",
+            "OA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

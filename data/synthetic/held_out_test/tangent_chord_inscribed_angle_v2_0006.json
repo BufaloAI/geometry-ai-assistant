@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Q, O, Z, O, M, Z)",
+    "expression": "eq_angle(Q, W, O, W, B, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Q, O, Z, O, M, Z)",
+  "goal": "eq_angle(Q, W, O, W, B, O)",
   "id": "tangent_chord_inscribed_angle_v2_0006",
   "metadata": {
+    "base_rule": "tangent_chord_inscribed_angle",
     "category": "synthetic",
     "family": "tangent_chord_inscribed_angle_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5373,
+    "instance_seed": 5372,
+    "program_hash": "9affa07660eb9651d4a97c981527cce5cd5bf178ba1d5139a87e5ecabd76cfe0",
     "rule": "tangent_chord_inscribed_angle",
     "split": "held_out_test"
   },
   "name": "Synthetic tangent chord inscribed angle 6",
   "objects": [
-    "I",
+    "W",
+    "K",
+    "C",
+    "B",
+    "S",
+    "Y",
+    "U",
+    "D",
+    "F",
+    "Q",
+    "L",
     "O",
     "Z",
-    "Q",
+    "R",
+    "T",
+    "X",
+    "V",
+    "G",
+    "E",
+    "J",
     "M",
-    "P"
+    "I",
+    "P",
+    "N",
+    "H",
+    "A"
   ],
-  "program": "I = free()\nO = free()\nZ = rotate(O, I, 47)\nQ = rotate(I, O, 270)\nM = rotate(O, I, 131)\nP = circumcircle(O, Z, M)",
+  "program": "W = free()\nK = free()\nC = free()\nB = rotate(W, C, 131)\nS = free()\nY = free()\nU = free()\nD = free()\nF = free()\nQ = rotate(C, W, 270)\nL = free()\nO = rotate(W, C, 47)\nZ = circumcircle(W, O, B)\nR = midpoint(F, L)\nT = free()\nX = foot(T, F, L)\nV = midpoint(L, T)\nG = midpoint(F, T)\nE = circumcircle(F, L, T)\nJ = circumcenter(F, L, T)\nM = reflection(T, F, L)\nI = circle_point(E)\nP = angle_bisector_foot(F, L, T)\nN = centroid(F, L, T)\nH = rotate(T, X, 90)\nA = orthocenter(F, L, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(P, O, Q)",
+      "claim": "tangent(Z, W, Q)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(O, Z, M)",
+      "claim": "concyclic(W, O, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,23 +70,77 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Q, O, Z, O, M, Z)",
+      "claim": "eq_len(L, T, L, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(T, X, X, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(L, T, M, L, M, T)",
       "draw": [
         {
           "objs": [
-            "QOZ",
-            "OMZ"
+            "LTM",
+            "LMT"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(Q, W, O, W, B, O)",
+      "draw": [
+        {
+          "objs": [
+            "QWO",
+            "WBO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: tangent_chord_inscribed_angle \u2014 The tangent-chord angle equals the inscribed angle subtending the same chord."
+    },
+    {
+      "claim": "angle_is(T, X, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "TX",
+            "XH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

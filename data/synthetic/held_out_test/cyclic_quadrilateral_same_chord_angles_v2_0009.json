@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, K, D, N, M, D)",
+    "expression": "parallel(K, C, M, F)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(N, K, D, N, M, D)",
+  "goal": "parallel(K, C, M, F)",
   "id": "cyclic_quadrilateral_same_chord_angles_v2_0009",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5556,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5555,
+    "program_hash": "1ae47f92ca7dc3b00fb7c17855c23ff0bc31844282258da07b98bbc6c474a2c8",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 9",
+  "name": "Synthetic triangle midsegment parallel 9",
   "objects": [
-    "N",
-    "I",
-    "K",
+    "U",
+    "Y",
+    "R",
     "M",
-    "D"
+    "O",
+    "A",
+    "D",
+    "S",
+    "T",
+    "B",
+    "F",
+    "Z",
+    "P",
+    "I",
+    "C",
+    "V",
+    "L",
+    "K",
+    "X",
+    "E",
+    "W",
+    "Q",
+    "G",
+    "N",
+    "H",
+    "J"
   ],
-  "program": "N = free()\nI = free()\nK = rotate(N, I, 60)\nM = rotate(N, I, 120)\nD = rotate(N, I, 180)",
+  "program": "U = free()\nY = free()\nR = free()\nM = free()\nO = free()\nA = rotate(U, Y, 120)\nD = free()\nS = rotate(U, Y, 180)\nT = free()\nB = free()\nF = free()\nZ = rotate(U, Y, 60)\nP = midpoint(F, M)\nI = free()\nC = midpoint(I, F)\nV = centroid(I, F, M)\nL = orthocenter(I, F, M)\nK = midpoint(I, M)\nX = angle_bisector_foot(I, F, M)\nE = circumcenter(I, F, M)\nW = circumcircle(I, F, M)\nQ = rotate(E, I, 270)\nG = reflection(M, I, F)\nN = foot(M, I, F)\nH = circle_point(W)\nJ = rotate(M, N, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, K, D, M)",
+      "claim": "collinear(I, C, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(N, K, D, N, M, D)",
+      "claim": "eq_len(I, C, C, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, K, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, K, K, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(K, C, M, F)",
       "draw": [
         {
           "objs": [
-            "NKD",
-            "NMD"
+            "KC",
+            "MF"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_parallel"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s3",
+        "s4",
+        "s1",
+        "s2"
       ],
-      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

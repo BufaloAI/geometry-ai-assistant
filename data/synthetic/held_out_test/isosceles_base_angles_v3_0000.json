@@ -1,36 +1,60 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(W, X, D, W, D, X)",
+    "expression": "eq_len(V, W, V, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [
-    "eq_len(W, X, W, D)"
+    "eq_len(L, H, L, Z)"
   ],
-  "goal": "eq_angle(W, X, D, W, D, X)",
+  "goal": "eq_len(V, W, V, U)",
   "id": "isosceles_base_angles_v3_0000",
   "metadata": {
+    "base_rule": "isosceles_base_angles",
     "category": "synthetic",
     "family": "isosceles_base_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5587,
-    "rule": "isosceles_base_angles",
+    "instance_seed": 5586,
+    "program_hash": "0c5924ca84f48876c0ee2c51921c7aec185572aea065297c0b5b5f3fd584fb1b",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic isosceles base angles 0",
+  "name": "Synthetic reflection equal distances 0",
   "objects": [
+    "V",
     "W",
-    "X",
+    "L",
+    "G",
+    "H",
     "O",
-    "D"
+    "D",
+    "F",
+    "P",
+    "N",
+    "Q",
+    "A",
+    "I",
+    "K",
+    "Z",
+    "Y",
+    "S",
+    "E",
+    "U",
+    "J",
+    "C",
+    "R",
+    "M",
+    "T",
+    "X",
+    "B"
   ],
-  "program": "W = free()\nX = free()\nO = free()\nD = reflection(X, O, W)",
+  "program": "V = free()\nW = free()\nL = free()\nG = free()\nH = free()\nO = free()\nD = free()\nF = free()\nP = midpoint(V, W)\nN = free()\nQ = circumcircle(V, O, W)\nA = angle_bisector_foot(V, O, W)\nI = free()\nK = free()\nZ = reflection(H, D, L)\nY = free()\nS = circle_point(Q)\nE = centroid(V, O, W)\nU = reflection(W, V, O)\nJ = foot(W, V, O)\nC = orthocenter(V, O, W)\nR = midpoint(O, W)\nM = free()\nT = midpoint(V, O)\nX = circumcenter(V, O, W)\nB = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(W, X, W, D)",
+      "claim": "eq_len(L, H, L, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +62,124 @@
       "why": "Given in the problem statement."
     },
     {
-      "claim": "eq_angle(W, X, D, W, D, X)",
+      "claim": "collinear(V, T, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, T, T, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, P, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, P, P, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, W, O, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, W, V, U)",
       "draw": [
         {
           "objs": [
-            "WXD",
-            "WDX"
+            "VW",
+            "VU"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(L, H, Z, L, Z, H)",
+      "draw": [
+        {
+          "objs": [
+            "LHZ",
+            "LZH"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(O, W, U, O, U, W)",
+      "draw": [
+        {
+          "objs": [
+            "OWU",
+            "OUW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(T, P, O, W)",
+      "draw": [
+        {
+          "objs": [
+            "TP",
+            "OW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

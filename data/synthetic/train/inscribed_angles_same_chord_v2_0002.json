@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, B, Q, K, Y, Q)",
+    "expression": "parallel(C, J, H, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, B, Q, K, Y, Q)",
+  "goal": "parallel(C, J, H, X)",
   "id": "inscribed_angles_same_chord_v2_0002",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3789,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3788,
+    "program_hash": "56bc72304610d2f388a6f1fcba1743856b4fd0b614755e2d9c735525126f6d62",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 2",
+  "name": "Synthetic triangle midsegment parallel 2",
   "objects": [
-    "E",
+    "O",
+    "S",
     "K",
-    "Y",
+    "E",
+    "T",
+    "X",
+    "M",
+    "G",
+    "W",
+    "A",
+    "J",
+    "H",
+    "I",
     "Q",
-    "B"
+    "D",
+    "L",
+    "V",
+    "R",
+    "F",
+    "N",
+    "Z",
+    "U",
+    "P",
+    "B",
+    "C",
+    "Y"
   ],
-  "program": "E = free()\nK = free()\nY = rotate(K, E, 60)\nQ = rotate(K, E, 180)\nB = rotate(K, E, 30)",
+  "program": "O = free()\nS = free()\nK = free()\nE = free()\nT = free()\nX = free()\nM = free()\nG = free()\nW = free()\nA = free()\nJ = midpoint(W, X)\nH = free()\nI = midpoint(X, H)\nQ = circumcircle(W, X, H)\nD = rotate(E, O, 60)\nL = rotate(E, O, 30)\nV = centroid(W, X, H)\nR = foot(H, W, X)\nF = reflection(H, W, X)\nN = circle_point(Q)\nZ = circumcenter(W, X, H)\nU = rotate(Z, W, 270)\nP = angle_bisector_foot(W, X, H)\nB = rotate(H, R, 90)\nC = midpoint(W, H)\nY = rotate(E, O, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, B, Q, Y)",
+      "claim": "collinear(W, J, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,100 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, B, Q, K, Y, Q)",
+      "claim": "eq_len(W, J, J, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, C, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, C, C, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, H, X, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, C, X, H)",
       "draw": [
         {
           "objs": [
-            "KBQ",
-            "KYQ"
+            "JC",
+            "XH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(X, H, F, X, F, H)",
+      "draw": [
+        {
+          "objs": [
+            "XHF",
+            "XFH"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s5"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(C, J, H, X)",
+      "draw": [
+        {
+          "objs": [
+            "CJ",
+            "HX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,75 +1,196 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(S, E, Y, X, Q, A)",
+    "expression": "eq_angle(L, J, S, O, J, S)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(S, E, Y, C, U, K)",
-    "eq_angle(C, U, K, X, Q, A)"
-  ],
-  "goal": "eq_angle(S, E, Y, X, Q, A)",
+  "givens": [],
+  "goal": "eq_angle(L, J, S, O, J, S)",
   "id": "angle_chase_transitivity_v3_0000",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5617,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5616,
+    "program_hash": "2eb67c73658d53f6e4907d1216a407f331c49881feba29f33bb6f1a59a7f98bf",
+    "rule": "angle_bisector_equal_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 0",
+  "name": "Synthetic angle bisector equal angles 0",
   "objects": [
-    "S",
-    "G",
-    "C",
+    "D",
+    "O",
+    "L",
+    "J",
+    "M",
     "X",
-    "Y",
-    "A",
-    "K",
+    "T",
+    "I",
     "E",
     "U",
-    "Q"
+    "B",
+    "G",
+    "R",
+    "C",
+    "K",
+    "Q",
+    "W",
+    "S",
+    "H",
+    "A",
+    "Y",
+    "V",
+    "F",
+    "P",
+    "N",
+    "Z"
   ],
-  "program": "S = free()\nG = free()\nC = rotate(S, G, 73)\nX = rotate(S, G, 146)\nY = rotate(S, G, 97)\nA = rotate(Y, G, 146)\nK = rotate(Y, G, 73)\nE = rotate(S, G, 31)\nU = rotate(E, G, 73)\nQ = rotate(E, G, 146)",
+  "program": "D = free()\nO = free()\nL = free()\nJ = free()\nM = circumcenter(L, J, O)\nX = midpoint(J, O)\nT = midpoint(L, O)\nI = foot(O, L, J)\nE = rotate(M, L, 270)\nU = circumcircle(L, J, O)\nB = midpoint(L, J)\nG = orthocenter(L, J, O)\nR = circle_point(U)\nC = free()\nK = centroid(L, J, O)\nQ = rotate(C, D, 73)\nW = rotate(C, D, 97)\nS = angle_bisector_foot(L, J, O)\nH = rotate(W, D, 73)\nA = rotate(C, D, 146)\nY = rotate(O, I, 90)\nV = rotate(C, D, 31)\nF = rotate(W, D, 146)\nP = rotate(V, D, 73)\nN = rotate(V, D, 146)\nZ = reflection(O, L, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(S, E, Y, C, U, K)",
+      "claim": "collinear(L, B, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(C, U, K, X, Q, A)",
+      "claim": "eq_len(L, B, B, J)",
       "draw": [],
       "id": "s2",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(S, E, Y, X, Q, A)",
+      "claim": "collinear(L, T, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, T, T, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, J, O)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, J, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, S, O)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(L, J, S, O, J, S)",
       "draw": [
         {
           "objs": [
-            "SEY",
-            "XQA"
+            "LJS",
+            "OJS"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s8",
       "kind": "derived",
       "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(T, B, O, J)",
+      "draw": [
+        {
+          "objs": [
+            "TB",
+            "OJ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(L, J, O, R)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "J",
+            "O",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(L, O, L, Z)",
+      "draw": [
+        {
+          "objs": [
+            "LO",
+            "LZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

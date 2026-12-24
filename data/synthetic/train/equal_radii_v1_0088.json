@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, R, V, F)",
+    "expression": "eq_len(N, O, N, C)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, R, V, F)",
+  "goal": "eq_len(N, O, N, C)",
   "id": "equal_radii_v1_0088",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2445,
+    "instance_seed": 2444,
+    "program_hash": "412ce61e8b08fa4924d8871e2bbb38c6f88cbb3af3b4ba6e0ddb1f5cdcf7abe9",
     "rule": "equal_radii",
     "split": "train"
   },
   "name": "Synthetic equal radii 88",
   "objects": [
-    "R",
-    "M",
-    "D",
-    "B",
+    "O",
+    "G",
+    "V",
+    "X",
     "F",
-    "V"
+    "T",
+    "E",
+    "Z",
+    "J",
+    "H",
+    "U",
+    "W",
+    "R",
+    "A",
+    "D",
+    "S",
+    "Q",
+    "I",
+    "B",
+    "P",
+    "Y",
+    "L",
+    "N",
+    "K",
+    "M",
+    "C"
   ],
-  "program": "R = free()\nM = free()\nD = free()\nB = circumcircle(R, M, D)\nF = circle_point(B)\nV = circumcenter(R, M, D)",
+  "program": "O = free()\nG = free()\nV = free()\nX = free()\nF = free()\nT = free()\nE = free()\nZ = free()\nJ = free()\nH = free()\nU = midpoint(T, Z)\nW = free()\nR = circumcenter(W, T, Z)\nA = centroid(W, T, Z)\nD = foot(Z, W, T)\nS = free()\nQ = rotate(Z, D, 90)\nI = rotate(R, W, 270)\nB = circumcircle(O, S, F)\nP = reflection(Z, W, T)\nY = midpoint(W, T)\nL = midpoint(W, Z)\nN = circumcenter(O, S, F)\nK = circumcircle(W, T, Z)\nM = circle_point(K)\nC = circle_point(B)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(R, M, D, F)",
+      "claim": "concyclic(O, S, F, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, R, V, F)",
+      "claim": "collinear(W, Y, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, Z, T, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Z, D, D, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, O, N, C)",
       "draw": [
         {
           "objs": [
-            "VR",
-            "VF"
+            "NO",
+            "NC"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "angle_is(Z, D, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ZD",
+            "DQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(T, Z, P, T, P, Z)",
+      "draw": [
+        {
+          "objs": [
+            "TZP",
+            "TPZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(W, Z, W, P)",
+      "draw": [
+        {
+          "objs": [
+            "WZ",
+            "WP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

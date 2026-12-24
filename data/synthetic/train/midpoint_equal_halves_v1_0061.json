@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(U, O, O, A)",
+    "expression": "eq_len(O, K, O, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(U, O, O, A)",
+  "goal": "eq_len(O, K, O, V)",
   "id": "midpoint_equal_halves_v1_0061",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2087,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "ddba7b4a82a4027acfaad416cb7fc96350c0bbd43316e2d000d74c7614048737",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 61",
+  "name": "Synthetic reflection equal distances 61",
   "objects": [
-    "U",
     "A",
-    "O"
+    "X",
+    "M",
+    "O",
+    "K",
+    "F",
+    "N",
+    "J",
+    "R",
+    "I",
+    "L",
+    "P",
+    "W",
+    "V",
+    "G",
+    "H",
+    "U",
+    "Q",
+    "Y",
+    "B",
+    "D",
+    "Z",
+    "S",
+    "T",
+    "C",
+    "E"
   ],
-  "program": "U = free()\nA = free()\nO = midpoint(U, A)",
+  "program": "A = free()\nX = free()\nM = free()\nO = free()\nK = free()\nF = midpoint(O, K)\nN = free()\nJ = circumcenter(O, X, K)\nR = free()\nI = circumcircle(O, X, K)\nL = rotate(J, O, 270)\nP = free()\nW = foot(K, O, X)\nV = reflection(K, O, X)\nG = rotate(K, W, 90)\nH = free()\nU = free()\nQ = free()\nY = free()\nB = free()\nD = free()\nZ = midpoint(O, X)\nS = circle_point(I)\nT = orthocenter(O, X, K)\nC = midpoint(U, A)\nE = midpoint(X, K)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(U, O, A)",
+      "claim": "collinear(U, C, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(U, O, O, A)",
+      "claim": "collinear(O, Z, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, K, O, V)",
       "draw": [
         {
           "objs": [
-            "UO",
-            "OA"
+            "OK",
+            "OV"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(U, C, C, A)",
+      "draw": [
+        {
+          "objs": [
+            "UC",
+            "CA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

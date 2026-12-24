@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(G, T, C, V)",
+    "expression": "eq_len(Y, G, Y, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(G, T, C, V)",
+  "goal": "eq_len(Y, G, Y, R)",
   "id": "ceva_altitudes_concurrent_v2_0009",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5466,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5465,
+    "program_hash": "77081af060c55fe20ceea41accd179706918fff327a6e801c13a94cc4da7f20d",
+    "rule": "reflection_equal_distances",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 9",
+  "name": "Synthetic reflection equal distances 9",
   "objects": [
-    "G",
+    "K",
     "V",
+    "B",
+    "L",
+    "Y",
+    "S",
     "C",
-    "T"
+    "D",
+    "I",
+    "M",
+    "Q",
+    "O",
+    "X",
+    "G",
+    "U",
+    "T",
+    "N",
+    "A",
+    "W",
+    "Z",
+    "P",
+    "J",
+    "F",
+    "H",
+    "E",
+    "R"
   ],
-  "program": "G = free()\nV = free()\nC = free()\nT = orthocenter(C, V, G)",
+  "program": "K = free()\nV = free()\nB = free()\nL = free()\nY = free()\nS = free()\nC = free()\nD = midpoint(Y, S)\nI = free()\nM = free()\nQ = free()\nO = free()\nX = free()\nG = free()\nU = centroid(Y, S, G)\nT = angle_bisector_foot(Y, S, G)\nN = orthocenter(Y, S, G)\nA = foot(G, Y, S)\nW = circumcenter(Y, S, G)\nZ = midpoint(S, G)\nP = rotate(G, A, 90)\nJ = circumcircle(Y, S, G)\nF = circle_point(J)\nH = orthocenter(X, O, K)\nE = midpoint(Y, G)\nR = reflection(G, Y, S)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(C, T, V, G)",
+      "claim": "collinear(Y, D, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(V, T, C, G)",
+      "claim": "eq_len(Y, D, D, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,100 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(G, T, C, V)",
+      "claim": "collinear(Y, E, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, E, E, G)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, S, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, S, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, G, Y, R)",
       "draw": [
         {
           "objs": [
-            "GT",
-            "TC"
+            "YG",
+            "YR"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s3",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(Y, S, G, F)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "S",
+            "G",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(D, E, S, G)",
+      "draw": [
+        {
+          "objs": [
+            "DE",
+            "SG"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(Z, J, H, P)",
+    "expression": "parallel(P, C, G, H)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(Z, J, H, P)",
+  "goal": "parallel(P, C, G, H)",
   "id": "triangle_midsegment_parallel_v3_0095",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5312,
+    "instance_seed": 5311,
+    "program_hash": "b1ebd2535ca3f2db5e23fd12f96e150fade2e3edb35987ab06ee3db0bf0cb499",
     "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
   "name": "Synthetic triangle midsegment parallel 95",
   "objects": [
-    "H",
     "D",
+    "J",
+    "G",
+    "R",
+    "T",
+    "U",
+    "M",
+    "Q",
+    "X",
+    "H",
+    "A",
+    "E",
     "Z",
+    "F",
+    "Y",
+    "C",
+    "N",
     "P",
-    "J"
+    "B",
+    "S",
+    "L",
+    "V",
+    "K",
+    "W",
+    "I",
+    "O"
   ],
-  "program": "H = free()\nD = free()\nZ = midpoint(D, H)\nP = free()\nJ = midpoint(D, P)",
+  "program": "D = free()\nJ = free()\nG = free()\nR = free()\nT = free()\nU = free()\nM = free()\nQ = free()\nX = free()\nH = free()\nA = free()\nE = midpoint(D, U)\nZ = midpoint(D, A)\nF = midpoint(G, H)\nY = free()\nC = midpoint(Y, H)\nN = orthocenter(Y, G, H)\nP = midpoint(Y, G)\nB = foot(H, Y, G)\nS = rotate(H, B, 90)\nL = circumcenter(Y, G, H)\nV = angle_bisector_foot(Y, G, H)\nK = rotate(L, Y, 270)\nW = reflection(H, Y, G)\nI = circumcircle(Y, G, H)\nO = circle_point(I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(D, Z, H)",
+      "claim": "collinear(Y, P, G)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(D, Z, Z, H)",
+      "claim": "eq_len(Y, P, P, G)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(D, J, P)",
+      "claim": "collinear(Y, C, H)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(D, J, J, P)",
+      "claim": "eq_len(Y, C, C, H)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,74 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(Z, J, H, P)",
+      "claim": "concyclic(Y, G, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, G, O)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, G, H, O)",
       "draw": [
         {
           "objs": [
-            "ZJ",
-            "HP"
+            "Y",
+            "G",
+            "H",
+            "O"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(Y, H, Y, W)",
+      "draw": [
+        {
+          "objs": [
+            "YH",
+            "YW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(P, C, G, H)",
+      "draw": [
+        {
+          "objs": [
+            "PC",
+            "GH"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1",

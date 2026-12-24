@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(T, M, Q, L)",
+    "expression": "concyclic(H, A, U, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(T, M, Q, L)",
+  "goal": "concyclic(H, A, U, D)",
   "id": "triangle_midsegment_parallel_v1_0072",
   "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
     "category": "synthetic",
     "family": "triangle_midsegment_parallel_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5069,
-    "rule": "triangle_midsegment_parallel",
+    "instance_seed": 5068,
+    "program_hash": "4dc1f8b51e3d8cbc6c416726a34d3d2091abfbf824448ac47bafa3e2efd3a49d",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic triangle midsegment parallel 72",
+  "name": "Synthetic cyclic quadrilateral closure 72",
   "objects": [
-    "L",
+    "X",
     "O",
+    "S",
+    "U",
     "M",
+    "E",
+    "N",
     "Q",
-    "T"
+    "F",
+    "H",
+    "A",
+    "I",
+    "J",
+    "G",
+    "C",
+    "Z",
+    "K",
+    "V",
+    "Y",
+    "L",
+    "B",
+    "T",
+    "W",
+    "D",
+    "P",
+    "R"
   ],
-  "program": "L = free()\nO = free()\nM = midpoint(O, L)\nQ = free()\nT = midpoint(O, Q)",
+  "program": "X = free()\nO = free()\nS = free()\nU = free()\nM = free()\nE = free()\nN = free()\nQ = midpoint(E, X)\nF = free()\nH = free()\nA = free()\nI = midpoint(E, F)\nJ = angle_bisector_foot(H, A, U)\nG = circumcenter(H, A, U)\nC = rotate(G, H, 270)\nZ = midpoint(H, U)\nK = reflection(U, H, A)\nV = foot(U, H, A)\nY = centroid(H, A, U)\nL = free()\nB = midpoint(H, A)\nT = midpoint(A, U)\nW = circumcircle(H, A, U)\nD = circle_point(W)\nP = orthocenter(H, A, U)\nR = rotate(U, V, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(O, T, Q)",
+      "claim": "concyclic(H, A, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(O, T, T, Q)",
+      "claim": "concyclic(H, A, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,43 +70,25 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(O, M, L)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(O, M, M, L)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "parallel(T, M, Q, L)",
+      "claim": "concyclic(H, A, U, D)",
       "draw": [
         {
           "objs": [
-            "TM",
-            "QL"
+            "H",
+            "A",
+            "U",
+            "D"
           ],
-          "op": "mark_parallel"
+          "op": "highlight"
         }
       ],
-      "id": "s5",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2",
-        "s3",
-        "s4"
+        "s2"
       ],
-      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

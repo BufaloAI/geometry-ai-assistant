@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, D, Z, N, G, Z)",
+    "expression": "angle_is(N, Q, B, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(N, D, Z, N, G, Z)",
+  "goal": "angle_is(N, Q, B, 90.0)",
   "id": "inscribed_angles_same_chord_v2_0103",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3890,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3889,
+    "program_hash": "e612b2affe6f788d4c02fcb7887cca4ce9b79ce5aaaab3784caa67d3d84983d7",
+    "rule": "perpendicular_right_angle",
     "split": "in_family_test"
   },
-  "name": "Synthetic inscribed angles same chord 103",
+  "name": "Synthetic perpendicular right angle 103",
   "objects": [
-    "N",
-    "E",
+    "A",
+    "C",
     "D",
+    "W",
+    "Z",
+    "N",
+    "F",
+    "T",
+    "I",
+    "V",
+    "K",
+    "L",
+    "Q",
+    "S",
+    "E",
+    "H",
+    "Y",
+    "U",
+    "X",
+    "R",
+    "M",
+    "O",
+    "P",
+    "B",
     "G",
-    "Z"
+    "J"
   ],
-  "program": "N = free()\nE = free()\nD = rotate(N, E, 30)\nG = rotate(N, E, 60)\nZ = rotate(N, E, 180)",
+  "program": "A = free()\nC = free()\nD = free()\nW = free()\nZ = free()\nN = free()\nF = free()\nT = free()\nI = midpoint(D, Z)\nV = centroid(D, Z, N)\nK = midpoint(Z, N)\nL = circumcenter(D, Z, N)\nQ = foot(N, D, Z)\nS = reflection(N, D, Z)\nE = orthocenter(D, Z, N)\nH = circumcircle(D, Z, N)\nY = free()\nU = midpoint(D, N)\nX = circle_point(H)\nR = rotate(W, T, 180)\nM = rotate(W, T, 60)\nO = angle_bisector_foot(D, Z, N)\nP = rotate(L, D, 270)\nB = rotate(N, Q, 90)\nG = rotate(W, T, 30)\nJ = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(N, D, Z, G)",
+      "claim": "collinear(D, I, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(N, D, Z, N, G, Z)",
+      "claim": "perp(N, Q, Q, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, N, D, S)",
       "draw": [
         {
           "objs": [
-            "NDZ",
-            "NGZ"
+            "DN",
+            "DS"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(N, Q, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NQ",
+            "QB"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

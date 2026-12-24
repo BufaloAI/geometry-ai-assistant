@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(A, I, O, F)",
+    "expression": "eq_angle(C, S, P, C, P, S)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(A, I, O, F)",
+  "goal": "eq_angle(C, S, P, C, P, S)",
   "id": "ceva_altitudes_concurrent_v3_0006",
   "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
     "category": "synthetic",
     "family": "ceva_altitudes_concurrent_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5473,
-    "rule": "ceva_altitudes_concurrent",
+    "instance_seed": 5472,
+    "program_hash": "7227ede22fa170d7cc89d4648c015d9d4169e3383f3da49af127a3c19d047055",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic ceva altitudes concurrent 6",
+  "name": "Synthetic isosceles base angles 6",
   "objects": [
-    "A",
+    "G",
+    "S",
+    "D",
+    "U",
+    "M",
     "O",
+    "T",
+    "E",
+    "H",
+    "X",
+    "C",
+    "Z",
+    "K",
+    "B",
+    "Q",
+    "I",
+    "P",
+    "J",
+    "A",
+    "N",
+    "R",
     "F",
-    "I"
+    "Y",
+    "W",
+    "L",
+    "V"
   ],
-  "program": "A = free()\nO = free()\nF = free()\nI = orthocenter(O, F, A)",
+  "program": "G = free()\nS = free()\nD = free()\nU = free()\nM = free()\nO = free()\nT = free()\nE = free()\nH = free()\nX = free()\nC = free()\nZ = centroid(H, C, S)\nK = midpoint(H, C)\nB = midpoint(C, S)\nQ = foot(S, H, C)\nI = orthocenter(H, C, S)\nP = reflection(S, H, C)\nJ = angle_bisector_foot(H, C, S)\nA = circumcircle(H, C, S)\nN = free()\nR = circumcenter(H, C, S)\nF = rotate(S, Q, 90)\nY = circle_point(A)\nW = free()\nL = midpoint(H, S)\nV = orthocenter(M, W, T)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(O, I, F, A)",
+      "claim": "collinear(H, K, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(F, I, O, A)",
+      "claim": "eq_len(H, K, K, C)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -46,23 +70,70 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(A, I, O, F)",
+      "claim": "collinear(H, L, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, L, L, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, S, C, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, S, P, C, P, S)",
       "draw": [
         {
           "objs": [
-            "AI",
-            "IO"
+            "CSP",
+            "CPS"
           ],
-          "op": "mark_right"
+          "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s6",
       "kind": "derived",
       "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(L, K, S, C)",
+      "draw": [
+        {
+          "objs": [
+            "LK",
+            "SC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
         "s1",
         "s2"
       ],
-      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }
   ]
 }

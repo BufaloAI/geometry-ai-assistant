@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "perp(Z, S, S, W)",
+    "expression": "concyclic(X, P, M, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "perp(Z, S, S, W)",
+  "goal": "concyclic(X, P, M, V)",
   "id": "tangent_radius_perpendicular_v3_0007",
   "metadata": {
+    "base_rule": "tangent_radius_perpendicular",
     "category": "synthetic",
     "family": "tangent_radius_perpendicular_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5354,
-    "rule": "tangent_radius_perpendicular",
+    "instance_seed": 5353,
+    "program_hash": "5efe8d7ab13950eda6091b3629f8131bff02758ade547297c3216d1aa56c148d",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic tangent radius perpendicular 7",
+  "name": "Synthetic cyclic quadrilateral closure 7",
   "objects": [
-    "Z",
+    "J",
+    "K",
+    "X",
     "S",
+    "P",
+    "G",
+    "M",
     "D",
-    "F",
+    "Z",
+    "T",
+    "A",
+    "V",
+    "U",
+    "N",
+    "B",
+    "Q",
+    "C",
+    "I",
+    "L",
+    "E",
+    "O",
+    "R",
     "W",
+    "F",
+    "Y",
     "H"
   ],
-  "program": "Z = free()\nS = free()\nD = rotate(S, Z, 47)\nF = rotate(S, Z, 131)\nW = rotate(Z, S, 270)\nH = circumcircle(S, D, F)",
+  "program": "J = free()\nK = free()\nX = free()\nS = free()\nP = free()\nG = free()\nM = free()\nD = circumcircle(X, P, M)\nZ = circumcenter(X, P, M)\nT = reflection(M, X, P)\nA = centroid(X, P, M)\nV = circle_point(D)\nU = free()\nN = midpoint(X, M)\nB = angle_bisector_foot(X, P, M)\nQ = orthocenter(X, P, M)\nC = midpoint(X, P)\nI = foot(M, X, P)\nL = free()\nE = rotate(K, L, 131)\nO = rotate(L, K, 270)\nR = rotate(Z, X, 270)\nW = midpoint(P, M)\nF = rotate(M, I, 90)\nY = rotate(K, L, 47)\nH = circumcircle(K, Y, E)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "tangent(H, S, W)",
+      "claim": "concyclic(X, P, M)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "perp(Z, S, S, W)",
+      "claim": "concyclic(X, P, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, P, M, V)",
       "draw": [
         {
           "objs": [
-            "ZS",
-            "SS"
+            "X",
+            "P",
+            "M",
+            "V"
           ],
-          "op": "mark_right"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: tangent_radius_perpendicular \u2014 A radius to a point of tangency is perpendicular to the tangent."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

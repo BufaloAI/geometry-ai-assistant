@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, P, P, Y)",
+    "expression": "eq_len(P, R, P, O)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, P, P, Y)",
+  "goal": "eq_len(P, R, P, O)",
   "id": "midpoint_equal_halves_v2_0017",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v2",
     "family_variant": 2,
     "generator_seed": 2026,
     "instance_seed": 2153,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "0ebda8477c68e40beb94feb210cba7803b5b591f1ffb5a5491fc590041852b13",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 17",
+  "name": "Synthetic reflection equal distances 17",
   "objects": [
-    "V",
+    "S",
+    "T",
+    "P",
+    "H",
+    "B",
+    "U",
+    "E",
     "Y",
-    "P"
+    "I",
+    "V",
+    "A",
+    "G",
+    "R",
+    "Z",
+    "O",
+    "L",
+    "F",
+    "N",
+    "X",
+    "Q",
+    "W",
+    "J",
+    "C",
+    "D",
+    "M",
+    "K"
   ],
-  "program": "V = free()\nY = free()\nP = midpoint(V, Y)",
+  "program": "S = free()\nT = free()\nP = free()\nH = free()\nB = free()\nU = free()\nE = free()\nY = free()\nI = free()\nV = free()\nA = free()\nG = midpoint(V, Y)\nR = free()\nZ = free()\nO = reflection(R, P, Z)\nL = midpoint(P, R)\nF = circumcenter(P, Z, R)\nN = circumcircle(P, Z, R)\nX = free()\nQ = foot(R, P, Z)\nW = midpoint(Z, R)\nJ = rotate(F, P, 270)\nC = circle_point(N)\nD = angle_bisector_foot(P, Z, R)\nM = midpoint(P, Z)\nK = rotate(R, Q, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, P, Y)",
+      "claim": "collinear(P, M, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, P, P, Y)",
+      "claim": "concyclic(P, Z, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, Z, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, D, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, Z, R, C)",
       "draw": [
         {
           "objs": [
-            "VP",
-            "PY"
+            "P",
+            "Z",
+            "R",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(P, R, P, O)",
+      "draw": [
+        {
+          "objs": [
+            "PR",
+            "PO"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(P, Z, D, R, Z, D)",
+      "draw": [
+        {
+          "objs": [
+            "PZD",
+            "RZD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, M, T, E, M, Q)",
+    "expression": "eq_angle(I, P, K, R, P, K)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, M, T, E, M, Q)",
+  "goal": "eq_angle(I, P, K, R, P, K)",
   "id": "vertical_angles_v1_0044",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3061,
-    "rule": "vertical_angles",
+    "instance_seed": 3060,
+    "program_hash": "860a0990dcda45bff117b3442af1067fce6ba93ac46eab12e29c8df54859e866",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 44",
+  "name": "Synthetic angle bisector equal angles 44",
   "objects": [
-    "T",
-    "M",
+    "G",
+    "C",
+    "W",
+    "N",
+    "O",
+    "Y",
+    "R",
+    "J",
+    "P",
+    "D",
     "Q",
     "A",
-    "E"
+    "I",
+    "M",
+    "U",
+    "F",
+    "K",
+    "B",
+    "Z",
+    "X",
+    "L",
+    "H",
+    "E",
+    "S",
+    "T",
+    "V"
   ],
-  "program": "T = free()\nM = free()\nQ = rotate(T, M, 180)\nA = free()\nE = rotate(A, M, 180)",
+  "program": "G = free()\nC = free()\nW = free()\nN = free()\nO = free()\nY = free()\nR = free()\nJ = rotate(N, G, 180)\nP = free()\nD = free()\nQ = free()\nA = free()\nI = free()\nM = foot(R, I, P)\nU = reflection(R, I, P)\nF = orthocenter(I, P, R)\nK = angle_bisector_foot(I, P, R)\nB = midpoint(I, R)\nZ = circumcircle(I, P, R)\nX = midpoint(I, P)\nL = circumcenter(I, P, R)\nH = free()\nE = circle_point(Z)\nS = rotate(L, I, 270)\nT = midpoint(P, R)\nV = rotate(H, G, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, M, E)",
+      "claim": "collinear(N, G, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(T, M, Q)",
+      "claim": "collinear(H, G, V)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,110 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, M, T, E, M, Q)",
+      "claim": "eq_len(P, R, P, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, P, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, P, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, K, R)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, P, K, R, P, K)",
       "draw": [
         {
           "objs": [
-            "AMT",
-            "EMQ"
+            "IPK",
+            "RPK"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(P, R, U, P, U, R)",
+      "draw": [
+        {
+          "objs": [
+            "PRU",
+            "PUR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(I, P, R, E)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "P",
+            "R",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(N, G, H, J, G, V)",
+      "draw": [
+        {
+          "objs": [
+            "NGH",
+            "JGV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
       "kind": "derived",
       "uses": [
         "s1",

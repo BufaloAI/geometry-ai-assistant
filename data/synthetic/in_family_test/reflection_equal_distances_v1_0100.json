@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(T, W, T, B)",
+    "expression": "eq_len(G, N, G, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(T, W, T, B)",
+  "goal": "eq_len(G, N, G, R)",
   "id": "reflection_equal_distances_v1_0100",
   "metadata": {
+    "base_rule": "reflection_equal_distances",
     "category": "synthetic",
     "family": "reflection_equal_distances_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4767,
+    "instance_seed": 4766,
+    "program_hash": "7ed8cc9b34aae80ef518b147326454dcb15be92d8b373aa244b5a77ff3c0bb77",
     "rule": "reflection_equal_distances",
     "split": "in_family_test"
   },
   "name": "Synthetic reflection equal distances 100",
   "objects": [
-    "W",
-    "Y",
+    "Q",
+    "V",
+    "H",
+    "G",
+    "S",
+    "J",
+    "P",
+    "U",
+    "F",
+    "N",
+    "R",
+    "C",
+    "E",
     "T",
+    "W",
+    "M",
+    "O",
+    "X",
     "D",
-    "B"
+    "L",
+    "B",
+    "Z",
+    "I",
+    "K",
+    "Y",
+    "A"
   ],
-  "program": "W = free()\nY = free()\nT = free()\nD = midpoint(T, Y)\nB = reflection(W, T, Y)",
+  "program": "Q = free()\nV = free()\nH = free()\nG = free()\nS = free()\nJ = free()\nP = free()\nU = free()\nF = free()\nN = free()\nR = reflection(N, G, J)\nC = midpoint(G, J)\nE = free()\nT = midpoint(E, S)\nW = centroid(E, U, S)\nM = circumcenter(E, U, S)\nO = reflection(S, E, U)\nX = rotate(M, E, 270)\nD = foot(S, E, U)\nL = rotate(S, D, 90)\nB = angle_bisector_foot(E, U, S)\nZ = free()\nI = midpoint(U, S)\nK = midpoint(E, U)\nY = circumcircle(E, U, S)\nA = circle_point(Y)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(T, D, Y)",
+      "claim": "collinear(G, C, J)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, W, T, B)",
+      "claim": "collinear(E, K, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, U, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, U, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, D, D, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(E, S, E, O)",
       "draw": [
         {
           "objs": [
-            "TW",
-            "TB"
+            "ES",
+            "EO"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(G, N, G, R)",
+      "draw": [
+        {
+          "objs": [
+            "GN",
+            "GR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(E, U, S, A)",
+      "draw": [
+        {
+          "objs": [
+            "E",
+            "U",
+            "S",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(S, D, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SD",
+            "DL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

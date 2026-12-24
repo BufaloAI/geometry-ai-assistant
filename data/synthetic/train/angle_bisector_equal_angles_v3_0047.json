@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, X, Q, S, X, Q)",
+    "expression": "concyclic(Z, I, N, V)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, X, Q, S, X, Q)",
+  "goal": "concyclic(Z, I, N, V)",
   "id": "angle_bisector_equal_angles_v3_0047",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4604,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4603,
+    "program_hash": "40002ff140e84a1fe76719422fce8447906571fd487466a57bf1ed2d7731c31d",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 47",
+  "name": "Synthetic cyclic quadrilateral closure 47",
   "objects": [
-    "Y",
-    "S",
     "X",
-    "Q"
+    "O",
+    "Y",
+    "Z",
+    "N",
+    "S",
+    "M",
+    "D",
+    "F",
+    "G",
+    "L",
+    "R",
+    "P",
+    "I",
+    "C",
+    "A",
+    "Q",
+    "K",
+    "H",
+    "B",
+    "V",
+    "E",
+    "J",
+    "U",
+    "W",
+    "T"
   ],
-  "program": "Y = free()\nS = free()\nX = free()\nQ = angle_bisector_foot(Y, X, S)",
+  "program": "X = free()\nO = free()\nY = free()\nZ = free()\nN = free()\nS = free()\nM = free()\nD = free()\nF = free()\nG = free()\nL = free()\nR = angle_bisector_foot(X, L, D)\nP = midpoint(Z, N)\nI = free()\nC = free()\nA = midpoint(Z, I)\nQ = orthocenter(Z, I, N)\nK = reflection(N, Z, I)\nH = circumcircle(Z, I, N)\nB = midpoint(I, N)\nV = circle_point(H)\nE = free()\nJ = foot(N, Z, I)\nU = centroid(Z, I, N)\nW = circumcenter(Z, I, N)\nT = rotate(N, J, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, Q, S)",
+      "claim": "collinear(X, R, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,88 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, X, Q, S, X, Q)",
+      "claim": "collinear(Z, A, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, I, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, I, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, I, N, V)",
       "draw": [
         {
           "objs": [
-            "YXQ",
-            "SXQ"
+            "Z",
+            "I",
+            "N",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(X, L, R, D, L, R)",
+      "draw": [
+        {
+          "objs": [
+            "XLR",
+            "DLR"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(Z, N, Z, K)",
+      "draw": [
+        {
+          "objs": [
+            "ZN",
+            "ZK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(R, O, W, C, O, L)",
+    "expression": "eq_angle(L, D, W, L, W, D)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(R, O, W, C, O, L)",
+  "goal": "eq_angle(L, D, W, L, W, D)",
   "id": "vertical_angles_v2_0053",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3180,
-    "rule": "vertical_angles",
+    "instance_seed": 3179,
+    "program_hash": "95b5eddfa8c51162732e674f5149e0163ceeef54c8ad3d9d0d2a8952ed2554bb",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 53",
+  "name": "Synthetic isosceles base angles 53",
   "objects": [
-    "W",
-    "O",
+    "D",
+    "T",
     "L",
+    "Z",
+    "Q",
+    "H",
+    "O",
+    "M",
+    "P",
+    "U",
+    "J",
+    "S",
+    "G",
+    "Y",
+    "X",
+    "K",
+    "N",
+    "E",
+    "B",
+    "A",
+    "I",
     "R",
+    "W",
+    "F",
+    "V",
     "C"
   ],
-  "program": "W = free()\nO = free()\nL = rotate(W, O, 180)\nR = free()\nC = rotate(R, O, 180)",
+  "program": "D = free()\nT = free()\nL = free()\nZ = free()\nQ = free()\nH = midpoint(L, D)\nO = free()\nM = free()\nP = free()\nU = orthocenter(P, L, D)\nJ = centroid(P, L, D)\nS = foot(D, P, L)\nG = rotate(D, S, 90)\nY = circumcenter(P, L, D)\nX = midpoint(P, L)\nK = free()\nN = circumcircle(P, L, D)\nE = free()\nB = rotate(Z, K, 180)\nA = free()\nI = rotate(Y, P, 270)\nR = free()\nW = reflection(D, P, L)\nF = circle_point(N)\nV = midpoint(P, D)\nC = rotate(R, K, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, O, C)",
+      "claim": "collinear(R, K, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(W, O, L)",
+      "claim": "collinear(Z, K, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,17 +70,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(R, O, W, C, O, L)",
+      "claim": "eq_len(L, D, L, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, L, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, L, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, L, D, F)",
       "draw": [
         {
           "objs": [
-            "ROW",
-            "COL"
+            "P",
+            "L",
+            "D",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(L, D, W, L, W, D)",
+      "draw": [
+        {
+          "objs": [
+            "LDW",
+            "LWD"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(R, K, Z, C, K, B)",
+      "draw": [
+        {
+          "objs": [
+            "RKZ",
+            "CKB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",

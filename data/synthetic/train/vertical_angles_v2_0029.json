@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(Y, D, R, A, D, F)",
+    "expression": "eq_angle(U, L, D, U, D, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(Y, D, R, A, D, F)",
+  "goal": "eq_angle(U, L, D, U, D, L)",
   "id": "vertical_angles_v2_0029",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3156,
-    "rule": "vertical_angles",
+    "instance_seed": 3155,
+    "program_hash": "34346acddced1d3c96f37193f4448bb6777d0abfb1390af9900b099485fa4887",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 29",
+  "name": "Synthetic isosceles base angles 29",
   "objects": [
-    "R",
+    "E",
+    "P",
+    "U",
+    "Z",
+    "B",
+    "V",
+    "O",
+    "L",
+    "W",
+    "A",
     "D",
+    "C",
+    "M",
+    "R",
+    "K",
     "Y",
+    "Q",
+    "S",
+    "X",
     "F",
-    "A"
+    "T",
+    "J",
+    "I",
+    "H",
+    "G",
+    "N"
   ],
-  "program": "R = free()\nD = free()\nY = free()\nF = rotate(R, D, 180)\nA = rotate(Y, D, 180)",
+  "program": "E = free()\nP = free()\nU = free()\nZ = midpoint(P, U)\nB = free()\nV = free()\nO = free()\nL = free()\nW = free()\nA = orthocenter(P, U, L)\nD = reflection(L, P, U)\nC = free()\nM = circumcircle(P, U, L)\nR = circumcenter(P, U, L)\nK = centroid(P, U, L)\nY = free()\nQ = foot(L, P, U)\nS = free()\nX = rotate(L, Q, 90)\nF = circle_point(M)\nT = midpoint(P, L)\nJ = rotate(R, P, 270)\nI = rotate(C, W, 180)\nH = midpoint(U, L)\nG = rotate(Y, W, 180)\nN = angle_bisector_foot(P, U, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, D, A)",
+      "claim": "collinear(P, Z, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(R, D, F)",
+      "claim": "eq_len(U, L, U, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,79 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(Y, D, R, A, D, F)",
+      "claim": "concyclic(P, U, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, U, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, U, L, F)",
       "draw": [
         {
           "objs": [
-            "YDR",
-            "ADF"
+            "P",
+            "U",
+            "L",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(P, L, P, D)",
+      "draw": [
+        {
+          "objs": [
+            "PL",
+            "PD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(U, L, D, U, D, L)",
+      "draw": [
+        {
+          "objs": [
+            "ULD",
+            "UDL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s7",
       "kind": "derived",
       "uses": [
-        "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

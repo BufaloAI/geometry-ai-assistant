@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(T, H, T, D)",
+    "expression": "eq_angle(R, U, X, R, X, U)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(T, H, T, D)",
+  "goal": "eq_angle(R, U, X, R, X, U)",
   "id": "equal_radii_v2_0041",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 2508,
-    "rule": "equal_radii",
+    "instance_seed": 2507,
+    "program_hash": "cbf4fc24beb1fa4a4f53ca2200e361ce226e7390b8142ba9a583bb30c0462f49",
+    "rule": "isosceles_base_angles",
     "split": "train"
   },
-  "name": "Synthetic equal radii 41",
+  "name": "Synthetic isosceles base angles 41",
   "objects": [
+    "Z",
+    "R",
+    "A",
+    "P",
+    "Q",
+    "F",
+    "W",
+    "U",
+    "Y",
     "H",
-    "N",
-    "J",
-    "T",
+    "L",
     "V",
-    "D"
+    "O",
+    "C",
+    "T",
+    "M",
+    "J",
+    "B",
+    "E",
+    "X",
+    "K",
+    "S",
+    "D",
+    "I",
+    "N",
+    "G"
   ],
-  "program": "H = free()\nN = free()\nJ = free()\nT = circumcenter(H, J, N)\nV = circumcircle(H, J, N)\nD = circle_point(V)",
+  "program": "Z = free()\nR = free()\nA = free()\nP = free()\nQ = free()\nF = free()\nW = free()\nU = free()\nY = midpoint(P, U)\nH = midpoint(P, R)\nL = circumcenter(P, R, U)\nV = circumcircle(P, R, U)\nO = free()\nC = rotate(L, P, 270)\nT = free()\nM = foot(U, P, R)\nJ = circumcenter(Q, T, O)\nB = midpoint(R, U)\nE = circumcircle(Q, T, O)\nX = reflection(U, P, R)\nK = orthocenter(P, R, U)\nS = rotate(U, M, 90)\nD = circle_point(V)\nI = free()\nN = circle_point(E)\nG = free()",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(H, J, N, D)",
+      "claim": "collinear(P, H, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,115 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, H, T, D)",
+      "claim": "eq_len(R, U, R, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, R, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, R, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, M, M, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, R, U, D)",
       "draw": [
         {
           "objs": [
-            "TH",
-            "TD"
+            "P",
+            "R",
+            "U",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(U, M, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "UM",
+            "MS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(R, U, X, R, X, U)",
+      "draw": [
+        {
+          "objs": [
+            "RUX",
+            "RXU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(P, U, P, X)",
+      "draw": [
+        {
+          "objs": [
+            "PU",
+            "PX"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

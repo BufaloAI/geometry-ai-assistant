@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, E, G, U, E, G)",
+    "expression": "parallel(O, S, C, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, E, G, U, E, G)",
+  "goal": "parallel(O, S, C, L)",
   "id": "angle_bisector_equal_angles_v3_0027",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4584,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4583,
+    "program_hash": "5db6d0c38df2bfbc808b131e02edbd2452a7c33eb8247c4b19e9753160bd4f0d",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 27",
+  "name": "Synthetic triangle midsegment parallel 27",
   "objects": [
-    "A",
-    "E",
+    "P",
+    "D",
+    "C",
+    "B",
+    "K",
+    "Y",
+    "I",
+    "H",
+    "N",
+    "T",
+    "W",
+    "F",
+    "L",
+    "Z",
+    "G",
+    "X",
+    "R",
     "U",
-    "G"
+    "M",
+    "E",
+    "O",
+    "V",
+    "A",
+    "Q",
+    "J",
+    "S"
   ],
-  "program": "A = free()\nE = free()\nU = free()\nG = angle_bisector_foot(A, E, U)",
+  "program": "P = free()\nD = free()\nC = free()\nB = free()\nK = free()\nY = free()\nI = free()\nH = free()\nN = free()\nT = free()\nW = free()\nF = angle_bisector_foot(P, N, W)\nL = free()\nZ = orthocenter(H, C, L)\nG = foot(L, H, C)\nX = rotate(L, G, 90)\nR = circumcenter(H, C, L)\nU = centroid(H, C, L)\nM = circumcircle(H, C, L)\nE = rotate(R, H, 270)\nO = midpoint(H, C)\nV = circle_point(M)\nA = reflection(L, H, C)\nQ = angle_bisector_foot(H, C, L)\nJ = midpoint(C, L)\nS = midpoint(H, L)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, G, U)",
+      "claim": "collinear(P, F, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,17 +61,92 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, E, G, U, E, G)",
+      "claim": "collinear(H, O, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, O, O, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, S, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, S, S, L)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(O, S, C, L)",
       "draw": [
         {
           "objs": [
-            "AEG",
-            "UEG"
+            "OS",
+            "CL"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(H, L, H, A)",
+      "draw": [
+        {
+          "objs": [
+            "HL",
+            "HA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(P, N, F, W, N, F)",
+      "draw": [
+        {
+          "objs": [
+            "PNF",
+            "WNF"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"

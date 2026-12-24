@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(M, J, U, M, C, U)",
+    "expression": "eq_angle(A, T, P, A, U, P)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(M, J, U, M, C, U)",
+  "goal": "eq_angle(A, T, P, A, U, P)",
   "id": "inscribed_angles_same_chord_v2_0068",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3855,
+    "instance_seed": 3854,
+    "program_hash": "24cea2799f1ad90c420161ded3358b95de334dc53d3c12eacb7851265ab0d71f",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 68",
   "objects": [
-    "M",
+    "L",
+    "Z",
+    "O",
+    "Y",
+    "S",
+    "F",
+    "A",
+    "P",
     "X",
+    "D",
+    "H",
+    "T",
+    "B",
+    "W",
+    "R",
+    "G",
+    "V",
     "U",
+    "I",
+    "N",
+    "Q",
+    "K",
+    "J",
     "C",
-    "J"
+    "M",
+    "E"
   ],
-  "program": "M = free()\nX = free()\nU = rotate(M, X, 180)\nC = rotate(M, X, 60)\nJ = rotate(M, X, 30)",
+  "program": "L = free()\nZ = free()\nO = free()\nY = midpoint(Z, L)\nS = free()\nF = free()\nA = free()\nP = rotate(A, F, 180)\nX = free()\nD = free()\nH = free()\nT = rotate(A, F, 30)\nB = reflection(L, Z, D)\nW = foot(L, Z, D)\nR = midpoint(D, L)\nG = circumcenter(Z, D, L)\nV = free()\nU = rotate(A, F, 60)\nI = centroid(Z, D, L)\nN = angle_bisector_foot(Z, D, L)\nQ = rotate(G, Z, 270)\nK = rotate(L, W, 90)\nJ = orthocenter(Z, D, L)\nC = midpoint(Z, D)\nM = circumcircle(Z, D, L)\nE = circle_point(M)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(M, J, U, C)",
+      "claim": "concyclic(A, T, P, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(M, J, U, M, C, U)",
+      "claim": "eq_len(D, L, D, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(D, L, B, D, B, L)",
       "draw": [
         {
           "objs": [
-            "MJU",
-            "MCU"
+            "DLB",
+            "DBL"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(A, T, P, A, U, P)",
+      "draw": [
+        {
+          "objs": [
+            "ATP",
+            "AUP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

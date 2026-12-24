@@ -1,36 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(T, X, T, C)",
+    "expression": "eq_len(U, F, U, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(T, X, T, C)",
+  "goal": "eq_len(U, F, U, X)",
   "id": "equal_radii_v1_0044",
   "metadata": {
+    "base_rule": "equal_radii",
     "category": "synthetic",
     "family": "equal_radii_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 2401,
-    "rule": "equal_radii",
+    "instance_seed": 2400,
+    "program_hash": "aec7f269bd647998b806ce1821fbb35927afe07b89df74f76eee41e0fe60fc32",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic equal radii 44",
+  "name": "Synthetic reflection equal distances 44",
   "objects": [
-    "X",
+    "O",
+    "M",
+    "H",
+    "B",
+    "W",
     "R",
-    "Y",
-    "T",
+    "Q",
+    "Z",
+    "C",
+    "I",
+    "V",
+    "U",
     "A",
-    "C"
+    "D",
+    "F",
+    "S",
+    "X",
+    "J",
+    "Y",
+    "P",
+    "L",
+    "N",
+    "E",
+    "K",
+    "T",
+    "G"
   ],
-  "program": "X = free()\nR = free()\nY = free()\nT = circumcenter(X, Y, R)\nA = circumcircle(X, Y, R)\nC = circle_point(A)",
+  "program": "O = free()\nM = free()\nH = free()\nB = free()\nW = free()\nR = free()\nQ = free()\nZ = free()\nC = free()\nI = free()\nV = circumcircle(H, R, O)\nU = free()\nA = midpoint(U, I)\nD = circle_point(V)\nF = free()\nS = circumcenter(H, R, O)\nX = reflection(F, U, I)\nJ = circumcircle(U, I, F)\nY = orthocenter(U, I, F)\nP = circumcenter(U, I, F)\nL = foot(F, U, I)\nN = rotate(F, L, 90)\nE = circle_point(J)\nK = centroid(U, I, F)\nT = midpoint(I, F)\nG = midpoint(U, F)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(X, Y, R, C)",
+      "claim": "collinear(U, A, I)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -39,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(T, X, T, C)",
+      "claim": "perp(F, L, L, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, F, U, X)",
       "draw": [
         {
           "objs": [
-            "TX",
-            "TC"
+            "UF",
+            "UX"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(F, L, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "FL",
+            "LN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

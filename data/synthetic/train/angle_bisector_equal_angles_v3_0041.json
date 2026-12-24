@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, O, Q, Z, O, Q)",
+    "expression": "angle_is(A, C, P, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, O, Q, Z, O, Q)",
+  "goal": "angle_is(A, C, P, 90.0)",
   "id": "angle_bisector_equal_angles_v3_0041",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4598,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4597,
+    "program_hash": "922e09bd989f56bb4f6d9ff2c4df8682e625a85d465a2536706b6597fd5c5bbe",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 41",
+  "name": "Synthetic perpendicular right angle 41",
   "objects": [
-    "O",
-    "I",
+    "D",
+    "S",
+    "F",
     "Z",
-    "Q"
+    "G",
+    "I",
+    "X",
+    "L",
+    "A",
+    "R",
+    "M",
+    "U",
+    "N",
+    "O",
+    "T",
+    "E",
+    "Q",
+    "V",
+    "K",
+    "H",
+    "W",
+    "Y",
+    "J",
+    "B",
+    "C",
+    "P"
   ],
-  "program": "O = free()\nI = free()\nZ = free()\nQ = angle_bisector_foot(I, O, Z)",
+  "program": "D = free()\nS = free()\nF = free()\nZ = free()\nG = free()\nI = free()\nX = free()\nL = free()\nA = free()\nR = free()\nM = free()\nU = angle_bisector_foot(L, X, Z)\nN = free()\nO = angle_bisector_foot(N, M, A)\nT = centroid(N, M, A)\nE = midpoint(N, M)\nQ = circumcircle(N, M, A)\nV = circumcenter(N, M, A)\nK = midpoint(M, A)\nH = circle_point(Q)\nW = midpoint(N, A)\nY = reflection(A, N, M)\nJ = orthocenter(N, M, A)\nB = rotate(V, N, 270)\nC = foot(A, N, M)\nP = rotate(A, C, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(I, Q, Z)",
+      "claim": "concyclic(N, M, A)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,61 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, O, Q, Z, O, Q)",
+      "claim": "concyclic(N, M, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, C, C, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, M, A, H)",
       "draw": [
         {
           "objs": [
-            "IOQ",
-            "ZOQ"
+            "N",
+            "M",
+            "A",
+            "H"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(A, C, P, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AC",
+            "CP"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

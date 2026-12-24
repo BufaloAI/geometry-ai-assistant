@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(M, U, O, Y, U, O)",
+    "expression": "eq_angle(Z, F, A, W, F, A)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(M, U, O, Y, U, O)",
+  "goal": "eq_angle(Z, F, A, W, F, A)",
   "id": "angle_bisector_equal_angles_v3_0101",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 4658,
+    "instance_seed": 4657,
+    "program_hash": "0c71c4262aee4bc9dbe2848bf4393e5f7f283c98f28f8f05d68afa61128082ea",
     "rule": "angle_bisector_equal_angles",
     "split": "in_family_test"
   },
   "name": "Synthetic angle bisector equal angles 101",
   "objects": [
-    "U",
     "M",
+    "Z",
+    "N",
+    "U",
+    "W",
+    "H",
+    "F",
+    "C",
+    "A",
+    "I",
+    "E",
     "Y",
-    "O"
+    "S",
+    "Q",
+    "V",
+    "X",
+    "B",
+    "J",
+    "K",
+    "R",
+    "G",
+    "O",
+    "P",
+    "L",
+    "T",
+    "D"
   ],
-  "program": "U = free()\nM = free()\nY = free()\nO = angle_bisector_foot(M, U, Y)",
+  "program": "M = free()\nZ = free()\nN = free()\nU = free()\nW = free()\nH = free()\nF = free()\nC = free()\nA = angle_bisector_foot(Z, F, W)\nI = free()\nE = orthocenter(Z, F, W)\nY = circumcenter(Z, F, W)\nS = reflection(W, Z, F)\nQ = midpoint(Z, W)\nV = free()\nX = rotate(Y, Z, 270)\nB = centroid(Z, F, W)\nJ = midpoint(Z, F)\nK = foot(W, Z, F)\nR = free()\nG = midpoint(F, W)\nO = circumcircle(Z, F, W)\nP = circle_point(O)\nL = rotate(W, K, 90)\nT = free()\nD = angle_bisector_foot(C, I, U)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(M, O, Y)",
+      "claim": "collinear(C, D, U)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,20 +61,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(M, U, O, Y, U, O)",
+      "claim": "eq_len(F, W, F, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(W, K, K, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Z, A, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, W, S, F, S, W)",
       "draw": [
         {
           "objs": [
-            "MUO",
-            "YUO"
+            "FWS",
+            "FSW"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(C, I, D, U, I, D)",
+      "draw": [
+        {
+          "objs": [
+            "CID",
+            "UID"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
       "kind": "derived",
       "uses": [
         "s1"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(W, K, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WK",
+            "KL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(Z, F, A, W, F, A)",
+      "draw": [
+        {
+          "objs": [
+            "ZFA",
+            "WFA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
       ],
       "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }

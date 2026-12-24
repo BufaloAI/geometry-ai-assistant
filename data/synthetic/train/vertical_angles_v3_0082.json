@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, J, R, P, J, I)",
+    "expression": "eq_angle(D, L, T, K, L, T)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, J, R, P, J, I)",
+  "goal": "eq_angle(D, L, T, K, L, T)",
   "id": "vertical_angles_v3_0082",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3319,
-    "rule": "vertical_angles",
+    "instance_seed": 3318,
+    "program_hash": "4ea638e5263bdd16664d7ef204ed258cff9aff46864296e592ab521393b39d29",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 82",
+  "name": "Synthetic angle bisector equal angles 82",
   "objects": [
+    "O",
     "R",
+    "Y",
+    "V",
+    "F",
+    "N",
+    "X",
+    "L",
+    "D",
+    "Z",
     "K",
-    "J",
+    "P",
     "I",
-    "P"
+    "U",
+    "Q",
+    "J",
+    "T",
+    "W",
+    "A",
+    "B",
+    "G",
+    "H",
+    "E",
+    "M",
+    "C",
+    "S"
   ],
-  "program": "R = free()\nK = free()\nJ = free()\nI = rotate(R, J, 180)\nP = rotate(K, J, 180)",
+  "program": "O = free()\nR = free()\nY = free()\nV = free()\nF = free()\nN = free()\nX = free()\nL = free()\nD = free()\nZ = free()\nK = free()\nP = midpoint(D, L)\nI = midpoint(D, K)\nU = orthocenter(D, L, K)\nQ = midpoint(L, K)\nJ = centroid(D, L, K)\nT = angle_bisector_foot(D, L, K)\nW = rotate(N, Z, 180)\nA = reflection(K, D, L)\nB = circumcircle(D, L, K)\nG = circle_point(B)\nH = rotate(V, Z, 180)\nE = foot(K, D, L)\nM = circumcenter(D, L, K)\nC = rotate(M, D, 270)\nS = rotate(K, E, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(K, J, P)",
+      "claim": "collinear(V, Z, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(R, J, I)",
+      "claim": "collinear(N, Z, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,50 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, J, R, P, J, I)",
+      "claim": "collinear(D, T, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(V, Z, N, H, Z, W)",
       "draw": [
         {
           "objs": [
-            "KJR",
-            "PJI"
+            "VZN",
+            "HZW"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
       "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+    },
+    {
+      "claim": "eq_angle(D, L, T, K, L, T)",
+      "draw": [
+        {
+          "objs": [
+            "DLT",
+            "KLT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

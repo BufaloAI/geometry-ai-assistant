@@ -1,45 +1,67 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(N, W, J, N, S, R)",
+    "expression": "angle_is(C, Z, P, 90.0)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "parallel(S, R, W, J)"
-  ],
-  "goal": "eq_angle(N, W, J, N, S, R)",
+  "givens": [],
+  "goal": "angle_is(C, Z, P, 90.0)",
   "id": "alternate_interior_angles_v1_0105",
   "metadata": {
+    "base_rule": "alternate_interior_angles",
     "category": "synthetic",
     "family": "alternate_interior_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 3452,
-    "rule": "alternate_interior_angles",
+    "instance_seed": 3451,
+    "program_hash": "9e1c069a2637d1ab7cc313a3755a46b4bfbbfb965779cdc538bf6b0d8ca29196",
+    "rule": "perpendicular_right_angle",
     "split": "in_family_test"
   },
-  "name": "Synthetic alternate interior angles 105",
+  "name": "Synthetic perpendicular right angle 105",
   "objects": [
-    "N",
-    "R",
+    "K",
+    "B",
+    "J",
+    "D",
+    "V",
+    "X",
+    "F",
+    "U",
+    "C",
+    "O",
+    "T",
+    "L",
+    "E",
+    "I",
+    "H",
+    "G",
     "S",
+    "Z",
+    "R",
+    "Y",
+    "N",
+    "M",
     "W",
-    "J"
+    "Q",
+    "P",
+    "A"
   ],
-  "program": "N = free()\nR = free()\nS = free()\nW = midpoint(N, S)\nJ = midpoint(N, R)",
+  "program": "K = free()\nB = free()\nJ = free()\nD = free()\nV = free()\nX = free()\nF = free()\nU = free()\nC = free()\nO = free()\nT = midpoint(K, C)\nL = free()\nE = midpoint(U, B)\nI = free()\nH = circumcircle(I, K, C)\nG = centroid(I, K, C)\nS = midpoint(I, C)\nZ = foot(C, I, K)\nR = orthocenter(I, K, C)\nY = circle_point(H)\nN = midpoint(U, O)\nM = reflection(C, I, K)\nW = circumcenter(I, K, C)\nQ = midpoint(I, K)\nP = rotate(C, Z, 90)\nA = rotate(W, I, 270)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "parallel(S, R, W, J)",
+      "claim": "concyclic(I, K, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(N, W, S)",
+      "claim": "concyclic(I, K, Y)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -48,43 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(N, J, R)",
-      "draw": [
-        {
-          "objs": [
-            "N",
-            "R"
-          ],
-          "op": "add_line"
-        }
-      ],
+      "claim": "perp(C, Z, Z, P)",
+      "draw": [],
       "id": "s3",
-      "kind": "proposed",
-      "uses": [
-        "s1",
-        "s2"
-      ],
-      "why": "Proposed auxiliary construction for alternate_interior_angles."
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(N, W, J, N, S, R)",
+      "claim": "concyclic(I, K, C, Y)",
       "draw": [
         {
           "objs": [
-            "NWJ",
-            "NSR"
+            "I",
+            "K",
+            "C",
+            "Y"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
       "id": "s4",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(C, Z, P, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CZ",
+            "ZP"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
         "s3"
       ],
-      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

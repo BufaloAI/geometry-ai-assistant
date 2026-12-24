@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(B, X, K, B, V, K)",
+    "expression": "concyclic(X, J, K, Z)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(B, X, K, B, V, K)",
+  "goal": "concyclic(X, J, K, Z)",
   "id": "cyclic_quadrilateral_same_chord_angles_v1_0009",
   "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
     "category": "synthetic",
     "family": "cyclic_quadrilateral_same_chord_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 5546,
-    "rule": "cyclic_quadrilateral_same_chord_angles",
+    "instance_seed": 5545,
+    "program_hash": "b93fb62d99a014eeaec5a0bf042be783b0ed9100988c78cd25adae0501d0daa7",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "held_out_test"
   },
-  "name": "Synthetic cyclic quadrilateral same chord angles 9",
+  "name": "Synthetic cyclic quadrilateral closure 9",
   "objects": [
+    "U",
     "B",
-    "N",
-    "X",
+    "V",
     "K",
-    "V"
+    "F",
+    "W",
+    "J",
+    "C",
+    "X",
+    "E",
+    "I",
+    "D",
+    "O",
+    "L",
+    "M",
+    "Y",
+    "T",
+    "S",
+    "R",
+    "N",
+    "G",
+    "H",
+    "A",
+    "Z",
+    "Q",
+    "P"
   ],
-  "program": "B = free()\nN = free()\nX = rotate(B, N, 60)\nK = rotate(B, N, 180)\nV = rotate(B, N, 120)",
+  "program": "U = free()\nB = free()\nV = free()\nK = free()\nF = free()\nW = free()\nJ = free()\nC = midpoint(J, K)\nX = free()\nE = midpoint(X, J)\nI = free()\nD = free()\nO = angle_bisector_foot(X, J, K)\nL = reflection(K, X, J)\nM = foot(K, X, J)\nY = free()\nT = centroid(X, J, K)\nS = circumcenter(X, J, K)\nR = free()\nN = rotate(R, Y, 60)\nG = rotate(R, Y, 180)\nH = circumcircle(X, J, K)\nA = rotate(S, X, 270)\nZ = circle_point(H)\nQ = midpoint(X, K)\nP = rotate(R, Y, 120)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(B, X, K, V)",
+      "claim": "concyclic(X, J, K)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,34 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(B, X, K, B, V, K)",
+      "claim": "concyclic(X, J, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(X, J, K, Z)",
       "draw": [
         {
           "objs": [
-            "BXK",
-            "BVK"
+            "X",
+            "J",
+            "K",
+            "Z"
           ],
-          "op": "mark_equal_angle"
+          "op": "highlight"
         }
       ],
-      "id": "s2",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

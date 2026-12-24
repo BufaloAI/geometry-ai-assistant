@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(I, X, T, L, X, T)",
+    "expression": "eq_len(I, X, I, M)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(I, X, T, L, X, T)",
+  "goal": "eq_len(I, X, I, M)",
   "id": "angle_bisector_equal_angles_v2_0085",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4532,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4531,
+    "program_hash": "091ddd26d6441cbe28bc7aa02af1c93a3704b179da3054fd8ef3955bd7d3c00f",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic angle bisector equal angles 85",
+  "name": "Synthetic reflection equal distances 85",
   "objects": [
+    "T",
+    "H",
+    "E",
     "I",
-    "L",
+    "N",
     "X",
-    "T"
+    "P",
+    "Q",
+    "W",
+    "F",
+    "C",
+    "A",
+    "L",
+    "B",
+    "U",
+    "Y",
+    "D",
+    "V",
+    "Z",
+    "M",
+    "S",
+    "O",
+    "K",
+    "J",
+    "R",
+    "G"
   ],
-  "program": "I = free()\nL = free()\nX = free()\nT = angle_bisector_foot(I, X, L)",
+  "program": "T = free()\nH = free()\nE = free()\nI = free()\nN = free()\nX = free()\nP = midpoint(I, X)\nQ = free()\nW = free()\nF = free()\nC = angle_bisector_foot(I, F, X)\nA = free()\nL = free()\nB = midpoint(F, X)\nU = circumcircle(I, F, X)\nY = circle_point(U)\nD = foot(X, I, F)\nV = circumcenter(I, F, X)\nZ = midpoint(I, F)\nM = reflection(X, I, F)\nS = rotate(V, I, 270)\nO = free()\nK = orthocenter(I, F, X)\nJ = rotate(X, D, 90)\nR = angle_bisector_foot(O, H, L)\nG = centroid(I, F, X)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(I, T, L)",
+      "claim": "collinear(I, Z, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,136 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(I, X, T, L, X, T)",
+      "claim": "eq_len(I, Z, Z, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, P, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, P, P, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, F, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, F, Y)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, D, D, J)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, X, I, M)",
       "draw": [
         {
           "objs": [
-            "IXT",
-            "LXT"
+            "IX",
+            "IM"
           ],
-          "op": "mark_equal_angle"
+          "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(I, F, X, Y)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "F",
+            "X",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(Z, P, F, X)",
+      "draw": [
+        {
+          "objs": [
+            "ZP",
+            "FX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(X, D, J, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "XD",
+            "DJ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

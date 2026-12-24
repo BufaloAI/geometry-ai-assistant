@@ -1,34 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(A, R, L, C, R, L)",
+    "expression": "eq_len(R, O, R, L)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(A, R, L, C, R, L)",
+  "goal": "eq_len(R, O, R, L)",
   "id": "angle_bisector_equal_angles_v1_0102",
   "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
     "category": "synthetic",
     "family": "angle_bisector_equal_angles_v1",
     "family_variant": 1,
     "generator_seed": 2026,
-    "instance_seed": 4439,
-    "rule": "angle_bisector_equal_angles",
+    "instance_seed": 4438,
+    "program_hash": "cb812c0a384974eb48096914063280863e9cc63ec0c94ad1370451e3a3b3c838",
+    "rule": "reflection_equal_distances",
     "split": "in_family_test"
   },
-  "name": "Synthetic angle bisector equal angles 102",
+  "name": "Synthetic reflection equal distances 102",
   "objects": [
+    "X",
+    "E",
     "R",
+    "F",
+    "N",
     "A",
-    "C",
-    "L"
+    "S",
+    "B",
+    "P",
+    "O",
+    "Z",
+    "Y",
+    "D",
+    "W",
+    "U",
+    "K",
+    "G",
+    "J",
+    "H",
+    "I",
+    "M",
+    "L",
+    "T",
+    "Q",
+    "V",
+    "C"
   ],
-  "program": "R = free()\nA = free()\nC = free()\nL = angle_bisector_foot(A, R, C)",
+  "program": "X = free()\nE = free()\nR = free()\nF = free()\nN = free()\nA = free()\nS = free()\nB = free()\nP = free()\nO = free()\nZ = free()\nY = midpoint(R, O)\nD = free()\nW = free()\nU = foot(O, R, W)\nK = rotate(O, U, 90)\nG = midpoint(R, W)\nJ = centroid(R, W, O)\nH = free()\nI = circumcircle(R, W, O)\nM = circle_point(I)\nL = reflection(O, R, W)\nT = circumcenter(R, W, O)\nQ = angle_bisector_foot(R, W, O)\nV = angle_bisector_foot(X, Z, S)\nC = midpoint(W, O)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, L, C)",
+      "claim": "collinear(R, G, W)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -37,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(A, R, L, C, R, L)",
+      "claim": "eq_len(W, O, W, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(W, O, L, W, L, O)",
       "draw": [
         {
           "objs": [
-            "ARL",
-            "CRL"
+            "WOL",
+            "WLO"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(R, O, R, L)",
+      "draw": [
+        {
+          "objs": [
+            "RO",
+            "RL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

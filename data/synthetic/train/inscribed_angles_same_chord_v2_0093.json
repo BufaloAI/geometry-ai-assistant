@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(C, L, X, C, Y, X)",
+    "expression": "eq_angle(M, T, Q, F, T, Q)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(C, L, X, C, Y, X)",
+  "goal": "eq_angle(M, T, Q, F, T, Q)",
   "id": "inscribed_angles_same_chord_v2_0093",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3880,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3879,
+    "program_hash": "38d0676b6753eb04126d6b9869546e70efe31e3cdec5dc4650800cac92dae465",
+    "rule": "angle_bisector_equal_angles",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 93",
+  "name": "Synthetic angle bisector equal angles 93",
   "objects": [
-    "C",
-    "K",
-    "L",
     "Y",
-    "X"
+    "M",
+    "B",
+    "T",
+    "D",
+    "E",
+    "C",
+    "V",
+    "W",
+    "F",
+    "H",
+    "U",
+    "R",
+    "J",
+    "P",
+    "Z",
+    "N",
+    "Q",
+    "L",
+    "X",
+    "O",
+    "S",
+    "G",
+    "K",
+    "I",
+    "A"
   ],
-  "program": "C = free()\nK = free()\nL = rotate(C, K, 30)\nY = rotate(C, K, 60)\nX = rotate(C, K, 180)",
+  "program": "Y = free()\nM = free()\nB = free()\nT = free()\nD = free()\nE = midpoint(M, T)\nC = free()\nV = free()\nW = free()\nF = free()\nH = foot(F, M, T)\nU = free()\nR = reflection(F, M, T)\nJ = midpoint(M, F)\nP = rotate(W, C, 180)\nZ = midpoint(T, F)\nN = rotate(F, H, 90)\nQ = angle_bisector_foot(M, T, F)\nL = circumcenter(M, T, F)\nX = rotate(W, C, 60)\nO = centroid(M, T, F)\nS = free()\nG = circumcircle(M, T, F)\nK = rotate(W, C, 30)\nI = rotate(L, M, 270)\nA = circle_point(G)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(C, L, X, Y)",
+      "claim": "collinear(M, E, T)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,97 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(C, L, X, C, Y, X)",
+      "claim": "eq_len(M, E, E, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, J, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, J, J, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, Q, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, E, F, T)",
       "draw": [
         {
           "objs": [
-            "CLX",
-            "CYX"
+            "JE",
+            "FT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(M, T, Q, F, T, Q)",
+      "draw": [
+        {
+          "objs": [
+            "MTQ",
+            "FTQ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(M, F, M, R)",
+      "draw": [
+        {
+          "objs": [
+            "MF",
+            "MR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

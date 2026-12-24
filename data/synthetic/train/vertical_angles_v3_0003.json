@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(V, I, M, O, I, K)",
+    "expression": "concyclic(K, D, C, X)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(V, I, M, O, I, K)",
+  "goal": "concyclic(K, D, C, X)",
   "id": "vertical_angles_v3_0003",
   "metadata": {
+    "base_rule": "vertical_angles",
     "category": "synthetic",
     "family": "vertical_angles_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3240,
-    "rule": "vertical_angles",
+    "instance_seed": 3239,
+    "program_hash": "36722eb02020bdc9668e106da483f6e2e121bf10d1b21b33dc8025831934e075",
+    "rule": "cyclic_quadrilateral_closure",
     "split": "train"
   },
-  "name": "Synthetic vertical angles 3",
+  "name": "Synthetic cyclic quadrilateral closure 3",
   "objects": [
+    "A",
     "I",
-    "M",
     "K",
+    "C",
+    "D",
+    "U",
+    "Z",
+    "Y",
+    "J",
+    "Q",
+    "H",
+    "R",
+    "E",
     "V",
-    "O"
+    "L",
+    "B",
+    "F",
+    "M",
+    "X",
+    "O",
+    "W",
+    "P",
+    "N",
+    "T",
+    "G",
+    "S"
   ],
-  "program": "I = free()\nM = free()\nK = rotate(M, I, 180)\nV = free()\nO = rotate(V, I, 180)",
+  "program": "A = free()\nI = free()\nK = free()\nC = free()\nD = free()\nU = free()\nZ = reflection(C, K, D)\nY = midpoint(D, C)\nJ = angle_bisector_foot(K, D, C)\nQ = foot(C, K, D)\nH = free()\nR = free()\nE = circumcenter(K, D, C)\nV = midpoint(K, C)\nL = circumcircle(K, D, C)\nB = rotate(C, Q, 90)\nF = free()\nM = free()\nX = circle_point(L)\nO = centroid(K, D, C)\nW = rotate(E, K, 270)\nP = orthocenter(K, D, C)\nN = midpoint(K, D)\nT = free()\nG = rotate(T, I, 180)\nS = rotate(F, I, 180)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, I, O)",
+      "claim": "concyclic(K, D, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(M, I, K)",
+      "claim": "concyclic(K, D, X)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,23 +70,52 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(V, I, M, O, I, K)",
+      "claim": "collinear(K, J, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(K, D, J, C, D, J)",
       "draw": [
         {
           "objs": [
-            "VIM",
-            "OIK"
+            "KDJ",
+            "CDJ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(K, D, C, X)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "D",
+            "C",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
       "kind": "derived",
       "uses": [
         "s1",
         "s2"
       ],
-      "why": "rule: vertical_angles \u2014 Vertically opposite angles are equal."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

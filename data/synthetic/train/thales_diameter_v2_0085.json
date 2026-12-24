@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(Y, J, Q, 90.0)",
+    "expression": "angle_is(N, W, R, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(Y, J, Q, 90.0)",
+  "goal": "angle_is(N, W, R, 90.0)",
   "id": "thales_diameter_v2_0085",
   "metadata": {
+    "base_rule": "thales_diameter",
     "category": "synthetic",
     "family": "thales_diameter_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 4202,
-    "rule": "thales_diameter",
+    "instance_seed": 4201,
+    "program_hash": "6cf518ef3ccd6ab018ef29b966c87406b58d47508f2e747eb59ed46b101331d3",
+    "rule": "perpendicular_right_angle",
     "split": "train"
   },
-  "name": "Synthetic thales diameter 85",
+  "name": "Synthetic perpendicular right angle 85",
   "objects": [
-    "T",
-    "Y",
-    "J",
+    "I",
+    "O",
+    "X",
+    "Q",
+    "B",
+    "L",
+    "N",
+    "K",
+    "E",
+    "D",
     "M",
-    "Q"
+    "A",
+    "F",
+    "Z",
+    "T",
+    "V",
+    "G",
+    "J",
+    "P",
+    "C",
+    "Y",
+    "S",
+    "U",
+    "W",
+    "R",
+    "H"
   ],
-  "program": "T = free()\nY = free()\nJ = free()\nM = circumcircle(Y, T, J)\nQ = antipode(Y, M)",
+  "program": "I = free()\nO = free()\nX = free()\nQ = free()\nB = free()\nL = free()\nN = free()\nK = free()\nE = angle_bisector_foot(K, X, N)\nD = circumcenter(K, X, N)\nM = rotate(D, K, 270)\nA = midpoint(X, N)\nF = free()\nZ = circumcircle(K, X, N)\nT = circle_point(Z)\nV = free()\nG = midpoint(K, N)\nJ = free()\nP = reflection(N, K, X)\nC = midpoint(K, X)\nY = circumcircle(O, L, V)\nS = free()\nU = antipode(O, Y)\nW = foot(N, K, X)\nR = rotate(N, W, 90)\nH = orthocenter(K, X, N)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(Y, T, J, Q)",
+      "claim": "collinear(K, C, X)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,22 +61,49 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(Y, J, Q, 90.0)",
+      "claim": "perp(N, W, W, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(N, W, R, 90.0)",
       "draw": [
         {
           "objs": [
-            "YJ",
-            "JQ"
+            "NW",
+            "WR"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(K, N, K, P)",
+      "draw": [
+        {
+          "objs": [
+            "KN",
+            "KP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }

@@ -1,75 +1,82 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(U, S, G, B, L, R)",
+    "expression": "eq_angle(Q, A, V, Q, V, A)",
     "unit": "relation",
     "value": 1
   },
-  "givens": [
-    "eq_angle(U, S, G, O, H, E)",
-    "eq_angle(O, H, E, B, L, R)"
-  ],
-  "goal": "eq_angle(U, S, G, B, L, R)",
+  "givens": [],
+  "goal": "eq_angle(Q, A, V, Q, V, A)",
   "id": "angle_chase_transitivity_v2_0004",
   "metadata": {
+    "base_rule": "angle_chase_transitivity",
     "category": "synthetic",
     "family": "angle_chase_transitivity_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 5611,
-    "rule": "angle_chase_transitivity",
+    "instance_seed": 5610,
+    "program_hash": "42050d77befd0ccdd47bf987998bfb5550e0d62d4ffecd125c8ba1732b0022c9",
+    "rule": "isosceles_base_angles",
     "split": "held_out_test"
   },
-  "name": "Synthetic angle chase transitivity 4",
+  "name": "Synthetic isosceles base angles 4",
   "objects": [
-    "U",
-    "V",
-    "S",
-    "H",
     "B",
-    "O",
+    "Q",
+    "I",
+    "A",
+    "M",
+    "U",
+    "F",
+    "J",
+    "P",
+    "D",
+    "T",
+    "V",
+    "Z",
+    "H",
+    "R",
+    "Y",
+    "X",
+    "C",
     "L",
+    "W",
+    "O",
     "G",
+    "S",
+    "K",
     "E",
-    "R"
+    "N"
   ],
-  "program": "U = free()\nV = free()\nS = rotate(U, V, 31)\nH = rotate(S, V, 73)\nB = rotate(U, V, 146)\nO = rotate(U, V, 73)\nL = rotate(S, V, 146)\nG = rotate(U, V, 97)\nE = rotate(G, V, 73)\nR = rotate(G, V, 146)",
+  "program": "B = free()\nQ = free()\nI = free()\nA = free()\nM = free()\nU = midpoint(Q, A)\nF = midpoint(M, A)\nJ = free()\nP = centroid(M, Q, A)\nD = circumcircle(M, Q, A)\nT = rotate(J, B, 31)\nV = reflection(A, M, Q)\nZ = circumcenter(M, Q, A)\nH = rotate(J, B, 73)\nR = rotate(J, B, 146)\nY = rotate(T, B, 73)\nX = orthocenter(M, Q, A)\nC = rotate(J, B, 97)\nL = rotate(T, B, 146)\nW = circle_point(D)\nO = rotate(C, B, 146)\nG = rotate(C, B, 73)\nS = angle_bisector_foot(M, Q, A)\nK = midpoint(M, Q)\nE = foot(A, M, Q)\nN = rotate(A, E, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_angle(U, S, G, O, H, E)",
+      "claim": "eq_len(Q, A, Q, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
+      "source": "construction",
       "uses": [],
-      "why": "Given in the problem statement."
+      "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(O, H, E, B, L, R)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "uses": [],
-      "why": "Given in the problem statement."
-    },
-    {
-      "claim": "eq_angle(U, S, G, B, L, R)",
+      "claim": "eq_angle(Q, A, V, Q, V, A)",
       "draw": [
         {
           "objs": [
-            "USG",
-            "BLR"
+            "QAV",
+            "QVA"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s3",
+      "id": "s2",
       "kind": "derived",
       "uses": [
-        "s1",
-        "s2"
+        "s1"
       ],
-      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

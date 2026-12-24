@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "parallel(P, F, R, M)",
+    "expression": "parallel(T, L, S, J)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "parallel(P, F, R, M)",
+  "goal": "parallel(T, L, S, J)",
   "id": "menelaus_midpoint_special_case_v3_0003",
   "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
     "category": "synthetic",
     "family": "menelaus_midpoint_special_case_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 5500,
-    "rule": "menelaus_midpoint_special_case",
+    "instance_seed": 5499,
+    "program_hash": "2feded8b3f62ed0d7602fa1ac89b516333371fc5149f6a6394f6bcf414e9ea99",
+    "rule": "triangle_midsegment_parallel",
     "split": "held_out_test"
   },
-  "name": "Synthetic menelaus midpoint special case 3",
+  "name": "Synthetic triangle midsegment parallel 3",
   "objects": [
-    "Y",
+    "N",
     "M",
-    "R",
+    "H",
+    "Y",
+    "O",
+    "G",
+    "S",
+    "K",
     "P",
-    "F"
+    "V",
+    "X",
+    "D",
+    "Q",
+    "B",
+    "A",
+    "E",
+    "U",
+    "J",
+    "T",
+    "F",
+    "Z",
+    "I",
+    "C",
+    "R",
+    "W",
+    "L"
   ],
-  "program": "Y = free()\nM = free()\nR = free()\nP = midpoint(Y, R)\nF = midpoint(Y, M)",
+  "program": "N = free()\nM = free()\nH = free()\nY = free()\nO = free()\nG = free()\nS = free()\nK = free()\nP = foot(N, K, M)\nV = reflection(N, K, M)\nX = free()\nD = circumcircle(K, M, N)\nQ = circle_point(D)\nB = free()\nA = orthocenter(K, M, N)\nE = circumcenter(K, M, N)\nU = free()\nJ = free()\nT = midpoint(U, S)\nF = centroid(K, M, N)\nZ = midpoint(K, N)\nI = free()\nC = angle_bisector_foot(K, M, N)\nR = midpoint(M, N)\nW = midpoint(K, M)\nL = midpoint(U, J)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(Y, P, R)",
+      "claim": "collinear(U, T, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,7 +61,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, P, P, R)",
+      "claim": "eq_len(U, T, T, S)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -47,7 +70,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, F, M)",
+      "claim": "collinear(U, L, J)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -56,7 +79,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, F, F, M)",
+      "claim": "eq_len(U, L, L, J)",
       "draw": [],
       "id": "s4",
       "kind": "given",
@@ -65,17 +88,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "parallel(P, F, R, M)",
+      "claim": "concyclic(K, M, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, M, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, C, N)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(T, L, S, J)",
       "draw": [
         {
           "objs": [
-            "PF",
-            "RM"
+            "TL",
+            "SJ"
           ],
           "op": "mark_parallel"
         }
       ],
-      "id": "s5",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1",
@@ -83,7 +133,46 @@
         "s3",
         "s4"
       ],
-      "why": "rule: menelaus_midpoint_special_case \u2014 The midpoint special case of Menelaus gives the triangle midsegment parallel to the third side."
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(K, M, C, N, M, C)",
+      "draw": [
+        {
+          "objs": [
+            "KMC",
+            "NMC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(K, M, N, Q)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "M",
+            "N",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

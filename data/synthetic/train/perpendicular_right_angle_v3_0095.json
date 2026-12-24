@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "angle_is(F, J, K, 90.0)",
+    "expression": "angle_is(N, K, Z, 90.0)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "angle_is(F, J, K, 90.0)",
+  "goal": "angle_is(N, K, Z, 90.0)",
   "id": "perpendicular_right_angle_v3_0095",
   "metadata": {
+    "base_rule": "perpendicular_right_angle",
     "category": "synthetic",
     "family": "perpendicular_right_angle_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3002,
+    "instance_seed": 3001,
+    "program_hash": "1c19e76207f8e4b7ffaa8f5331c5198327c3b35845a45c78aa44e56057dca98d",
     "rule": "perpendicular_right_angle",
     "split": "train"
   },
   "name": "Synthetic perpendicular right angle 95",
   "objects": [
+    "N",
+    "I",
+    "H",
+    "C",
     "J",
+    "P",
+    "G",
+    "W",
+    "K",
+    "X",
+    "Z",
+    "A",
+    "S",
+    "V",
+    "T",
+    "Y",
+    "M",
+    "U",
+    "B",
+    "O",
+    "R",
+    "D",
+    "Q",
+    "L",
     "F",
-    "K"
+    "E"
   ],
-  "program": "J = free()\nF = free()\nK = rotate(F, J, 90)",
+  "program": "N = free()\nI = free()\nH = free()\nC = free()\nJ = free()\nP = midpoint(C, H)\nG = free()\nW = free()\nK = free()\nX = free()\nZ = rotate(N, K, 90)\nA = free()\nS = angle_bisector_foot(C, A, H)\nV = circumcenter(C, A, H)\nT = rotate(V, C, 270)\nY = circumcircle(C, A, H)\nM = free()\nU = midpoint(A, H)\nB = foot(H, C, A)\nO = free()\nR = rotate(H, B, 90)\nD = orthocenter(C, A, H)\nQ = circle_point(Y)\nL = reflection(H, C, A)\nF = free()\nE = midpoint(C, A)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "perp(F, J, J, K)",
+      "claim": "perp(N, K, K, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,17 +61,83 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "angle_is(F, J, K, 90.0)",
+      "claim": "eq_len(A, H, A, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, A, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, A, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, A, H, Q)",
       "draw": [
         {
           "objs": [
-            "FJ",
-            "JK"
+            "C",
+            "A",
+            "H",
+            "Q"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(A, H, L, A, L, H)",
+      "draw": [
+        {
+          "objs": [
+            "AHL",
+            "ALH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(N, K, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NK",
+            "KZ"
           ],
           "op": "mark_right"
         }
       ],
-      "id": "s2",
+      "id": "s7",
       "kind": "derived",
       "uses": [
         "s1"

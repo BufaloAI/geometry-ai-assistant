@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(F, K, G, F, C, G)",
+    "expression": "eq_angle(F, V, R, F, E, R)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(F, K, G, F, C, G)",
+  "goal": "eq_angle(F, V, R, F, E, R)",
   "id": "inscribed_angles_same_chord_v3_0063",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v3",
     "family_variant": 3,
     "generator_seed": 2026,
-    "instance_seed": 3960,
+    "instance_seed": 3959,
+    "program_hash": "875953489fc2a28b43738214f24ac621418b87ff87ae96df2ca7c731e89be226",
     "rule": "inscribed_angles_same_chord",
     "split": "train"
   },
   "name": "Synthetic inscribed angles same chord 63",
   "objects": [
+    "W",
+    "N",
+    "U",
+    "K",
+    "P",
     "D",
-    "F",
-    "G",
+    "H",
     "C",
-    "K"
+    "F",
+    "V",
+    "Y",
+    "E",
+    "B",
+    "Z",
+    "J",
+    "S",
+    "M",
+    "L",
+    "O",
+    "T",
+    "R",
+    "A",
+    "X",
+    "G",
+    "Q",
+    "I"
   ],
-  "program": "D = free()\nF = free()\nG = rotate(F, D, 180)\nC = rotate(F, D, 60)\nK = rotate(F, D, 30)",
+  "program": "W = free()\nN = free()\nU = free()\nK = free()\nP = free()\nD = free()\nH = midpoint(N, U)\nC = free()\nF = free()\nV = rotate(F, P, 30)\nY = free()\nE = rotate(F, P, 60)\nB = free()\nZ = free()\nJ = circumcenter(Z, N, U)\nS = midpoint(Z, U)\nM = angle_bisector_foot(Z, N, U)\nL = orthocenter(Z, N, U)\nO = midpoint(Z, N)\nT = foot(U, Z, N)\nR = rotate(F, P, 180)\nA = free()\nX = circumcircle(Z, N, U)\nG = circle_point(X)\nQ = rotate(U, T, 90)\nI = reflection(U, Z, N)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(F, K, G, C)",
+      "claim": "concyclic(F, V, R, E)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,44 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(F, K, G, F, C, G)",
+      "claim": "collinear(Z, O, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, U, Z, I)",
       "draw": [
         {
           "objs": [
-            "FKG",
-            "FCG"
+            "ZU",
+            "ZI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(F, V, R, F, E, R)",
+      "draw": [
+        {
+          "objs": [
+            "FVR",
+            "FER"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s4",
       "kind": "derived",
       "uses": [
         "s1"

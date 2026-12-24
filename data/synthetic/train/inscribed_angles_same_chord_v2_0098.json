@@ -1,35 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_angle(K, G, N, K, I, N)",
+    "expression": "parallel(T, Y, A, M)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_angle(K, G, N, K, I, N)",
+  "goal": "parallel(T, Y, A, M)",
   "id": "inscribed_angles_same_chord_v2_0098",
   "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
     "category": "synthetic",
     "family": "inscribed_angles_same_chord_v2",
     "family_variant": 2,
     "generator_seed": 2026,
-    "instance_seed": 3885,
-    "rule": "inscribed_angles_same_chord",
+    "instance_seed": 3884,
+    "program_hash": "b9e25358ea990ae2b49b0a0db5f0ddd67b76663558cd2718697d71f166e4d72e",
+    "rule": "triangle_midsegment_parallel",
     "split": "train"
   },
-  "name": "Synthetic inscribed angles same chord 98",
+  "name": "Synthetic triangle midsegment parallel 98",
   "objects": [
+    "V",
+    "U",
+    "W",
+    "M",
     "K",
+    "Z",
+    "S",
+    "D",
+    "Y",
+    "J",
+    "H",
+    "Q",
+    "O",
+    "L",
+    "F",
+    "A",
+    "B",
     "P",
     "G",
+    "T",
+    "I",
+    "R",
+    "X",
     "N",
-    "I"
+    "C",
+    "E"
   ],
-  "program": "K = free()\nP = free()\nG = rotate(K, P, 30)\nN = rotate(K, P, 180)\nI = rotate(K, P, 60)",
+  "program": "V = free()\nU = free()\nW = free()\nM = free()\nK = free()\nZ = free()\nS = rotate(V, Z, 30)\nD = free()\nY = midpoint(W, M)\nJ = rotate(V, Z, 180)\nH = free()\nQ = free()\nO = free()\nL = rotate(V, Z, 60)\nF = free()\nA = free()\nB = centroid(W, M, A)\nP = reflection(A, W, M)\nG = midpoint(M, A)\nT = midpoint(W, A)\nI = circumcircle(W, M, A)\nR = orthocenter(W, M, A)\nX = circumcenter(W, M, A)\nN = foot(A, W, M)\nC = rotate(A, N, 90)\nE = circle_point(I)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(K, G, N, I)",
+      "claim": "concyclic(V, S, J, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -38,17 +61,101 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_angle(K, G, N, K, I, N)",
+      "claim": "collinear(W, Y, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, Y, Y, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, T, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, T, T, A)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, N, N, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(T, Y, A, M)",
       "draw": [
         {
           "objs": [
-            "KGN",
-            "KIN"
+            "TY",
+            "AM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(A, N, C, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AN",
+            "NC"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(V, S, J, V, L, J)",
+      "draw": [
+        {
+          "objs": [
+            "VSJ",
+            "VLJ"
           ],
           "op": "mark_equal_angle"
         }
       ],
-      "id": "s2",
+      "id": "s9",
       "kind": "derived",
       "uses": [
         "s1"

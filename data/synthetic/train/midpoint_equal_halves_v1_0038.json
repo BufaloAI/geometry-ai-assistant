@@ -1,33 +1,58 @@
 {
   "expected_answer": {
-    "expression": "eq_len(V, C, C, X)",
+    "expression": "eq_len(C, Y, C, G)",
     "unit": "relation",
     "value": 1
   },
   "givens": [],
-  "goal": "eq_len(V, C, C, X)",
+  "goal": "eq_len(C, Y, C, G)",
   "id": "midpoint_equal_halves_v1_0038",
   "metadata": {
+    "base_rule": "midpoint_equal_halves",
     "category": "synthetic",
     "family": "midpoint_equal_halves_v1",
     "family_variant": 1,
     "generator_seed": 2026,
     "instance_seed": 2064,
-    "rule": "midpoint_equal_halves",
+    "program_hash": "ec170e908e5c79491b56f63ae0679bf9c521d08061aa387c2790d7cdb80fba61",
+    "rule": "reflection_equal_distances",
     "split": "train"
   },
-  "name": "Synthetic midpoint equal halves 38",
+  "name": "Synthetic reflection equal distances 38",
   "objects": [
-    "V",
     "X",
-    "C"
+    "C",
+    "N",
+    "F",
+    "V",
+    "Y",
+    "L",
+    "S",
+    "O",
+    "Q",
+    "D",
+    "R",
+    "P",
+    "U",
+    "K",
+    "T",
+    "J",
+    "B",
+    "Z",
+    "M",
+    "E",
+    "A",
+    "I",
+    "W",
+    "G",
+    "H"
   ],
-  "program": "V = free()\nX = free()\nC = midpoint(V, X)",
+  "program": "X = free()\nC = free()\nN = free()\nF = free()\nV = free()\nY = free()\nL = free()\nS = free()\nO = free()\nQ = circumcenter(C, O, Y)\nD = midpoint(C, O)\nR = free()\nP = midpoint(V, X)\nU = midpoint(C, Y)\nK = midpoint(O, Y)\nT = free()\nJ = circumcircle(C, O, Y)\nB = circle_point(J)\nZ = free()\nM = rotate(Q, C, 270)\nE = free()\nA = angle_bisector_foot(C, O, Y)\nI = orthocenter(C, O, Y)\nW = foot(Y, C, O)\nG = reflection(Y, C, O)\nH = rotate(Y, W, 90)",
   "review_status": "needs_human_review",
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(V, C, X)",
+      "claim": "collinear(C, D, O)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -36,22 +61,103 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(V, C, C, X)",
+      "claim": "eq_len(O, Y, O, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Y, W, W, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, A, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, Y, G, O, G, Y)",
       "draw": [
         {
           "objs": [
-            "VC",
-            "CX"
+            "OYG",
+            "OGY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(C, O, A, Y, O, A)",
+      "draw": [
+        {
+          "objs": [
+            "COA",
+            "YOA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(Y, W, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "YW",
+            "WH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(C, Y, C, G)",
+      "draw": [
+        {
+          "objs": [
+            "CY",
+            "CG"
           ],
           "op": "mark_equal_len"
         }
       ],
-      "id": "s2",
+      "id": "s8",
       "kind": "derived",
       "uses": [
         "s1"
       ],
-      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     }
   ]
 }
