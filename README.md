@@ -159,9 +159,12 @@ The output is stored under `data/synthetic/` with a SHA-256 manifest.
 Export verified problem data as SFT JSONL and score generated rollouts:
 
 ```bash
-uv run python -m scripts.export_sft problems data/synthetic --output data/sft.jsonl
+uv run python -m scripts.export_sft data/synthetic --split train --output data/sft.jsonl
 uv run python -m scripts.score_rollouts data/sft.jsonl --output data/rollout_scores.jsonl
 ```
+
+Only generated training-family problems are exported; handwritten problems
+and validation/test families are excluded.
 
 `verify.reward.reward(program, steps, givens=..., goal=...)` returns a scalar
 reward from goal verification, step validity, draw validity, and penalties

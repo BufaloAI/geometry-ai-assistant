@@ -100,6 +100,86 @@ def test_predicate_swap_is_not_a_tautology() -> None:
     assert "parallel(A, B, C, D)" in mutations["swap_predicate"]
 
 
+def test_program_canonicalization_drops_structural_angle_mutants() -> None:
+    midpoint_program = (
+        "A = free()\nB = free()\nC = free()\nD = free()\n"
+        "M = midpoint(A, B)\nN = midpoint(C, D)"
+    )
+    arbitrary_goal = parse_claim("eq_angle(A, M, C, B, N, D)")
+    for mutant in (
+        "eq_angle(A, M, B, C, N, D)",
+        "eq_angle(A, B, M, C, D, N)",
+    ):
+        assert _is_structural_tautology(
+            arbitrary_goal,
+            parse_claim(mutant),
+            midpoint_program,
+        )
+    assert "eq_angle(A, M, B, C, N, D)" not in _mutations(
+        arbitrary_goal,
+        ("A", "B", "C", "D", "M", "N"),
+        midpoint_program,
+    )["swap_points"]
+
+
+def test_program_canonicalization_preserves_adjacent_angle_mutants() -> None:
+    program = (
+        "A = free()\nB = free()\nC = free()\nD = free()\n"
+        "X = intersection(A, B, C, D)"
+    )
+    assert not _is_structural_tautology(
+        parse_claim("eq_angle(A, X, C, B, X, D)"),
+        parse_claim("eq_angle(A, X, C, A, X, D)"),
+        program,
+    )
+
+
+def test_program_canonicalization_matches_vertical_angle_ray_reversals() -> None:
+    program = (
+        "A = free()\nJ = free()\nC = free()\n"
+        "P = rotate(J, A, 180)\nI = rotate(C, A, 180)"
+    )
+    goal = parse_claim("eq_angle(J, A, C, P, A, I)")
+    mutant = parse_claim("eq_angle(J, A, I, P, A, C)")
+    assert _is_structural_tautology(goal, mutant, program)
+    assert "eq_angle(J, A, I, P, A, C)" not in _mutations(
+        goal,
+        ("A", "J", "C", "P", "I"),
+        program,
+    )["swap_points"]
+
+
+def test_program_canonicalization_drops_thales_vertex_mutants() -> None:
+    program = (
+        "A = free()\nB = free()\nC = free()\n"
+        "O = circumcircle(A, B, C)\nD = antipode(A, O)"
+    )
+    assert _is_structural_tautology(
+        parse_claim("angle_is(A, B, D, 90)"),
+        parse_claim("angle_is(A, C, D, 90)"),
+        program,
+    )
+    assert "angle_is(A, C, D, 90.0)" not in _mutations(
+        parse_claim("angle_is(A, B, D, 90)"),
+        ("A", "B", "C", "D", "O"),
+        program,
+    )["change_vertex"]
+
+
+def test_program_canonicalization_drops_same_line_parallel_mutants() -> None:
+    program = "A = free()\nB = free()\nM = midpoint(A, B)"
+    assert _is_structural_tautology(
+        parse_claim("eq_len(A, M, M, B)"),
+        parse_claim("parallel(A, M, M, B)"),
+        program,
+    )
+    assert "parallel(A, M, M, B)" not in _mutations(
+        parse_claim("eq_len(A, M, M, B)"),
+        ("A", "B", "M"),
+        program,
+    )["swap_predicate"]
+
+
 def test_numeric_mutant_is_not_a_tautology() -> None:
     assert not _is_structural_tautology(
         parse_claim("angle_is(A,B,C,50)"),
