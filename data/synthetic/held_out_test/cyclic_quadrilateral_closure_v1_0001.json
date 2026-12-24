@@ -1,0 +1,169 @@
+{
+  "expected_answer": {
+    "expression": "parallel(Y, M, D, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "parallel(Y, M, D, W)",
+  "id": "cyclic_quadrilateral_closure_v1_0001",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_closure",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_closure_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5507,
+    "program_hash": "3d57d90455d2c0ce74d742eb022976228c464e7a73ade4fa2805d9b8edfabcf2",
+    "rule": "triangle_midsegment_parallel",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic triangle midsegment parallel 1",
+  "objects": [
+    "G",
+    "D",
+    "X",
+    "R",
+    "H",
+    "U",
+    "V",
+    "K",
+    "J",
+    "L",
+    "W",
+    "I",
+    "A",
+    "M",
+    "Z",
+    "P",
+    "Y",
+    "F",
+    "O",
+    "S",
+    "N",
+    "E",
+    "Q",
+    "B",
+    "C",
+    "T"
+  ],
+  "program": "G = free()\nD = free()\nX = free()\nR = free()\nH = free()\nU = free()\nV = free()\nK = free()\nJ = free()\nL = free()\nW = free()\nI = foot(D, X, W)\nA = circumcircle(X, W, D)\nM = midpoint(X, W)\nZ = rotate(D, I, 90)\nP = circumcenter(X, W, D)\nY = midpoint(X, D)\nF = orthocenter(X, W, D)\nO = circle_point(A)\nS = free()\nN = circumcircle(G, R, S)\nE = reflection(D, X, W)\nQ = centroid(X, W, D)\nB = midpoint(W, D)\nC = free()\nT = circle_point(N)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(G, R, S)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, R, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, M, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, M, M, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(X, Y, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, Y, Y, D)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, D, X, E)",
+      "draw": [
+        {
+          "objs": [
+            "XD",
+            "XE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Y, M, D, W)",
+      "draw": [
+        {
+          "objs": [
+            "YM",
+            "DW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(G, R, S, T)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "R",
+            "S",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

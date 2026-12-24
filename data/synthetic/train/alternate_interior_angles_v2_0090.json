@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(C, Y, I, C, I, Y)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(C, Y, I, C, I, Y)",
+  "id": "alternate_interior_angles_v2_0090",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3546,
+    "program_hash": "c21eeb03c080958843e430f6cde3d33acbcbdd16e4cd13c17c9356a74216124d",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 90",
+  "objects": [
+    "O",
+    "L",
+    "Y",
+    "U",
+    "N",
+    "W",
+    "F",
+    "E",
+    "C",
+    "G",
+    "Z",
+    "R",
+    "H",
+    "J",
+    "D",
+    "A",
+    "M",
+    "P",
+    "T",
+    "S",
+    "V",
+    "B",
+    "X",
+    "K",
+    "I",
+    "Q"
+  ],
+  "program": "O = free()\nL = free()\nY = free()\nU = free()\nN = free()\nW = free()\nF = free()\nE = free()\nC = free()\nG = circumcircle(O, C, Y)\nZ = circumcenter(O, C, Y)\nR = midpoint(O, C)\nH = midpoint(O, Y)\nJ = free()\nD = circle_point(G)\nA = free()\nM = centroid(O, C, Y)\nP = rotate(Z, O, 270)\nT = angle_bisector_foot(O, C, Y)\nS = free()\nV = midpoint(C, Y)\nB = orthocenter(O, C, Y)\nX = midpoint(J, E)\nK = midpoint(J, L)\nI = reflection(Y, O, C)\nQ = foot(Y, O, C)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(O, R, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, Y, C, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, Y, I, C, I, Y)",
+      "draw": [
+        {
+          "objs": [
+            "CYI",
+            "CIY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(O, Y, O, I)",
+      "draw": [
+        {
+          "objs": [
+            "OY",
+            "OI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

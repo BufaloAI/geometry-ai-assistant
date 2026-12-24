@@ -1,0 +1,196 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(R, P, M, T, P, M)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(R, P, M, T, P, M)",
+  "id": "ceva_medians_concurrent_v1_0009",
+  "metadata": {
+    "base_rule": "ceva_medians_concurrent",
+    "category": "synthetic",
+    "family": "ceva_medians_concurrent_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5425,
+    "program_hash": "c4322d5e714f7c4e961f8d8144ebdd413a03de1bcd054bcce0a7b6ac3f15b542",
+    "rule": "angle_bisector_equal_angles",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic angle bisector equal angles 9",
+  "objects": [
+    "C",
+    "W",
+    "T",
+    "R",
+    "N",
+    "I",
+    "P",
+    "D",
+    "Y",
+    "K",
+    "Q",
+    "M",
+    "Z",
+    "A",
+    "X",
+    "L",
+    "S",
+    "J",
+    "E",
+    "V",
+    "U",
+    "O",
+    "F",
+    "H",
+    "B",
+    "G"
+  ],
+  "program": "C = free()\nW = free()\nT = free()\nR = free()\nN = free()\nI = free()\nP = free()\nD = midpoint(P, T)\nY = midpoint(R, P)\nK = circumcircle(R, P, T)\nQ = free()\nM = angle_bisector_foot(R, P, T)\nZ = reflection(T, R, P)\nA = foot(T, R, P)\nX = orthocenter(R, P, T)\nL = midpoint(C, Q)\nS = circle_point(K)\nJ = centroid(R, P, T)\nE = free()\nV = midpoint(R, T)\nU = midpoint(C, I)\nO = rotate(T, A, 90)\nF = circumcenter(R, P, T)\nH = rotate(F, R, 270)\nB = midpoint(I, Q)\nG = centroid(C, I, Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(R, Y, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, Y, Y, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, V, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, V, V, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, P, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, P, S)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, M, T)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Y, V, P, T)",
+      "draw": [
+        {
+          "objs": [
+            "YV",
+            "PT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(R, P, T, S)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "P",
+            "T",
+            "S"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(R, T, R, Z)",
+      "draw": [
+        {
+          "objs": [
+            "RT",
+            "RZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(R, P, M, T, P, M)",
+      "draw": [
+        {
+          "objs": [
+            "RPM",
+            "TPM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

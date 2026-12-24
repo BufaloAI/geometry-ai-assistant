@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(K, V, K, T)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(K, V, K, T)",
+  "id": "reflection_equal_distances_v2_0000",
+  "metadata": {
+    "base_rule": "reflection_equal_distances",
+    "category": "synthetic",
+    "family": "reflection_equal_distances_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4776,
+    "program_hash": "e632b3ce6992c1023fb8b7c0740e008cdd758d760e659ff973e7182f9528a813",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 0",
+  "objects": [
+    "I",
+    "P",
+    "U",
+    "H",
+    "K",
+    "C",
+    "M",
+    "R",
+    "W",
+    "E",
+    "Q",
+    "V",
+    "S",
+    "Y",
+    "J",
+    "A",
+    "Z",
+    "O",
+    "G",
+    "F",
+    "X",
+    "T",
+    "N",
+    "D",
+    "L",
+    "B"
+  ],
+  "program": "I = free()\nP = free()\nU = free()\nH = free()\nK = free()\nC = free()\nM = free()\nR = free()\nW = midpoint(P, C)\nE = free()\nQ = free()\nV = free()\nS = midpoint(Q, V)\nY = midpoint(K, V)\nJ = angle_bisector_foot(K, Q, V)\nA = centroid(K, Q, V)\nZ = circumcenter(K, Q, V)\nO = midpoint(K, Q)\nG = orthocenter(K, Q, V)\nF = circumcircle(K, Q, V)\nX = reflection(E, P, C)\nT = reflection(V, K, Q)\nN = circle_point(F)\nD = foot(V, K, Q)\nL = rotate(Z, K, 270)\nB = rotate(V, D, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(K, O, Q)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, D, D, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, V, K, T)",
+      "draw": [
+        {
+          "objs": [
+            "KV",
+            "KT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(V, D, B, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VD",
+            "DB"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

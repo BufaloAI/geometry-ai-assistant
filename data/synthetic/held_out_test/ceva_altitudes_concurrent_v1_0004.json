@@ -1,0 +1,185 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(D, E, A, D, A, E)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(D, E, A, D, A, E)",
+  "id": "ceva_altitudes_concurrent_v1_0004",
+  "metadata": {
+    "base_rule": "ceva_altitudes_concurrent",
+    "category": "synthetic",
+    "family": "ceva_altitudes_concurrent_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5450,
+    "program_hash": "2f7b6331fcc65daed548d9a87a37e2ea51f0dd34af94e5799dfffa60bc614949",
+    "rule": "isosceles_base_angles",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic isosceles base angles 4",
+  "objects": [
+    "G",
+    "P",
+    "T",
+    "W",
+    "O",
+    "I",
+    "S",
+    "E",
+    "N",
+    "C",
+    "Y",
+    "D",
+    "A",
+    "F",
+    "U",
+    "Z",
+    "X",
+    "J",
+    "K",
+    "H",
+    "V",
+    "R",
+    "Q",
+    "B",
+    "L",
+    "M"
+  ],
+  "program": "G = free()\nP = free()\nT = free()\nW = free()\nO = free()\nI = free()\nS = free()\nE = free()\nN = free()\nC = midpoint(P, E)\nY = free()\nD = free()\nA = reflection(E, P, D)\nF = angle_bisector_foot(P, D, E)\nU = centroid(P, D, E)\nZ = circumcenter(P, D, E)\nX = orthocenter(P, D, E)\nJ = foot(E, P, D)\nK = midpoint(P, D)\nH = circumcircle(P, D, E)\nV = midpoint(D, E)\nR = circle_point(H)\nQ = rotate(E, J, 90)\nB = free()\nL = orthocenter(S, B, W)\nM = rotate(Z, P, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "perp(S, L, B, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(B, L, S, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, E, D, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, D, E)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, D, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(E, J, J, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(E, J, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "EJ",
+            "JQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "perp(W, L, S, B)",
+      "draw": [
+        {
+          "objs": [
+            "WL",
+            "LS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: ceva_altitudes_concurrent \u2014 The three altitudes of a triangle concur at its orthocenter."
+    },
+    {
+      "claim": "eq_angle(D, E, A, D, A, E)",
+      "draw": [
+        {
+          "objs": [
+            "DEA",
+            "DAE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(P, D, E, R)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "D",
+            "E",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

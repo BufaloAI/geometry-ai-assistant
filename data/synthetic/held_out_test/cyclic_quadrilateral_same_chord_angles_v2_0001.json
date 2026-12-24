@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(S, V, S, L)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(S, V, S, L)",
+  "id": "cyclic_quadrilateral_same_chord_angles_v2_0001",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_same_chord_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5547,
+    "program_hash": "6904c93c8f2a98d8349bd4110c8728829d461b2255f0ac43cd43c615b2ec8ca3",
+    "rule": "reflection_equal_distances",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic reflection equal distances 1",
+  "objects": [
+    "G",
+    "D",
+    "B",
+    "U",
+    "M",
+    "E",
+    "N",
+    "S",
+    "P",
+    "A",
+    "V",
+    "L",
+    "C",
+    "I",
+    "Y",
+    "W",
+    "T",
+    "J",
+    "R",
+    "X",
+    "H",
+    "K",
+    "F",
+    "O",
+    "Q",
+    "Z"
+  ],
+  "program": "G = free()\nD = free()\nB = free()\nU = free()\nM = rotate(B, U, 60)\nE = free()\nN = free()\nS = free()\nP = rotate(B, U, 120)\nA = free()\nV = free()\nL = reflection(V, S, G)\nC = foot(V, S, G)\nI = midpoint(G, V)\nY = rotate(B, U, 180)\nW = centroid(S, G, V)\nT = midpoint(S, G)\nJ = free()\nR = orthocenter(S, G, V)\nX = circumcircle(S, G, V)\nH = circumcenter(S, G, V)\nK = rotate(H, S, 270)\nF = midpoint(S, V)\nO = rotate(V, C, 90)\nQ = free()\nZ = circle_point(X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(B, M, Y, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(S, T, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, V, G, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, C, C, O)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(V, C, O, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VC",
+            "CO"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(S, V, S, L)",
+      "draw": [
+        {
+          "objs": [
+            "SV",
+            "SL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(B, M, Y, B, P, Y)",
+      "draw": [
+        {
+          "objs": [
+            "BMY",
+            "BPY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    },
+    {
+      "claim": "eq_angle(G, V, L, G, L, V)",
+      "draw": [
+        {
+          "objs": [
+            "GVL",
+            "GLV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

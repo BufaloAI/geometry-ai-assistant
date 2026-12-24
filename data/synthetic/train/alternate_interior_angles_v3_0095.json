@@ -1,0 +1,179 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(Z, G, Z, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(Y, N, S, C)"
+  ],
+  "goal": "eq_len(Z, G, Z, J)",
+  "id": "alternate_interior_angles_v3_0095",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3661,
+    "program_hash": "fbfb9d7b80b202f6c04abbc2a64c6965bcd8dbb46de83418cd59589a8e6ff8fd",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 95",
+  "objects": [
+    "K",
+    "Y",
+    "W",
+    "P",
+    "N",
+    "Z",
+    "F",
+    "R",
+    "S",
+    "C",
+    "G",
+    "T",
+    "J",
+    "X",
+    "U",
+    "Q",
+    "M",
+    "O",
+    "I",
+    "D",
+    "B",
+    "V",
+    "A",
+    "H",
+    "L",
+    "E"
+  ],
+  "program": "K = free()\nY = free()\nW = free()\nP = free()\nN = free()\nZ = free()\nF = free()\nR = free()\nS = midpoint(F, Y)\nC = midpoint(F, N)\nG = free()\nT = free()\nJ = reflection(G, Z, T)\nX = orthocenter(Z, T, G)\nU = circumcenter(Z, T, G)\nQ = free()\nM = midpoint(T, G)\nO = midpoint(Z, T)\nI = free()\nD = centroid(Z, T, G)\nB = rotate(U, Z, 270)\nV = midpoint(Z, G)\nA = circumcircle(Z, T, G)\nH = foot(G, Z, T)\nL = circle_point(A)\nE = rotate(G, H, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(Y, N, S, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(F, S, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, C, N)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "N"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "collinear(Z, O, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, T, G)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Z, T, L)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, S, C, F, Y, N)",
+      "draw": [
+        {
+          "objs": [
+            "FSC",
+            "FYN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "eq_len(Z, G, Z, J)",
+      "draw": [
+        {
+          "objs": [
+            "ZG",
+            "ZJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(Z, T, G, L)",
+      "draw": [
+        {
+          "objs": [
+            "Z",
+            "T",
+            "G",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

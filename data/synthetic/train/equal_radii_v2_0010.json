@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(P, N, P, G)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(P, N, P, G)",
+  "id": "equal_radii_v2_0010",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2476,
+    "program_hash": "2421c6e5b844291154165a694691ee22e2b399a894367dbd40147393ff52987f",
+    "rule": "equal_radii",
+    "split": "train"
+  },
+  "name": "Synthetic equal radii 10",
+  "objects": [
+    "C",
+    "R",
+    "S",
+    "Q",
+    "D",
+    "I",
+    "F",
+    "O",
+    "L",
+    "N",
+    "P",
+    "J",
+    "G",
+    "Y",
+    "A",
+    "U",
+    "B",
+    "W",
+    "H",
+    "M",
+    "T",
+    "E",
+    "X",
+    "K",
+    "Z",
+    "V"
+  ],
+  "program": "C = free()\nR = free()\nS = free()\nQ = free()\nD = free()\nI = free()\nF = midpoint(I, S)\nO = free()\nL = free()\nN = free()\nP = circumcenter(N, D, O)\nJ = circumcircle(N, D, O)\nG = circle_point(J)\nY = free()\nA = orthocenter(Y, I, S)\nU = midpoint(Y, S)\nB = centroid(Y, I, S)\nW = reflection(S, Y, I)\nH = angle_bisector_foot(Y, I, S)\nM = circumcircle(Y, I, S)\nT = foot(S, Y, I)\nE = rotate(S, T, 90)\nX = circumcenter(Y, I, S)\nK = midpoint(Y, I)\nZ = rotate(X, Y, 270)\nV = circle_point(M)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(N, D, O, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, S, I, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, N, P, G)",
+      "draw": [
+        {
+          "objs": [
+            "PN",
+            "PG"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(I, S, W, I, W, S)",
+      "draw": [
+        {
+          "objs": [
+            "ISW",
+            "IWS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

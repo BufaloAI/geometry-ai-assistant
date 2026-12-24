@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(K, H, K, L)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(K, H, K, L)",
+  "id": "inscribed_angles_same_chord_v2_0024",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3810,
+    "program_hash": "59aaf426ca7523ab22dfda54b2820e58dc156144b3d67b2ac2d1561a35347052",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 24",
+  "objects": [
+    "J",
+    "H",
+    "R",
+    "N",
+    "B",
+    "D",
+    "S",
+    "K",
+    "Z",
+    "A",
+    "M",
+    "G",
+    "F",
+    "O",
+    "E",
+    "C",
+    "P",
+    "Q",
+    "X",
+    "V",
+    "Y",
+    "I",
+    "U",
+    "L",
+    "T",
+    "W"
+  ],
+  "program": "J = free()\nH = free()\nR = free()\nN = free()\nB = free()\nD = free()\nS = free()\nK = free()\nZ = orthocenter(K, S, H)\nA = midpoint(K, H)\nM = free()\nG = midpoint(S, H)\nF = circumcircle(K, S, H)\nO = free()\nE = free()\nC = circumcenter(K, S, H)\nP = midpoint(K, S)\nQ = angle_bisector_foot(K, S, H)\nX = rotate(B, O, 180)\nV = circle_point(F)\nY = centroid(K, S, H)\nI = rotate(B, O, 30)\nU = foot(H, K, S)\nL = reflection(H, K, S)\nT = rotate(B, O, 60)\nW = rotate(H, U, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(B, I, X, T)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, P, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, H, K, L)",
+      "draw": [
+        {
+          "objs": [
+            "KH",
+            "KL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(B, I, X, B, T, X)",
+      "draw": [
+        {
+          "objs": [
+            "BIX",
+            "BTX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    }
+  ]
+}

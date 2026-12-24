@@ -1,0 +1,140 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(C, P, C, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(S, N, Z, E)"
+  ],
+  "goal": "eq_len(C, P, C, V)",
+  "id": "alternate_interior_angles_v1_0072",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3418,
+    "program_hash": "36146e0cf83505a463fe0ebf2293fda90daaa40e0f137d6fcdbef29de9bc83db",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 72",
+  "objects": [
+    "H",
+    "M",
+    "P",
+    "C",
+    "O",
+    "N",
+    "J",
+    "E",
+    "X",
+    "S",
+    "Z",
+    "L",
+    "T",
+    "F",
+    "K",
+    "U",
+    "G",
+    "R",
+    "I",
+    "D",
+    "W",
+    "A",
+    "Q",
+    "V",
+    "Y",
+    "B"
+  ],
+  "program": "H = free()\nM = free()\nP = free()\nC = free()\nO = free()\nN = free()\nJ = free()\nE = midpoint(O, N)\nX = midpoint(C, P)\nS = free()\nZ = midpoint(O, S)\nL = free()\nT = free()\nF = free()\nK = midpoint(C, F)\nU = midpoint(F, P)\nG = circumcenter(C, F, P)\nR = rotate(G, C, 270)\nI = angle_bisector_foot(C, F, P)\nD = orthocenter(C, F, P)\nW = circumcircle(C, F, P)\nA = centroid(C, F, P)\nQ = circle_point(W)\nV = reflection(P, C, F)\nY = foot(P, C, F)\nB = rotate(P, Y, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(S, N, Z, E)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(O, Z, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, E, N)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "N"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "collinear(C, K, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, P, C, V)",
+      "draw": [
+        {
+          "objs": [
+            "CP",
+            "CV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, Z, E, O, S, N)",
+      "draw": [
+        {
+          "objs": [
+            "OZE",
+            "OSN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    }
+  ]
+}

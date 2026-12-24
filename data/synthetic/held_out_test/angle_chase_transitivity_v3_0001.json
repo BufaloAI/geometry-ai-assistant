@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "parallel(Z, V, N, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "parallel(Z, V, N, O)",
+  "id": "angle_chase_transitivity_v3_0001",
+  "metadata": {
+    "base_rule": "angle_chase_transitivity",
+    "category": "synthetic",
+    "family": "angle_chase_transitivity_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 5617,
+    "program_hash": "188c7661d7d347d8193f0261652a0b9d2cb5731da2f155f37648ad9bf2200935",
+    "rule": "triangle_midsegment_parallel",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic triangle midsegment parallel 1",
+  "objects": [
+    "G",
+    "O",
+    "L",
+    "N",
+    "D",
+    "Z",
+    "V",
+    "M",
+    "R",
+    "S",
+    "T",
+    "W",
+    "F",
+    "I",
+    "Y",
+    "J",
+    "X",
+    "P",
+    "C",
+    "A",
+    "H",
+    "B",
+    "K",
+    "E",
+    "Q",
+    "U"
+  ],
+  "program": "G = free()\nO = free()\nL = free()\nN = free()\nD = orthocenter(G, O, N)\nZ = midpoint(G, N)\nV = midpoint(G, O)\nM = reflection(N, G, O)\nR = circumcenter(G, O, N)\nS = free()\nT = free()\nW = foot(N, G, O)\nF = circumcircle(G, O, N)\nI = circle_point(F)\nY = rotate(S, T, 97)\nJ = midpoint(O, N)\nX = rotate(S, T, 146)\nP = rotate(R, G, 270)\nC = rotate(S, T, 73)\nA = rotate(Y, T, 146)\nH = rotate(N, W, 90)\nB = free()\nK = rotate(Y, T, 73)\nE = rotate(S, T, 31)\nQ = rotate(E, T, 146)\nU = rotate(E, T, 73)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(G, V, O)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, V, V, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, Z, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, Z, Z, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, N, O, M)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, O, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, O, I)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Z, V, N, O)",
+      "draw": [
+        {
+          "objs": [
+            "ZV",
+            "NO"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(O, N, M, O, M, N)",
+      "draw": [
+        {
+          "objs": [
+            "ONM",
+            "OMN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(G, O, N, I)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "O",
+            "N",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

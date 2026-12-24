@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(N, J, L, R)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(N, J, L, R)",
+  "id": "triangle_midsegment_parallel_v2_0003",
+  "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
+    "category": "synthetic",
+    "family": "triangle_midsegment_parallel_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5109,
+    "program_hash": "49dbef3d5715a94c7a190b3545b6ad088d6e2734dd7b037429138f00dbb45d57",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 3",
+  "objects": [
+    "K",
+    "Y",
+    "N",
+    "A",
+    "O",
+    "F",
+    "L",
+    "H",
+    "B",
+    "D",
+    "W",
+    "Z",
+    "J",
+    "C",
+    "Q",
+    "T",
+    "U",
+    "P",
+    "S",
+    "V",
+    "R",
+    "E",
+    "X",
+    "M",
+    "I",
+    "G"
+  ],
+  "program": "K = free()\nY = free()\nN = free()\nA = free()\nO = free()\nF = free()\nL = free()\nH = free()\nB = free()\nD = free()\nW = midpoint(N, L)\nZ = midpoint(B, K)\nJ = free()\nC = midpoint(B, O)\nQ = foot(L, N, J)\nT = angle_bisector_foot(N, J, L)\nU = reflection(L, N, J)\nP = circumcenter(N, J, L)\nS = circumcircle(N, J, L)\nV = orthocenter(N, J, L)\nR = circle_point(S)\nE = midpoint(N, J)\nX = centroid(N, J, L)\nM = rotate(L, Q, 90)\nI = midpoint(J, L)\nG = rotate(P, N, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(N, J, L)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, J, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, T, L)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, J, L, R)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "J",
+            "L",
+            "R"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(N, J, T, L, J, T)",
+      "draw": [
+        {
+          "objs": [
+            "NJT",
+            "LJT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

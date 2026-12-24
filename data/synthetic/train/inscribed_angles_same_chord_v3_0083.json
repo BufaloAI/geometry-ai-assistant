@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(P, W, H, K, W, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(P, W, H, K, W, H)",
+  "id": "inscribed_angles_same_chord_v3_0083",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3979,
+    "program_hash": "357f2e4d14167aa94601a98b1ba8c3124432f6d2a16ef7b6186c539206d350b2",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 83",
+  "objects": [
+    "W",
+    "M",
+    "Q",
+    "A",
+    "P",
+    "Y",
+    "X",
+    "K",
+    "E",
+    "C",
+    "T",
+    "H",
+    "V",
+    "G",
+    "D",
+    "R",
+    "N",
+    "F",
+    "I",
+    "O",
+    "S",
+    "L",
+    "B",
+    "J",
+    "U",
+    "Z"
+  ],
+  "program": "W = free()\nM = free()\nQ = free()\nA = free()\nP = free()\nY = free()\nX = free()\nK = free()\nE = free()\nC = midpoint(P, W)\nT = midpoint(W, K)\nH = angle_bisector_foot(P, W, K)\nV = foot(K, P, W)\nG = circumcenter(P, W, K)\nD = midpoint(P, K)\nR = rotate(K, V, 90)\nN = orthocenter(P, W, K)\nF = free()\nI = circumcircle(P, W, K)\nO = reflection(K, P, W)\nS = rotate(X, F, 30)\nL = free()\nB = rotate(X, F, 60)\nJ = circle_point(I)\nU = rotate(G, P, 270)\nZ = rotate(X, F, 180)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(X, S, Z, B)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, C, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, K, W, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, H, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(P, W, H, K, W, H)",
+      "draw": [
+        {
+          "objs": [
+            "PWH",
+            "KWH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(P, K, P, O)",
+      "draw": [
+        {
+          "objs": [
+            "PK",
+            "PO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(X, S, Z, X, B, Z)",
+      "draw": [
+        {
+          "objs": [
+            "XSZ",
+            "XBZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "eq_angle(W, K, O, W, O, K)",
+      "draw": [
+        {
+          "objs": [
+            "WKO",
+            "WOK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

@@ -2,9 +2,12 @@
 
 ## Generation and validation
 
-- `generate_synthetic.py` creates deterministic synthetic problems and a split
-  manifest, then can run the sabotage gate.
+- `generate_synthetic.py` creates v4 composed scenes, enforces canonical
+  program-hash split separation and diversity thresholds, reports split/family
+  metrics, and runs a hard-stop 500-goal sabotage gate.
 - `sabotage.py` measures false accepts from perturbations of verified claims.
+- `evaluate_model.py` evaluates oracle proofs or an OpenAI-compatible model
+  on both generated test splits and reports proof-quality metrics.
 - `problem_spec.py` loads the JSON problem-spec format with clear validation
   errors.
 - `score_parser.py` verifies whether predicted programs build figures and

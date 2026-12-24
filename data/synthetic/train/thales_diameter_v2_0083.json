@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(P, L, Y, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(P, L, Y, V)",
+  "id": "thales_diameter_v2_0083",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4199,
+    "program_hash": "c32d575368b92539bb0f239382992c37e53dd2f4fcf1b1df94be784234c8d03a",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 83",
+  "objects": [
+    "Q",
+    "X",
+    "U",
+    "Y",
+    "A",
+    "E",
+    "G",
+    "I",
+    "L",
+    "M",
+    "R",
+    "C",
+    "B",
+    "P",
+    "F",
+    "W",
+    "D",
+    "S",
+    "O",
+    "J",
+    "K",
+    "T",
+    "N",
+    "Z",
+    "V",
+    "H"
+  ],
+  "program": "Q = free()\nX = free()\nU = free()\nY = free()\nA = free()\nE = free()\nG = free()\nI = free()\nL = free()\nM = free()\nR = circumcircle(Q, X, G)\nC = antipode(Q, R)\nB = midpoint(L, Y)\nP = free()\nF = centroid(P, L, Y)\nW = free()\nD = free()\nS = midpoint(P, L)\nO = foot(Y, P, L)\nJ = angle_bisector_foot(P, L, Y)\nK = midpoint(P, Y)\nT = circumcircle(P, L, Y)\nN = circumcenter(P, L, Y)\nZ = reflection(Y, P, L)\nV = circle_point(T)\nH = rotate(N, P, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(Q, X, G, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, S, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, Y, L, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, L, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(P, L, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(Q, G, C, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QG",
+            "GC"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_len(P, Y, P, Z)",
+      "draw": [
+        {
+          "objs": [
+            "PY",
+            "PZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(P, L, Y, V)",
+      "draw": [
+        {
+          "objs": [
+            "P",
+            "L",
+            "Y",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(L, Y, Z, L, Z, Y)",
+      "draw": [
+        {
+          "objs": [
+            "LYZ",
+            "LZY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

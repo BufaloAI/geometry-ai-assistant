@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(S, W, S, N)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(S, W, S, N)",
+  "id": "midpoint_equal_halves_v2_0019",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2155,
+    "program_hash": "97d94c31bfd72ca3aa150bd3096fd3b313fcba96514be61adae206d6f230e1ac",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 19",
+  "objects": [
+    "R",
+    "S",
+    "M",
+    "X",
+    "I",
+    "J",
+    "B",
+    "Y",
+    "C",
+    "W",
+    "U",
+    "Z",
+    "D",
+    "E",
+    "O",
+    "Q",
+    "L",
+    "A",
+    "G",
+    "V",
+    "N",
+    "H",
+    "T",
+    "F",
+    "K",
+    "P"
+  ],
+  "program": "R = free()\nS = free()\nM = free()\nX = free()\nI = free()\nJ = free()\nB = free()\nY = free()\nC = free()\nW = free()\nU = free()\nZ = midpoint(X, W)\nD = free()\nE = free()\nO = midpoint(S, W)\nQ = foot(W, S, X)\nL = centroid(S, X, W)\nA = rotate(W, Q, 90)\nG = free()\nV = circumcircle(S, X, W)\nN = reflection(W, S, X)\nH = circumcenter(S, X, W)\nT = circle_point(V)\nF = midpoint(S, X)\nK = midpoint(G, D)\nP = rotate(H, S, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(S, F, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, W, X, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, W, S, N)",
+      "draw": [
+        {
+          "objs": [
+            "SW",
+            "SN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(X, W, N, X, N, W)",
+      "draw": [
+        {
+          "objs": [
+            "XWN",
+            "XNW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

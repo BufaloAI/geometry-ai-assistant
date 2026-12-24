@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(I, V, X, I, X, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(I, V, X, I, X, V)",
+  "id": "midpoint_equal_halves_v3_0008",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2254,
+    "program_hash": "babc63a4a655be409bd601de435819aa2de3bb2f6efc69d54a49ab11e6405cea",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 8",
+  "objects": [
+    "H",
+    "M",
+    "G",
+    "Y",
+    "C",
+    "E",
+    "A",
+    "K",
+    "V",
+    "Z",
+    "T",
+    "I",
+    "W",
+    "Q",
+    "L",
+    "X",
+    "S",
+    "U",
+    "P",
+    "O",
+    "B",
+    "J",
+    "F",
+    "D",
+    "N",
+    "R"
+  ],
+  "program": "H = free()\nM = free()\nG = free()\nY = free()\nC = midpoint(G, Y)\nE = free()\nA = free()\nK = free()\nV = free()\nZ = free()\nT = midpoint(A, V)\nI = free()\nW = centroid(A, I, V)\nQ = midpoint(I, V)\nL = angle_bisector_foot(A, I, V)\nX = reflection(V, A, I)\nS = midpoint(A, I)\nU = circumcircle(A, I, V)\nP = circumcenter(A, I, V)\nO = orthocenter(A, I, V)\nB = free()\nJ = free()\nF = rotate(P, A, 270)\nD = circle_point(U)\nN = foot(V, A, I)\nR = rotate(V, N, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(A, S, I)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, V, I, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, I, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, I, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, N, N, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, V, X, I, X, V)",
+      "draw": [
+        {
+          "objs": [
+            "IVX",
+            "IXV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(A, V, A, X)",
+      "draw": [
+        {
+          "objs": [
+            "AV",
+            "AX"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(A, I, V, D)",
+      "draw": [
+        {
+          "objs": [
+            "A",
+            "I",
+            "V",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(V, N, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VN",
+            "NR"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

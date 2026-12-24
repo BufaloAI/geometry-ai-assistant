@@ -1,0 +1,150 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(F, D, D, I)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(L, I, H, D)"
+  ],
+  "goal": "eq_len(F, D, D, I)",
+  "id": "alternate_interior_angles_v3_0081",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3647,
+    "program_hash": "14894f5238c92d244b97c99b101678f359afd59f37746e75d7160070d69c23f6",
+    "rule": "midpoint_equal_halves",
+    "split": "train"
+  },
+  "name": "Synthetic midpoint equal halves 81",
+  "objects": [
+    "E",
+    "F",
+    "Y",
+    "Q",
+    "W",
+    "I",
+    "L",
+    "J",
+    "N",
+    "U",
+    "G",
+    "P",
+    "R",
+    "H",
+    "T",
+    "Z",
+    "B",
+    "S",
+    "K",
+    "D",
+    "C",
+    "X",
+    "V",
+    "O",
+    "A",
+    "M"
+  ],
+  "program": "E = free()\nF = free()\nY = free()\nQ = free()\nW = free()\nI = free()\nL = free()\nJ = free()\nN = free()\nU = free()\nG = orthocenter(Q, J, N)\nP = midpoint(J, N)\nR = centroid(Q, J, N)\nH = midpoint(F, L)\nT = circumcircle(Q, J, N)\nZ = reflection(N, Q, J)\nB = foot(N, Q, J)\nS = rotate(N, B, 90)\nK = midpoint(Q, J)\nD = midpoint(F, I)\nC = circumcenter(Q, J, N)\nX = free()\nV = circle_point(T)\nO = midpoint(Q, N)\nA = rotate(C, Q, 270)\nM = angle_bisector_foot(Q, J, N)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(L, I, H, D)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(F, H, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, D, I)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "I"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "concyclic(Q, J, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, J, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, D, D, I)",
+      "draw": [
+        {
+          "objs": [
+            "FD",
+            "DI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "concyclic(Q, J, N, V)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "J",
+            "N",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

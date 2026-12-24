@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(Q, O, M, E, O, M)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(Q, O, M, E, O, M)",
+  "id": "thales_diameter_v2_0093",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4209,
+    "program_hash": "9bff2b62dffb842dd5718a6160ce0825e968bbf456a60b1dd08055ccb266d8b5",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 93",
+  "objects": [
+    "A",
+    "E",
+    "Z",
+    "Q",
+    "I",
+    "Y",
+    "H",
+    "B",
+    "F",
+    "T",
+    "K",
+    "O",
+    "V",
+    "P",
+    "L",
+    "R",
+    "U",
+    "N",
+    "J",
+    "D",
+    "G",
+    "X",
+    "W",
+    "M",
+    "S",
+    "C"
+  ],
+  "program": "A = free()\nE = free()\nZ = free()\nQ = free()\nI = free()\nY = free()\nH = midpoint(Q, E)\nB = free()\nF = circumcircle(A, Y, I)\nT = free()\nK = free()\nO = free()\nV = circumcenter(Q, O, E)\nP = free()\nL = orthocenter(Q, O, E)\nR = midpoint(O, E)\nU = foot(E, Q, O)\nN = rotate(E, U, 90)\nJ = rotate(V, Q, 270)\nD = reflection(E, Q, O)\nG = antipode(A, F)\nX = centroid(Q, O, E)\nW = midpoint(Q, O)\nM = angle_bisector_foot(Q, O, E)\nS = circumcircle(Q, O, E)\nC = circle_point(S)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(A, Y, I, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, W, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, M, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Q, O, M, E, O, M)",
+      "draw": [
+        {
+          "objs": [
+            "QOM",
+            "EOM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(Q, E, Q, D)",
+      "draw": [
+        {
+          "objs": [
+            "QE",
+            "QD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(A, I, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AI",
+            "IG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    }
+  ]
+}

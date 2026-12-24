@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(A, E, F, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(A, E, F, 90.0)",
+  "id": "inscribed_angles_same_chord_v2_0050",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3836,
+    "program_hash": "6f9cf28d8d5ef1907559442377685e886d73ba2b77d117fe021ee78fbd67627a",
+    "rule": "perpendicular_right_angle",
+    "split": "train"
+  },
+  "name": "Synthetic perpendicular right angle 50",
+  "objects": [
+    "M",
+    "G",
+    "P",
+    "W",
+    "I",
+    "A",
+    "C",
+    "Q",
+    "J",
+    "B",
+    "S",
+    "D",
+    "V",
+    "U",
+    "R",
+    "X",
+    "E",
+    "L",
+    "Y",
+    "Z",
+    "O",
+    "K",
+    "N",
+    "T",
+    "F",
+    "H"
+  ],
+  "program": "M = free()\nG = free()\nP = rotate(M, G, 30)\nW = rotate(M, G, 60)\nI = free()\nA = free()\nC = free()\nQ = rotate(M, G, 180)\nJ = midpoint(C, A)\nB = free()\nS = free()\nD = circumcircle(S, C, A)\nV = angle_bisector_foot(S, C, A)\nU = circumcenter(S, C, A)\nR = rotate(U, S, 270)\nX = free()\nE = foot(A, S, C)\nL = free()\nY = midpoint(S, A)\nZ = orthocenter(S, C, A)\nO = free()\nK = reflection(A, S, C)\nN = circle_point(D)\nT = midpoint(S, C)\nF = rotate(A, E, 90)\nH = centroid(S, C, A)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(M, P, Q, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, A, C, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(S, C, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(S, C, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, E, E, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(C, A, K, C, K, A)",
+      "draw": [
+        {
+          "objs": [
+            "CAK",
+            "CKA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(S, C, A, N)",
+      "draw": [
+        {
+          "objs": [
+            "S",
+            "C",
+            "A",
+            "N"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(M, P, Q, M, W, Q)",
+      "draw": [
+        {
+          "objs": [
+            "MPQ",
+            "MWQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "angle_is(A, E, F, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AE",
+            "EF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

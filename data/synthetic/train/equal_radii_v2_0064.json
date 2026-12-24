@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(C, H, Q, Z)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(C, H, Q, Z)",
+  "id": "equal_radii_v2_0064",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2530,
+    "program_hash": "a69c7df90845468710c5605dbee5b12775d7e640cb801e995f79c8a185dd4402",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 64",
+  "objects": [
+    "Q",
+    "W",
+    "Y",
+    "V",
+    "M",
+    "D",
+    "P",
+    "B",
+    "E",
+    "H",
+    "C",
+    "A",
+    "X",
+    "S",
+    "I",
+    "T",
+    "N",
+    "F",
+    "J",
+    "K",
+    "L",
+    "O",
+    "U",
+    "G",
+    "Z",
+    "R"
+  ],
+  "program": "Q = free()\nW = free()\nY = free()\nV = free()\nM = free()\nD = free()\nP = free()\nB = free()\nE = free()\nH = free()\nC = free()\nA = foot(Q, C, H)\nX = midpoint(C, Q)\nS = orthocenter(C, H, Q)\nI = reflection(Q, C, H)\nT = midpoint(H, Q)\nN = circumcenter(C, H, Q)\nF = rotate(N, C, 270)\nJ = circumcircle(C, H, Q)\nK = angle_bisector_foot(C, H, Q)\nL = midpoint(C, H)\nO = free()\nU = circumcircle(D, V, O)\nG = circle_point(U)\nZ = circle_point(J)\nR = circumcenter(D, V, O)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(D, V, O, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, L, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, L, L, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, X, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, X, X, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, H, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, H, Z)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, D, R, G)",
+      "draw": [
+        {
+          "objs": [
+            "RD",
+            "RG"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "parallel(L, X, H, Q)",
+      "draw": [
+        {
+          "objs": [
+            "LX",
+            "HQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(C, H, Q, Z)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "H",
+            "Q",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

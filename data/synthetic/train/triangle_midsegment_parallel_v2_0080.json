@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(G, B, G, S)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(G, B, G, S)",
+  "id": "triangle_midsegment_parallel_v2_0080",
+  "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
+    "category": "synthetic",
+    "family": "triangle_midsegment_parallel_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5186,
+    "program_hash": "fec969f1b465aa0eeccda2b39e0905d09faa67245ac9b75711a8a93b858e9f3a",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 80",
+  "objects": [
+    "R",
+    "G",
+    "B",
+    "Q",
+    "C",
+    "Z",
+    "M",
+    "V",
+    "K",
+    "J",
+    "S",
+    "F",
+    "D",
+    "W",
+    "X",
+    "T",
+    "N",
+    "A",
+    "U",
+    "I",
+    "Y",
+    "O",
+    "H",
+    "L",
+    "P",
+    "E"
+  ],
+  "program": "R = free()\nG = free()\nB = free()\nQ = free()\nC = free()\nZ = free()\nM = free()\nV = midpoint(R, M)\nK = free()\nJ = free()\nS = reflection(B, G, J)\nF = free()\nD = centroid(G, J, B)\nW = free()\nX = circumcenter(G, J, B)\nT = angle_bisector_foot(G, J, B)\nN = midpoint(R, F)\nA = midpoint(G, J)\nU = foot(B, G, J)\nI = midpoint(G, B)\nY = rotate(B, U, 90)\nO = midpoint(J, B)\nH = orthocenter(G, J, B)\nL = rotate(X, G, 270)\nP = circumcircle(G, J, B)\nE = circle_point(P)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(G, A, J)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, B, J, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, T, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(G, J, T, B, J, T)",
+      "draw": [
+        {
+          "objs": [
+            "GJT",
+            "BJT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(J, B, S, J, S, B)",
+      "draw": [
+        {
+          "objs": [
+            "JBS",
+            "JSB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(G, B, G, S)",
+      "draw": [
+        {
+          "objs": [
+            "GB",
+            "GS"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(W, O, N, B, O, N)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "eq_len(Y, X, Y, D)"
+  ],
+  "goal": "eq_angle(W, O, N, B, O, N)",
+  "id": "isosceles_base_angles_v1_0001",
+  "metadata": {
+    "base_rule": "isosceles_base_angles",
+    "category": "synthetic",
+    "family": "isosceles_base_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5567,
+    "program_hash": "9d13d06071e3a237dd53908879f4ec79b4980c1ce578e5b097a1ae860021ca10",
+    "rule": "angle_bisector_equal_angles",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic angle bisector equal angles 1",
+  "objects": [
+    "X",
+    "S",
+    "J",
+    "I",
+    "Y",
+    "A",
+    "B",
+    "D",
+    "M",
+    "W",
+    "C",
+    "U",
+    "O",
+    "F",
+    "Q",
+    "T",
+    "R",
+    "E",
+    "N",
+    "V",
+    "H",
+    "G",
+    "L",
+    "K",
+    "P",
+    "Z"
+  ],
+  "program": "X = free()\nS = free()\nJ = free()\nI = free()\nY = free()\nA = free()\nB = free()\nD = reflection(X, A, Y)\nM = free()\nW = free()\nC = free()\nU = midpoint(W, B)\nO = free()\nF = circumcircle(W, O, B)\nQ = orthocenter(W, O, B)\nT = free()\nR = reflection(B, W, O)\nE = circle_point(F)\nN = angle_bisector_foot(W, O, B)\nV = free()\nH = foot(B, W, O)\nG = rotate(B, H, 90)\nL = midpoint(W, O)\nK = circumcenter(W, O, B)\nP = midpoint(O, B)\nZ = rotate(K, W, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(Y, X, Y, D)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "concyclic(W, O, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, O, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(W, N, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, O, B, E)",
+      "draw": [
+        {
+          "objs": [
+            "W",
+            "O",
+            "B",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(W, O, N, B, O, N)",
+      "draw": [
+        {
+          "objs": [
+            "WON",
+            "BON"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(Y, X, D, Y, D, X)",
+      "draw": [
+        {
+          "objs": [
+            "YXD",
+            "YDX"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

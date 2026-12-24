@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(T, Z, D, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(T, Z, D, W)",
+  "id": "vertical_angles_v3_0039",
+  "metadata": {
+    "base_rule": "vertical_angles",
+    "category": "synthetic",
+    "family": "vertical_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3275,
+    "program_hash": "df12cc5a3e9e399d634125393e663d1e35883790104dece2e827da925b998a23",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 39",
+  "objects": [
+    "H",
+    "A",
+    "V",
+    "N",
+    "P",
+    "Z",
+    "B",
+    "G",
+    "Q",
+    "T",
+    "Y",
+    "K",
+    "E",
+    "D",
+    "F",
+    "L",
+    "I",
+    "C",
+    "W",
+    "M",
+    "U",
+    "R",
+    "X",
+    "J",
+    "S",
+    "O"
+  ],
+  "program": "H = free()\nA = free()\nV = free()\nN = free()\nP = free()\nZ = free()\nB = free()\nG = free()\nQ = free()\nT = free()\nY = rotate(N, G, 180)\nK = midpoint(T, Z)\nE = free()\nD = free()\nF = angle_bisector_foot(T, Z, D)\nL = midpoint(Z, D)\nI = orthocenter(T, Z, D)\nC = circumcircle(T, Z, D)\nW = circle_point(C)\nM = reflection(D, T, Z)\nU = circumcenter(T, Z, D)\nR = midpoint(T, D)\nX = free()\nJ = foot(D, T, Z)\nS = rotate(U, T, 270)\nO = rotate(X, G, 180)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(Z, D, Z, M)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, Z, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, Z, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Z, D, M, Z, M, D)",
+      "draw": [
+        {
+          "objs": [
+            "ZDM",
+            "ZMD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(T, Z, D, W)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "Z",
+            "D",
+            "W"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

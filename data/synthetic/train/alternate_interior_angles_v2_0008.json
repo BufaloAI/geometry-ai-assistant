@@ -1,0 +1,169 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(G, I, W, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(G, I, W, B)",
+  "id": "alternate_interior_angles_v2_0008",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3464,
+    "program_hash": "5baa94a40b71ee3b215caaefbeb074987595c1d2a972374feae4d6e868dd497a",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 8",
+  "objects": [
+    "D",
+    "U",
+    "W",
+    "A",
+    "O",
+    "Y",
+    "G",
+    "F",
+    "L",
+    "C",
+    "K",
+    "T",
+    "P",
+    "S",
+    "I",
+    "E",
+    "V",
+    "Q",
+    "M",
+    "X",
+    "R",
+    "H",
+    "N",
+    "Z",
+    "B",
+    "J"
+  ],
+  "program": "D = free()\nU = free()\nW = free()\nA = free()\nO = free()\nY = midpoint(A, D)\nG = free()\nF = midpoint(A, U)\nL = free()\nC = midpoint(G, W)\nK = free()\nT = free()\nP = free()\nS = free()\nI = free()\nE = reflection(W, G, I)\nV = orthocenter(G, I, W)\nQ = angle_bisector_foot(G, I, W)\nM = circumcircle(G, I, W)\nX = foot(W, G, I)\nR = centroid(G, I, W)\nH = circumcenter(G, I, W)\nN = midpoint(G, I)\nZ = free()\nB = circle_point(M)\nJ = midpoint(I, W)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(G, N, I)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, N, N, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, C, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, C, C, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, I, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, I, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(C, N, W, I)",
+      "draw": [
+        {
+          "objs": [
+            "CN",
+            "WI"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(G, I, W, B)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "I",
+            "W",
+            "B"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(G, W, G, E)",
+      "draw": [
+        {
+          "objs": [
+            "GW",
+            "GE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

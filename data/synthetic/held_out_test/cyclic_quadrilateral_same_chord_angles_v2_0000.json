@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(O, L, D, O, D, L)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(O, L, D, O, D, L)",
+  "id": "cyclic_quadrilateral_same_chord_angles_v2_0000",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_same_chord_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5546,
+    "program_hash": "59ee8c1c61dcf8f2bdc54f330dc63d25a8bf9a19e371582e4803e8e9603cec9a",
+    "rule": "isosceles_base_angles",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic isosceles base angles 0",
+  "objects": [
+    "Z",
+    "Q",
+    "V",
+    "L",
+    "J",
+    "W",
+    "I",
+    "T",
+    "O",
+    "A",
+    "P",
+    "M",
+    "N",
+    "C",
+    "D",
+    "X",
+    "Y",
+    "B",
+    "S",
+    "E",
+    "H",
+    "R",
+    "U",
+    "G",
+    "K",
+    "F"
+  ],
+  "program": "Z = free()\nQ = free()\nV = free()\nL = free()\nJ = free()\nW = free()\nI = free()\nT = free()\nO = free()\nA = circumcenter(Z, O, L)\nP = free()\nM = midpoint(Z, L)\nN = rotate(A, Z, 270)\nC = foot(L, Z, O)\nD = reflection(L, Z, O)\nX = circumcircle(Z, O, L)\nY = midpoint(O, L)\nB = midpoint(Z, O)\nS = rotate(L, C, 90)\nE = orthocenter(Z, O, L)\nH = free()\nR = rotate(V, H, 180)\nU = rotate(V, H, 60)\nG = free()\nK = rotate(V, H, 120)\nF = circle_point(X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(V, U, R, K)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, L, O, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, L, D, O, D, L)",
+      "draw": [
+        {
+          "objs": [
+            "OLD",
+            "ODL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(V, U, R, V, K, R)",
+      "draw": [
+        {
+          "objs": [
+            "VUR",
+            "VKR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    }
+  ]
+}

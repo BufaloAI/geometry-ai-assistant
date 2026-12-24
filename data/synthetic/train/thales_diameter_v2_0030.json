@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(S, F, M, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(S, F, M, 90.0)",
+  "id": "thales_diameter_v2_0030",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4146,
+    "program_hash": "69713bc7c6f94289d9e773453e6afb0839ee0317d5545c4f3932ecf0b8c746d6",
+    "rule": "perpendicular_right_angle",
+    "split": "train"
+  },
+  "name": "Synthetic perpendicular right angle 30",
+  "objects": [
+    "A",
+    "T",
+    "Z",
+    "W",
+    "Y",
+    "V",
+    "S",
+    "N",
+    "D",
+    "H",
+    "O",
+    "E",
+    "I",
+    "G",
+    "F",
+    "K",
+    "R",
+    "Q",
+    "C",
+    "U",
+    "P",
+    "J",
+    "L",
+    "M",
+    "B",
+    "X"
+  ],
+  "program": "A = free()\nT = free()\nZ = free()\nW = free()\nY = free()\nV = free()\nS = free()\nN = free()\nD = midpoint(N, S)\nH = free()\nO = circumcenter(N, H, S)\nE = reflection(S, N, H)\nI = free()\nG = angle_bisector_foot(N, H, S)\nF = foot(S, N, H)\nK = midpoint(N, H)\nR = orthocenter(N, H, S)\nQ = circumcircle(W, Z, I)\nC = circumcircle(N, H, S)\nU = rotate(O, N, 270)\nP = midpoint(H, S)\nJ = circle_point(C)\nL = free()\nM = rotate(S, F, 90)\nB = antipode(W, Q)\nX = centroid(N, H, S)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(N, H, S)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, H, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, F, F, M)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(S, F, M, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SF",
+            "FM"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(N, H, S, J)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "H",
+            "S",
+            "J"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(H, T, H, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(H, T, H, D)",
+  "id": "perpendicular_right_angle_v3_0014",
+  "metadata": {
+    "base_rule": "perpendicular_right_angle",
+    "category": "synthetic",
+    "family": "perpendicular_right_angle_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2920,
+    "program_hash": "c538dc5b78029c4e70ffa34ee5ab729e15a37a8d425678ed1556456bc194ca33",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 14",
+  "objects": [
+    "G",
+    "H",
+    "Q",
+    "O",
+    "E",
+    "X",
+    "F",
+    "L",
+    "K",
+    "P",
+    "V",
+    "R",
+    "T",
+    "D",
+    "C",
+    "Y",
+    "B",
+    "N",
+    "U",
+    "J",
+    "M",
+    "Z",
+    "S",
+    "I",
+    "A",
+    "W"
+  ],
+  "program": "G = free()\nH = free()\nQ = free()\nO = free()\nE = free()\nX = free()\nF = free()\nL = free()\nK = rotate(L, Q, 90)\nP = free()\nV = free()\nR = free()\nT = free()\nD = reflection(T, H, F)\nC = free()\nY = centroid(H, F, T)\nB = angle_bisector_foot(H, F, T)\nN = circumcircle(H, F, T)\nU = circle_point(N)\nJ = foot(T, H, F)\nM = midpoint(H, F)\nZ = rotate(T, J, 90)\nS = midpoint(F, T)\nI = circumcenter(H, F, T)\nA = midpoint(H, T)\nW = rotate(I, H, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(H, M, F)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, M, M, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, A, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, A, A, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, F, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(H, F, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(A, M, T, F)",
+      "draw": [
+        {
+          "objs": [
+            "AM",
+            "TF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(M, A, F, T)",
+      "draw": [
+        {
+          "objs": [
+            "MA",
+            "FT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(H, F, T, U)",
+      "draw": [
+        {
+          "objs": [
+            "H",
+            "F",
+            "T",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(H, T, H, D)",
+      "draw": [
+        {
+          "objs": [
+            "HT",
+            "HD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

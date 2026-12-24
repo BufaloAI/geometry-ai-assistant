@@ -1,0 +1,196 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(D, S, D, K)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(D, S, D, K)",
+  "id": "inscribed_angles_same_chord_v1_0042",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3718,
+    "program_hash": "6abe3dd4e274e5fd0b183f7fc52eb6b18a2849e3eb5113038f16ec38f62ab00e",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 42",
+  "objects": [
+    "Y",
+    "S",
+    "R",
+    "D",
+    "M",
+    "W",
+    "V",
+    "L",
+    "E",
+    "J",
+    "N",
+    "G",
+    "A",
+    "Q",
+    "O",
+    "H",
+    "I",
+    "U",
+    "P",
+    "Z",
+    "K",
+    "C",
+    "X",
+    "F",
+    "B",
+    "T"
+  ],
+  "program": "Y = free()\nS = free()\nR = free()\nD = free()\nM = free()\nW = free()\nV = free()\nL = rotate(R, Y, 60)\nE = rotate(R, Y, 30)\nJ = free()\nN = free()\nG = orthocenter(D, J, S)\nA = angle_bisector_foot(D, J, S)\nQ = midpoint(D, J)\nO = free()\nH = foot(S, D, J)\nI = circumcircle(D, J, S)\nU = circle_point(I)\nP = free()\nZ = midpoint(D, S)\nK = reflection(S, D, J)\nC = circumcenter(D, J, S)\nX = rotate(R, Y, 180)\nF = midpoint(J, S)\nB = centroid(D, J, S)\nT = rotate(C, D, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(D, Q, J)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, Q, Q, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, Z, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, Z, Z, S)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, J, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, J, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, A, S)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, S, D, K)",
+      "draw": [
+        {
+          "objs": [
+            "DS",
+            "DK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Q, Z, J, S)",
+      "draw": [
+        {
+          "objs": [
+            "QZ",
+            "JS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(D, J, S, U)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "J",
+            "S",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(D, J, A, S, J, A)",
+      "draw": [
+        {
+          "objs": [
+            "DJA",
+            "SJA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

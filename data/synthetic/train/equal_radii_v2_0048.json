@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(X, P, J, X, J, P)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(X, P, J, X, J, P)",
+  "id": "equal_radii_v2_0048",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2514,
+    "program_hash": "b66ec63bcebb875e6a2b83ea99a6a6a173b1ceffbc147c59cd0f36c05e2c223d",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 48",
+  "objects": [
+    "P",
+    "R",
+    "L",
+    "X",
+    "F",
+    "Y",
+    "G",
+    "D",
+    "K",
+    "M",
+    "Q",
+    "A",
+    "H",
+    "S",
+    "B",
+    "E",
+    "O",
+    "W",
+    "C",
+    "V",
+    "U",
+    "N",
+    "Z",
+    "J",
+    "T",
+    "I"
+  ],
+  "program": "P = free()\nR = free()\nL = free()\nX = free()\nF = midpoint(X, P)\nY = free()\nG = free()\nD = free()\nK = foot(P, G, X)\nM = circumcenter(G, X, P)\nQ = angle_bisector_foot(G, X, P)\nA = centroid(G, X, P)\nH = circumcenter(Y, D, L)\nS = orthocenter(G, X, P)\nB = circumcircle(Y, D, L)\nE = rotate(M, G, 270)\nO = rotate(P, K, 90)\nW = circle_point(B)\nC = free()\nV = free()\nU = midpoint(G, P)\nN = free()\nZ = circumcircle(G, X, P)\nJ = reflection(P, G, X)\nT = circle_point(Z)\nI = midpoint(G, X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(Y, D, L, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, I, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, P, X, J)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, Q, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, P, G, J)",
+      "draw": [
+        {
+          "objs": [
+            "GP",
+            "GJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(G, X, Q, P, X, Q)",
+      "draw": [
+        {
+          "objs": [
+            "GXQ",
+            "PXQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(X, P, J, X, J, P)",
+      "draw": [
+        {
+          "objs": [
+            "XPJ",
+            "XJP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(H, Y, H, W)",
+      "draw": [
+        {
+          "objs": [
+            "HY",
+            "HW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    }
+  ]
+}

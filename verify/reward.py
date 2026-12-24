@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from errors import GeometryError
-from verify.claims import verify_claim
+from verify.claims import parse_claim, verify_claim
 from verify.steps import validate_steps
 
 
@@ -16,6 +16,8 @@ class RewardBreakdown:
     step_fraction: float
     draw_fraction: float
     unsupported_derived_fraction: float
+    proof_chain_fraction: float
+    trivial_proof: bool
     score: float
 
 
@@ -49,9 +51,47 @@ def reward_breakdown(
         seed=seed,
     )
     feedback = validation.steps
+    normalized_steps = list(steps)
+    if len(normalized_steps) != len(feedback):
+        raise RuntimeError("step validation returned inconsistent feedback")
+
+    supported: list[bool] = []
+    for raw_step in normalized_steps:
+        if not isinstance(raw_step, dict):
+            supported.append(False)
+            continue
+        kind = raw_step.get("kind")
+        uses = raw_step.get("uses")
+        supported.append(
+            kind == "given"
+            or (
+                kind in {"derived", "proposed"}
+                and isinstance(uses, list)
+                and bool(uses)
+            )
+        )
     step_fraction = (
-        sum(step.valid for step in feedback) / len(feedback)
+        sum(
+            step.valid and has_support
+            for step, has_support in zip(feedback, supported, strict=True)
+        )
+        / len(feedback)
         if feedback
+        else 0.0
+    )
+
+    proof_steps = [
+        step
+        for step in normalized_steps
+        if isinstance(step, dict) and step.get("kind") != "given"
+    ]
+    proof_chain_fraction = (
+        sum(
+            isinstance(step.get("uses"), list) and bool(step["uses"])
+            for step in proof_steps
+        )
+        / len(proof_steps)
+        if proof_steps
         else 0.0
     )
 
@@ -66,7 +106,7 @@ def reward_breakdown(
 
     derived_claims: list[str] = []
     if isinstance(steps, Sequence):
-        for raw_step in steps:
+        for raw_step in normalized_steps:
             if not isinstance(raw_step, dict):
                 continue
             if raw_step.get("kind") == "derived":
@@ -100,11 +140,36 @@ def reward_breakdown(
         else:
             goal_verified = goal_result.verified
 
+    trivial_proof = False
+    if goal:
+        try:
+            goal_claim = parse_claim(goal)
+        except GeometryError:
+            goal_claim = None
+        if len(normalized_steps) == 1 and isinstance(normalized_steps[0], dict):
+            only_step = normalized_steps[0]
+            claim_source = only_step.get("claim")
+            try:
+                only_claim = (
+                    parse_claim(claim_source)
+                    if isinstance(claim_source, str)
+                    else None
+                )
+            except GeometryError:
+                only_claim = None
+            trivial_proof = (
+                only_claim is not None
+                and only_claim == goal_claim
+                and only_step.get("uses") == []
+            )
+
     score = (
-        0.50 * float(goal_verified)
+        0.35 * float(goal_verified)
         + 0.30 * step_fraction
-        + 0.20 * draw_fraction
+        + 0.15 * draw_fraction
+        + 0.20 * proof_chain_fraction
         - 0.50 * unsupported_fraction
+        - 0.50 * float(trivial_proof)
     )
     score = max(0.0, min(1.0, score))
     return RewardBreakdown(
@@ -112,6 +177,8 @@ def reward_breakdown(
         step_fraction=step_fraction,
         draw_fraction=draw_fraction,
         unsupported_derived_fraction=unsupported_fraction,
+        proof_chain_fraction=proof_chain_fraction,
+        trivial_proof=trivial_proof,
         score=score,
     )
 

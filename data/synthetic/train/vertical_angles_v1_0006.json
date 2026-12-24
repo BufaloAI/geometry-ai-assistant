@@ -1,0 +1,184 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(C, A, M, C, M, A)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(C, A, M, C, M, A)",
+  "id": "vertical_angles_v1_0006",
+  "metadata": {
+    "base_rule": "vertical_angles",
+    "category": "synthetic",
+    "family": "vertical_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3022,
+    "program_hash": "8520ca65c48fa90984e8a66ba2b5e495406898b55d8a0a4ba8f0cd5177f48e89",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 6",
+  "objects": [
+    "G",
+    "X",
+    "E",
+    "W",
+    "Q",
+    "B",
+    "V",
+    "C",
+    "A",
+    "U",
+    "D",
+    "L",
+    "M",
+    "Z",
+    "R",
+    "Y",
+    "F",
+    "J",
+    "P",
+    "S",
+    "N",
+    "K",
+    "I",
+    "O",
+    "T",
+    "H"
+  ],
+  "program": "G = free()\nX = free()\nE = free()\nW = free()\nQ = free()\nB = free()\nV = free()\nC = free()\nA = free()\nU = circumcircle(B, C, A)\nD = midpoint(B, C)\nL = foot(A, B, C)\nM = reflection(A, B, C)\nZ = circumcenter(B, C, A)\nR = rotate(Z, B, 270)\nY = rotate(A, L, 90)\nF = orthocenter(B, C, A)\nJ = circle_point(U)\nP = centroid(B, C, A)\nS = free()\nN = midpoint(B, A)\nK = rotate(G, S, 180)\nI = rotate(E, S, 180)\nO = free()\nT = midpoint(C, A)\nH = angle_bisector_foot(B, C, A)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(B, D, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, D, D, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, N, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(B, N, N, A)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, A, C, M)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, L, L, Y)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(D, N, C, A)",
+      "draw": [
+        {
+          "objs": [
+            "DN",
+            "CA"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(B, A, B, M)",
+      "draw": [
+        {
+          "objs": [
+            "BA",
+            "BM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(A, L, Y, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AL",
+            "LY"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(C, A, M, C, M, A)",
+      "draw": [
+        {
+          "objs": [
+            "CAM",
+            "CMA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

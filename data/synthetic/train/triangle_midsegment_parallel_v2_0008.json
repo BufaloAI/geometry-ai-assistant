@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(N, G, A, N, A, G)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(N, G, A, N, A, G)",
+  "id": "triangle_midsegment_parallel_v2_0008",
+  "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
+    "category": "synthetic",
+    "family": "triangle_midsegment_parallel_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5114,
+    "program_hash": "d511be62945615c2d52d24959d370d019cf24bdeac84edf252e87108a02bdebc",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 8",
+  "objects": [
+    "Q",
+    "S",
+    "N",
+    "T",
+    "O",
+    "D",
+    "Z",
+    "F",
+    "G",
+    "J",
+    "C",
+    "L",
+    "M",
+    "A",
+    "P",
+    "E",
+    "U",
+    "I",
+    "H",
+    "K",
+    "B",
+    "W",
+    "R",
+    "V",
+    "Y",
+    "X"
+  ],
+  "program": "Q = free()\nS = free()\nN = free()\nT = free()\nO = free()\nD = free()\nZ = free()\nF = free()\nG = free()\nJ = centroid(S, N, G)\nC = angle_bisector_foot(S, N, G)\nL = free()\nM = midpoint(N, G)\nA = reflection(G, S, N)\nP = midpoint(S, N)\nE = midpoint(S, G)\nU = free()\nI = midpoint(Z, D)\nH = midpoint(Z, U)\nK = foot(G, S, N)\nB = circumcenter(S, N, G)\nW = rotate(G, K, 90)\nR = rotate(B, S, 270)\nV = circumcircle(S, N, G)\nY = free()\nX = circle_point(V)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(S, P, N)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, G, N, A)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, G, S, A)",
+      "draw": [
+        {
+          "objs": [
+            "SG",
+            "SA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(N, G, A, N, A, G)",
+      "draw": [
+        {
+          "objs": [
+            "NGA",
+            "NAG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

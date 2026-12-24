@@ -1,0 +1,177 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(M, I, K, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(Z, Q, W, T)"
+  ],
+  "goal": "concyclic(M, I, K, J)",
+  "id": "alternate_interior_angles_v3_0054",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3620,
+    "program_hash": "3636d34396d6d2532a78950ecc1dfa8bdd5503bd9cf651b473ee99c42e1abd06",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 54",
+  "objects": [
+    "X",
+    "M",
+    "V",
+    "K",
+    "D",
+    "F",
+    "U",
+    "Y",
+    "H",
+    "Z",
+    "A",
+    "N",
+    "Q",
+    "T",
+    "W",
+    "I",
+    "B",
+    "E",
+    "P",
+    "S",
+    "L",
+    "R",
+    "C",
+    "G",
+    "J",
+    "O"
+  ],
+  "program": "X = free()\nM = free()\nV = free()\nK = free()\nD = midpoint(M, K)\nF = free()\nU = free()\nY = free()\nH = free()\nZ = free()\nA = free()\nN = free()\nQ = free()\nT = midpoint(N, Q)\nW = midpoint(N, Z)\nI = free()\nB = midpoint(I, K)\nE = reflection(K, M, I)\nP = angle_bisector_foot(M, I, K)\nS = foot(K, M, I)\nL = circumcircle(M, I, K)\nR = midpoint(M, I)\nC = circumcenter(M, I, K)\nG = centroid(M, I, K)\nJ = circle_point(L)\nO = rotate(C, M, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(Z, Q, W, T)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(N, W, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, T, Q)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "Q"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "collinear(M, R, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, I, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, I, J)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, I, K, J)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "I",
+            "K",
+            "J"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(N, T, T, Q)",
+      "draw": [
+        {
+          "objs": [
+            "NT",
+            "TQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_len(M, K, M, E)",
+      "draw": [
+        {
+          "objs": [
+            "MK",
+            "ME"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

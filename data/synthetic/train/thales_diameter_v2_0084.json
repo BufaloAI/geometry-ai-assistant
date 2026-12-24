@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(O, P, X, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(O, P, X, V)",
+  "id": "thales_diameter_v2_0084",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4200,
+    "program_hash": "5307a0d03559edb08dd53534ba04757d63bd6cede50a9025e1477da333b7d70b",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 84",
+  "objects": [
+    "H",
+    "J",
+    "G",
+    "U",
+    "I",
+    "O",
+    "B",
+    "T",
+    "P",
+    "X",
+    "M",
+    "W",
+    "Q",
+    "Y",
+    "E",
+    "A",
+    "N",
+    "Z",
+    "L",
+    "F",
+    "K",
+    "S",
+    "V",
+    "D",
+    "R",
+    "C"
+  ],
+  "program": "H = free()\nJ = free()\nG = free()\nU = free()\nI = free()\nO = free()\nB = free()\nT = free()\nP = free()\nX = free()\nM = midpoint(O, P)\nW = midpoint(O, X)\nQ = foot(X, O, P)\nY = midpoint(P, X)\nE = rotate(X, Q, 90)\nA = orthocenter(O, P, X)\nN = reflection(X, O, P)\nZ = free()\nL = angle_bisector_foot(O, P, X)\nF = circumcircle(O, P, X)\nK = free()\nS = circumcircle(U, K, B)\nV = circle_point(F)\nD = antipode(U, S)\nR = circumcenter(O, P, X)\nC = rotate(R, O, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(O, M, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, M, M, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, W, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, W, W, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, P, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(O, P, V)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, L, X)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(W, M, X, P)",
+      "draw": [
+        {
+          "objs": [
+            "WM",
+            "XP"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(O, P, X, V)",
+      "draw": [
+        {
+          "objs": [
+            "O",
+            "P",
+            "X",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(O, P, L, X, P, L)",
+      "draw": [
+        {
+          "objs": [
+            "OPL",
+            "XPL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

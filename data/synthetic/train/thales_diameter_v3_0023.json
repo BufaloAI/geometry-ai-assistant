@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(Y, J, K, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(Y, J, K, H)",
+  "id": "thales_diameter_v3_0023",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4249,
+    "program_hash": "b64cca795d3b959d4429aaf171c5da05eb3d3d3f5bc6a61056cd06c3a3394e89",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 23",
+  "objects": [
+    "E",
+    "J",
+    "Y",
+    "Q",
+    "F",
+    "P",
+    "C",
+    "U",
+    "X",
+    "R",
+    "S",
+    "D",
+    "K",
+    "N",
+    "O",
+    "I",
+    "W",
+    "H",
+    "B",
+    "A",
+    "M",
+    "Z",
+    "V",
+    "L",
+    "G",
+    "T"
+  ],
+  "program": "E = free()\nJ = free()\nY = free()\nQ = midpoint(Y, J)\nF = free()\nP = free()\nC = free()\nU = free()\nX = free()\nR = free()\nS = free()\nD = free()\nK = free()\nN = reflection(K, Y, J)\nO = circumcenter(Y, J, K)\nI = circumcircle(Y, J, K)\nW = circumcircle(U, C, S)\nH = circle_point(I)\nB = centroid(Y, J, K)\nA = rotate(O, Y, 270)\nM = free()\nZ = midpoint(Y, K)\nV = midpoint(J, K)\nL = antipode(U, W)\nG = orthocenter(Y, J, K)\nT = foot(K, Y, J)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(U, C, S, L)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, J, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, J, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(U, S, L, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "US",
+            "SL"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "concyclic(Y, J, K, H)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "J",
+            "K",
+            "H"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

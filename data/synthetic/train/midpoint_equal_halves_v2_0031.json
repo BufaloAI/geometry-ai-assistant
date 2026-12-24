@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(H, U, V, H, V, U)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(H, U, V, H, V, U)",
+  "id": "midpoint_equal_halves_v2_0031",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2167,
+    "program_hash": "d027bc913cc168aaad87abaf80c305e0cd3f06ee9bb2d92951397d35b2d9357c",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 31",
+  "objects": [
+    "Z",
+    "R",
+    "X",
+    "K",
+    "D",
+    "L",
+    "T",
+    "M",
+    "U",
+    "H",
+    "A",
+    "F",
+    "J",
+    "N",
+    "P",
+    "C",
+    "V",
+    "E",
+    "Q",
+    "O",
+    "W",
+    "G",
+    "B",
+    "I",
+    "Y",
+    "S"
+  ],
+  "program": "Z = free()\nR = free()\nX = free()\nK = free()\nD = free()\nL = free()\nT = free()\nM = free()\nU = free()\nH = free()\nA = midpoint(H, U)\nF = free()\nJ = free()\nN = midpoint(J, U)\nP = midpoint(J, H)\nC = foot(U, J, H)\nV = reflection(U, J, H)\nE = midpoint(F, Z)\nQ = angle_bisector_foot(J, H, U)\nO = circumcenter(J, H, U)\nW = free()\nG = free()\nB = circumcircle(J, H, U)\nI = rotate(O, J, 270)\nY = circle_point(B)\nS = rotate(U, C, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(H, U, H, V)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, H, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, H, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, H, U, Y)",
+      "draw": [
+        {
+          "objs": [
+            "J",
+            "H",
+            "U",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(H, U, V, H, V, U)",
+      "draw": [
+        {
+          "objs": [
+            "HUV",
+            "HVU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

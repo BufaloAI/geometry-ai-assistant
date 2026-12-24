@@ -1,0 +1,130 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(D, R, D, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(D, R, D, O)",
+  "id": "thales_diameter_v2_0071",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4187,
+    "program_hash": "9bcc2c0c51ef44e183d5fb20c077656ab4cf65cc1faaa30866e992cd1c4c2a5a",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 71",
+  "objects": [
+    "W",
+    "V",
+    "Y",
+    "U",
+    "I",
+    "H",
+    "F",
+    "D",
+    "R",
+    "L",
+    "T",
+    "Q",
+    "A",
+    "M",
+    "O",
+    "P",
+    "E",
+    "S",
+    "Z",
+    "X",
+    "B",
+    "N",
+    "C",
+    "G",
+    "J",
+    "K"
+  ],
+  "program": "W = free()\nV = free()\nY = free()\nU = free()\nI = free()\nH = free()\nF = free()\nD = free()\nR = free()\nL = free()\nT = free()\nQ = free()\nA = midpoint(D, R)\nM = angle_bisector_foot(D, Q, R)\nO = reflection(R, D, Q)\nP = free()\nE = circumcircle(W, P, H)\nS = circumcenter(D, Q, R)\nZ = midpoint(D, Q)\nX = orthocenter(D, Q, R)\nB = midpoint(Q, R)\nN = circumcircle(D, Q, R)\nC = antipode(W, E)\nG = rotate(S, D, 270)\nJ = foot(R, D, Q)\nK = circle_point(N)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(D, Z, Q)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, Z, Z, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, A, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, A, A, R)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(D, R, D, O)",
+      "draw": [
+        {
+          "objs": [
+            "DR",
+            "DO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(A, Z, R, Q)",
+      "draw": [
+        {
+          "objs": [
+            "AZ",
+            "RQ"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

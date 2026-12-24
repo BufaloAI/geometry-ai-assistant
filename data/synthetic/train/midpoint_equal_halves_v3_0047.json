@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(N, L, K, E)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(N, L, K, E)",
+  "id": "midpoint_equal_halves_v3_0047",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2293,
+    "program_hash": "16fae2f5a9d8b0520a0bd7322d59fb6bb255372acdbb2517b9f0445c318f67d0",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 47",
+  "objects": [
+    "D",
+    "N",
+    "P",
+    "L",
+    "Y",
+    "U",
+    "J",
+    "T",
+    "O",
+    "F",
+    "I",
+    "S",
+    "R",
+    "K",
+    "W",
+    "A",
+    "V",
+    "H",
+    "B",
+    "G",
+    "M",
+    "X",
+    "Q",
+    "E",
+    "Z",
+    "C"
+  ],
+  "program": "D = free()\nN = free()\nP = free()\nL = free()\nY = free()\nU = free()\nJ = free()\nT = midpoint(N, L)\nO = midpoint(U, P)\nF = free()\nI = free()\nS = free()\nR = free()\nK = free()\nW = midpoint(N, K)\nA = foot(K, N, L)\nV = circumcircle(N, L, K)\nH = rotate(K, A, 90)\nB = orthocenter(N, L, K)\nG = reflection(K, N, L)\nM = angle_bisector_foot(N, L, K)\nX = centroid(N, L, K)\nQ = midpoint(L, K)\nE = circle_point(V)\nZ = circumcenter(N, L, K)\nC = rotate(Z, N, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(U, O, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, L, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, L, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, M, K)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, L, M, K, L, M)",
+      "draw": [
+        {
+          "objs": [
+            "NLM",
+            "KLM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(N, L, K, E)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "L",
+            "K",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(U, O, O, P)",
+      "draw": [
+        {
+          "objs": [
+            "UO",
+            "OP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    }
+  ]
+}

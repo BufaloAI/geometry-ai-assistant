@@ -1,0 +1,166 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(N, Q, T, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(N, Q, T, 90.0)",
+  "id": "thales_diameter_v1_0073",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4079,
+    "program_hash": "2b087bbcb8f92aa4258d14e145407c615892b97bb3894aeec7916af967912f2d",
+    "rule": "perpendicular_right_angle",
+    "split": "train"
+  },
+  "name": "Synthetic perpendicular right angle 73",
+  "objects": [
+    "O",
+    "A",
+    "X",
+    "V",
+    "R",
+    "N",
+    "J",
+    "C",
+    "L",
+    "W",
+    "E",
+    "M",
+    "I",
+    "S",
+    "Y",
+    "U",
+    "F",
+    "D",
+    "Z",
+    "Q",
+    "B",
+    "T",
+    "G",
+    "H",
+    "P",
+    "K"
+  ],
+  "program": "O = free()\nA = free()\nX = free()\nV = circumcircle(A, X, O)\nR = free()\nN = free()\nJ = antipode(A, V)\nC = free()\nL = free()\nW = free()\nE = midpoint(C, N)\nM = free()\nI = free()\nS = orthocenter(I, C, N)\nY = circumcircle(I, C, N)\nU = reflection(N, I, C)\nF = circumcenter(I, C, N)\nD = free()\nZ = midpoint(I, C)\nQ = foot(N, I, C)\nB = angle_bisector_foot(I, C, N)\nT = rotate(N, Q, 90)\nG = centroid(I, C, N)\nH = midpoint(I, N)\nP = rotate(F, I, 270)\nK = circle_point(Y)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(I, Z, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, Z, Z, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, H, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, H, H, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(N, Q, Q, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, B, N)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Z, H, C, N)",
+      "draw": [
+        {
+          "objs": [
+            "ZH",
+            "CN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(N, Q, T, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "NQ",
+            "QT"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(I, C, B, N, C, B)",
+      "draw": [
+        {
+          "objs": [
+            "ICB",
+            "NCB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

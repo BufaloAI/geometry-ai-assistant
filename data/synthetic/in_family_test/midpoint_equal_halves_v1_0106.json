@@ -1,0 +1,169 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(U, I, U, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(U, I, U, B)",
+  "id": "midpoint_equal_halves_v1_0106",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2132,
+    "program_hash": "51b29602bc349e0615d60449f5b20094d70ca18996aaf6430d80d2c62d3d9a19",
+    "rule": "reflection_equal_distances",
+    "split": "in_family_test"
+  },
+  "name": "Synthetic reflection equal distances 106",
+  "objects": [
+    "L",
+    "I",
+    "S",
+    "Z",
+    "K",
+    "A",
+    "R",
+    "U",
+    "D",
+    "G",
+    "O",
+    "Y",
+    "M",
+    "V",
+    "P",
+    "E",
+    "H",
+    "B",
+    "F",
+    "C",
+    "Q",
+    "J",
+    "X",
+    "W",
+    "N",
+    "T"
+  ],
+  "program": "L = free()\nI = free()\nS = free()\nZ = free()\nK = free()\nA = free()\nR = free()\nU = free()\nD = orthocenter(U, R, I)\nG = free()\nO = free()\nY = free()\nM = midpoint(U, R)\nV = midpoint(R, I)\nP = circumcenter(U, R, I)\nE = free()\nH = midpoint(U, I)\nB = reflection(I, U, R)\nF = circumcircle(U, R, I)\nC = free()\nQ = foot(I, U, R)\nJ = free()\nX = circle_point(F)\nW = midpoint(J, E)\nN = rotate(P, U, 270)\nT = rotate(I, Q, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(U, M, R)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, M, M, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(U, H, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, H, H, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, R, I)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(U, R, X)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(H, M, I, R)",
+      "draw": [
+        {
+          "objs": [
+            "HM",
+            "IR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(U, R, I, X)",
+      "draw": [
+        {
+          "objs": [
+            "U",
+            "R",
+            "I",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(U, I, U, B)",
+      "draw": [
+        {
+          "objs": [
+            "UI",
+            "UB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

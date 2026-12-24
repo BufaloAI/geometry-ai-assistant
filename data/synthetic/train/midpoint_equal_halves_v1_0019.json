@@ -1,0 +1,205 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(L, I, C, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(L, I, C, H)",
+  "id": "midpoint_equal_halves_v1_0019",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2045,
+    "program_hash": "ebfa9d5b9e98edc4b695b88858c406731f5d12963727b2a6ff69c191fc07270d",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 19",
+  "objects": [
+    "J",
+    "C",
+    "N",
+    "V",
+    "B",
+    "D",
+    "F",
+    "A",
+    "Z",
+    "K",
+    "L",
+    "I",
+    "R",
+    "U",
+    "M",
+    "T",
+    "Q",
+    "O",
+    "G",
+    "W",
+    "P",
+    "Y",
+    "E",
+    "S",
+    "X",
+    "H"
+  ],
+  "program": "J = free()\nC = free()\nN = free()\nV = free()\nB = free()\nD = free()\nF = free()\nA = free()\nZ = free()\nK = free()\nL = free()\nI = free()\nR = midpoint(L, C)\nU = orthocenter(L, I, C)\nM = angle_bisector_foot(L, I, C)\nT = reflection(C, L, I)\nQ = midpoint(B, Z)\nO = foot(C, L, I)\nG = circumcenter(L, I, C)\nW = midpoint(L, I)\nP = centroid(L, I, C)\nY = circumcircle(L, I, C)\nE = rotate(C, O, 90)\nS = midpoint(I, C)\nX = rotate(G, L, 270)\nH = circle_point(Y)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(L, W, I)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, W, W, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, R, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, R, R, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, C, I, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, I, C)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(L, I, H)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(C, O, O, E)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, C, T, I, T, C)",
+      "draw": [
+        {
+          "objs": [
+            "ICT",
+            "ITC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(L, I, C, H)",
+      "draw": [
+        {
+          "objs": [
+            "L",
+            "I",
+            "C",
+            "H"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(R, W, C, I)",
+      "draw": [
+        {
+          "objs": [
+            "RW",
+            "CI"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(C, O, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CO",
+            "OE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(O, D, L, O, L, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(O, D, L, O, L, D)",
+  "id": "thales_diameter_v3_0050",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4276,
+    "program_hash": "33a094cb172a27837683a22629499ab6c669646c99c6dda31d94502fe72b2562",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 50",
+  "objects": [
+    "G",
+    "N",
+    "W",
+    "J",
+    "B",
+    "D",
+    "O",
+    "A",
+    "C",
+    "K",
+    "X",
+    "U",
+    "T",
+    "S",
+    "L",
+    "Y",
+    "Q",
+    "V",
+    "Z",
+    "P",
+    "I",
+    "F",
+    "H",
+    "E",
+    "R",
+    "M"
+  ],
+  "program": "G = free()\nN = free()\nW = free()\nJ = free()\nB = free()\nD = free()\nO = free()\nA = orthocenter(W, O, D)\nC = foot(D, W, O)\nK = free()\nX = midpoint(W, D)\nU = circumcircle(W, O, D)\nT = midpoint(O, D)\nS = free()\nL = reflection(D, W, O)\nY = circle_point(U)\nQ = angle_bisector_foot(W, O, D)\nV = centroid(W, O, D)\nZ = midpoint(W, O)\nP = rotate(D, C, 90)\nI = circumcenter(W, O, D)\nF = free()\nH = rotate(I, W, 270)\nE = free()\nR = circumcircle(S, F, E)\nM = antipode(S, R)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(S, F, E, M)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, D, O, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, O, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(W, O, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(O, D, L, O, L, D)",
+      "draw": [
+        {
+          "objs": [
+            "ODL",
+            "OLD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(W, O, D, Y)",
+      "draw": [
+        {
+          "objs": [
+            "W",
+            "O",
+            "D",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(S, E, M, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SE",
+            "EM"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    }
+  ]
+}

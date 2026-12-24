@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(C, M, N, C, N, M)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(C, M, N, C, N, M)",
+  "id": "thales_diameter_v1_0019",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4025,
+    "program_hash": "5e6ae65e193d568fcd6acf07bf9223d2d2c6bf8b9508e323a561b01ca705f221",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 19",
+  "objects": [
+    "K",
+    "A",
+    "Y",
+    "O",
+    "S",
+    "Z",
+    "J",
+    "C",
+    "I",
+    "T",
+    "M",
+    "E",
+    "D",
+    "Q",
+    "R",
+    "G",
+    "X",
+    "W",
+    "P",
+    "N",
+    "B",
+    "H",
+    "F",
+    "U",
+    "L",
+    "V"
+  ],
+  "program": "K = free()\nA = free()\nY = free()\nO = free()\nS = free()\nZ = free()\nJ = free()\nC = free()\nI = free()\nT = free()\nM = free()\nE = midpoint(C, M)\nD = free()\nQ = free()\nR = orthocenter(Q, C, M)\nG = circumcenter(Q, C, M)\nX = midpoint(Q, C)\nW = midpoint(Q, M)\nP = foot(M, Q, C)\nN = reflection(M, Q, C)\nB = centroid(Q, C, M)\nH = rotate(M, P, 90)\nF = circumcircle(K, S, T)\nU = antipode(K, F)\nL = circumcircle(Q, C, M)\nV = circle_point(L)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(C, M, C, N)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, P, P, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(M, P, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MP",
+            "PH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(C, M, N, C, N, M)",
+      "draw": [
+        {
+          "objs": [
+            "CMN",
+            "CNM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

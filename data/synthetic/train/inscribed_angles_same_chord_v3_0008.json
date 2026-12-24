@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(T, W, C, T, C, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(T, W, C, T, C, W)",
+  "id": "inscribed_angles_same_chord_v3_0008",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3904,
+    "program_hash": "25125663cd73f3d42d16a64ade157bb474ed3fbcc82aa8e9f3fbe570d7099d93",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 8",
+  "objects": [
+    "M",
+    "E",
+    "B",
+    "G",
+    "D",
+    "V",
+    "R",
+    "F",
+    "T",
+    "Q",
+    "I",
+    "W",
+    "Z",
+    "L",
+    "K",
+    "C",
+    "Y",
+    "X",
+    "J",
+    "U",
+    "H",
+    "P",
+    "N",
+    "S",
+    "O",
+    "A"
+  ],
+  "program": "M = free()\nE = free()\nB = free()\nG = free()\nD = free()\nV = free()\nR = free()\nF = free()\nT = free()\nQ = free()\nI = rotate(R, Q, 180)\nW = free()\nZ = circumcenter(E, T, W)\nL = rotate(R, Q, 60)\nK = midpoint(E, T)\nC = reflection(W, E, T)\nY = orthocenter(E, T, W)\nX = rotate(Z, E, 270)\nJ = rotate(R, Q, 30)\nU = midpoint(T, W)\nH = midpoint(E, W)\nP = foot(W, E, T)\nN = rotate(W, P, 90)\nS = free()\nO = circumcircle(E, T, W)\nA = circle_point(O)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(T, W, T, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, T, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, T, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(W, P, P, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, T, W, A)",
+      "draw": [
+        {
+          "objs": [
+            "E",
+            "T",
+            "W",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(W, P, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "WP",
+            "PN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(T, W, C, T, C, W)",
+      "draw": [
+        {
+          "objs": [
+            "TWC",
+            "TCW"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

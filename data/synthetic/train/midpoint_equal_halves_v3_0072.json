@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(H, M, H, T)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(H, M, H, T)",
+  "id": "midpoint_equal_halves_v3_0072",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2318,
+    "program_hash": "e2b692d4c80622c2f88ea071bcf34d244a41eebe59ff51f47f8f42630747671b",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 72",
+  "objects": [
+    "G",
+    "V",
+    "X",
+    "S",
+    "I",
+    "B",
+    "H",
+    "W",
+    "M",
+    "N",
+    "C",
+    "R",
+    "J",
+    "Z",
+    "L",
+    "Q",
+    "U",
+    "P",
+    "Y",
+    "T",
+    "A",
+    "K",
+    "F",
+    "E",
+    "D",
+    "O"
+  ],
+  "program": "G = free()\nV = free()\nX = free()\nS = free()\nI = free()\nB = free()\nH = free()\nW = free()\nM = free()\nN = free()\nC = orthocenter(H, N, M)\nR = angle_bisector_foot(H, N, M)\nJ = midpoint(H, M)\nZ = free()\nL = circumcenter(H, N, M)\nQ = midpoint(H, N)\nU = free()\nP = free()\nY = rotate(L, H, 270)\nT = reflection(M, H, N)\nA = foot(M, H, N)\nK = rotate(M, A, 90)\nF = circumcircle(H, N, M)\nE = midpoint(N, M)\nD = midpoint(G, Z)\nO = circle_point(F)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(H, Q, N)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, M, N, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(N, M, T, N, T, M)",
+      "draw": [
+        {
+          "objs": [
+            "NMT",
+            "NTM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(H, M, H, T)",
+      "draw": [
+        {
+          "objs": [
+            "HM",
+            "HT"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

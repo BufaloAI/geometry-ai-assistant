@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(F, L, Z, K, L, Z)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(F, L, Z, K, L, Z)",
+  "id": "midpoint_equal_halves_v2_0067",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2203,
+    "program_hash": "128fa0df513dbab042d950a8f78786da44c33b93474758824c2a0cb547762a5b",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 67",
+  "objects": [
+    "S",
+    "H",
+    "V",
+    "U",
+    "K",
+    "P",
+    "Y",
+    "C",
+    "N",
+    "A",
+    "B",
+    "L",
+    "X",
+    "G",
+    "J",
+    "F",
+    "T",
+    "Z",
+    "E",
+    "M",
+    "R",
+    "D",
+    "O",
+    "W",
+    "I",
+    "Q"
+  ],
+  "program": "S = free()\nH = free()\nV = free()\nU = free()\nK = free()\nP = free()\nY = free()\nC = free()\nN = free()\nA = free()\nB = free()\nL = free()\nX = free()\nG = midpoint(A, B)\nJ = midpoint(L, K)\nF = free()\nT = foot(K, F, L)\nZ = angle_bisector_foot(F, L, K)\nE = orthocenter(F, L, K)\nM = midpoint(F, K)\nR = centroid(F, L, K)\nD = circumcircle(F, L, K)\nO = circle_point(D)\nW = reflection(K, F, L)\nI = circumcenter(F, L, K)\nQ = midpoint(F, L)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(F, L, K)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, L, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, Z, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(F, L, Z, K, L, Z)",
+      "draw": [
+        {
+          "objs": [
+            "FLZ",
+            "KLZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(F, L, K, O)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "L",
+            "K",
+            "O"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

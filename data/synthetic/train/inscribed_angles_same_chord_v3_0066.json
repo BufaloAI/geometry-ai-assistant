@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(I, S, V, I, V, S)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(I, S, V, I, V, S)",
+  "id": "inscribed_angles_same_chord_v3_0066",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3962,
+    "program_hash": "4b777fdf7728869f9090d08cc2e4f68f7d736baec9754f5e8748bf05cdf24028",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 66",
+  "objects": [
+    "M",
+    "A",
+    "G",
+    "T",
+    "R",
+    "F",
+    "Y",
+    "Z",
+    "C",
+    "W",
+    "S",
+    "O",
+    "I",
+    "H",
+    "J",
+    "N",
+    "Q",
+    "X",
+    "B",
+    "V",
+    "L",
+    "E",
+    "P",
+    "U",
+    "D",
+    "K"
+  ],
+  "program": "M = free()\nA = free()\nG = free()\nT = free()\nR = free()\nF = free()\nY = free()\nZ = rotate(A, F, 60)\nC = free()\nW = rotate(A, F, 180)\nS = free()\nO = rotate(A, F, 30)\nI = free()\nH = midpoint(I, S)\nJ = orthocenter(G, I, S)\nN = free()\nQ = midpoint(G, I)\nX = free()\nB = centroid(G, I, S)\nV = reflection(S, G, I)\nL = circumcircle(G, I, S)\nE = foot(S, G, I)\nP = circle_point(L)\nU = midpoint(G, S)\nD = circumcenter(G, I, S)\nK = rotate(D, G, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(I, S, I, V)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, I, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, I, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(G, I, S, P)",
+      "draw": [
+        {
+          "objs": [
+            "G",
+            "I",
+            "S",
+            "P"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(I, S, V, I, V, S)",
+      "draw": [
+        {
+          "objs": [
+            "ISV",
+            "IVS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

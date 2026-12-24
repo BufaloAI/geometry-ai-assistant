@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(Z, G, Z, U)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(Z, G, Z, U)",
+  "id": "menelaus_midpoint_special_case_v2_0004",
+  "metadata": {
+    "base_rule": "menelaus_midpoint_special_case",
+    "category": "synthetic",
+    "family": "menelaus_midpoint_special_case_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5490,
+    "program_hash": "04ca7f63f4b532dc18ae7ab30aca42ee5f6b8abc74595208bc7f0bfeb21a1f7f",
+    "rule": "reflection_equal_distances",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic reflection equal distances 4",
+  "objects": [
+    "Z",
+    "P",
+    "H",
+    "K",
+    "N",
+    "T",
+    "F",
+    "G",
+    "L",
+    "O",
+    "J",
+    "M",
+    "V",
+    "Q",
+    "D",
+    "Y",
+    "C",
+    "E",
+    "R",
+    "W",
+    "U",
+    "A",
+    "S",
+    "X",
+    "I",
+    "B"
+  ],
+  "program": "Z = free()\nP = free()\nH = free()\nK = free()\nN = free()\nT = free()\nF = free()\nG = free()\nL = free()\nO = free()\nJ = midpoint(O, G)\nM = centroid(Z, O, G)\nV = free()\nQ = free()\nD = circumcircle(Z, O, G)\nY = foot(G, Z, O)\nC = angle_bisector_foot(Z, O, G)\nE = midpoint(Z, O)\nR = circumcenter(Z, O, G)\nW = free()\nU = reflection(G, Z, O)\nA = midpoint(Z, G)\nS = midpoint(W, P)\nX = midpoint(W, V)\nI = circle_point(D)\nB = rotate(G, Y, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Z, E, O)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, G, O, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Z, G, Z, U)",
+      "draw": [
+        {
+          "objs": [
+            "ZG",
+            "ZU"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, G, U, O, U, G)",
+      "draw": [
+        {
+          "objs": [
+            "OGU",
+            "OUG"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

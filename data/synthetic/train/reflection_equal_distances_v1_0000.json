@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(Q, I, W, Z)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(Q, I, W, Z)",
+  "id": "reflection_equal_distances_v1_0000",
+  "metadata": {
+    "base_rule": "reflection_equal_distances",
+    "category": "synthetic",
+    "family": "reflection_equal_distances_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4666,
+    "program_hash": "e11d76cb61ed009dfed4a6af5881d84e52317af91d194eab4e4d3a2ae3e2306e",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 0",
+  "objects": [
+    "T",
+    "S",
+    "N",
+    "R",
+    "L",
+    "Q",
+    "P",
+    "D",
+    "W",
+    "J",
+    "I",
+    "O",
+    "K",
+    "A",
+    "E",
+    "F",
+    "B",
+    "H",
+    "U",
+    "Z",
+    "C",
+    "X",
+    "V",
+    "M",
+    "G",
+    "Y"
+  ],
+  "program": "T = free()\nS = free()\nN = free()\nR = free()\nL = reflection(R, N, T)\nQ = free()\nP = free()\nD = free()\nW = free()\nJ = free()\nI = free()\nO = midpoint(N, T)\nK = midpoint(Q, W)\nA = midpoint(Q, I)\nE = free()\nF = angle_bisector_foot(Q, I, W)\nB = circumcircle(Q, I, W)\nH = free()\nU = free()\nZ = circle_point(B)\nC = midpoint(I, W)\nX = reflection(W, Q, I)\nV = circumcenter(Q, I, W)\nM = foot(W, Q, I)\nG = rotate(V, Q, 270)\nY = rotate(W, M, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(N, O, T)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, A, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, A, A, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Q, K, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, K, K, W)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, I, W)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, I, Z)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(A, K, I, W)",
+      "draw": [
+        {
+          "objs": [
+            "AK",
+            "IW"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(Q, I, W, Z)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "I",
+            "W",
+            "Z"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(N, R, N, L)",
+      "draw": [
+        {
+          "objs": [
+            "NR",
+            "NL"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

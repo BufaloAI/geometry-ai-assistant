@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(L, X, L, Y)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(L, X, L, Y)",
+  "id": "equal_radii_v2_0077",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2543,
+    "program_hash": "442ca4f0602e3d61a6f0747f105daaf87a52c2c54a54ce945c8f69b24f206523",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 77",
+  "objects": [
+    "H",
+    "L",
+    "P",
+    "R",
+    "O",
+    "D",
+    "S",
+    "F",
+    "T",
+    "X",
+    "A",
+    "Y",
+    "C",
+    "B",
+    "V",
+    "M",
+    "Z",
+    "G",
+    "K",
+    "E",
+    "U",
+    "J",
+    "W",
+    "N",
+    "Q",
+    "I"
+  ],
+  "program": "H = free()\nL = free()\nP = free()\nR = midpoint(L, H)\nO = free()\nD = free()\nS = free()\nF = free()\nT = free()\nX = free()\nA = circumcircle(F, T, D)\nY = reflection(X, L, H)\nC = midpoint(H, X)\nB = midpoint(L, X)\nV = circle_point(A)\nM = orthocenter(L, H, X)\nZ = circumcenter(F, T, D)\nG = circumcircle(L, H, X)\nK = circle_point(G)\nE = circumcenter(L, H, X)\nU = free()\nJ = centroid(L, H, X)\nW = foot(X, L, H)\nN = angle_bisector_foot(L, H, X)\nQ = rotate(E, L, 270)\nI = rotate(X, W, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(L, R, H)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, R, R, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, B, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, B, B, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, W, W, I)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(X, W, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "XW",
+            "WI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "parallel(R, B, H, X)",
+      "draw": [
+        {
+          "objs": [
+            "RB",
+            "HX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(B, R, X, H)",
+      "draw": [
+        {
+          "objs": [
+            "BR",
+            "XH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(L, X, L, Y)",
+      "draw": [
+        {
+          "objs": [
+            "LX",
+            "LY"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

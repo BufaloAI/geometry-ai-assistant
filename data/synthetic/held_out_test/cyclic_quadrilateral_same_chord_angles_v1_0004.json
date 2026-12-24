@@ -1,0 +1,157 @@
+{
+  "expected_answer": {
+    "expression": "parallel(Z, P, F, X)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "parallel(Z, P, F, X)",
+  "id": "cyclic_quadrilateral_same_chord_angles_v1_0004",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_same_chord_angles",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_same_chord_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5540,
+    "program_hash": "317225bc570c2365824f0e10e33f33d1f61c208aa5bf5c893299b9aa6b3aa01b",
+    "rule": "triangle_midsegment_parallel",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic triangle midsegment parallel 4",
+  "objects": [
+    "A",
+    "Q",
+    "N",
+    "Y",
+    "S",
+    "X",
+    "O",
+    "E",
+    "F",
+    "B",
+    "W",
+    "H",
+    "R",
+    "I",
+    "P",
+    "M",
+    "G",
+    "V",
+    "U",
+    "J",
+    "L",
+    "Z",
+    "T",
+    "K",
+    "C",
+    "D"
+  ],
+  "program": "A = free()\nQ = free()\nN = free()\nY = free()\nS = free()\nX = free()\nO = free()\nE = free()\nF = free()\nB = midpoint(F, X)\nW = free()\nH = rotate(O, Y, 60)\nR = rotate(O, Y, 120)\nI = free()\nP = midpoint(I, X)\nM = reflection(X, I, F)\nG = centroid(I, F, X)\nV = circumcenter(I, F, X)\nU = circumcircle(I, F, X)\nJ = circle_point(U)\nL = rotate(O, Y, 180)\nZ = midpoint(I, F)\nT = free()\nK = rotate(V, I, 270)\nC = angle_bisector_foot(I, F, X)\nD = foot(X, I, F)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(O, H, L, R)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, Z, F)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, Z, Z, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, P, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, P, P, X)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(Z, P, F, X)",
+      "draw": [
+        {
+          "objs": [
+            "ZP",
+            "FX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(I, X, I, M)",
+      "draw": [
+        {
+          "objs": [
+            "IX",
+            "IM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, H, L, O, R, L)",
+      "draw": [
+        {
+          "objs": [
+            "OHL",
+            "ORL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: cyclic_quadrilateral_same_chord_angles \u2014 Angles in the same segment of a circle subtend the same chord."
+    }
+  ]
+}

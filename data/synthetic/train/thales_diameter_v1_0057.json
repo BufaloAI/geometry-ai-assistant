@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(D, M, P, Y)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(D, M, P, Y)",
+  "id": "thales_diameter_v1_0057",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4063,
+    "program_hash": "6ad6c828c560a3afc8bc298a5f3bcbd8c6b8612d3441c2a81eeda9b9e261d277",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 57",
+  "objects": [
+    "D",
+    "X",
+    "O",
+    "Q",
+    "V",
+    "Z",
+    "T",
+    "M",
+    "F",
+    "E",
+    "G",
+    "H",
+    "P",
+    "C",
+    "R",
+    "J",
+    "I",
+    "N",
+    "S",
+    "U",
+    "W",
+    "L",
+    "B",
+    "A",
+    "K",
+    "Y"
+  ],
+  "program": "D = free()\nX = free()\nO = free()\nQ = free()\nV = free()\nZ = free()\nT = free()\nM = free()\nF = free()\nE = midpoint(D, M)\nG = free()\nH = free()\nP = free()\nC = foot(P, D, M)\nR = rotate(P, C, 90)\nJ = centroid(D, M, P)\nI = circumcenter(D, M, P)\nN = rotate(I, D, 270)\nS = orthocenter(D, M, P)\nU = midpoint(M, P)\nW = midpoint(D, P)\nL = circumcircle(O, H, V)\nB = reflection(P, D, M)\nA = antipode(O, L)\nK = circumcircle(D, M, P)\nY = circle_point(K)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(O, H, V, A)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, P, M, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, M, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(D, M, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(P, C, C, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, P, B, M, B, P)",
+      "draw": [
+        {
+          "objs": [
+            "MPB",
+            "MBP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(D, M, P, Y)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "M",
+            "P",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(P, C, R, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PC",
+            "CR"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(O, V, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OV",
+            "VA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    }
+  ]
+}

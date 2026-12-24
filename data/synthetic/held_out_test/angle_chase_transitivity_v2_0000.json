@@ -1,0 +1,187 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(Y, O, F, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(Y, O, F, 90.0)",
+  "id": "angle_chase_transitivity_v2_0000",
+  "metadata": {
+    "base_rule": "angle_chase_transitivity",
+    "category": "synthetic",
+    "family": "angle_chase_transitivity_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5606,
+    "program_hash": "d72e4faaf6a6d721588404cf6417affb898d0f431c4c1236bcfd8521ce683542",
+    "rule": "perpendicular_right_angle",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic perpendicular right angle 0",
+  "objects": [
+    "L",
+    "C",
+    "K",
+    "I",
+    "V",
+    "H",
+    "U",
+    "Z",
+    "X",
+    "W",
+    "E",
+    "M",
+    "A",
+    "N",
+    "Y",
+    "O",
+    "J",
+    "G",
+    "F",
+    "R",
+    "S",
+    "Q",
+    "B",
+    "T",
+    "P",
+    "D"
+  ],
+  "program": "L = free()\nC = free()\nK = free()\nI = free()\nV = midpoint(K, C)\nH = free()\nU = rotate(L, H, 73)\nZ = rotate(L, H, 97)\nX = rotate(L, H, 31)\nW = rotate(Z, H, 146)\nE = rotate(X, H, 146)\nM = rotate(Z, H, 73)\nA = rotate(L, H, 146)\nN = rotate(X, H, 73)\nY = free()\nO = foot(Y, K, C)\nJ = circumcenter(K, C, Y)\nG = angle_bisector_foot(K, C, Y)\nF = rotate(Y, O, 90)\nR = rotate(J, K, 270)\nS = orthocenter(K, C, Y)\nQ = midpoint(K, Y)\nB = circumcircle(K, C, Y)\nT = reflection(Y, K, C)\nP = midpoint(C, Y)\nD = circle_point(B)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(K, V, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, V, V, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, Q, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, Q, Q, Y)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, Y, C, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Y, O, O, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(V, Q, C, Y)",
+      "draw": [
+        {
+          "objs": [
+            "VQ",
+            "CY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(Q, V, Y, C)",
+      "draw": [
+        {
+          "objs": [
+            "QV",
+            "YC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(C, Y, T, C, T, Y)",
+      "draw": [
+        {
+          "objs": [
+            "CYT",
+            "CTY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(Y, O, F, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "YO",
+            "OF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

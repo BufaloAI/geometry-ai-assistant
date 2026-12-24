@@ -1,0 +1,184 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(J, A, E, J, S, E)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(J, A, E, J, S, E)",
+  "id": "inscribed_angles_same_chord_v2_0090",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3876,
+    "program_hash": "b61edc99724175ea19c58b951d5a20be6b9fb2fad7e10d2932c9225b3c2c6c9d",
+    "rule": "inscribed_angles_same_chord",
+    "split": "train"
+  },
+  "name": "Synthetic inscribed angles same chord 90",
+  "objects": [
+    "H",
+    "O",
+    "Q",
+    "G",
+    "X",
+    "W",
+    "Z",
+    "J",
+    "A",
+    "S",
+    "E",
+    "R",
+    "T",
+    "Y",
+    "F",
+    "V",
+    "B",
+    "C",
+    "K",
+    "I",
+    "L",
+    "M",
+    "N",
+    "D",
+    "U",
+    "P"
+  ],
+  "program": "H = free()\nO = free()\nQ = free()\nG = free()\nX = free()\nW = free()\nZ = free()\nJ = free()\nA = rotate(J, O, 30)\nS = rotate(J, O, 60)\nE = rotate(J, O, 180)\nR = free()\nT = angle_bisector_foot(G, R, H)\nY = midpoint(R, H)\nF = centroid(G, R, H)\nV = midpoint(G, R)\nB = reflection(H, G, R)\nC = circumcenter(G, R, H)\nK = midpoint(G, H)\nI = rotate(C, G, 270)\nL = foot(H, G, R)\nM = orthocenter(G, R, H)\nN = circumcircle(G, R, H)\nD = rotate(H, L, 90)\nU = free()\nP = circle_point(N)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(J, A, E, S)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, V, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, V, V, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, K, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, K, K, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(G, T, H)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(J, A, E, J, S, E)",
+      "draw": [
+        {
+          "objs": [
+            "JAE",
+            "JSE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    },
+    {
+      "claim": "parallel(K, V, H, R)",
+      "draw": [
+        {
+          "objs": [
+            "KV",
+            "HR"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(G, R, T, H, R, T)",
+      "draw": [
+        {
+          "objs": [
+            "GRT",
+            "HRT"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(G, H, G, B)",
+      "draw": [
+        {
+          "objs": [
+            "GH",
+            "GB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

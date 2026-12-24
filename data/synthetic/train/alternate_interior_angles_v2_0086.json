@@ -1,0 +1,213 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(D, Q, Q, N)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(X, N, R, Q)"
+  ],
+  "goal": "eq_len(D, Q, Q, N)",
+  "id": "alternate_interior_angles_v2_0086",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3542,
+    "program_hash": "fb7dd001148b55dfab07f02293387faa668ab490789786a0e76e773a0447dfe2",
+    "rule": "midpoint_equal_halves",
+    "split": "train"
+  },
+  "name": "Synthetic midpoint equal halves 86",
+  "objects": [
+    "N",
+    "Y",
+    "M",
+    "G",
+    "J",
+    "K",
+    "U",
+    "L",
+    "O",
+    "V",
+    "P",
+    "S",
+    "E",
+    "X",
+    "B",
+    "W",
+    "I",
+    "T",
+    "D",
+    "C",
+    "F",
+    "Q",
+    "A",
+    "R",
+    "Z",
+    "H"
+  ],
+  "program": "N = free()\nY = free()\nM = free()\nG = free()\nJ = free()\nK = free()\nU = free()\nL = midpoint(J, U)\nO = free()\nV = orthocenter(O, J, U)\nP = reflection(U, O, J)\nS = foot(U, O, J)\nE = midpoint(O, U)\nX = free()\nB = free()\nW = midpoint(O, J)\nI = circumcircle(O, J, U)\nT = angle_bisector_foot(O, J, U)\nD = free()\nC = circle_point(I)\nF = centroid(O, J, U)\nQ = midpoint(D, N)\nA = rotate(U, S, 90)\nR = midpoint(D, X)\nZ = circumcenter(O, J, U)\nH = rotate(Z, O, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(X, N, R, Q)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(D, R, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, Q, N)",
+      "draw": [
+        {
+          "objs": [
+            "D",
+            "N"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "collinear(O, W, J)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, W, W, J)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(O, E, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, E, E, U)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(U, S, S, A)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, U, O, P)",
+      "draw": [
+        {
+          "objs": [
+            "OU",
+            "OP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(W, E, J, U)",
+      "draw": [
+        {
+          "objs": [
+            "WE",
+            "JU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(D, Q, Q, N)",
+      "draw": [
+        {
+          "objs": [
+            "DQ",
+            "QN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "angle_is(U, S, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "US",
+            "SA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

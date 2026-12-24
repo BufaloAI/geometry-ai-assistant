@@ -242,3 +242,58 @@ removing tautologies and truly-true mutants, STOP and report it.
 OpenAI-compatible client (configurable URL), structured failure feedback
 (step id, deviation, counterexample numbers), a retry cap of 4, clear
 "unsolved" status, logging of every attempt.
+
+## Run 10: multi-step, justified proofs (do not change the frozen schema)
+1. Rule library (verify/rules.py): theorems as premise patterns to conclusions
+   with a justification string, e.g. midpoint implies equal halves, equal
+   radii in a circle, perpendicular implies right angle, angle chase
+   (vertical, alternate, inscribed), Thales, angle-bisector facts. Each rule
+   must be verified numerically on random instances before it is accepted.
+2. Generator v2: forward-chain over verified facts using the rules to emit
+   proofs of 2-8 steps, each step with `uses` links, a rule name in `why`,
+   and draw ops. Include some `proposed` auxiliary constructions
+   (add_point/add_line) that the proof then uses.
+3. Reward: a one-step proof whose claim equals the goal and uses nothing
+   scores low. Steps must use earlier steps or givens. Add tests with the
+   centroid example above as a "trivial proof" fixture.
+4. At least 30 families, split by family into train/validation/test; the 22
+   hand-written problems are test-only and must NOT appear in sft.jsonl.
+   Update the manifest with counts and per-file hashes, and dedupe.
+5. Rerun sabotage on 200 generated claims. STOP on any unadjudicated accept.
+6. Write the proof-length histogram and trivial-proof rate to PROGRESS.md.
+
+## Run 11: data scale, honest labels, evaluation
+1. Fix step kinds: `proposed` only for added auxiliary points/lines the proof
+   uses; problem statement facts are `given`; construction facts get
+   their own kind (STOP and ask me before changing the frozen schema; if I
+   haven't answered, use kind "given" with a `source: "construction"` field
+   instead). Add tests.
+2. Generator v3: random point names and construction orderings, 30 existing
+   families + at least 30 new ones (angle chase, inscribed angles, tangent,
+   similar triangles, Ceva/Menelaus, cyclic quadrilaterals), 100+ instances
+   per train family. Splits: train, in-family test (new instances), and
+   held-out families. Handwritten problems stay test-only.
+3. Prompt includes the relevant rule library entries (name + one-line
+   statement), so held-out families are solvable in principle.
+4. scripts/evaluate_model.py: OpenAI-compatible endpoint, runs both tests,
+   reports goal accuracy, fraction of steps verified, trivial-proof rate,
+   rule-name validity, draw validity; baseline mode; mock-server test.
+5. Rerun sabotage on 500 generated claims; STOP on any unadjudicated accept.
+
+## Run 12: diversity and leakage-proof splits
+1. Canonical program hash (rename points by definition order, normalize
+   whitespace) and use it everywhere. Add tests: zero canonical-hash overlap
+   between train, in-family test, and held-out test, and zero between
+   held-out families and train families.
+2. Generator v4: compose constructions (random triangles, circles, midpoints,
+   feet, reflections, extra distractor points), vary the goal among many
+   discoverable facts, and cover 60+ families. Target: at least 1,500 distinct
+   canonical programs in train, 200 in each test split.
+3. In-family test = unseen canonical programs from seen families.
+   Held-out test = unseen families.
+4. Prompt rule library: the needed rule plus 5-7 distractor rules, shuffled.
+5. Manifest diversity report: distinct programs per family, proof-length
+   histogram, rule frequency, and thresholds enforced by tests.
+6. `--baseline` renamed `--oracle` (gold-proof check). Add a real-model mode
+   with a mock-server test.
+7. Rerun sabotage on 500 claims; STOP on any unadjudicated accept.

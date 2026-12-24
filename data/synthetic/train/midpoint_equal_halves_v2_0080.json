@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(G, O, M, G, M, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(G, O, M, G, M, O)",
+  "id": "midpoint_equal_halves_v2_0080",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2216,
+    "program_hash": "aedcbf79b81be94dcb67a058b8f5f066c40d971a08953fabc553515e1e23f955",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 80",
+  "objects": [
+    "W",
+    "T",
+    "P",
+    "H",
+    "R",
+    "F",
+    "X",
+    "C",
+    "G",
+    "V",
+    "L",
+    "O",
+    "A",
+    "D",
+    "Z",
+    "N",
+    "U",
+    "K",
+    "J",
+    "E",
+    "B",
+    "S",
+    "Y",
+    "Q",
+    "I",
+    "M"
+  ],
+  "program": "W = free()\nT = free()\nP = free()\nH = free()\nR = free()\nF = free()\nX = free()\nC = free()\nG = free()\nV = free()\nL = midpoint(R, X)\nO = free()\nA = midpoint(G, O)\nD = free()\nZ = midpoint(D, O)\nN = orthocenter(D, G, O)\nU = angle_bisector_foot(D, G, O)\nK = centroid(D, G, O)\nJ = foot(O, D, G)\nE = midpoint(D, G)\nB = circumcenter(D, G, O)\nS = circumcircle(D, G, O)\nY = rotate(B, D, 270)\nQ = circle_point(S)\nI = rotate(O, J, 90)\nM = reflection(O, D, G)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(R, L, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, O, G, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, U, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, L, L, X)",
+      "draw": [
+        {
+          "objs": [
+            "RL",
+            "LX"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(G, O, M, G, M, O)",
+      "draw": [
+        {
+          "objs": [
+            "GOM",
+            "GMO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(D, G, U, O, G, U)",
+      "draw": [
+        {
+          "objs": [
+            "DGU",
+            "OGU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

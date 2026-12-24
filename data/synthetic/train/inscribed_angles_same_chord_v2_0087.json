@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(Y, V, Y, Q)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(Y, V, Y, Q)",
+  "id": "inscribed_angles_same_chord_v2_0087",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3873,
+    "program_hash": "294e4656e1ffa392497ba72b8d554cdf762305f7fd644e620abf9c4753a18c4d",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 87",
+  "objects": [
+    "N",
+    "S",
+    "I",
+    "Y",
+    "A",
+    "V",
+    "L",
+    "X",
+    "E",
+    "M",
+    "U",
+    "D",
+    "R",
+    "Q",
+    "B",
+    "G",
+    "J",
+    "F",
+    "K",
+    "O",
+    "T",
+    "C",
+    "Z",
+    "W",
+    "H",
+    "P"
+  ],
+  "program": "N = free()\nS = free()\nI = free()\nY = free()\nA = free()\nV = free()\nL = free()\nX = free()\nE = midpoint(Y, V)\nM = free()\nU = free()\nD = midpoint(Y, U)\nR = foot(V, Y, U)\nQ = reflection(V, Y, U)\nB = angle_bisector_foot(Y, U, V)\nG = midpoint(U, V)\nJ = circumcircle(Y, U, V)\nF = free()\nK = free()\nO = circumcenter(Y, U, V)\nT = circle_point(J)\nC = rotate(M, K, 30)\nZ = rotate(M, K, 60)\nW = rotate(M, K, 180)\nH = rotate(O, Y, 270)\nP = orthocenter(Y, U, V)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Y, D, U)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(U, V, U, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, U, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, U, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, U, V, T)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "U",
+            "V",
+            "T"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(U, V, Q, U, Q, V)",
+      "draw": [
+        {
+          "objs": [
+            "UVQ",
+            "UQV"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(Y, V, Y, Q)",
+      "draw": [
+        {
+          "objs": [
+            "YV",
+            "YQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

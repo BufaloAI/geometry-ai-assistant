@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(D, H, S, L, H, S)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(D, H, S, L, H, S)",
+  "id": "thales_diameter_v1_0037",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4043,
+    "program_hash": "27ab3ea03e6ed8f5b00ff35f4224478455000491828ae5a5c88f6b85deb4a33f",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 37",
+  "objects": [
+    "M",
+    "T",
+    "L",
+    "P",
+    "I",
+    "A",
+    "Z",
+    "O",
+    "E",
+    "H",
+    "D",
+    "S",
+    "K",
+    "U",
+    "F",
+    "R",
+    "V",
+    "N",
+    "X",
+    "W",
+    "B",
+    "C",
+    "Y",
+    "J",
+    "Q",
+    "G"
+  ],
+  "program": "M = free()\nT = free()\nL = free()\nP = free()\nI = free()\nA = free()\nZ = free()\nO = free()\nE = free()\nH = free()\nD = free()\nS = angle_bisector_foot(D, H, L)\nK = midpoint(D, H)\nU = foot(L, D, H)\nF = orthocenter(D, H, L)\nR = reflection(L, D, H)\nV = free()\nN = circumcircle(D, H, L)\nX = rotate(L, U, 90)\nW = midpoint(H, L)\nB = circumcircle(V, Z, A)\nC = midpoint(D, L)\nY = circumcenter(D, H, L)\nJ = rotate(Y, D, 270)\nQ = circle_point(N)\nG = antipode(V, B)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(V, Z, A, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, K, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(L, U, U, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, S, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(D, H, S, L, H, S)",
+      "draw": [
+        {
+          "objs": [
+            "DHS",
+            "LHS"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(L, U, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "LU",
+            "UX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(V, A, G, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VA",
+            "AG"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_len(D, L, D, R)",
+      "draw": [
+        {
+          "objs": [
+            "DL",
+            "DR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

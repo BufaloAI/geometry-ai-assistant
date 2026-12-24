@@ -1,0 +1,157 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(S, C, S, F)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(S, C, S, F)",
+  "id": "equal_radii_v2_0036",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2502,
+    "program_hash": "d42fb3455681b6326a5c94cb849631e6a7c088e4d5a2a5ff1fd7b6d6304fa7f4",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 36",
+  "objects": [
+    "H",
+    "K",
+    "B",
+    "J",
+    "S",
+    "G",
+    "W",
+    "U",
+    "O",
+    "C",
+    "L",
+    "A",
+    "D",
+    "M",
+    "T",
+    "F",
+    "Y",
+    "P",
+    "Z",
+    "X",
+    "N",
+    "V",
+    "E",
+    "I",
+    "R",
+    "Q"
+  ],
+  "program": "H = free()\nK = free()\nB = free()\nJ = free()\nS = free()\nG = free()\nW = free()\nU = free()\nO = free()\nC = free()\nL = foot(C, S, O)\nA = circumcircle(S, O, C)\nD = orthocenter(S, O, C)\nM = midpoint(S, C)\nT = circle_point(A)\nF = reflection(C, S, O)\nY = circumcenter(S, O, C)\nP = rotate(Y, S, 270)\nZ = centroid(S, O, C)\nX = midpoint(O, C)\nN = rotate(C, L, 90)\nV = free()\nE = circumcircle(K, J, V)\nI = midpoint(S, O)\nR = circle_point(E)\nQ = circumcenter(K, J, V)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(S, I, O)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, I, I, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(S, M, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, M, M, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, C, O, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(I, M, O, C)",
+      "draw": [
+        {
+          "objs": [
+            "IM",
+            "OC"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(O, C, F, O, F, C)",
+      "draw": [
+        {
+          "objs": [
+            "OCF",
+            "OFC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(S, C, S, F)",
+      "draw": [
+        {
+          "objs": [
+            "SC",
+            "SF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

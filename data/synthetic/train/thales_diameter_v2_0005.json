@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(X, B, K, X, K, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(X, B, K, X, K, B)",
+  "id": "thales_diameter_v2_0005",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4121,
+    "program_hash": "8ea8b30c467f9deec2798c947e9e5412c1ba29c5240eab8952fe6df245961bc4",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 5",
+  "objects": [
+    "L",
+    "B",
+    "U",
+    "G",
+    "D",
+    "Z",
+    "F",
+    "N",
+    "A",
+    "Q",
+    "O",
+    "I",
+    "P",
+    "X",
+    "V",
+    "R",
+    "J",
+    "C",
+    "S",
+    "T",
+    "E",
+    "H",
+    "Y",
+    "M",
+    "K",
+    "W"
+  ],
+  "program": "L = free()\nB = free()\nU = free()\nG = free()\nD = free()\nZ = free()\nF = free()\nN = free()\nA = free()\nQ = free()\nO = free()\nI = circumcircle(O, D, Z)\nP = free()\nX = free()\nV = antipode(O, I)\nR = midpoint(F, X)\nJ = midpoint(F, B)\nC = midpoint(X, B)\nS = circumcircle(F, X, B)\nT = orthocenter(F, X, B)\nE = foot(B, F, X)\nH = rotate(B, E, 90)\nY = circumcenter(F, X, B)\nM = rotate(Y, F, 270)\nK = reflection(B, F, X)\nW = circle_point(S)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(F, R, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, R, R, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(F, J, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, J, J, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, B, X, K)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(J, R, B, X)",
+      "draw": [
+        {
+          "objs": [
+            "JR",
+            "BX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(R, J, X, B)",
+      "draw": [
+        {
+          "objs": [
+            "RJ",
+            "XB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(F, B, F, K)",
+      "draw": [
+        {
+          "objs": [
+            "FB",
+            "FK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(X, B, K, X, K, B)",
+      "draw": [
+        {
+          "objs": [
+            "XBK",
+            "XKB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(N, M, N, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(N, M, N, W)",
+  "id": "equal_radii_v2_0050",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2516,
+    "program_hash": "1112e2d5d7056e3b90fa347de9311dae78741b6a54846df1516c1869ffceaf67",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 50",
+  "objects": [
+    "S",
+    "M",
+    "N",
+    "G",
+    "A",
+    "Q",
+    "J",
+    "D",
+    "O",
+    "B",
+    "Z",
+    "P",
+    "C",
+    "W",
+    "U",
+    "F",
+    "T",
+    "X",
+    "R",
+    "E",
+    "V",
+    "Y",
+    "L",
+    "H",
+    "I",
+    "K"
+  ],
+  "program": "S = free()\nM = free()\nN = free()\nG = free()\nA = free()\nQ = free()\nJ = free()\nD = midpoint(J, M)\nO = circumcircle(N, J, M)\nB = circle_point(O)\nZ = free()\nP = free()\nC = midpoint(N, M)\nW = reflection(M, N, J)\nU = free()\nF = circumcenter(P, Z, A)\nT = circumcircle(P, Z, A)\nX = orthocenter(N, J, M)\nR = angle_bisector_foot(N, J, M)\nE = circle_point(T)\nV = foot(M, N, J)\nY = circumcenter(N, J, M)\nL = centroid(N, J, M)\nH = rotate(M, V, 90)\nI = free()\nK = midpoint(N, J)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(P, Z, A, E)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, K, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, M, J, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, V, V, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, M, N, W)",
+      "draw": [
+        {
+          "objs": [
+            "NM",
+            "NW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(J, M, W, J, W, M)",
+      "draw": [
+        {
+          "objs": [
+            "JMW",
+            "JWM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(F, P, F, E)",
+      "draw": [
+        {
+          "objs": [
+            "FP",
+            "FE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "angle_is(M, V, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "MV",
+            "VH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

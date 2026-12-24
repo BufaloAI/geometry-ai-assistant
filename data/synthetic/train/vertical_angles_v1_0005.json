@@ -1,0 +1,157 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(O, N, R, O, R, N)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(O, N, R, O, R, N)",
+  "id": "vertical_angles_v1_0005",
+  "metadata": {
+    "base_rule": "vertical_angles",
+    "category": "synthetic",
+    "family": "vertical_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3021,
+    "program_hash": "f3bbf9890aa34392da56008d355c1e47a226c90955b3bc2c57f2f4070cb9ef9a",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 5",
+  "objects": [
+    "Y",
+    "N",
+    "G",
+    "O",
+    "C",
+    "Z",
+    "U",
+    "E",
+    "V",
+    "F",
+    "X",
+    "M",
+    "A",
+    "W",
+    "L",
+    "Q",
+    "I",
+    "P",
+    "J",
+    "D",
+    "B",
+    "S",
+    "T",
+    "H",
+    "K",
+    "R"
+  ],
+  "program": "Y = free()\nN = free()\nG = free()\nO = free()\nC = free()\nZ = foot(N, Y, O)\nU = midpoint(O, N)\nE = free()\nV = free()\nF = midpoint(Y, O)\nX = midpoint(Y, N)\nM = free()\nA = angle_bisector_foot(Y, O, N)\nW = free()\nL = circumcenter(Y, O, N)\nQ = free()\nI = free()\nP = free()\nJ = circumcircle(Y, O, N)\nD = free()\nB = centroid(Y, O, N)\nS = rotate(L, Y, 270)\nT = circle_point(J)\nH = rotate(D, V, 180)\nK = rotate(M, V, 180)\nR = reflection(N, Y, O)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Y, F, O)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, F, F, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, X, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, X, X, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(O, N, O, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Y, N, Y, R)",
+      "draw": [
+        {
+          "objs": [
+            "YN",
+            "YR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(O, N, R, O, R, N)",
+      "draw": [
+        {
+          "objs": [
+            "ONR",
+            "ORN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(X, F, N, O)",
+      "draw": [
+        {
+          "objs": [
+            "XF",
+            "NO"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

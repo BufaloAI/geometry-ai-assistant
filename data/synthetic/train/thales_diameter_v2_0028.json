@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(M, B, M, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(M, B, M, J)",
+  "id": "thales_diameter_v2_0028",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4144,
+    "program_hash": "70ba73f5aa0062b443192821c6535cc6968d737e0e3d82c444b28819d29c6e54",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 28",
+  "objects": [
+    "B",
+    "H",
+    "A",
+    "Q",
+    "N",
+    "Y",
+    "R",
+    "F",
+    "V",
+    "P",
+    "W",
+    "M",
+    "X",
+    "C",
+    "J",
+    "L",
+    "K",
+    "O",
+    "U",
+    "Z",
+    "S",
+    "I",
+    "E",
+    "D",
+    "G",
+    "T"
+  ],
+  "program": "B = free()\nH = free()\nA = free()\nQ = free()\nN = free()\nY = free()\nR = free()\nF = free()\nV = free()\nP = free()\nW = midpoint(P, B)\nM = free()\nX = midpoint(M, B)\nC = circumcircle(A, H, V)\nJ = reflection(B, M, P)\nL = foot(B, M, P)\nK = midpoint(M, P)\nO = rotate(B, L, 90)\nU = centroid(M, P, B)\nZ = orthocenter(M, P, B)\nS = circumcenter(M, P, B)\nI = circumcircle(M, P, B)\nE = angle_bisector_foot(M, P, B)\nD = rotate(S, M, 270)\nG = antipode(A, C)\nT = circle_point(I)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(M, K, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, E, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(M, P, E, B, P, E)",
+      "draw": [
+        {
+          "objs": [
+            "MPE",
+            "BPE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(M, B, M, J)",
+      "draw": [
+        {
+          "objs": [
+            "MB",
+            "MJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

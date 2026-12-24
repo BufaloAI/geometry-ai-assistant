@@ -1,0 +1,193 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(C, Z, Z, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(C, Z, Z, H)",
+  "id": "midpoint_equal_halves_v3_0024",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2270,
+    "program_hash": "4bb57363d05e8690ef846367044c09acc4a069f3942803d5b0571fbb589c6be1",
+    "rule": "midpoint_equal_halves",
+    "split": "train"
+  },
+  "name": "Synthetic midpoint equal halves 24",
+  "objects": [
+    "J",
+    "B",
+    "O",
+    "K",
+    "Q",
+    "H",
+    "Y",
+    "G",
+    "T",
+    "U",
+    "M",
+    "S",
+    "P",
+    "R",
+    "W",
+    "L",
+    "A",
+    "V",
+    "N",
+    "E",
+    "F",
+    "I",
+    "X",
+    "C",
+    "Z",
+    "D"
+  ],
+  "program": "J = free()\nB = free()\nO = free()\nK = free()\nQ = free()\nH = free()\nY = free()\nG = free()\nT = free()\nU = free()\nM = free()\nS = free()\nP = circumcenter(T, S, M)\nR = orthocenter(T, S, M)\nW = centroid(T, S, M)\nL = foot(M, T, S)\nA = rotate(M, L, 90)\nV = rotate(P, T, 270)\nN = midpoint(T, M)\nE = midpoint(S, M)\nF = reflection(M, T, S)\nI = midpoint(T, S)\nX = circumcircle(T, S, M)\nC = free()\nZ = midpoint(C, H)\nD = circle_point(X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(C, Z, H)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, I, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, I, I, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, N, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, N, N, M)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(S, M, S, F)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(M, L, L, A)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(I, N, S, M)",
+      "draw": [
+        {
+          "objs": [
+            "IN",
+            "SM"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(M, L, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ML",
+            "LA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(C, Z, Z, H)",
+      "draw": [
+        {
+          "objs": [
+            "CZ",
+            "ZH"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(S, M, F, S, F, M)",
+      "draw": [
+        {
+          "objs": [
+            "SMF",
+            "SFM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

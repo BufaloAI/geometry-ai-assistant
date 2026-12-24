@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(R, W, K, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(R, W, K, D)",
+  "id": "thales_diameter_v2_0010",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4126,
+    "program_hash": "a1b46ef72f6d8c17298c3bffd01db72b2d58f67372cb0c33e16422e9f0615e40",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 10",
+  "objects": [
+    "Q",
+    "R",
+    "A",
+    "H",
+    "B",
+    "K",
+    "M",
+    "P",
+    "W",
+    "J",
+    "C",
+    "U",
+    "G",
+    "T",
+    "Z",
+    "E",
+    "S",
+    "I",
+    "V",
+    "L",
+    "Y",
+    "D",
+    "N",
+    "F",
+    "O",
+    "X"
+  ],
+  "program": "Q = free()\nR = free()\nA = free()\nH = free()\nB = free()\nK = free()\nM = free()\nP = midpoint(R, K)\nW = free()\nJ = midpoint(R, W)\nC = free()\nU = centroid(R, W, K)\nG = free()\nT = circumcircle(R, W, K)\nZ = foot(K, R, W)\nE = free()\nS = midpoint(W, K)\nI = orthocenter(R, W, K)\nV = circumcenter(R, W, K)\nL = free()\nY = free()\nD = circle_point(T)\nN = rotate(V, R, 270)\nF = circumcircle(G, Q, B)\nO = reflection(K, R, W)\nX = antipode(G, F)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(G, Q, B, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, J, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, W, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, W, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, K, R, O)",
+      "draw": [
+        {
+          "objs": [
+            "RK",
+            "RO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(G, B, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "GB",
+            "BX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "concyclic(R, W, K, D)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "W",
+            "K",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

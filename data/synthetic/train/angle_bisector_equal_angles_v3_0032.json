@@ -1,0 +1,130 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(M, D, M, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(M, D, M, B)",
+  "id": "angle_bisector_equal_angles_v3_0032",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4588,
+    "program_hash": "857a0790c59f47d3a06bb5b7760a073505a29951d8ce6d2b36e7a799139a9a63",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 32",
+  "objects": [
+    "V",
+    "M",
+    "Q",
+    "W",
+    "F",
+    "H",
+    "N",
+    "Y",
+    "D",
+    "L",
+    "R",
+    "S",
+    "Z",
+    "X",
+    "K",
+    "E",
+    "J",
+    "G",
+    "C",
+    "A",
+    "P",
+    "T",
+    "O",
+    "I",
+    "B",
+    "U"
+  ],
+  "program": "V = free()\nM = free()\nQ = free()\nW = free()\nF = free()\nH = free()\nN = free()\nY = free()\nD = free()\nL = free()\nR = centroid(M, Q, D)\nS = angle_bisector_foot(M, Q, D)\nZ = free()\nX = circumcircle(M, Q, D)\nK = foot(D, M, Q)\nE = circumcenter(M, Q, D)\nJ = orthocenter(M, Q, D)\nG = rotate(E, M, 270)\nC = midpoint(M, Q)\nA = midpoint(Q, D)\nP = free()\nT = rotate(D, K, 90)\nO = circle_point(X)\nI = angle_bisector_foot(Y, P, L)\nB = reflection(D, M, Q)\nU = midpoint(M, D)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(M, C, Q)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, C, C, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, U, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, U, U, D)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, D, M, B)",
+      "draw": [
+        {
+          "objs": [
+            "MD",
+            "MB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(C, U, Q, D)",
+      "draw": [
+        {
+          "objs": [
+            "CU",
+            "QD"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

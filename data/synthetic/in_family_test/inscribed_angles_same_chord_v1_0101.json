@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(Z, L, I, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(Z, L, I, 90.0)",
+  "id": "inscribed_angles_same_chord_v1_0101",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3777,
+    "program_hash": "2b520c79941e4d0e25a6064dee4e200563e08956464c88dc9bceeac2f09518f5",
+    "rule": "perpendicular_right_angle",
+    "split": "in_family_test"
+  },
+  "name": "Synthetic perpendicular right angle 101",
+  "objects": [
+    "N",
+    "H",
+    "C",
+    "K",
+    "B",
+    "V",
+    "Z",
+    "R",
+    "T",
+    "L",
+    "E",
+    "O",
+    "S",
+    "G",
+    "Q",
+    "U",
+    "X",
+    "A",
+    "W",
+    "F",
+    "D",
+    "M",
+    "J",
+    "P",
+    "Y",
+    "I"
+  ],
+  "program": "N = free()\nH = free()\nC = free()\nK = free()\nB = free()\nV = free()\nZ = free()\nR = free()\nT = free()\nL = foot(Z, R, C)\nE = reflection(Z, R, C)\nO = midpoint(R, Z)\nS = midpoint(C, Z)\nG = midpoint(R, C)\nQ = centroid(R, C, Z)\nU = circumcenter(R, C, Z)\nX = orthocenter(R, C, Z)\nA = free()\nW = rotate(A, H, 60)\nF = rotate(A, H, 180)\nD = circumcircle(R, C, Z)\nM = rotate(A, H, 30)\nJ = rotate(U, R, 270)\nP = circle_point(D)\nY = angle_bisector_foot(R, C, Z)\nI = rotate(Z, L, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(A, M, F, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, Z, C, E)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, C, Z)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(R, C, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Z, L, L, I)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(Z, L, I, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "ZL",
+            "LI"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(R, C, Z, P)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "C",
+            "Z",
+            "P"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(C, Z, E, C, E, Z)",
+      "draw": [
+        {
+          "objs": [
+            "CZE",
+            "CEZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(A, M, F, A, W, F)",
+      "draw": [
+        {
+          "objs": [
+            "AMF",
+            "AWF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
+    }
+  ]
+}

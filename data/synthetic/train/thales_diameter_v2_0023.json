@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "parallel(R, I, F, H)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "parallel(R, I, F, H)",
+  "id": "thales_diameter_v2_0023",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4139,
+    "program_hash": "a55dcf1ac53ca7f9ba4d01a4fc10473470591efe49667759023a05e10830ffa7",
+    "rule": "triangle_midsegment_parallel",
+    "split": "train"
+  },
+  "name": "Synthetic triangle midsegment parallel 23",
+  "objects": [
+    "S",
+    "O",
+    "N",
+    "J",
+    "F",
+    "W",
+    "Y",
+    "P",
+    "V",
+    "Q",
+    "R",
+    "A",
+    "H",
+    "C",
+    "B",
+    "D",
+    "K",
+    "I",
+    "E",
+    "L",
+    "X",
+    "U",
+    "Z",
+    "M",
+    "T",
+    "G"
+  ],
+  "program": "S = free()\nO = free()\nN = free()\nJ = free()\nF = free()\nW = free()\nY = free()\nP = free()\nV = free()\nQ = free()\nR = midpoint(V, F)\nA = free()\nH = free()\nC = reflection(F, V, H)\nB = midpoint(H, F)\nD = circumcenter(V, H, F)\nK = rotate(D, V, 270)\nI = midpoint(V, H)\nE = foot(F, V, H)\nL = angle_bisector_foot(V, H, F)\nX = rotate(F, E, 90)\nU = circumcircle(J, S, Q)\nZ = antipode(J, U)\nM = orthocenter(V, H, F)\nT = circumcircle(V, H, F)\nG = circle_point(T)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(J, S, Q, Z)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, I, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, I, I, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, R, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, R, R, F)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(J, Q, Z, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "JQ",
+            "QZ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "parallel(R, I, F, H)",
+      "draw": [
+        {
+          "objs": [
+            "RI",
+            "FH"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "parallel(I, R, H, F)",
+      "draw": [
+        {
+          "objs": [
+            "IR",
+            "HF"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(V, F, V, C)",
+      "draw": [
+        {
+          "objs": [
+            "VF",
+            "VC"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

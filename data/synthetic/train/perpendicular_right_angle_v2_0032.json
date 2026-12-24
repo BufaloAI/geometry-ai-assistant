@@ -1,0 +1,169 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(V, T, V, K)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(V, T, V, K)",
+  "id": "perpendicular_right_angle_v2_0032",
+  "metadata": {
+    "base_rule": "perpendicular_right_angle",
+    "category": "synthetic",
+    "family": "perpendicular_right_angle_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 2828,
+    "program_hash": "8f13c747a35c4b18cfb7afda7b52c98f38541456502f6529c9efb221a320bd79",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 32",
+  "objects": [
+    "O",
+    "L",
+    "Q",
+    "Y",
+    "H",
+    "Z",
+    "T",
+    "X",
+    "G",
+    "P",
+    "V",
+    "S",
+    "I",
+    "M",
+    "B",
+    "C",
+    "U",
+    "N",
+    "K",
+    "W",
+    "D",
+    "F",
+    "A",
+    "J",
+    "R",
+    "E"
+  ],
+  "program": "O = free()\nL = free()\nQ = free()\nY = free()\nH = free()\nZ = free()\nT = free()\nX = free()\nG = free()\nP = free()\nV = free()\nS = free()\nI = free()\nM = free()\nB = midpoint(V, M)\nC = circumcenter(V, M, T)\nU = rotate(C, V, 270)\nN = orthocenter(V, M, T)\nK = reflection(T, V, M)\nW = circumcircle(V, M, T)\nD = midpoint(M, T)\nF = foot(T, V, M)\nA = circle_point(W)\nJ = centroid(V, M, T)\nR = midpoint(V, T)\nE = rotate(S, P, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(V, B, M)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, B, B, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(V, R, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, R, R, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, M, T)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, M, A)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(V, M, T, A)",
+      "draw": [
+        {
+          "objs": [
+            "V",
+            "M",
+            "T",
+            "A"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(B, R, M, T)",
+      "draw": [
+        {
+          "objs": [
+            "BR",
+            "MT"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(V, T, V, K)",
+      "draw": [
+        {
+          "objs": [
+            "VT",
+            "VK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

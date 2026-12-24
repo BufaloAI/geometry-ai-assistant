@@ -1,0 +1,131 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(B, P, P, Q)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(D, Q, N, P)"
+  ],
+  "goal": "eq_len(B, P, P, Q)",
+  "id": "alternate_interior_angles_v1_0055",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 3401,
+    "program_hash": "060e436f8717445dcf61fc45bacaf4c258b562fc353bb1db2ab7e299f66006c4",
+    "rule": "midpoint_equal_halves",
+    "split": "train"
+  },
+  "name": "Synthetic midpoint equal halves 55",
+  "objects": [
+    "H",
+    "L",
+    "G",
+    "F",
+    "I",
+    "U",
+    "B",
+    "O",
+    "X",
+    "K",
+    "C",
+    "Z",
+    "W",
+    "M",
+    "E",
+    "J",
+    "Y",
+    "D",
+    "T",
+    "S",
+    "A",
+    "N",
+    "Q",
+    "V",
+    "R",
+    "P"
+  ],
+  "program": "H = free()\nL = free()\nG = free()\nF = free()\nI = free()\nU = free()\nB = free()\nO = free()\nX = midpoint(O, G)\nK = free()\nC = foot(G, O, K)\nZ = orthocenter(O, K, G)\nW = rotate(G, C, 90)\nM = free()\nE = midpoint(O, K)\nJ = angle_bisector_foot(O, K, G)\nY = centroid(O, K, G)\nD = free()\nT = reflection(G, O, K)\nS = circumcircle(O, K, G)\nA = circle_point(S)\nN = midpoint(B, D)\nQ = free()\nV = circumcenter(O, K, G)\nR = midpoint(K, G)\nP = midpoint(B, Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(D, Q, N, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(B, N, D)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(B, P, Q)",
+      "draw": [
+        {
+          "objs": [
+            "B",
+            "Q"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "eq_len(B, P, P, Q)",
+      "draw": [
+        {
+          "objs": [
+            "BP",
+            "PQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(B, N, P, B, D, Q)",
+      "draw": [
+        {
+          "objs": [
+            "BNP",
+            "BDQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    }
+  ]
+}

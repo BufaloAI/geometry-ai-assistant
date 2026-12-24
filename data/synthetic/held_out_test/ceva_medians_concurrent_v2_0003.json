@@ -1,0 +1,147 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(W, D, A, W, A, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(W, D, A, W, A, D)",
+  "id": "ceva_medians_concurrent_v2_0003",
+  "metadata": {
+    "base_rule": "ceva_medians_concurrent",
+    "category": "synthetic",
+    "family": "ceva_medians_concurrent_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5429,
+    "program_hash": "3d3a98ed6cc33ebac64e23659a16ef5c5a488006872f5cc2d3cd316020093f4c",
+    "rule": "isosceles_base_angles",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic isosceles base angles 3",
+  "objects": [
+    "U",
+    "Q",
+    "F",
+    "R",
+    "M",
+    "X",
+    "C",
+    "O",
+    "D",
+    "L",
+    "N",
+    "W",
+    "A",
+    "S",
+    "Z",
+    "B",
+    "K",
+    "T",
+    "G",
+    "J",
+    "V",
+    "P",
+    "I",
+    "H",
+    "E",
+    "Y"
+  ],
+  "program": "U = free()\nQ = free()\nF = free()\nR = free()\nM = free()\nX = free()\nC = free()\nO = midpoint(U, C)\nD = free()\nL = free()\nN = midpoint(U, L)\nW = free()\nA = reflection(D, R, W)\nS = orthocenter(R, W, D)\nZ = circumcircle(R, W, D)\nB = centroid(R, W, D)\nK = foot(D, R, W)\nT = midpoint(W, D)\nG = circle_point(Z)\nJ = angle_bisector_foot(R, W, D)\nV = rotate(D, K, 90)\nP = centroid(U, L, C)\nI = midpoint(L, C)\nH = circumcenter(R, W, D)\nE = midpoint(R, D)\nY = midpoint(R, W)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(U, I, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(L, O, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, D, W, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, K, K, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(W, D, A, W, A, D)",
+      "draw": [
+        {
+          "objs": [
+            "WDA",
+            "WAD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "collinear(C, N, P)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "N",
+            "P"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+    },
+    {
+      "claim": "angle_is(D, K, V, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DK",
+            "KV"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

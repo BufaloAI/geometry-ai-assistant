@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(Q, K, Q, R)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(Q, K, Q, R)",
+  "id": "angle_bisector_equal_angles_v2_0008",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4454,
+    "program_hash": "2384bca0bd9907385bd9448356b27adf1904fe396df45b5aa6bbbc30bdefdb07",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 8",
+  "objects": [
+    "Y",
+    "L",
+    "U",
+    "X",
+    "P",
+    "F",
+    "K",
+    "W",
+    "A",
+    "I",
+    "E",
+    "Q",
+    "Z",
+    "G",
+    "S",
+    "M",
+    "N",
+    "D",
+    "R",
+    "V",
+    "B",
+    "O",
+    "T",
+    "H",
+    "J",
+    "C"
+  ],
+  "program": "Y = free()\nL = free()\nU = free()\nX = free()\nP = free()\nF = free()\nK = free()\nW = free()\nA = free()\nI = free()\nE = free()\nQ = free()\nZ = circumcenter(Q, A, K)\nG = rotate(Z, Q, 270)\nS = foot(K, Q, A)\nM = midpoint(A, K)\nN = free()\nD = rotate(K, S, 90)\nR = reflection(K, Q, A)\nV = midpoint(Q, A)\nB = midpoint(Q, K)\nO = free()\nT = angle_bisector_foot(Q, A, K)\nH = angle_bisector_foot(O, U, E)\nJ = circumcircle(Q, A, K)\nC = circle_point(J)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Q, V, A)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, A, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, A, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Q, A, K, C)",
+      "draw": [
+        {
+          "objs": [
+            "Q",
+            "A",
+            "K",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(Q, K, Q, R)",
+      "draw": [
+        {
+          "objs": [
+            "QK",
+            "QR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

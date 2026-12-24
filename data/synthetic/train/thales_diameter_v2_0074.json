@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(O, Q, A, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(O, Q, A, 90.0)",
+  "id": "thales_diameter_v2_0074",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4190,
+    "program_hash": "7f8b75b680bd6a7ba1176e9934eb4a77457f9e8a53f1a73e1abff4941da7b975",
+    "rule": "thales_diameter",
+    "split": "train"
+  },
+  "name": "Synthetic thales diameter 74",
+  "objects": [
+    "D",
+    "Y",
+    "W",
+    "O",
+    "P",
+    "K",
+    "X",
+    "V",
+    "B",
+    "N",
+    "S",
+    "Q",
+    "R",
+    "H",
+    "E",
+    "Z",
+    "F",
+    "G",
+    "A",
+    "J",
+    "U",
+    "T",
+    "C",
+    "I",
+    "M",
+    "L"
+  ],
+  "program": "D = free()\nY = free()\nW = free()\nO = free()\nP = free()\nK = free()\nX = free()\nV = free()\nB = free()\nN = free()\nS = midpoint(Y, X)\nQ = free()\nR = circumcircle(O, W, Q)\nH = free()\nE = orthocenter(Y, H, X)\nZ = midpoint(H, X)\nF = reflection(X, Y, H)\nG = circumcircle(Y, H, X)\nA = antipode(O, R)\nJ = circumcenter(Y, H, X)\nU = foot(X, Y, H)\nT = free()\nC = rotate(X, U, 90)\nI = rotate(J, Y, 270)\nM = circle_point(G)\nL = midpoint(Y, H)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(O, W, Q, A)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, L, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, H, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, H, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(X, U, U, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(Y, H, X, M)",
+      "draw": [
+        {
+          "objs": [
+            "Y",
+            "H",
+            "X",
+            "M"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(Y, X, Y, F)",
+      "draw": [
+        {
+          "objs": [
+            "YX",
+            "YF"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(X, U, C, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "XU",
+            "UC"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(O, Q, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "OQ",
+            "QA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    }
+  ]
+}

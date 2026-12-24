@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(A, G, H, W)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(A, G, H, W)",
+  "id": "perpendicular_right_angle_v3_0074",
+  "metadata": {
+    "base_rule": "perpendicular_right_angle",
+    "category": "synthetic",
+    "family": "perpendicular_right_angle_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2980,
+    "program_hash": "4582826d6f78c3857ee31837c4b91fde9a64488403b679ca5b65c816a75bd8bc",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 74",
+  "objects": [
+    "G",
+    "M",
+    "Y",
+    "A",
+    "N",
+    "H",
+    "S",
+    "V",
+    "T",
+    "E",
+    "J",
+    "D",
+    "O",
+    "W",
+    "C",
+    "K",
+    "F",
+    "U",
+    "B",
+    "X",
+    "Q",
+    "I",
+    "L",
+    "R",
+    "Z",
+    "P"
+  ],
+  "program": "G = free()\nM = free()\nY = free()\nA = free()\nN = free()\nH = free()\nS = free()\nV = orthocenter(A, G, H)\nT = free()\nE = circumcenter(A, G, H)\nJ = free()\nD = angle_bisector_foot(A, G, H)\nO = circumcircle(A, G, H)\nW = circle_point(O)\nC = midpoint(A, H)\nK = free()\nF = foot(H, A, G)\nU = midpoint(G, H)\nB = midpoint(A, G)\nX = rotate(H, F, 90)\nQ = rotate(E, A, 270)\nI = free()\nL = free()\nR = rotate(I, Y, 90)\nZ = centroid(A, G, H)\nP = reflection(H, A, G)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(A, B, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, H, G, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, G, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, G, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(A, H, A, P)",
+      "draw": [
+        {
+          "objs": [
+            "AH",
+            "AP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(G, H, P, G, P, H)",
+      "draw": [
+        {
+          "objs": [
+            "GHP",
+            "GPH"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(A, G, H, W)",
+      "draw": [
+        {
+          "objs": [
+            "A",
+            "G",
+            "H",
+            "W"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

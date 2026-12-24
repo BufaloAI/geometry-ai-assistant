@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(M, I, J, B, I, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(M, I, J, B, I, J)",
+  "id": "inscribed_angles_same_chord_v3_0103",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 3999,
+    "program_hash": "940e0ea1cce621f4c785a15238388b804f4123019e3623445946ad2b52fbf63d",
+    "rule": "angle_bisector_equal_angles",
+    "split": "in_family_test"
+  },
+  "name": "Synthetic angle bisector equal angles 103",
+  "objects": [
+    "M",
+    "W",
+    "B",
+    "P",
+    "K",
+    "I",
+    "O",
+    "T",
+    "A",
+    "H",
+    "D",
+    "S",
+    "Y",
+    "N",
+    "G",
+    "L",
+    "Z",
+    "V",
+    "F",
+    "Q",
+    "U",
+    "E",
+    "R",
+    "J",
+    "C",
+    "X"
+  ],
+  "program": "M = free()\nW = free()\nB = free()\nP = midpoint(M, B)\nK = free()\nI = free()\nO = free()\nT = centroid(M, I, B)\nA = midpoint(M, I)\nH = midpoint(I, B)\nD = foot(B, M, I)\nS = rotate(B, D, 90)\nY = orthocenter(M, I, B)\nN = circumcenter(M, I, B)\nG = free()\nL = rotate(N, M, 270)\nZ = rotate(G, O, 30)\nV = free()\nF = rotate(G, O, 180)\nQ = rotate(G, O, 60)\nU = free()\nE = reflection(B, M, I)\nR = circumcircle(M, I, B)\nJ = angle_bisector_foot(M, I, B)\nC = circle_point(R)\nX = free()",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(M, I, B)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, I, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(B, D, D, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, J, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, I, B, C)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "I",
+            "B",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(M, I, J, B, I, J)",
+      "draw": [
+        {
+          "objs": [
+            "MIJ",
+            "BIJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(B, D, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "BD",
+            "DS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

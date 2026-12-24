@@ -1,0 +1,196 @@
+{
+  "expected_answer": {
+    "expression": "parallel(B, I, Q, G)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "parallel(B, I, Q, G)",
+  "id": "thales_diameter_v3_0001",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4227,
+    "program_hash": "4687478802a786218c6bd67b50f751fd9434a031ca36e6594de82eea6e1c3075",
+    "rule": "triangle_midsegment_parallel",
+    "split": "train"
+  },
+  "name": "Synthetic triangle midsegment parallel 1",
+  "objects": [
+    "Z",
+    "K",
+    "S",
+    "T",
+    "D",
+    "R",
+    "M",
+    "G",
+    "Y",
+    "I",
+    "W",
+    "J",
+    "A",
+    "Q",
+    "C",
+    "H",
+    "F",
+    "X",
+    "N",
+    "O",
+    "E",
+    "L",
+    "B",
+    "P",
+    "U",
+    "V"
+  ],
+  "program": "Z = free()\nK = free()\nS = free()\nT = free()\nD = free()\nR = free()\nM = free()\nG = free()\nY = free()\nI = midpoint(M, G)\nW = circumcircle(Y, Z, D)\nJ = free()\nA = free()\nQ = free()\nC = antipode(Y, W)\nH = orthocenter(M, G, Q)\nF = circumcenter(M, G, Q)\nX = rotate(F, M, 270)\nN = foot(Q, M, G)\nO = centroid(M, G, Q)\nE = free()\nL = midpoint(G, Q)\nB = midpoint(M, Q)\nP = reflection(Q, M, G)\nU = circumcircle(M, G, Q)\nV = circle_point(U)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(Y, Z, D, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, I, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, I, I, G)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, B, Q)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, B, B, Q)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, G, Q)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, G, V)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, G, Q, V)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "G",
+            "Q",
+            "V"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(M, Q, M, P)",
+      "draw": [
+        {
+          "objs": [
+            "MQ",
+            "MP"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(B, I, Q, G)",
+      "draw": [
+        {
+          "objs": [
+            "BI",
+            "QG"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(Y, D, C, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "YD",
+            "DC"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    }
+  ]
+}

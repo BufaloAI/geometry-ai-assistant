@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(C, S, C, V)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(C, S, C, V)",
+  "id": "midpoint_equal_halves_v3_0022",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2268,
+    "program_hash": "7bd789ed57a84aec274e0ec08317d3a793c35f5417f6d5c29808f046f82677f8",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 22",
+  "objects": [
+    "Q",
+    "Z",
+    "A",
+    "U",
+    "G",
+    "C",
+    "K",
+    "H",
+    "B",
+    "T",
+    "W",
+    "S",
+    "J",
+    "N",
+    "I",
+    "P",
+    "X",
+    "R",
+    "Y",
+    "D",
+    "F",
+    "E",
+    "M",
+    "L",
+    "V",
+    "O"
+  ],
+  "program": "Q = free()\nZ = free()\nA = free()\nU = free()\nG = free()\nC = free()\nK = free()\nH = midpoint(C, Z)\nB = free()\nT = free()\nW = midpoint(Q, K)\nS = free()\nJ = free()\nN = circumcircle(C, Z, S)\nI = free()\nP = foot(S, C, Z)\nX = circle_point(N)\nR = midpoint(C, S)\nY = angle_bisector_foot(C, Z, S)\nD = circumcenter(C, Z, S)\nF = rotate(D, C, 270)\nE = rotate(S, P, 90)\nM = midpoint(Z, S)\nL = centroid(C, Z, S)\nV = reflection(S, C, Z)\nO = orthocenter(C, Z, S)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Q, W, K)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, H, Z)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, Z, S)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(C, Z, X)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(S, P, P, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(Q, W, W, K)",
+      "draw": [
+        {
+          "objs": [
+            "QW",
+            "WK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "concyclic(C, Z, S, X)",
+      "draw": [
+        {
+          "objs": [
+            "C",
+            "Z",
+            "S",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "angle_is(S, P, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "SP",
+            "PE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(C, S, C, V)",
+      "draw": [
+        {
+          "objs": [
+            "CS",
+            "CV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

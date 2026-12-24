@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(M, B, F, L)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(M, B, F, L)",
+  "id": "thales_diameter_v3_0080",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4306,
+    "program_hash": "a81baba1147374eec7d7dbd0f51bd5971ba2627207ec958aac4bd2cc12223c47",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 80",
+  "objects": [
+    "M",
+    "T",
+    "O",
+    "B",
+    "U",
+    "K",
+    "D",
+    "F",
+    "P",
+    "G",
+    "L",
+    "V",
+    "Z",
+    "Y",
+    "W",
+    "H",
+    "C",
+    "Q",
+    "I",
+    "E",
+    "A",
+    "N",
+    "R",
+    "X",
+    "J",
+    "S"
+  ],
+  "program": "M = free()\nT = free()\nO = free()\nB = free()\nU = midpoint(M, B)\nK = free()\nD = free()\nF = free()\nP = free()\nG = circumcircle(M, B, F)\nL = circle_point(G)\nV = circumcenter(M, B, F)\nZ = free()\nY = free()\nW = reflection(F, M, B)\nH = foot(F, M, B)\nC = rotate(F, H, 90)\nQ = centroid(M, B, F)\nI = orthocenter(M, B, F)\nE = midpoint(B, F)\nA = midpoint(M, F)\nN = angle_bisector_foot(M, B, F)\nR = free()\nX = free()\nJ = circumcircle(P, R, X)\nS = antipode(P, J)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(M, B, F)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, B, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, N, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(M, B, F, L)",
+      "draw": [
+        {
+          "objs": [
+            "M",
+            "B",
+            "F",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(M, B, N, F, B, N)",
+      "draw": [
+        {
+          "objs": [
+            "MBN",
+            "FBN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

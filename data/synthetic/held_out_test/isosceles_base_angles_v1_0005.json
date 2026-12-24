@@ -1,0 +1,157 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(J, P, J, X)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(J, P, J, X)",
+  "id": "isosceles_base_angles_v1_0005",
+  "metadata": {
+    "base_rule": "isosceles_base_angles",
+    "category": "synthetic",
+    "family": "isosceles_base_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5571,
+    "program_hash": "be5cb0559e545f556e1981a5aa96248bb6365c532982deaa89bde194cd14e87d",
+    "rule": "reflection_equal_distances",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic reflection equal distances 5",
+  "objects": [
+    "P",
+    "D",
+    "L",
+    "O",
+    "K",
+    "B",
+    "S",
+    "N",
+    "J",
+    "A",
+    "R",
+    "M",
+    "Y",
+    "X",
+    "W",
+    "T",
+    "U",
+    "H",
+    "F",
+    "C",
+    "I",
+    "Q",
+    "E",
+    "G",
+    "Z",
+    "V"
+  ],
+  "program": "P = free()\nD = free()\nL = free()\nO = free()\nK = free()\nB = free()\nS = free()\nN = free()\nJ = free()\nA = free()\nR = midpoint(J, K)\nM = free()\nY = midpoint(J, P)\nX = reflection(P, J, K)\nW = free()\nT = circumcircle(J, K, P)\nU = foot(P, J, K)\nH = circumcenter(J, K, P)\nF = angle_bisector_foot(J, K, P)\nC = rotate(P, U, 90)\nI = free()\nQ = circle_point(T)\nE = rotate(H, J, 270)\nG = centroid(J, K, P)\nZ = reflection(L, N, M)\nV = midpoint(K, P)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(J, R, K)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, R, R, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, Y, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, Y, Y, P)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, F, P)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(J, K, F, P, K, F)",
+      "draw": [
+        {
+          "objs": [
+            "JKF",
+            "PKF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_len(J, P, J, X)",
+      "draw": [
+        {
+          "objs": [
+            "JP",
+            "JX"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(Y, R, P, K)",
+      "draw": [
+        {
+          "objs": [
+            "YR",
+            "PK"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

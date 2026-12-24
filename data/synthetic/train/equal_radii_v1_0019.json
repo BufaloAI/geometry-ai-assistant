@@ -1,0 +1,139 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(S, R, S, T)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(S, R, S, T)",
+  "id": "equal_radii_v1_0019",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2375,
+    "program_hash": "debc0f0964d88ebc36affd643c309ccebb8dff2d5fc638e5525186f158294b62",
+    "rule": "equal_radii",
+    "split": "train"
+  },
+  "name": "Synthetic equal radii 19",
+  "objects": [
+    "Q",
+    "R",
+    "M",
+    "Z",
+    "V",
+    "U",
+    "F",
+    "X",
+    "S",
+    "J",
+    "T",
+    "I",
+    "Y",
+    "O",
+    "C",
+    "W",
+    "N",
+    "D",
+    "B",
+    "E",
+    "H",
+    "A",
+    "K",
+    "G",
+    "P",
+    "L"
+  ],
+  "program": "Q = free()\nR = free()\nM = free()\nZ = free()\nV = free()\nU = free()\nF = free()\nX = free()\nS = circumcenter(R, U, Z)\nJ = circumcircle(R, U, Z)\nT = circle_point(J)\nI = midpoint(M, V)\nY = free()\nO = centroid(M, Y, V)\nC = free()\nW = circumcircle(M, Y, V)\nN = midpoint(M, Y)\nD = midpoint(Y, V)\nB = reflection(V, M, Y)\nE = free()\nH = circumcenter(M, Y, V)\nA = rotate(H, M, 270)\nK = angle_bisector_foot(M, Y, V)\nG = foot(V, M, Y)\nP = rotate(V, G, 90)\nL = circle_point(W)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(R, U, Z, T)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, N, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, N, N, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, I, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, I, I, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(I, N, V, Y)",
+      "draw": [
+        {
+          "objs": [
+            "IN",
+            "VY"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(S, R, S, T)",
+      "draw": [
+        {
+          "objs": [
+            "SR",
+            "ST"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    }
+  ]
+}

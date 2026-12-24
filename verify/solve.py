@@ -12,6 +12,7 @@ from dsl.evaluate import evaluate_program
 from errors import GeometryError
 from verify.claims import _evaluate_claim, parse_claim
 from verify.reward import reward_breakdown
+from verify.rules import relevant_rule_descriptions
 from verify.steps import validate_steps
 
 
@@ -191,14 +192,28 @@ def _prompt(
     previous_feedback: tuple[FailureFeedback, ...] = (),
 ) -> str:
     givens = problem.get("givens", [])
+    metadata = problem.get("metadata")
+    rule_name = metadata.get("rule") if isinstance(metadata, dict) else None
+    seed = (
+        metadata.get("instance_seed", 0)
+        if isinstance(metadata, dict)
+        else 0
+    )
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        seed = 0
+    rule_descriptions = relevant_rule_descriptions(rule_name, seed=seed)
     lines = [
         "Solve the geometry problem and return only a JSON list of proof steps.",
         "Use the frozen step schema:",
         '{"id":"s1","kind":"derived","claim":"predicate(...)",'
         '"why":"reason","uses":[],"draw":[]}',
+        "For a construction fact use kind 'given' and source 'construction'.",
+        "A proposed step must add an auxiliary point or line and be used later.",
         f"Program:\n{problem['program']}",
         f"Givens: {json.dumps(givens)}",
         f"Goal: {problem['goal']}",
+        "Relevant certified rules (name: one-line statement):",
+        *(f"- {description}" for description in rule_descriptions),
     ]
     if previous_feedback:
         lines.append(

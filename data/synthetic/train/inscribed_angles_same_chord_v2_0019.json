@@ -1,0 +1,184 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(L, U, R, L, R, U)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(L, U, R, L, R, U)",
+  "id": "inscribed_angles_same_chord_v2_0019",
+  "metadata": {
+    "base_rule": "inscribed_angles_same_chord",
+    "category": "synthetic",
+    "family": "inscribed_angles_same_chord_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3805,
+    "program_hash": "b6d16b630619ddd0c6582f3bd05ff709294cfdefcb69a91c956eb1bf1266a31b",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 19",
+  "objects": [
+    "Y",
+    "P",
+    "N",
+    "G",
+    "T",
+    "I",
+    "L",
+    "A",
+    "O",
+    "E",
+    "D",
+    "F",
+    "J",
+    "Q",
+    "V",
+    "U",
+    "R",
+    "S",
+    "X",
+    "M",
+    "B",
+    "Z",
+    "K",
+    "C",
+    "W",
+    "H"
+  ],
+  "program": "Y = free()\nP = free()\nN = free()\nG = free()\nT = free()\nI = free()\nL = free()\nA = free()\nO = free()\nE = free()\nD = free()\nF = midpoint(P, L)\nJ = rotate(D, I, 60)\nQ = rotate(D, I, 180)\nV = rotate(D, I, 30)\nU = free()\nR = reflection(U, P, L)\nS = midpoint(P, U)\nX = circumcircle(P, L, U)\nM = midpoint(L, U)\nB = foot(U, P, L)\nZ = circumcenter(P, L, U)\nK = angle_bisector_foot(P, L, U)\nC = rotate(U, B, 90)\nW = circle_point(X)\nH = rotate(Z, P, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(P, F, L)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, F, F, L)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, S, U)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, S, S, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(L, U, L, R)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, K, U)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(P, L, K, U, L, K)",
+      "draw": [
+        {
+          "objs": [
+            "PLK",
+            "ULK"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(L, U, R, L, R, U)",
+      "draw": [
+        {
+          "objs": [
+            "LUR",
+            "LRU"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(F, S, L, U)",
+      "draw": [
+        {
+          "objs": [
+            "FS",
+            "LU"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(P, U, P, R)",
+      "draw": [
+        {
+          "objs": [
+            "PU",
+            "PR"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

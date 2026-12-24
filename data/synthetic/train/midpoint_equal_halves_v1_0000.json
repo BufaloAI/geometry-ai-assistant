@@ -1,0 +1,205 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(W, B, Y, W, Y, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(W, B, Y, W, Y, B)",
+  "id": "midpoint_equal_halves_v1_0000",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2026,
+    "program_hash": "4e814eda5ec19c4d6682992289cad3b4f89ba459b0b8457b47260cdb8c651c65",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 0",
+  "objects": [
+    "A",
+    "X",
+    "W",
+    "J",
+    "B",
+    "Q",
+    "N",
+    "C",
+    "K",
+    "T",
+    "Z",
+    "S",
+    "H",
+    "R",
+    "F",
+    "V",
+    "U",
+    "Y",
+    "G",
+    "M",
+    "O",
+    "D",
+    "L",
+    "E",
+    "I",
+    "P"
+  ],
+  "program": "A = free()\nX = free()\nW = free()\nJ = free()\nB = free()\nQ = free()\nN = free()\nC = free()\nK = free()\nT = free()\nZ = foot(B, T, W)\nS = midpoint(T, W)\nH = midpoint(T, B)\nR = angle_bisector_foot(T, W, B)\nF = free()\nV = free()\nU = centroid(T, W, B)\nY = reflection(B, T, W)\nG = free()\nM = midpoint(W, B)\nO = circumcircle(T, W, B)\nD = circle_point(O)\nL = orthocenter(T, W, B)\nE = midpoint(G, X)\nI = circumcenter(T, W, B)\nP = rotate(I, T, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(T, S, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, S, S, W)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, H, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, H, H, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, B, W, Y)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, W, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, W, D)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, R, B)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, W, B, D)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "W",
+            "B",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(T, W, R, B, W, R)",
+      "draw": [
+        {
+          "objs": [
+            "TWR",
+            "BWR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s8"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "parallel(S, H, W, B)",
+      "draw": [
+        {
+          "objs": [
+            "SH",
+            "WB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_angle(W, B, Y, W, Y, B)",
+      "draw": [
+        {
+          "objs": [
+            "WBY",
+            "WYB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

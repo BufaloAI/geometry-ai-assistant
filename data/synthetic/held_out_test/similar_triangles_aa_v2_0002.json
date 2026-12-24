@@ -1,0 +1,174 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(M, A, M, I)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "eq_angle(L, Q, G, S, C, P)",
+    "eq_angle(Q, G, L, C, P, S)"
+  ],
+  "goal": "eq_len(M, A, M, I)",
+  "id": "similar_triangles_aa_v2_0002",
+  "metadata": {
+    "base_rule": "similar_triangles_aa",
+    "category": "synthetic",
+    "family": "similar_triangles_aa_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5398,
+    "program_hash": "f790e73fb7a806ce4286aa34fad5a65d3ad899b04755d1aa0ee489bf856d00e9",
+    "rule": "reflection_equal_distances",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic reflection equal distances 2",
+  "objects": [
+    "M",
+    "A",
+    "F",
+    "O",
+    "L",
+    "N",
+    "Y",
+    "W",
+    "T",
+    "J",
+    "I",
+    "U",
+    "E",
+    "Q",
+    "Z",
+    "B",
+    "X",
+    "K",
+    "G",
+    "H",
+    "C",
+    "V",
+    "P",
+    "D",
+    "R",
+    "S"
+  ],
+  "program": "M = free()\nA = free()\nF = free()\nO = free()\nL = free()\nN = free()\nY = free()\nW = angle_bisector_foot(M, N, A)\nT = free()\nJ = midpoint(M, N)\nI = reflection(A, M, N)\nU = foot(A, M, N)\nE = rotate(A, U, 90)\nQ = rotate(L, O, 47)\nZ = midpoint(M, A)\nB = free()\nX = circumcircle(M, N, A)\nK = orthocenter(M, N, A)\nG = rotate(L, O, 131)\nH = midpoint(N, A)\nC = reflection(Q, O, B)\nV = circle_point(X)\nP = reflection(G, O, B)\nD = free()\nR = circumcenter(M, N, A)\nS = reflection(L, O, B)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_angle(L, Q, G, S, C, P)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "eq_angle(Q, G, L, C, P, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(M, J, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, A, N, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(A, U, U, E)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(M, A, M, I)",
+      "draw": [
+        {
+          "objs": [
+            "MA",
+            "MI"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(G, L, Q, P, S, C)",
+      "draw": [
+        {
+          "objs": [
+            "GLQ",
+            "PSC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: similar_triangles_aa \u2014 Two pairs of equal corresponding angles imply the third pair is equal."
+    },
+    {
+      "claim": "eq_angle(N, A, I, N, I, A)",
+      "draw": [
+        {
+          "objs": [
+            "NAI",
+            "NIA"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(A, U, E, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "AU",
+            "UE"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}

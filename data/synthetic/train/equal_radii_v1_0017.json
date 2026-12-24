@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(F, Q, V, F, V, Q)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(F, Q, V, F, V, Q)",
+  "id": "equal_radii_v1_0017",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2373,
+    "program_hash": "78410f60c6def8279a3fba3bc55d486b7e23bc17a8af9f287e8b7b1a7e30c58b",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 17",
+  "objects": [
+    "K",
+    "F",
+    "O",
+    "Q",
+    "M",
+    "T",
+    "N",
+    "U",
+    "P",
+    "W",
+    "E",
+    "S",
+    "B",
+    "R",
+    "Y",
+    "I",
+    "D",
+    "A",
+    "G",
+    "V",
+    "X",
+    "J",
+    "L",
+    "C",
+    "H",
+    "Z"
+  ],
+  "program": "K = free()\nF = free()\nO = free()\nQ = free()\nM = free()\nT = free()\nN = free()\nU = midpoint(F, Q)\nP = free()\nW = free()\nE = free()\nS = circumcenter(M, O, W)\nB = circumcircle(M, O, W)\nR = free()\nY = circle_point(B)\nI = free()\nD = circumcenter(I, F, Q)\nA = centroid(I, F, Q)\nG = foot(Q, I, F)\nV = reflection(Q, I, F)\nX = circumcircle(I, F, Q)\nJ = midpoint(I, F)\nL = circle_point(X)\nC = rotate(Q, G, 90)\nH = orthocenter(I, F, Q)\nZ = midpoint(I, Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(I, J, F)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, Q, F, V)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, F, Q)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, F, L)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(Q, G, G, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(Q, G, C, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "QG",
+            "GC"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(I, Q, I, V)",
+      "draw": [
+        {
+          "objs": [
+            "IQ",
+            "IV"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(I, F, Q, L)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "F",
+            "Q",
+            "L"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(F, Q, V, F, V, Q)",
+      "draw": [
+        {
+          "objs": [
+            "FQV",
+            "FVQ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(K, E, W, K, W, E)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "parallel(N, O, U, C)"
+  ],
+  "goal": "eq_angle(K, E, W, K, W, E)",
+  "id": "alternate_interior_angles_v2_0098",
+  "metadata": {
+    "base_rule": "alternate_interior_angles",
+    "category": "synthetic",
+    "family": "alternate_interior_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 3554,
+    "program_hash": "3d84afaf6fd01f3074363fe6e93c59a6d0816aaac0a52a9b161204a946f43598",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 98",
+  "objects": [
+    "V",
+    "R",
+    "O",
+    "P",
+    "N",
+    "A",
+    "Z",
+    "J",
+    "G",
+    "K",
+    "U",
+    "C",
+    "E",
+    "Y",
+    "W",
+    "B",
+    "M",
+    "X",
+    "T",
+    "S",
+    "I",
+    "F",
+    "L",
+    "D",
+    "Q",
+    "H"
+  ],
+  "program": "V = free()\nR = free()\nO = free()\nP = free()\nN = free()\nA = free()\nZ = free()\nJ = free()\nG = free()\nK = free()\nU = midpoint(A, N)\nC = midpoint(A, O)\nE = free()\nY = midpoint(V, K)\nW = reflection(E, V, K)\nB = free()\nM = midpoint(V, E)\nX = circumcenter(V, K, E)\nT = circumcircle(V, K, E)\nS = midpoint(K, E)\nI = foot(E, V, K)\nF = angle_bisector_foot(V, K, E)\nL = centroid(V, K, E)\nD = rotate(X, V, 270)\nQ = rotate(E, I, 90)\nH = circle_point(T)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "parallel(N, O, U, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "collinear(A, U, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, C, O)",
+      "draw": [
+        {
+          "objs": [
+            "A",
+            "O"
+          ],
+          "op": "add_line"
+        }
+      ],
+      "id": "s3",
+      "kind": "proposed",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "Proposed auxiliary construction for alternate_interior_angles."
+    },
+    {
+      "claim": "eq_len(K, E, K, W)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(A, U, C, A, N, O)",
+      "draw": [
+        {
+          "objs": [
+            "AUC",
+            "ANO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "why": "rule: alternate_interior_angles \u2014 A transversal across parallel lines makes alternate interior angles equal."
+    },
+    {
+      "claim": "eq_angle(K, E, W, K, W, E)",
+      "draw": [
+        {
+          "objs": [
+            "KEW",
+            "KWE"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(K, N, J, Z, N, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(K, N, J, Z, N, J)",
+  "id": "angle_bisector_equal_angles_v1_0020",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4356,
+    "program_hash": "89280847ce0c5687c0e5114b1c50a15330c27bace806b82a825101f446342a14",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 20",
+  "objects": [
+    "X",
+    "Z",
+    "R",
+    "W",
+    "H",
+    "T",
+    "S",
+    "P",
+    "Y",
+    "A",
+    "K",
+    "B",
+    "N",
+    "C",
+    "F",
+    "G",
+    "J",
+    "D",
+    "O",
+    "U",
+    "Q",
+    "E",
+    "V",
+    "I",
+    "L",
+    "M"
+  ],
+  "program": "X = free()\nZ = free()\nR = free()\nW = free()\nH = free()\nT = free()\nS = free()\nP = free()\nY = free()\nA = free()\nK = free()\nB = midpoint(K, Z)\nN = free()\nC = foot(Z, K, N)\nF = midpoint(N, Z)\nG = midpoint(K, N)\nJ = angle_bisector_foot(K, N, Z)\nD = angle_bisector_foot(T, R, A)\nO = circumcenter(K, N, Z)\nU = rotate(Z, C, 90)\nQ = circumcircle(K, N, Z)\nE = reflection(Z, K, N)\nV = orthocenter(K, N, Z)\nI = free()\nL = rotate(O, K, 270)\nM = circle_point(Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(T, D, A)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, G, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, Z, N, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(K, J, Z)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, Z, K, E)",
+      "draw": [
+        {
+          "objs": [
+            "KZ",
+            "KE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(K, N, J, Z, N, J)",
+      "draw": [
+        {
+          "objs": [
+            "KNJ",
+            "ZNJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(T, R, D, A, R, D)",
+      "draw": [
+        {
+          "objs": [
+            "TRD",
+            "ARD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "eq_angle(N, Z, E, N, E, Z)",
+      "draw": [
+        {
+          "objs": [
+            "NZE",
+            "NEZ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

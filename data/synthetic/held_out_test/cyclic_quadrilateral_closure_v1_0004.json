@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(H, I, H, U)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(H, I, H, U)",
+  "id": "cyclic_quadrilateral_closure_v1_0004",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_closure",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_closure_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5510,
+    "program_hash": "e624a45ea9f9f0f8218e223c5a05a6a4688b6735444bfd44437bd40b5af17da9",
+    "rule": "reflection_equal_distances",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic reflection equal distances 4",
+  "objects": [
+    "N",
+    "T",
+    "A",
+    "G",
+    "H",
+    "J",
+    "I",
+    "P",
+    "Q",
+    "S",
+    "L",
+    "U",
+    "E",
+    "O",
+    "C",
+    "W",
+    "V",
+    "M",
+    "F",
+    "Y",
+    "R",
+    "B",
+    "Z",
+    "X",
+    "D",
+    "K"
+  ],
+  "program": "N = free()\nT = free()\nA = free()\nG = free()\nH = free()\nJ = midpoint(H, N)\nI = free()\nP = circumcircle(H, N, I)\nQ = free()\nS = free()\nL = centroid(H, N, I)\nU = reflection(I, H, N)\nE = foot(I, H, N)\nO = circle_point(P)\nC = circumcenter(H, N, I)\nW = orthocenter(H, N, I)\nV = midpoint(N, I)\nM = free()\nF = angle_bisector_foot(H, N, I)\nY = rotate(I, E, 90)\nR = free()\nB = rotate(C, H, 270)\nZ = circumcircle(R, T, S)\nX = circle_point(Z)\nD = free()\nK = midpoint(H, I)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(H, J, N)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, I, N, U)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, F, I)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(H, I, H, U)",
+      "draw": [
+        {
+          "objs": [
+            "HI",
+            "HU"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(N, I, U, N, U, I)",
+      "draw": [
+        {
+          "objs": [
+            "NIU",
+            "NUI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(H, N, F, I, N, F)",
+      "draw": [
+        {
+          "objs": [
+            "HNF",
+            "INF"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

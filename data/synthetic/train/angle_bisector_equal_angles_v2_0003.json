@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(E, K, E, Z)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(E, K, E, Z)",
+  "id": "angle_bisector_equal_angles_v2_0003",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4449,
+    "program_hash": "524a09fe2c6516f8c815af11c0cf3d5314484b30167882970eb3bc91bb7c689f",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 3",
+  "objects": [
+    "G",
+    "E",
+    "Q",
+    "T",
+    "P",
+    "C",
+    "K",
+    "S",
+    "Z",
+    "I",
+    "H",
+    "L",
+    "O",
+    "N",
+    "B",
+    "J",
+    "M",
+    "W",
+    "F",
+    "V",
+    "Y",
+    "X",
+    "R",
+    "D",
+    "U",
+    "A"
+  ],
+  "program": "G = free()\nE = free()\nQ = free()\nT = free()\nP = free()\nC = free()\nK = free()\nS = midpoint(E, Q)\nZ = reflection(K, E, Q)\nI = free()\nH = free()\nL = angle_bisector_foot(H, T, G)\nO = angle_bisector_foot(E, Q, K)\nN = centroid(E, Q, K)\nB = orthocenter(E, Q, K)\nJ = circumcircle(E, Q, K)\nM = circumcenter(E, Q, K)\nW = free()\nF = circle_point(J)\nV = midpoint(E, K)\nY = midpoint(Q, K)\nX = free()\nR = foot(K, E, Q)\nD = rotate(K, R, 90)\nU = free()\nA = rotate(M, E, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(H, L, G)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(E, S, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, Q, K)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(E, Q, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(K, R, R, D)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(H, T, L, G, T, L)",
+      "draw": [
+        {
+          "objs": [
+            "HTL",
+            "GTL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "angle_is(K, R, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "KR",
+            "RD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(E, Q, K, F)",
+      "draw": [
+        {
+          "objs": [
+            "E",
+            "Q",
+            "K",
+            "F"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(E, K, E, Z)",
+      "draw": [
+        {
+          "objs": [
+            "EK",
+            "EZ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

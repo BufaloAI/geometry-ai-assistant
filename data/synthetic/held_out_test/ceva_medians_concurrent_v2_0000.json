@@ -1,0 +1,132 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(N, L, O, I)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(N, L, O, I)",
+  "id": "ceva_medians_concurrent_v2_0000",
+  "metadata": {
+    "base_rule": "ceva_medians_concurrent",
+    "category": "synthetic",
+    "family": "ceva_medians_concurrent_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5426,
+    "program_hash": "360e5770a97874c58610968990726d651fb752cf5f62c72f347b71fdea4dae3e",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 0",
+  "objects": [
+    "S",
+    "O",
+    "G",
+    "K",
+    "L",
+    "F",
+    "H",
+    "Z",
+    "P",
+    "U",
+    "R",
+    "T",
+    "A",
+    "M",
+    "N",
+    "Y",
+    "Q",
+    "B",
+    "D",
+    "V",
+    "E",
+    "J",
+    "W",
+    "C",
+    "X",
+    "I"
+  ],
+  "program": "S = free()\nO = free()\nG = free()\nK = free()\nL = free()\nF = free()\nH = midpoint(L, O)\nZ = free()\nP = free()\nU = free()\nR = free()\nT = midpoint(Z, P)\nA = midpoint(P, R)\nM = midpoint(Z, R)\nN = free()\nY = centroid(Z, P, R)\nQ = foot(O, N, L)\nB = circumcenter(N, L, O)\nD = midpoint(N, O)\nV = rotate(B, N, 270)\nE = angle_bisector_foot(N, L, O)\nJ = rotate(O, Q, 90)\nW = midpoint(N, L)\nC = reflection(O, N, L)\nX = circumcircle(N, L, O)\nI = circle_point(X)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(Z, A, Y)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, M, Y)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, L, O)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, L, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(R, T, Y)",
+      "draw": [
+        {
+          "objs": [
+            "R",
+            "T",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: ceva_medians_concurrent \u2014 The three medians of a triangle concur at its centroid."
+    },
+    {
+      "claim": "concyclic(N, L, O, I)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "L",
+            "O",
+            "I"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

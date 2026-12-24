@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(H, Q, M, P, Q, M)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(H, Q, M, P, Q, M)",
+  "id": "thales_diameter_v2_0076",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4192,
+    "program_hash": "8cc19a8b7185ee610f2ab960fcab41fae28ced13ff355c6853a3f0300e2dc6d3",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 76",
+  "objects": [
+    "S",
+    "E",
+    "F",
+    "I",
+    "H",
+    "C",
+    "G",
+    "Q",
+    "D",
+    "A",
+    "O",
+    "N",
+    "Z",
+    "K",
+    "P",
+    "R",
+    "U",
+    "M",
+    "T",
+    "J",
+    "W",
+    "L",
+    "B",
+    "Y",
+    "V",
+    "X"
+  ],
+  "program": "S = free()\nE = free()\nF = free()\nI = free()\nH = free()\nC = free()\nG = free()\nQ = free()\nD = free()\nA = midpoint(H, Q)\nO = free()\nN = free()\nZ = circumcircle(N, I, C)\nK = antipode(N, Z)\nP = free()\nR = foot(P, H, Q)\nU = centroid(H, Q, P)\nM = angle_bisector_foot(H, Q, P)\nT = rotate(P, R, 90)\nJ = circumcircle(H, Q, P)\nW = circumcenter(H, Q, P)\nL = midpoint(Q, P)\nB = circle_point(J)\nY = orthocenter(H, Q, P)\nV = midpoint(H, P)\nX = reflection(P, H, Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(Q, P, Q, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(H, M, P)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(Q, P, X, Q, X, P)",
+      "draw": [
+        {
+          "objs": [
+            "QPX",
+            "QXP"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(H, Q, M, P, Q, M)",
+      "draw": [
+        {
+          "objs": [
+            "HQM",
+            "PQM"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

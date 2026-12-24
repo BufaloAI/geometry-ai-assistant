@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "angle_is(R, D, W, 90.0)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "angle_is(R, D, W, 90.0)",
+  "id": "thales_diameter_v3_0092",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4318,
+    "program_hash": "fef6dcf919bd5140ce84a37adce2652166eb88ce9b6fe4ff051bb0211af72d13",
+    "rule": "perpendicular_right_angle",
+    "split": "train"
+  },
+  "name": "Synthetic perpendicular right angle 92",
+  "objects": [
+    "Y",
+    "A",
+    "X",
+    "L",
+    "S",
+    "J",
+    "P",
+    "B",
+    "Z",
+    "N",
+    "R",
+    "C",
+    "U",
+    "T",
+    "K",
+    "I",
+    "E",
+    "O",
+    "V",
+    "M",
+    "G",
+    "H",
+    "D",
+    "F",
+    "Q",
+    "W"
+  ],
+  "program": "Y = free()\nA = free()\nX = free()\nL = free()\nS = free()\nJ = free()\nP = free()\nB = free()\nZ = circumcircle(P, L, S)\nN = free()\nR = free()\nC = circumcircle(Y, N, R)\nU = circumcenter(Y, N, R)\nT = free()\nK = midpoint(N, R)\nI = midpoint(Y, R)\nE = circle_point(C)\nO = reflection(R, Y, N)\nV = angle_bisector_foot(Y, N, R)\nM = free()\nG = midpoint(Y, N)\nH = rotate(U, Y, 270)\nD = foot(R, Y, N)\nF = centroid(Y, N, R)\nQ = antipode(P, Z)\nW = rotate(R, D, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(P, L, S, Q)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(Y, G, N)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(R, D, D, W)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(R, D, W, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "RD",
+            "DW"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "angle_is(P, S, Q, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PS",
+            "SQ"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_len(Y, R, Y, O)",
+      "draw": [
+        {
+          "objs": [
+            "YR",
+            "YO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

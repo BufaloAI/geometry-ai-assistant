@@ -1,0 +1,184 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(C, N, C, K)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(C, N, C, K)",
+  "id": "midpoint_equal_halves_v3_0040",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2286,
+    "program_hash": "00edd7bf8dd36b88a8f1745107abdf2ad4a3b92174e11ffe9e1c63bc1af00c82",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 40",
+  "objects": [
+    "R",
+    "N",
+    "X",
+    "M",
+    "A",
+    "B",
+    "U",
+    "D",
+    "O",
+    "Z",
+    "Y",
+    "Q",
+    "C",
+    "I",
+    "K",
+    "P",
+    "F",
+    "S",
+    "H",
+    "W",
+    "J",
+    "T",
+    "E",
+    "G",
+    "L",
+    "V"
+  ],
+  "program": "R = free()\nN = free()\nX = free()\nM = free()\nA = midpoint(R, N)\nB = free()\nU = free()\nD = free()\nO = free()\nZ = free()\nY = midpoint(X, B)\nQ = free()\nC = free()\nI = circumcircle(C, R, N)\nK = reflection(N, C, R)\nP = angle_bisector_foot(C, R, N)\nF = circle_point(I)\nS = centroid(C, R, N)\nH = orthocenter(C, R, N)\nW = midpoint(C, N)\nJ = free()\nT = circumcenter(C, R, N)\nE = rotate(T, C, 270)\nG = foot(N, C, R)\nL = rotate(N, G, 90)\nV = midpoint(C, R)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(X, Y, B)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, V, R)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, V, V, R)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(C, W, N)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, W, W, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(R, N, R, K)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(C, N, C, K)",
+      "draw": [
+        {
+          "objs": [
+            "CN",
+            "CK"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(X, Y, Y, B)",
+      "draw": [
+        {
+          "objs": [
+            "XY",
+            "YB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: midpoint_equal_halves \u2014 A midpoint divides its segment into equal halves."
+    },
+    {
+      "claim": "eq_angle(R, N, K, R, K, N)",
+      "draw": [
+        {
+          "objs": [
+            "RNK",
+            "RKN"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "parallel(V, W, R, N)",
+      "draw": [
+        {
+          "objs": [
+            "VW",
+            "RN"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(P, T, P, A)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(P, T, P, A)",
+  "id": "thales_diameter_v1_0043",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4049,
+    "program_hash": "65a276525ef2170507c89784867a5fe17173f2943eafc8ef20fc4f3fcc7dab1e",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 43",
+  "objects": [
+    "C",
+    "V",
+    "H",
+    "P",
+    "S",
+    "T",
+    "I",
+    "J",
+    "B",
+    "F",
+    "Z",
+    "R",
+    "X",
+    "K",
+    "A",
+    "W",
+    "N",
+    "O",
+    "D",
+    "Y",
+    "E",
+    "G",
+    "M",
+    "U",
+    "L",
+    "Q"
+  ],
+  "program": "C = free()\nV = free()\nH = free()\nP = free()\nS = free()\nT = free()\nI = free()\nJ = free()\nB = free()\nF = circumcircle(B, I, C)\nZ = antipode(B, F)\nR = free()\nX = free()\nK = orthocenter(P, X, T)\nA = reflection(T, P, X)\nW = circumcircle(P, X, T)\nN = midpoint(X, T)\nO = circle_point(W)\nD = circumcenter(P, X, T)\nY = midpoint(P, X)\nE = midpoint(P, T)\nG = foot(T, P, X)\nM = angle_bisector_foot(P, X, T)\nU = free()\nL = centroid(P, X, T)\nQ = rotate(D, P, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(P, Y, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, Y, Y, X)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(P, E, T)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(P, E, E, T)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(E, Y, T, X)",
+      "draw": [
+        {
+          "objs": [
+            "EY",
+            "TX"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(P, T, P, A)",
+      "draw": [
+        {
+          "objs": [
+            "PT",
+            "PA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

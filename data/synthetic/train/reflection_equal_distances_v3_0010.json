@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(A, Z, R, H, Z, R)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(A, Z, R, H, Z, R)",
+  "id": "reflection_equal_distances_v3_0010",
+  "metadata": {
+    "base_rule": "reflection_equal_distances",
+    "category": "synthetic",
+    "family": "reflection_equal_distances_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4896,
+    "program_hash": "8116d2992a484cda13e6294670f113b5b7c5a60bae0b1b35ecc6b59060591332",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 10",
+  "objects": [
+    "O",
+    "A",
+    "L",
+    "G",
+    "V",
+    "T",
+    "Z",
+    "K",
+    "Q",
+    "C",
+    "E",
+    "H",
+    "D",
+    "U",
+    "J",
+    "X",
+    "I",
+    "Y",
+    "P",
+    "N",
+    "W",
+    "F",
+    "R",
+    "M",
+    "B",
+    "S"
+  ],
+  "program": "O = free()\nA = free()\nL = free()\nG = free()\nV = free()\nT = free()\nZ = free()\nK = free()\nQ = midpoint(A, Z)\nC = free()\nE = free()\nH = free()\nD = orthocenter(A, Z, H)\nU = midpoint(Z, H)\nJ = midpoint(A, H)\nX = circumcenter(A, Z, H)\nI = circumcircle(A, Z, H)\nY = circle_point(I)\nP = foot(H, A, Z)\nN = rotate(X, A, 270)\nW = reflection(H, A, Z)\nF = rotate(H, P, 90)\nR = angle_bisector_foot(A, Z, H)\nM = free()\nB = midpoint(K, M)\nS = reflection(V, K, M)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(A, Q, Z)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, Z, H)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(A, Z, Y)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(H, P, P, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(A, R, H)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(H, P, F, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "HP",
+            "PF"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(A, H, A, W)",
+      "draw": [
+        {
+          "objs": [
+            "AH",
+            "AW"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(A, Z, R, H, Z, R)",
+      "draw": [
+        {
+          "objs": [
+            "AZR",
+            "HZR"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(A, Z, H, Y)",
+      "draw": [
+        {
+          "objs": [
+            "A",
+            "Z",
+            "H",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

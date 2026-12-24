@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(G, C, U, G, U, C)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(G, C, U, G, U, C)",
+  "id": "triangle_midsegment_parallel_v1_0027",
+  "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
+    "category": "synthetic",
+    "family": "triangle_midsegment_parallel_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5023,
+    "program_hash": "2380af342773ed18f0c5685a5a88464ea9a64c89c93252929269d9db4cdef31f",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 27",
+  "objects": [
+    "G",
+    "X",
+    "M",
+    "K",
+    "H",
+    "Y",
+    "D",
+    "J",
+    "Q",
+    "P",
+    "I",
+    "A",
+    "L",
+    "C",
+    "V",
+    "B",
+    "U",
+    "R",
+    "F",
+    "E",
+    "N",
+    "Z",
+    "T",
+    "O",
+    "W",
+    "S"
+  ],
+  "program": "G = free()\nX = free()\nM = free()\nK = free()\nH = free()\nY = free()\nD = free()\nJ = free()\nQ = free()\nP = midpoint(M, G)\nI = midpoint(J, Y)\nA = midpoint(J, X)\nL = free()\nC = free()\nV = midpoint(G, C)\nB = circumcenter(M, G, C)\nU = reflection(C, M, G)\nR = midpoint(M, C)\nF = foot(C, M, G)\nE = circumcircle(M, G, C)\nN = circle_point(E)\nZ = rotate(B, M, 270)\nT = centroid(M, G, C)\nO = angle_bisector_foot(M, G, C)\nW = orthocenter(M, G, C)\nS = rotate(C, F, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(G, C, G, U)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(C, F, F, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(M, O, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(C, F, S, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CF",
+            "FS"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(G, C, U, G, U, C)",
+      "draw": [
+        {
+          "objs": [
+            "GCU",
+            "GUC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_angle(M, G, O, C, G, O)",
+      "draw": [
+        {
+          "objs": [
+            "MGO",
+            "CGO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

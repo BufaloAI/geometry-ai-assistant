@@ -1,0 +1,178 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(K, B, Z, K, Z, B)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(K, B, Z, K, Z, B)",
+  "id": "angle_bisector_equal_angles_v2_0043",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4489,
+    "program_hash": "11006646d15cd3be6b22225be6cb34b5882626c85eff3c1dd398582c9914e6d0",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 43",
+  "objects": [
+    "B",
+    "J",
+    "V",
+    "K",
+    "R",
+    "S",
+    "U",
+    "Z",
+    "G",
+    "C",
+    "X",
+    "D",
+    "F",
+    "W",
+    "M",
+    "T",
+    "I",
+    "O",
+    "L",
+    "E",
+    "N",
+    "Y",
+    "Q",
+    "A",
+    "H",
+    "P"
+  ],
+  "program": "B = free()\nJ = free()\nV = free()\nK = free()\nR = free()\nS = midpoint(J, K)\nU = circumcircle(J, K, B)\nZ = reflection(B, J, K)\nG = free()\nC = foot(B, J, K)\nX = midpoint(J, B)\nD = circle_point(U)\nF = free()\nW = free()\nM = orthocenter(J, K, B)\nT = free()\nI = free()\nO = midpoint(K, B)\nL = centroid(J, K, B)\nE = angle_bisector_foot(J, K, B)\nN = free()\nY = rotate(B, C, 90)\nQ = free()\nA = angle_bisector_foot(Q, G, T)\nH = circumcenter(J, K, B)\nP = rotate(H, J, 270)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(J, S, K)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, S, S, K)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, X, B)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, X, X, B)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(K, B, K, Z)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, K, B)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(J, K, D)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(S, X, K, B)",
+      "draw": [
+        {
+          "objs": [
+            "SX",
+            "KB"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "concyclic(J, K, B, D)",
+      "draw": [
+        {
+          "objs": [
+            "J",
+            "K",
+            "B",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s6",
+        "s7"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(K, B, Z, K, Z, B)",
+      "draw": [
+        {
+          "objs": [
+            "KBZ",
+            "KZB"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

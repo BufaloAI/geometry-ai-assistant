@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(N, C, N, A)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(N, C, N, A)",
+  "id": "thales_diameter_v3_0031",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4257,
+    "program_hash": "0eeb87c20149f7903b51ec1b36ed880ec3f218a42ba35fbe9874aeb0f177c867",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 31",
+  "objects": [
+    "V",
+    "J",
+    "D",
+    "Z",
+    "I",
+    "T",
+    "C",
+    "K",
+    "R",
+    "Q",
+    "S",
+    "U",
+    "L",
+    "Y",
+    "E",
+    "N",
+    "P",
+    "B",
+    "F",
+    "O",
+    "W",
+    "H",
+    "M",
+    "A",
+    "G",
+    "X"
+  ],
+  "program": "V = free()\nJ = free()\nD = free()\nZ = free()\nI = free()\nT = free()\nC = free()\nK = free()\nR = free()\nQ = free()\nS = free()\nU = free()\nL = midpoint(U, C)\nY = circumcircle(S, Z, T)\nE = antipode(S, Y)\nN = free()\nP = circumcenter(N, U, C)\nB = rotate(P, N, 270)\nF = midpoint(N, U)\nO = foot(C, N, U)\nW = midpoint(N, C)\nH = angle_bisector_foot(N, U, C)\nM = rotate(C, O, 90)\nA = reflection(C, N, U)\nG = circumcircle(N, U, C)\nX = circle_point(G)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(N, F, U)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, U, C)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, U, X)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(C, O, O, M)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(C, O, M, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "CO",
+            "OM"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "concyclic(N, U, C, X)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "U",
+            "C",
+            "X"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_len(N, C, N, A)",
+      "draw": [
+        {
+          "objs": [
+            "NC",
+            "NA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

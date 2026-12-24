@@ -1,0 +1,109 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(X, D, X, Q)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(X, D, X, Q)",
+  "id": "angle_bisector_equal_angles_v2_0039",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4485,
+    "program_hash": "493a9b43a10e192a635af862bb66282ef40c48c4ae3660ea892e9afcb40e50e4",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 39",
+  "objects": [
+    "J",
+    "G",
+    "C",
+    "P",
+    "I",
+    "D",
+    "W",
+    "K",
+    "A",
+    "R",
+    "M",
+    "B",
+    "X",
+    "S",
+    "T",
+    "Y",
+    "L",
+    "V",
+    "Q",
+    "F",
+    "U",
+    "Z",
+    "H",
+    "E",
+    "N",
+    "O"
+  ],
+  "program": "J = free()\nG = free()\nC = free()\nP = free()\nI = free()\nD = free()\nW = free()\nK = free()\nA = free()\nR = free()\nM = midpoint(W, D)\nB = angle_bisector_foot(C, J, I)\nX = free()\nS = centroid(X, W, D)\nT = midpoint(X, W)\nY = angle_bisector_foot(X, W, D)\nL = free()\nV = orthocenter(X, W, D)\nQ = reflection(D, X, W)\nF = foot(D, X, W)\nU = circumcenter(X, W, D)\nZ = rotate(U, X, 270)\nH = rotate(D, F, 90)\nE = midpoint(X, D)\nN = circumcircle(X, W, D)\nO = circle_point(N)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(X, T, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(W, D, W, Q)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(X, D, X, Q)",
+      "draw": [
+        {
+          "objs": [
+            "XD",
+            "XQ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s3",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(W, D, Q, W, Q, D)",
+      "draw": [
+        {
+          "objs": [
+            "WDQ",
+            "WQD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

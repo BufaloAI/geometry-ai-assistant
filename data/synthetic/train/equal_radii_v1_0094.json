@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(B, V, B, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(B, V, B, D)",
+  "id": "equal_radii_v1_0094",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2450,
+    "program_hash": "d7af794425f5327a4a70eea7f02b3b11332c8029182c6f70b4c77f165669b278",
+    "rule": "equal_radii",
+    "split": "train"
+  },
+  "name": "Synthetic equal radii 94",
+  "objects": [
+    "W",
+    "P",
+    "J",
+    "I",
+    "O",
+    "Y",
+    "M",
+    "V",
+    "F",
+    "H",
+    "T",
+    "B",
+    "C",
+    "R",
+    "E",
+    "A",
+    "U",
+    "Q",
+    "X",
+    "S",
+    "N",
+    "L",
+    "G",
+    "D",
+    "K",
+    "Z"
+  ],
+  "program": "W = free()\nP = free()\nJ = free()\nI = free()\nO = free()\nY = free()\nM = midpoint(I, Y)\nV = free()\nF = free()\nH = free()\nT = free()\nB = circumcenter(V, J, H)\nC = centroid(I, T, Y)\nR = midpoint(T, Y)\nE = midpoint(I, T)\nA = circumcenter(I, T, Y)\nU = foot(Y, I, T)\nQ = free()\nX = rotate(A, I, 270)\nS = circumcircle(V, J, H)\nN = reflection(Y, I, T)\nL = rotate(Y, U, 90)\nG = free()\nD = circle_point(S)\nK = circumcircle(I, T, Y)\nZ = circle_point(K)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(V, J, H, D)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(I, E, T)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(T, Y, T, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(T, Y, N, T, N, Y)",
+      "draw": [
+        {
+          "objs": [
+            "TYN",
+            "TNY"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(I, Y, I, N)",
+      "draw": [
+        {
+          "objs": [
+            "IY",
+            "IN"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(B, V, B, D)",
+      "draw": [
+        {
+          "objs": [
+            "BV",
+            "BD"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(I, B, W, J)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(I, B, W, J)",
+  "id": "cyclic_quadrilateral_closure_v2_0001",
+  "metadata": {
+    "base_rule": "cyclic_quadrilateral_closure",
+    "category": "synthetic",
+    "family": "cyclic_quadrilateral_closure_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 5517,
+    "program_hash": "be4e507a0ee3f0ed4d09210ab7e048e97dadd4af97d6f95de8a5874fc792da07",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 1",
+  "objects": [
+    "F",
+    "I",
+    "B",
+    "N",
+    "P",
+    "A",
+    "S",
+    "Q",
+    "C",
+    "W",
+    "Z",
+    "G",
+    "K",
+    "H",
+    "D",
+    "R",
+    "Y",
+    "T",
+    "M",
+    "V",
+    "J",
+    "O",
+    "L",
+    "E",
+    "X",
+    "U"
+  ],
+  "program": "F = free()\nI = free()\nB = free()\nN = free()\nP = midpoint(N, F)\nA = free()\nS = free()\nQ = free()\nC = free()\nW = free()\nZ = free()\nG = circumcenter(N, F, S)\nK = foot(S, N, F)\nH = free()\nD = circumcircle(N, F, S)\nR = circumcircle(I, B, W)\nY = midpoint(N, S)\nT = orthocenter(N, F, S)\nM = reflection(S, N, F)\nV = rotate(S, K, 90)\nJ = circle_point(R)\nO = midpoint(F, S)\nL = free()\nE = circle_point(D)\nX = centroid(N, F, S)\nU = free()",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(I, B, W)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(I, B, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, P, F)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, P, P, F)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, Y, S)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, Y, Y, S)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, F, S)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, F, E)",
+      "draw": [],
+      "id": "s8",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "parallel(P, Y, F, S)",
+      "draw": [
+        {
+          "objs": [
+            "PY",
+            "FS"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "eq_len(N, S, N, M)",
+      "draw": [
+        {
+          "objs": [
+            "NS",
+            "NM"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "concyclic(I, B, W, J)",
+      "draw": [
+        {
+          "objs": [
+            "I",
+            "B",
+            "W",
+            "J"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "concyclic(N, F, S, E)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "F",
+            "S",
+            "E"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s12",
+      "kind": "derived",
+      "uses": [
+        "s7",
+        "s8"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

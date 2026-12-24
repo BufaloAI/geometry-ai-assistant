@@ -1,0 +1,159 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(L, B, Q, T, R, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [
+    "eq_angle(L, B, Q, A, Z, C)",
+    "eq_angle(A, Z, C, T, R, O)"
+  ],
+  "goal": "eq_angle(L, B, Q, T, R, O)",
+  "id": "angle_chase_transitivity_v3_0009",
+  "metadata": {
+    "base_rule": "angle_chase_transitivity",
+    "category": "synthetic",
+    "family": "angle_chase_transitivity_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 5625,
+    "program_hash": "7a3400cf7a63683a7729b735077b5d97a4c60de1a53208e1d85e2023c1dfceb7",
+    "rule": "angle_chase_transitivity",
+    "split": "held_out_test"
+  },
+  "name": "Synthetic angle chase transitivity 9",
+  "objects": [
+    "L",
+    "D",
+    "A",
+    "F",
+    "B",
+    "P",
+    "J",
+    "Q",
+    "K",
+    "I",
+    "O",
+    "W",
+    "T",
+    "G",
+    "V",
+    "C",
+    "R",
+    "X",
+    "S",
+    "E",
+    "Z",
+    "M",
+    "H",
+    "Y",
+    "N",
+    "U"
+  ],
+  "program": "L = free()\nD = free()\nA = rotate(L, D, 73)\nF = free()\nB = rotate(L, D, 31)\nP = free()\nJ = free()\nQ = rotate(L, D, 97)\nK = orthocenter(F, J, P)\nI = reflection(P, F, J)\nO = rotate(Q, D, 146)\nW = circumcircle(F, J, P)\nT = rotate(L, D, 146)\nG = midpoint(F, P)\nV = circumcenter(F, J, P)\nC = rotate(Q, D, 73)\nR = rotate(B, D, 146)\nX = centroid(F, J, P)\nS = foot(P, F, J)\nE = midpoint(J, P)\nZ = rotate(B, D, 73)\nM = rotate(V, F, 270)\nH = angle_bisector_foot(F, J, P)\nY = midpoint(F, J)\nN = rotate(P, S, 90)\nU = circle_point(W)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_angle(L, B, Q, A, Z, C)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "eq_angle(A, Z, C, T, R, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "uses": [],
+      "why": "Given in the problem statement."
+    },
+    {
+      "claim": "concyclic(F, J, P)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, J, U)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(P, S, S, N)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(P, S, N, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "PS",
+            "SN"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(L, B, Q, T, R, O)",
+      "draw": [
+        {
+          "objs": [
+            "LBQ",
+            "TRO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: angle_chase_transitivity \u2014 Equality of angles is transitive."
+    },
+    {
+      "claim": "concyclic(F, J, P, U)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "J",
+            "P",
+            "U"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

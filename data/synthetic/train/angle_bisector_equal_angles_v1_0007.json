@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(P, O, L, P, L, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(P, O, L, P, L, O)",
+  "id": "angle_bisector_equal_angles_v1_0007",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 4343,
+    "program_hash": "8d58d5d9895e9737f0bceefffc5786080c31c7fcf7169367dbcb997a09adef27",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 7",
+  "objects": [
+    "O",
+    "P",
+    "Q",
+    "A",
+    "Z",
+    "C",
+    "Y",
+    "F",
+    "B",
+    "M",
+    "G",
+    "D",
+    "K",
+    "V",
+    "W",
+    "E",
+    "U",
+    "N",
+    "X",
+    "H",
+    "S",
+    "J",
+    "I",
+    "L",
+    "R",
+    "T"
+  ],
+  "program": "O = free()\nP = free()\nQ = free()\nA = free()\nZ = free()\nC = free()\nY = free()\nF = free()\nB = free()\nM = angle_bisector_foot(Y, B, Q)\nG = circumcenter(F, P, O)\nD = circumcircle(F, P, O)\nK = orthocenter(F, P, O)\nV = midpoint(F, O)\nW = free()\nE = centroid(F, P, O)\nU = free()\nN = free()\nX = free()\nH = circle_point(D)\nS = midpoint(F, P)\nJ = rotate(G, F, 270)\nI = foot(O, F, P)\nL = reflection(O, F, P)\nR = midpoint(P, O)\nT = free()",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(P, O, P, L)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, P, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(F, P, H)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(P, O, L, P, L, O)",
+      "draw": [
+        {
+          "objs": [
+            "POL",
+            "PLO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(F, P, O, H)",
+      "draw": [
+        {
+          "objs": [
+            "F",
+            "P",
+            "O",
+            "H"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

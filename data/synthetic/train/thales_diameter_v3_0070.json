@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(D, N, D, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(D, N, D, O)",
+  "id": "thales_diameter_v3_0070",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4296,
+    "program_hash": "10daabc8d9aa6fcf5aee191e3f040208c53495ed3cab5d0bf4a365d9e2d5303d",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 70",
+  "objects": [
+    "D",
+    "I",
+    "Y",
+    "Q",
+    "B",
+    "G",
+    "E",
+    "H",
+    "K",
+    "P",
+    "Z",
+    "N",
+    "U",
+    "O",
+    "L",
+    "V",
+    "W",
+    "A",
+    "F",
+    "X",
+    "S",
+    "R",
+    "M",
+    "J",
+    "T",
+    "C"
+  ],
+  "program": "D = free()\nI = free()\nY = free()\nQ = free()\nB = free()\nG = free()\nE = midpoint(D, B)\nH = free()\nK = free()\nP = free()\nZ = free()\nN = free()\nU = foot(N, D, B)\nO = reflection(N, D, B)\nL = angle_bisector_foot(D, B, N)\nV = free()\nW = circumcenter(D, B, N)\nA = midpoint(D, N)\nF = circumcircle(H, V, I)\nX = antipode(H, F)\nS = rotate(N, U, 90)\nR = orthocenter(D, B, N)\nM = midpoint(B, N)\nJ = rotate(W, D, 270)\nT = circumcircle(D, B, N)\nC = circle_point(T)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(H, V, I, X)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, E, B)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(D, L, N)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "angle_is(H, I, X, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "HI",
+            "IX"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
+    },
+    {
+      "claim": "eq_len(D, N, D, O)",
+      "draw": [
+        {
+          "objs": [
+            "DN",
+            "DO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_angle(D, B, L, N, B, L)",
+      "draw": [
+        {
+          "objs": [
+            "DBL",
+            "NBL"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    }
+  ]
+}

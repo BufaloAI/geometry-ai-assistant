@@ -1,0 +1,157 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(I, C, B, I, B, C)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(I, C, B, I, B, C)",
+  "id": "midpoint_equal_halves_v1_0008",
+  "metadata": {
+    "base_rule": "midpoint_equal_halves",
+    "category": "synthetic",
+    "family": "midpoint_equal_halves_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 2034,
+    "program_hash": "286bf16e9f791ee975491bf0a15f81fbc98dd5b785887d4d862266578d27cb8d",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 8",
+  "objects": [
+    "P",
+    "T",
+    "H",
+    "M",
+    "J",
+    "Z",
+    "L",
+    "K",
+    "C",
+    "I",
+    "N",
+    "R",
+    "U",
+    "E",
+    "Y",
+    "W",
+    "O",
+    "D",
+    "S",
+    "A",
+    "X",
+    "Q",
+    "V",
+    "F",
+    "B",
+    "G"
+  ],
+  "program": "P = free()\nT = free()\nH = free()\nM = free()\nJ = free()\nZ = free()\nL = free()\nK = free()\nC = free()\nI = free()\nN = free()\nR = free()\nU = free()\nE = midpoint(I, C)\nY = orthocenter(J, I, C)\nW = centroid(J, I, C)\nO = midpoint(K, P)\nD = angle_bisector_foot(J, I, C)\nS = circumcenter(J, I, C)\nA = circumcircle(J, I, C)\nX = circle_point(A)\nQ = foot(C, J, I)\nV = midpoint(J, I)\nF = midpoint(J, C)\nB = reflection(C, J, I)\nG = rotate(C, Q, 90)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(J, V, I)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, V, V, I)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(J, F, C)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(J, F, F, C)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(I, C, I, B)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(I, C, B, I, B, C)",
+      "draw": [
+        {
+          "objs": [
+            "ICB",
+            "IBC"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s5"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "eq_len(J, C, J, B)",
+      "draw": [
+        {
+          "objs": [
+            "JC",
+            "JB"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "parallel(F, V, C, I)",
+      "draw": [
+        {
+          "objs": [
+            "FV",
+            "CI"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    }
+  ]
+}

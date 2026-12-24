@@ -1,0 +1,121 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(T, D, O, V, D, O)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(T, D, O, V, D, O)",
+  "id": "triangle_midsegment_parallel_v1_0036",
+  "metadata": {
+    "base_rule": "triangle_midsegment_parallel",
+    "category": "synthetic",
+    "family": "triangle_midsegment_parallel_v1",
+    "family_variant": 1,
+    "generator_seed": 2026,
+    "instance_seed": 5032,
+    "program_hash": "65b5412ada987089d30a72099d62c6333c49e91f91cc837d6187c34537cc53e3",
+    "rule": "angle_bisector_equal_angles",
+    "split": "train"
+  },
+  "name": "Synthetic angle bisector equal angles 36",
+  "objects": [
+    "S",
+    "U",
+    "Q",
+    "I",
+    "A",
+    "Y",
+    "D",
+    "V",
+    "T",
+    "B",
+    "O",
+    "L",
+    "F",
+    "X",
+    "E",
+    "P",
+    "R",
+    "K",
+    "Z",
+    "M",
+    "J",
+    "W",
+    "H",
+    "N",
+    "G",
+    "C"
+  ],
+  "program": "S = free()\nU = free()\nQ = free()\nI = free()\nA = free()\nY = free()\nD = free()\nV = free()\nT = free()\nB = reflection(V, T, D)\nO = angle_bisector_foot(T, D, V)\nL = circumcircle(T, D, V)\nF = free()\nX = orthocenter(T, D, V)\nE = foot(V, T, D)\nP = free()\nR = midpoint(F, P)\nK = centroid(T, D, V)\nZ = rotate(V, E, 90)\nM = circle_point(L)\nJ = midpoint(F, I)\nW = circumcenter(T, D, V)\nH = midpoint(T, V)\nN = rotate(W, T, 270)\nG = midpoint(D, V)\nC = midpoint(T, D)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(T, D, V)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(T, D, M)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(T, O, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_angle(T, D, O, V, D, O)",
+      "draw": [
+        {
+          "objs": [
+            "TDO",
+            "VDO"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
+    },
+    {
+      "claim": "concyclic(T, D, V, M)",
+      "draw": [
+        {
+          "objs": [
+            "T",
+            "D",
+            "V",
+            "M"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

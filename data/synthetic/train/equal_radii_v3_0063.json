@@ -1,0 +1,175 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(G, I, E, G, E, I)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(G, I, E, G, E, I)",
+  "id": "equal_radii_v3_0063",
+  "metadata": {
+    "base_rule": "equal_radii",
+    "category": "synthetic",
+    "family": "equal_radii_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2639,
+    "program_hash": "6d32639e90e96b9f7c7bacbef87b6377974d728300cdf81fbc10bcc428d75740",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 63",
+  "objects": [
+    "I",
+    "L",
+    "P",
+    "V",
+    "F",
+    "Y",
+    "D",
+    "A",
+    "J",
+    "R",
+    "G",
+    "N",
+    "S",
+    "K",
+    "E",
+    "M",
+    "Z",
+    "T",
+    "X",
+    "W",
+    "O",
+    "B",
+    "H",
+    "Q",
+    "U",
+    "C"
+  ],
+  "program": "I = free()\nL = free()\nP = free()\nV = free()\nF = free()\nY = circumcircle(P, F, V)\nD = free()\nA = circumcenter(P, F, V)\nJ = circle_point(Y)\nR = free()\nG = free()\nN = free()\nS = centroid(N, G, I)\nK = circumcenter(N, G, I)\nE = reflection(I, N, G)\nM = rotate(K, N, 270)\nZ = angle_bisector_foot(N, G, I)\nT = midpoint(N, G)\nX = foot(I, N, G)\nW = rotate(I, X, 90)\nO = midpoint(N, I)\nB = midpoint(G, I)\nH = orthocenter(N, G, I)\nQ = circumcircle(N, G, I)\nU = free()\nC = circle_point(Q)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "concyclic(P, F, V, J)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, T, G)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(G, I, G, E)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, G, I)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, G, C)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, I, N, E)",
+      "draw": [
+        {
+          "objs": [
+            "NI",
+            "NE"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "eq_len(A, P, A, J)",
+      "draw": [
+        {
+          "objs": [
+            "AP",
+            "AJ"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: equal_radii \u2014 Radii of the same circle are equal."
+    },
+    {
+      "claim": "eq_angle(G, I, E, G, E, I)",
+      "draw": [
+        {
+          "objs": [
+            "GIE",
+            "GEI"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "concyclic(N, G, I, C)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "G",
+            "I",
+            "C"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s4",
+        "s5"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    }
+  ]
+}

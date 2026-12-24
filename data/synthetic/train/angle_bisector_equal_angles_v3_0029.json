@@ -1,0 +1,196 @@
+{
+  "expected_answer": {
+    "expression": "eq_len(N, V, N, A)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_len(N, V, N, A)",
+  "id": "angle_bisector_equal_angles_v3_0029",
+  "metadata": {
+    "base_rule": "angle_bisector_equal_angles",
+    "category": "synthetic",
+    "family": "angle_bisector_equal_angles_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 4585,
+    "program_hash": "0849d1584a3b49b219ea39aba546df16b1f3a0a0413b4801e912daaaaa65b9db",
+    "rule": "reflection_equal_distances",
+    "split": "train"
+  },
+  "name": "Synthetic reflection equal distances 29",
+  "objects": [
+    "V",
+    "W",
+    "S",
+    "J",
+    "N",
+    "F",
+    "Y",
+    "P",
+    "G",
+    "C",
+    "E",
+    "X",
+    "Z",
+    "L",
+    "I",
+    "B",
+    "K",
+    "A",
+    "H",
+    "U",
+    "M",
+    "T",
+    "O",
+    "D",
+    "Q",
+    "R"
+  ],
+  "program": "V = free()\nW = free()\nS = free()\nJ = free()\nN = free()\nF = circumcircle(N, S, V)\nY = circle_point(F)\nP = free()\nG = midpoint(N, S)\nC = midpoint(N, V)\nE = free()\nX = free()\nZ = orthocenter(N, S, V)\nL = free()\nI = free()\nB = centroid(N, S, V)\nK = angle_bisector_foot(L, X, P)\nA = reflection(V, N, S)\nH = midpoint(S, V)\nU = free()\nM = foot(V, N, S)\nT = free()\nO = free()\nD = rotate(V, M, 90)\nQ = circumcenter(N, S, V)\nR = free()",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(N, G, S)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, G, G, S)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "collinear(N, C, V)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(N, C, C, V)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, S, V)",
+      "draw": [],
+      "id": "s5",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, S, Y)",
+      "draw": [],
+      "id": "s6",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(V, M, M, D)",
+      "draw": [],
+      "id": "s7",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(N, S, V, Y)",
+      "draw": [
+        {
+          "objs": [
+            "N",
+            "S",
+            "V",
+            "Y"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s8",
+      "kind": "derived",
+      "uses": [
+        "s5",
+        "s6"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "parallel(G, C, S, V)",
+      "draw": [
+        {
+          "objs": [
+            "GC",
+            "SV"
+          ],
+          "op": "mark_parallel"
+        }
+      ],
+      "id": "s9",
+      "kind": "derived",
+      "uses": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+    },
+    {
+      "claim": "angle_is(V, M, D, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "VM",
+            "MD"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s10",
+      "kind": "derived",
+      "uses": [
+        "s7"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_len(N, V, N, A)",
+      "draw": [
+        {
+          "objs": [
+            "NV",
+            "NA"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s11",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    }
+  ]
+}

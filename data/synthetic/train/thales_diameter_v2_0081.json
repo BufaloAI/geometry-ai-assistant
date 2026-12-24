@@ -1,0 +1,136 @@
+{
+  "expected_answer": {
+    "expression": "eq_angle(F, D, O, F, O, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "eq_angle(F, D, O, F, O, D)",
+  "id": "thales_diameter_v2_0081",
+  "metadata": {
+    "base_rule": "thales_diameter",
+    "category": "synthetic",
+    "family": "thales_diameter_v2",
+    "family_variant": 2,
+    "generator_seed": 2026,
+    "instance_seed": 4197,
+    "program_hash": "e0366cd5fc04ea6034c23a356fb6d469d731901473061a526e609dc883401cad",
+    "rule": "isosceles_base_angles",
+    "split": "train"
+  },
+  "name": "Synthetic isosceles base angles 81",
+  "objects": [
+    "F",
+    "D",
+    "Q",
+    "R",
+    "L",
+    "I",
+    "T",
+    "B",
+    "H",
+    "V",
+    "Z",
+    "S",
+    "E",
+    "P",
+    "G",
+    "C",
+    "O",
+    "K",
+    "N",
+    "U",
+    "A",
+    "J",
+    "X",
+    "Y",
+    "M",
+    "W"
+  ],
+  "program": "F = free()\nD = free()\nQ = free()\nR = free()\nL = free()\nI = free()\nT = free()\nB = free()\nH = midpoint(F, D)\nV = free()\nZ = midpoint(V, F)\nS = free()\nE = centroid(V, F, D)\nP = free()\nG = circumcircle(V, F, D)\nC = midpoint(V, D)\nO = reflection(D, V, F)\nK = circle_point(G)\nN = foot(D, V, F)\nU = orthocenter(V, F, D)\nA = rotate(D, N, 90)\nJ = angle_bisector_foot(V, F, D)\nX = circumcenter(V, F, D)\nY = circumcircle(L, S, P)\nM = rotate(X, V, 270)\nW = antipode(L, Y)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "collinear(V, Z, F)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(F, D, F, O)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(D, N, N, A)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "eq_len(V, D, V, O)",
+      "draw": [
+        {
+          "objs": [
+            "VD",
+            "VO"
+          ],
+          "op": "mark_equal_len"
+        }
+      ],
+      "id": "s4",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
+    },
+    {
+      "claim": "angle_is(D, N, A, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "DN",
+            "NA"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s3"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    },
+    {
+      "claim": "eq_angle(F, D, O, F, O, D)",
+      "draw": [
+        {
+          "objs": [
+            "FDO",
+            "FOD"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s2"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    }
+  ]
+}

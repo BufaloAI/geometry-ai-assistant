@@ -1,0 +1,148 @@
+{
+  "expected_answer": {
+    "expression": "concyclic(K, G, J, D)",
+    "unit": "relation",
+    "value": 1
+  },
+  "givens": [],
+  "goal": "concyclic(K, G, J, D)",
+  "id": "perpendicular_right_angle_v3_0081",
+  "metadata": {
+    "base_rule": "perpendicular_right_angle",
+    "category": "synthetic",
+    "family": "perpendicular_right_angle_v3",
+    "family_variant": 3,
+    "generator_seed": 2026,
+    "instance_seed": 2987,
+    "program_hash": "231ce3767ae9b309cc710dbe59a9019b32fa7d0155292617b0d184d948180de6",
+    "rule": "cyclic_quadrilateral_closure",
+    "split": "train"
+  },
+  "name": "Synthetic cyclic quadrilateral closure 81",
+  "objects": [
+    "U",
+    "X",
+    "A",
+    "R",
+    "K",
+    "T",
+    "N",
+    "I",
+    "Z",
+    "W",
+    "B",
+    "G",
+    "J",
+    "Y",
+    "F",
+    "C",
+    "O",
+    "P",
+    "E",
+    "L",
+    "M",
+    "S",
+    "V",
+    "Q",
+    "H",
+    "D"
+  ],
+  "program": "U = free()\nX = free()\nA = free()\nR = free()\nK = free()\nT = free()\nN = free()\nI = free()\nZ = free()\nW = free()\nB = rotate(X, N, 90)\nG = free()\nJ = free()\nY = midpoint(K, G)\nF = orthocenter(K, G, J)\nC = midpoint(K, J)\nO = circumcenter(K, G, J)\nP = centroid(K, G, J)\nE = circumcircle(K, G, J)\nL = reflection(J, K, G)\nM = midpoint(G, J)\nS = rotate(O, K, 270)\nV = foot(J, K, G)\nQ = angle_bisector_foot(K, G, J)\nH = rotate(J, V, 90)\nD = circle_point(E)",
+  "review_status": "needs_human_review",
+  "shape": "general",
+  "steps": [
+    {
+      "claim": "eq_len(G, J, G, L)",
+      "draw": [],
+      "id": "s1",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, G, J)",
+      "draw": [],
+      "id": "s2",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, G, D)",
+      "draw": [],
+      "id": "s3",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "perp(J, V, V, H)",
+      "draw": [],
+      "id": "s4",
+      "kind": "given",
+      "source": "construction",
+      "uses": [],
+      "why": "Verified from the construction."
+    },
+    {
+      "claim": "concyclic(K, G, J, D)",
+      "draw": [
+        {
+          "objs": [
+            "K",
+            "G",
+            "J",
+            "D"
+          ],
+          "op": "highlight"
+        }
+      ],
+      "id": "s5",
+      "kind": "derived",
+      "uses": [
+        "s2",
+        "s3"
+      ],
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
+    },
+    {
+      "claim": "eq_angle(G, J, L, G, L, J)",
+      "draw": [
+        {
+          "objs": [
+            "GJL",
+            "GLJ"
+          ],
+          "op": "mark_equal_angle"
+        }
+      ],
+      "id": "s6",
+      "kind": "derived",
+      "uses": [
+        "s1"
+      ],
+      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
+    },
+    {
+      "claim": "angle_is(J, V, H, 90.0)",
+      "draw": [
+        {
+          "objs": [
+            "JV",
+            "VH"
+          ],
+          "op": "mark_right"
+        }
+      ],
+      "id": "s7",
+      "kind": "derived",
+      "uses": [
+        "s4"
+      ],
+      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
+    }
+  ]
+}
