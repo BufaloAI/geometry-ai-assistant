@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts.export_sft import export_sft_jsonl
 from scripts.score_rollouts import score_rollout_record, score_rollouts
 from verify.reward import reward, reward_breakdown
@@ -119,7 +121,24 @@ def test_reward_breakdown_penalizes_invalid_draw_and_unsupported_claim() -> None
     assert breakdown.draw_fraction == 0.0
     assert breakdown.unsupported_derived_fraction == 1.0
     assert breakdown.goal_verified
-    assert breakdown.score <= 0.05
+    assert breakdown.score == pytest.approx(0.05, abs=1e-12)
+    assert 0.0 <= breakdown.score <= 1.0
+
+
+def test_reward_clamps_below_zero() -> None:
+    breakdown = reward_breakdown(
+        PROGRAM,
+        [
+            {
+                **TRUE_STEPS[1],
+                "claim": "perp(A, M, A, B)",
+                "draw": [{"op": "delete_step", "objs": ["A"]}],
+            }
+        ],
+        goal="perp(A, M, A, B)",
+    )
+    assert not breakdown.goal_verified
+    assert breakdown.score == 0.0
 
 
 def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
@@ -150,7 +169,8 @@ def test_export_sft_jsonl_and_score_rollout(tmp_path: Path) -> None:
 
     scored = score_rollout_record(record)
     assert scored["goal_verified"]
-    assert scored["reward"] > 0.8
+    assert scored["reward"] == pytest.approx(1.0, abs=1e-12)
+    assert 0.0 <= scored["reward"] <= 1.0
 
     rollout_output = tmp_path / "scores.jsonl"
     assert score_rollouts(output, rollout_output) == 1
