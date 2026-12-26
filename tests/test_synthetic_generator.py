@@ -14,6 +14,23 @@ from scripts.program_hash import canonical_program_hash
 from scripts.sabotage import run_sabotage
 
 
+def _reachable_step_ids(problem: dict[str, object]) -> set[str]:
+    steps = problem["steps"]
+    assert isinstance(steps, list)
+    steps_by_id = {step["id"]: step for step in steps}
+    goal_steps = [step for step in steps if step["claim"] == problem["goal"]]
+    assert goal_steps
+    reachable: set[str] = set()
+    pending = [goal_steps[-1]["id"]]
+    while pending:
+        step_id = pending.pop()
+        if step_id in reachable:
+            continue
+        reachable.add(step_id)
+        pending.extend(steps_by_id[step_id]["uses"])
+    return reachable
+
+
 def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> None:
     problems, family_roles = generate_synthetic_dataset(
         1,
@@ -34,6 +51,9 @@ def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> No
 
     splits_per_family: dict[str, set[str]] = {}
     for problem in problems:
+        assert _reachable_step_ids(problem) == {
+            step["id"] for step in problem["steps"]
+        }
         display = problem["display"]
         assert display["polygons"]
         assert "segments" in display

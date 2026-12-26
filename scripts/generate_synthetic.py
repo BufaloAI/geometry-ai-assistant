@@ -435,9 +435,8 @@ def _problem_steps(
         raise RuntimeError("no certified rule derived a non-given scene claim")
 
     randomizer = random.Random(seed)
-    randomizer.shuffle(applications)
-    selected_count = randomizer.randint(1, min(4, len(applications)))
-    selected_applications = applications[:selected_count]
+    goal_application = randomizer.choice(applications)
+    selected_applications = [goal_application]
 
     steps_by_id = {step["id"]: step for step in steps}
     required_ids = {
@@ -484,7 +483,6 @@ def _problem_steps(
                 "draw": _draw_for_claim(application.claim),
             }
         )
-    goal_application = randomizer.choice(selected_applications)
     return (
         result_steps,
         givens,
