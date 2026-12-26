@@ -998,6 +998,12 @@ def create_app(
 
     @app.post("/api/chat/parse")
     def parse_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
+        unknown_fields = set(payload) - {"description"}
+        if unknown_fields:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Unsupported chat fields: {', '.join(sorted(unknown_fields))}",
+            )
         description = payload.get("description")
         if not isinstance(description, str) or not description.strip():
             raise HTTPException(
@@ -1025,6 +1031,12 @@ def create_app(
 
     @app.post("/api/chat/solve")
     def solve_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
+        unknown_fields = set(payload) - {"confirmed", "spec"}
+        if unknown_fields:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Unsupported chat fields: {', '.join(sorted(unknown_fields))}",
+            )
         if payload.get("confirmed") is not True:
             raise HTTPException(
                 status_code=409,
@@ -1038,6 +1050,11 @@ def create_app(
             objects = evaluate_program(spec.program, seed=0)
         except (GeometryError, ValueError) as error:
             raise HTTPException(status_code=422, detail=f"Invalid construction: {error}") from error
+        if set(spec.objects) != set(objects):
+            raise HTTPException(
+                status_code=422,
+                detail="The objects list must match the construction program.",
+            )
         referenced_names = {
             name
             for claim in (*spec.givens, spec.goal)

@@ -714,6 +714,10 @@
 
     document.getElementById("chat-solve").addEventListener("click", async () => {
       const output = document.getElementById("solve-output");
+      if (!document.getElementById("chat-confirmed").checked) {
+        output.textContent = "Confirm the edited problem spec before solving.";
+        return;
+      }
       output.textContent = "Waiting for confirmation…";
       try {
         const result = await requestJson("/api/chat/solve", {

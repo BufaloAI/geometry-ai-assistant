@@ -210,6 +210,15 @@ default; opting in writes only a random session ID, timestamp, route template,
 and response status to `data/web_sessions.jsonl`. The log file is ignored by
 git; request bodies, problem names, claims, and other free text are not logged.
 
+The chat page reads `config/app.toml` for the product name, provider base URL,
+and model. `mock://` is the default provider and needs no credentials. For an
+OpenAI-compatible provider, set `GEOMETRY_MODEL_BASE_URL` and
+`GEOMETRY_MODEL_NAME`; set `GEOMETRY_MODEL_API_KEY` in the environment only.
+Enter a text problem, review/edit the parsed construction, givens, and goal,
+then check the confirmation box before solving. The verified figure and proof
+appear in the existing harness. Chat prompts and results are not saved; only
+the existing metadata-only logging opt-in applies.
+
 Problems may include a `display` object with `polygons` (point-name lists),
 `segments` (`name` and two `points`), circle object names, `hidden_points`,
 and optional `label_offsets` as figure-relative `[x, y]` pairs. Without it,
