@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Geometry proof harness</title>
+  <title>BufaloAI Turkish Mathematics Expert</title>
   <style>
     :root {
       color-scheme: light;
@@ -155,7 +155,7 @@
 </head>
 <body>
   <header>
-    <h1>Geometry proof harness</h1>
+    <h1 id="product-name">BufaloAI Turkish Mathematics Expert</h1>
     <label for="problem-select">Problem</label>
     <select id="problem-select" aria-label="Select problem"></select>
     <button id="solve-button" type="button">Solve with gold proof</button>
@@ -612,6 +612,9 @@
     figure.addEventListener("pointercancel", finishDrag);
 
     async function loadProblemList() {
+      const config = await requestJson("/api/config");
+      document.title = config.product_name;
+      document.getElementById("product-name").textContent = config.product_name;
       const response = await requestJson("/api/problems");
       problemSelect.replaceChildren();
       for (const problem of response.problems) {

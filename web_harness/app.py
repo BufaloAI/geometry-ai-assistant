@@ -26,6 +26,7 @@ from verify.parameters import (
     solve_parameter,
 )
 from verify.solve import ModelClient, OpenAICompatibleClient, solve_problem
+from web_harness.settings import load_settings
 
 
 _REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -921,6 +922,7 @@ def create_app(
     model_base_url: str | None = None,
 ) -> FastAPI:
     """Create the local harness app with testable paths and model settings."""
+    settings = load_settings()
     configured_root = (
         problems_dir
         or os.getenv("GEOMETRY_PROBLEMS_DIR")
@@ -941,7 +943,7 @@ def create_app(
         else os.getenv("GEOMETRY_MODEL_BASE_URL")
     )
     log_lock = Lock()
-    app = FastAPI(title="Geometry proof harness")
+    app = FastAPI(title=settings.product_name)
 
     @app.middleware("http")
     async def anonymous_usage_logging(
@@ -984,6 +986,10 @@ def create_app(
                 detail="Could not read the web harness page",
             ) from error
         return HTMLResponse(page)
+
+    @app.get("/api/config")
+    def get_app_config() -> dict[str, str]:
+        return {"product_name": settings.product_name}
 
     @app.get("/api/problems")
     def list_problems() -> dict[str, object]:
