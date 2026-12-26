@@ -273,3 +273,46 @@ def test_phone_layout_and_review_screenshots(
         full_page=True,
     )
     assert not errors
+
+
+def test_chat_requires_confirmation_and_renders_model_text_without_html(
+    browser_page: tuple[Page, list[str]],
+) -> None:
+    page, errors = browser_page
+    page.locator("#chat-description").fill(
+        "Show that a midpoint divides a segment into equal halves."
+    )
+    page.locator("#chat-parse").click()
+    page.locator("#chat-spec:not([hidden])").wait_for()
+    assert page.locator("#chat-goal").input_value() == "eq_len(A, M, M, B)"
+
+    page.locator("#chat-solve").click()
+    page.wait_for_function(
+        "() => document.querySelector('#solve-output').textContent.includes('Confirm the edited problem spec')"
+    )
+
+    injected_text = '<img src=x onerror="window.chatXss=1">'
+
+    def inject_model_text(route) -> None:
+        response = route.fetch()
+        result = response.json()
+        result["status"] = "goal_not_verified"
+        result["final_steps"][-1]["why"] = injected_text
+        result["figure"]["steps"][-1]["why"] = injected_text
+        result["figure"]["steps"][-1]["status"] = "broken"
+        route.fulfill(response=response, json=result)
+
+    page.route("**/api/chat/solve", inject_model_text)
+    page.locator("#chat-confirmed").check()
+    page.locator("#chat-solve").click()
+    page.wait_for_function(
+        "() => document.querySelector('#solve-output').textContent.includes('UNSOLVED (goal_not_verified; mock)')"
+    )
+
+    assert injected_text in page.locator("#steps").inner_text()
+    assert page.locator("#steps img").count() == 0
+    assert page.evaluate("window.chatXss") is None
+    assert "1 verified partial step(s) are shown below." in page.locator(
+        "#solve-output"
+    ).inner_text()
+    assert not errors

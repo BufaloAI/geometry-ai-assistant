@@ -18,6 +18,7 @@ import pytest
 import uvicorn
 
 from web_harness.app import create_app
+from web_harness.chat_provider import MockChatProvider
 
 
 _DRAG_STEPS = [
@@ -404,6 +405,66 @@ def test_solve_endpoint_uses_configured_openai_compatible_client(
     assert isinstance(request_body, dict)
     assert request_body["model"] == "test-geometry-model"
     assert isinstance(request_body["messages"], list)
+
+
+def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text(
+    tmp_path: Path,
+) -> None:
+    class TrackingMockProvider(MockChatProvider):
+        def __init__(self) -> None:
+            self.completion_count = 0
+
+        def complete(self, messages) -> str:
+            self.completion_count += 1
+            return super().complete(messages)
+
+    provider = TrackingMockProvider()
+    log_path = tmp_path / "chat-log.jsonl"
+    app = create_app(tmp_path, log_path=log_path, chat_provider=provider)
+    with _serve(app) as (base_url, _):
+        parsed_response = _post_json(
+            f"{base_url}/api/chat/parse",
+            {"description": "Show that a midpoint divides a segment equally."},
+        )
+        parsed = json.loads(parsed_response.read())
+        spec = parsed["spec"]
+
+        with pytest.raises(HTTPError) as captured:
+            _post_json(
+                f"{base_url}/api/chat/solve",
+                {"confirmed": False, "spec": spec},
+            )
+        assert captured.value.code == 409
+        assert "Confirm" in json.loads(captured.value.read())["detail"]
+        assert provider.completion_count == 0
+
+        solved_response = _post_json(
+            f"{base_url}/api/chat/solve",
+            {"confirmed": True, "spec": spec},
+        )
+        solved = json.loads(solved_response.read())
+
+    assert solved["status"] == "solved"
+    assert solved["figure"]["goal_status"] == "verified"
+    assert solved["figure"]["svg"].startswith("<svg")
+    assert [step["status"] for step in solved["figure"]["steps"]] == [
+        "verified",
+        "verified",
+    ]
+    assert provider.completion_count == 1
+    assert not log_path.exists()
+
+
+def test_chat_parse_rejects_oversized_description(tmp_path: Path) -> None:
+    app = create_app(tmp_path, chat_provider=MockChatProvider())
+    with _serve(app) as (base_url, _):
+        with pytest.raises(HTTPError) as captured:
+            _post_json(
+                f"{base_url}/api/chat/parse",
+                {"description": "x" * 5001},
+            )
+
+    assert captured.value.code == 413
 
 
 def test_anonymous_logging_is_opt_in_and_excludes_problem_content(
