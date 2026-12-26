@@ -77,6 +77,20 @@ def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> No
         assert splits_per_family[family] == {"held_out_test"}
 
 
+def test_checked_in_training_proofs_have_no_unreachable_steps() -> None:
+    root = Path(__file__).parents[1] / "data" / "synthetic"
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    train_entries = [
+        entry for entry in manifest["files"] if entry["split"] == "train"
+    ]
+    assert len(train_entries) == manifest["counts"]["train"]
+    for entry in train_entries:
+        problem = json.loads((root / entry["path"]).read_text(encoding="utf-8"))
+        assert _reachable_step_ids(problem) == {
+            step["id"] for step in problem["steps"]
+        }, entry["id"]
+
+
 def test_generator_labels_construction_facts_and_auxiliary_lines() -> None:
     midpoint = generate_problem(
         "midpoint_equal_halves_v1",
