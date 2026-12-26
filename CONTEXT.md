@@ -365,3 +365,18 @@ proof-step schema or the verifier.
    logging opt-in is on; localhost binding by default; rate limits.
 7. Tests: mock provider end to end (text and image), XSS test, upload
    limits, confirmation required before solving.
+
+   ## Run 16: dependency-pruned proofs
+1. Compute, for every generated proof, the steps reachable from the goal
+   step via `uses`. Report the unreachable fraction per family and show 5
+   examples of unreachable steps with their text.
+2. Add `scripts/prune_proofs.py`: keep reachable steps only, renumber ids
+   consistently (s1..sN), remap `uses`, drop draw ops of removed steps, and
+   re-validate every proof with the step validator.
+3. Fix the generator so new proofs don't add unreachable steps, or add
+   explicit `uses` links where the premise is really used.
+4. Re-export SFT, update the manifest with the new length histogram, and add
+   a test: every training proof has zero unreachable steps.
+
+Credits are limited: do items in order, commit after each one, keep changes
+minimal, and do not refactor anything outside the listed items.
