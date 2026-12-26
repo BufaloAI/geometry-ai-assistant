@@ -366,6 +366,18 @@ proof-step schema or the verifier.
 7. Tests: mock provider end to end (text and image), XSS test, upload
    limits, confirmation required before solving.
 
+## Run 15a: chat page (text only, mock provider)
+Credits are limited: do items in order, commit after each, no refactors.
+1. config/app.toml: product name (default "BufaloAI Turkish Mathematics
+   Expert"), provider base URL and model, key from environment only.
+2. Provider layer with an OpenAI-compatible client and a mock provider.
+3. /chat: student types a problem, the provider returns a problem spec, show
+   it as an editable form, require confirmation, then build the figure, run
+   solve_loop, and show the result in the existing harness view.
+4. Render model output as text only (no HTML). Unsolved: show verified
+   partial steps and say so. No chat storage unless logging is opted in.
+5. Tests: mock end to end, XSS, confirmation required before solving.
+
    ## Run 16: dependency-pruned proofs
 1. Compute, for every generated proof, the steps reachable from the goal
    step via `uses`. Report the unreachable fraction per family and show 5
