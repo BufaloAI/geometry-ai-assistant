@@ -1,4 +1,63 @@
 {
+  "display": {
+    "circles": [
+      "O",
+      "B"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "M",
+        "D",
+        "G"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "PQ",
+        "points": [
+          "P",
+          "Q"
+        ]
+      },
+      {
+        "name": "PS",
+        "points": [
+          "P",
+          "S"
+        ]
+      },
+      {
+        "name": "PT",
+        "points": [
+          "P",
+          "T"
+        ]
+      },
+      {
+        "name": "PY",
+        "points": [
+          "P",
+          "Y"
+        ]
+      },
+      {
+        "name": "ST",
+        "points": [
+          "S",
+          "T"
+        ]
+      },
+      {
+        "name": "SY",
+        "points": [
+          "S",
+          "Y"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(Y, P, S, C)",
     "unit": "relation",
@@ -52,7 +111,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(P, S, P, T)",
+      "claim": "concyclic(Y, P, S)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,27 +120,9 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(Y, P, S)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
       "claim": "concyclic(Y, P, C)",
       "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(Y, Q, S)",
-      "draw": [],
-      "id": "s4",
+      "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
@@ -100,49 +141,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s5",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "eq_angle(Y, P, Q, S, P, Q)",
-      "draw": [
-        {
-          "objs": [
-            "YPQ",
-            "SPQ"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s6",
-      "kind": "derived",
-      "uses": [
-        "s4"
-      ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
-    },
-    {
-      "claim": "eq_angle(P, S, T, P, T, S)",
-      "draw": [
-        {
-          "objs": [
-            "PST",
-            "PTS"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s7",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

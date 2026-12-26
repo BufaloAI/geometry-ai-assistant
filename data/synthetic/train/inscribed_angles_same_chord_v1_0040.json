@@ -1,4 +1,125 @@
 {
+  "display": {
+    "circles": [
+      "Z"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "X",
+        "Y",
+        "S"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "AH",
+        "points": [
+          "A",
+          "H"
+        ]
+      },
+      {
+        "name": "AP",
+        "points": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "name": "BH",
+        "points": [
+          "B",
+          "H"
+        ]
+      },
+      {
+        "name": "BP",
+        "points": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "name": "FK",
+        "points": [
+          "F",
+          "K"
+        ]
+      },
+      {
+        "name": "FR",
+        "points": [
+          "F",
+          "R"
+        ]
+      },
+      {
+        "name": "KR",
+        "points": [
+          "K",
+          "R"
+        ]
+      },
+      {
+        "name": "KU",
+        "points": [
+          "K",
+          "U"
+        ]
+      },
+      {
+        "name": "KY",
+        "points": [
+          "K",
+          "Y"
+        ]
+      },
+      {
+        "name": "NR",
+        "points": [
+          "N",
+          "R"
+        ]
+      },
+      {
+        "name": "QR",
+        "points": [
+          "Q",
+          "R"
+        ]
+      },
+      {
+        "name": "QU",
+        "points": [
+          "Q",
+          "U"
+        ]
+      },
+      {
+        "name": "QY",
+        "points": [
+          "Q",
+          "Y"
+        ]
+      },
+      {
+        "name": "RY",
+        "points": [
+          "R",
+          "Y"
+        ]
+      },
+      {
+        "name": "UY",
+        "points": [
+          "U",
+          "Y"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "parallel(U, Q, K, R)",
     "unit": "relation",
@@ -52,7 +173,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(B, P, A, H)",
+      "claim": "collinear(Y, Q, R)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,7 +182,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, Q, R)",
+      "claim": "eq_len(Y, Q, Q, R)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -70,7 +191,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(Y, Q, Q, R)",
+      "claim": "collinear(Y, U, K)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -79,36 +200,9 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(Y, U, K)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
       "claim": "eq_len(Y, U, U, K)",
       "draw": [],
-      "id": "s5",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(R, K, R, F)",
-      "draw": [],
-      "id": "s6",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(Y, N, K)",
-      "draw": [],
-      "id": "s7",
+      "id": "s4",
       "kind": "given",
       "source": "construction",
       "uses": [],
@@ -125,69 +219,15 @@
           "op": "mark_parallel"
         }
       ],
-      "id": "s8",
+      "id": "s5",
       "kind": "derived",
       "uses": [
+        "s3",
         "s4",
-        "s5",
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
-    },
-    {
-      "claim": "eq_angle(B, P, A, B, H, A)",
-      "draw": [
-        {
-          "objs": [
-            "BPA",
-            "BHA"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s9",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: inscribed_angles_same_chord \u2014 Inscribed angles subtending the same chord on the same arc are equal."
-    },
-    {
-      "claim": "eq_angle(R, K, F, R, F, K)",
-      "draw": [
-        {
-          "objs": [
-            "RKF",
-            "RFK"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s10",
-      "kind": "derived",
-      "uses": [
-        "s6"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
-    },
-    {
-      "claim": "eq_angle(Y, R, N, K, R, N)",
-      "draw": [
-        {
-          "objs": [
-            "YRN",
-            "KRN"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s11",
-      "kind": "derived",
-      "uses": [
-        "s7"
-      ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

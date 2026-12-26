@@ -1,4 +1,55 @@
 {
+  "display": {
+    "circles": [
+      "I"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "W",
+        "F",
+        "K"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "DF",
+        "points": [
+          "D",
+          "F"
+        ]
+      },
+      {
+        "name": "DK",
+        "points": [
+          "D",
+          "K"
+        ]
+      },
+      {
+        "name": "FK",
+        "points": [
+          "F",
+          "K"
+        ]
+      },
+      {
+        "name": "FQ",
+        "points": [
+          "F",
+          "Q"
+        ]
+      },
+      {
+        "name": "QR",
+        "points": [
+          "Q",
+          "R"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(M, K, F, P)",
     "unit": "relation",
@@ -52,7 +103,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(K, F, K, D)",
+      "claim": "concyclic(M, K, F)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,49 +112,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(M, K, F)",
+      "claim": "concyclic(M, K, P)",
       "draw": [],
       "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(M, K, P)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "perp(F, Q, Q, R)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "angle_is(F, Q, R, 90.0)",
-      "draw": [
-        {
-          "objs": [
-            "FQ",
-            "QR"
-          ],
-          "op": "mark_right"
-        }
-      ],
-      "id": "s5",
-      "kind": "derived",
-      "uses": [
-        "s4"
-      ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     },
     {
       "claim": "concyclic(M, K, F, P)",
@@ -118,31 +133,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s6",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "eq_angle(K, F, D, K, D, F)",
-      "draw": [
-        {
-          "objs": [
-            "KFD",
-            "KDF"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s7",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }

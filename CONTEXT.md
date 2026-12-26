@@ -313,3 +313,82 @@ Allowed new dependencies: fastapi, uvicorn (nothing else without asking).
 4. Logging: anonymous session id only, opt-in flag, log files in .gitignore,
    no names or free text stored.
 5. Tests with a mock; localhost binding only by default; README with run steps.
+
+## Runs 14-15: harness fixes, then chatbot page
+Same autonomous rules as before. Allowed new dependencies: python-multipart,
+httpx; dev-only: playwright (for headless UI tests). Never put API keys in
+the repo; read them from environment variables. Do not change the frozen
+proof-step schema or the verifier.
+
+### Run 14: harness fixes
+1. Add an optional `display` section to problem files: polygons, segments,
+   circles, hidden points, optional label offsets. Backfill it for all
+   problems in problems/ and for the generator output (triangles, circles,
+   named segments). Fallback when absent: draw segments from given and goal
+   claims. Hide construction helper points (e.g. R in the whiteboard problem).
+2. Rendering polish: thin strokes (highlight only slightly thicker, a
+   distinct color not red-fat), light polygon fill, labels offset away from
+   incident lines, no label overlap, angle arcs and tick marks sized to the
+   figure, viewBox fitted to the figure with margin.
+3. Interaction: pointer-event dragging for free points (mouse and touch).
+   For circles, a draggable center or point-on-circle handle. For `unique`
+   problems, dragging translates and rotates the whole figure, and a
+   parameter panel lists the numeric givens (angles, lengths, ratios);
+   editing one re-solves with the parameter solver and re-verifies every
+   claim, showing verified or broken per step. Dim objects not in the
+   selected step.
+4. Visual design pass: clean layout, consistent spacing and type scale,
+   step cards with kind chips and a non-color cue, responsive down to a
+   phone width, a clear "Goal" banner.
+5. Playwright tests: each problem file loads, SVG has polygons where
+   display requires them, a drag changes coordinates, claims re-verify, no
+   console errors. Take screenshots into docs/screens/ for review.
+
+### Run 15: chatbot page
+1. Config file `config/app.toml`: product name (default "BufaloAI
+   Turkish Mathematics Expert", editable), UI language (Turkish default,
+   English toggle via i18n JSON files), provider URLs and model names.
+2. Provider layer: OpenAI-compatible base URL and model, key from env; a
+   mock provider for tests and development. Browser never sees the key.
+3. Flow on /chat: (a) student types a problem or uploads an image;
+   (b) the vision/text provider returns a problem spec; (c) show the parsed
+   spec (objects, givens, goal, figure) as an editable form and require
+   confirmation; (d) build the figure with the parameter solver; (e) run
+   the solve loop; (f) show the proof in the harness view.
+4. Follow-up chat ("why this step?") may only explain verified steps and
+   cite their ids. Any new claim the model makes is either checked with
+   verify_claim or shown labeled "unverified".
+5. Honest failures: parse error asks the student to fix the form; unsolved
+   shows the partial verified steps and says so.
+6. Safety: render model output as text, never HTML; limit upload size and
+   type by header sniffing; do not store uploads or chats unless the
+   logging opt-in is on; localhost binding by default; rate limits.
+7. Tests: mock provider end to end (text and image), XSS test, upload
+   limits, confirmation required before solving.
+
+## Run 15a: chat page (text only, mock provider)
+Credits are limited: do items in order, commit after each, no refactors.
+1. config/app.toml: product name (default "BufaloAI Turkish Mathematics
+   Expert"), provider base URL and model, key from environment only.
+2. Provider layer with an OpenAI-compatible client and a mock provider.
+3. /chat: student types a problem, the provider returns a problem spec, show
+   it as an editable form, require confirmation, then build the figure, run
+   solve_loop, and show the result in the existing harness view.
+4. Render model output as text only (no HTML). Unsolved: show verified
+   partial steps and say so. No chat storage unless logging is opted in.
+5. Tests: mock end to end, XSS, confirmation required before solving.
+
+### Run 16: dependency-pruned proofs
+1. Compute, for every generated proof, the steps reachable from the goal
+   step via `uses`. Report the unreachable fraction per family and show 5
+   examples of unreachable steps with their text.
+2. Add `scripts/prune_proofs.py`: keep reachable steps only, renumber ids
+   consistently (s1..sN), remap `uses`, drop draw ops of removed steps, and
+   re-validate every proof with the step validator.
+3. Fix the generator so new proofs don't add unreachable steps, or add
+   explicit `uses` links where the premise is really used.
+4. Re-export SFT, update the manifest with the new length histogram, and add
+   a test: every training proof has zero unreachable steps.
+
+Credits are limited: do items in order, commit after each one, keep changes
+minimal, and do not refactor anything outside the listed items.

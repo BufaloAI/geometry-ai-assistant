@@ -1,4 +1,55 @@
 {
+  "display": {
+    "circles": [
+      "R"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "Y",
+        "C",
+        "G"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "AC",
+        "points": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "name": "AZ",
+        "points": [
+          "A",
+          "Z"
+        ]
+      },
+      {
+        "name": "CX",
+        "points": [
+          "C",
+          "X"
+        ]
+      },
+      {
+        "name": "CZ",
+        "points": [
+          "C",
+          "Z"
+        ]
+      },
+      {
+        "name": "TX",
+        "points": [
+          "T",
+          "X"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(Y, Z, C, B)",
     "unit": "relation",
@@ -52,7 +103,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(Z, C, Z, A)",
+      "claim": "concyclic(Y, Z, C)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,49 +112,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(Y, Z, C)",
+      "claim": "concyclic(Y, Z, B)",
       "draw": [],
       "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(Y, Z, B)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "perp(C, X, X, T)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_angle(Z, C, A, Z, A, C)",
-      "draw": [
-        {
-          "objs": [
-            "ZCA",
-            "ZAC"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s5",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     },
     {
       "claim": "concyclic(Y, Z, C, B)",
@@ -118,31 +133,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s6",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "angle_is(C, X, T, 90.0)",
-      "draw": [
-        {
-          "objs": [
-            "CX",
-            "XT"
-          ],
-          "op": "mark_right"
-        }
-      ],
-      "id": "s7",
-      "kind": "derived",
-      "uses": [
-        "s4"
-      ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     }
   ]
 }

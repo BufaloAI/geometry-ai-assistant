@@ -73,6 +73,96 @@ def _angle_points(
     return None
 
 
+def _point_segment_distance(
+    point: Point,
+    segment: Segment,
+) -> float:
+    dx = segment.end.x - segment.start.x
+    dy = segment.end.y - segment.start.y
+    length_squared = dx * dx + dy * dy
+    if length_squared == 0:
+        return point.distance_to(segment.start)
+    projection = max(
+        0.0,
+        min(
+            1.0,
+            ((point.x - segment.start.x) * dx + (point.y - segment.start.y) * dy)
+            / length_squared,
+        ),
+    )
+    return math.hypot(
+        point.x - (segment.start.x + projection * dx),
+        point.y - (segment.start.y + projection * dy),
+    )
+
+
+def _label_positions(
+    points: Mapping[str, Point],
+    segments: Mapping[str, Segment],
+    hidden_points: set[str],
+    label_offsets: Mapping[str, tuple[float, float]],
+    span: float,
+) -> dict[str, tuple[float, float]]:
+    font_size = span / 36
+    occupied: list[tuple[str, float, float]] = []
+    result: dict[str, tuple[float, float]] = {}
+    for name, point in sorted(points.items()):
+        if name in hidden_points:
+            continue
+        if name in label_offsets:
+            dx, dy = label_offsets[name]
+            result[name] = (point.x + dx * span, point.y + dy * span)
+            occupied.append((name, *result[name]))
+            continue
+
+        incident = [
+            segment
+            for segment in segments.values()
+            if point in (segment.start, segment.end)
+        ]
+        away_x = 0.0
+        away_y = 0.0
+        for segment in incident:
+            other = segment.end if segment.start == point else segment.start
+            length = point.distance_to(other)
+            if length:
+                away_x += (point.x - other.x) / length
+                away_y += (point.y - other.y) / length
+        base_angle = (
+            math.atan2(away_y, away_x)
+            if math.hypot(away_x, away_y) > 1e-9
+            else -math.pi / 4
+        )
+        distance = span / 42
+        candidates = [
+            (
+                point.x + math.cos(base_angle + index * math.tau / 8) * distance,
+                point.y + math.sin(base_angle + index * math.tau / 8) * distance,
+            )
+            for index in range(8)
+        ]
+
+        def cost(candidate: tuple[float, float]) -> float:
+            x, y = candidate
+            overlaps = sum(
+                abs(x - other_x) < (len(name) + len(other_name)) * font_size * 0.31
+                and abs(y - other_y) < font_size * 1.15
+                for other_name, other_x, other_y in occupied
+            )
+            line_distance = min(
+                (
+                    _point_segment_distance(Point(name, x, y), segment)
+                    for segment in incident
+                ),
+                default=span,
+            )
+            return overlaps * span + max(0.0, font_size * 0.8 - line_distance)
+
+        result[name] = min(candidates, key=cost)
+        occupied.append((name, *result[name]))
+    return result
+
+
 def render_svg(
     objects: Mapping[str, object] | Iterable[object] | None = None,
     draw_ops: Sequence[Mapping[str, Any]] | None = None,
@@ -82,6 +172,10 @@ def render_svg(
     circles: Mapping[str, Circle] | Iterable[Circle] | None = None,
     lines: Mapping[str, Line] | Iterable[Line] | None = None,
     angles: Mapping[str, Angle] | Iterable[Angle] | None = None,
+    polygons: Sequence[Sequence[str]] | None = None,
+    circle_names: Iterable[str] | None = None,
+    hidden_points: Iterable[str] = (),
+    label_offsets: Mapping[str, tuple[float, float]] | None = None,
     draw: Sequence[Mapping[str, Any]] | None = None,
     width: int = 800,
     height: int = 600,
@@ -100,7 +194,7 @@ def render_svg(
             elif isinstance(obj, Segment):
                 segment_map[f"{obj.start.name}{obj.end.name}"] = obj
             elif isinstance(obj, Circle):
-                circle_map[f"{obj.center.name}-{_fmt(obj.radius)}"] = obj
+                circle_map[str(key)] = obj
             elif isinstance(obj, Line):
                 line_map[f"{obj.start.name}{obj.end.name}"] = obj
             elif isinstance(obj, Angle):
@@ -124,8 +218,28 @@ def render_svg(
         for key, obj in _as_items(angles):
             angle_map[str(key)] = obj
 
+    if circle_names is not None:
+        visible_circle_names = set(circle_names)
+        circle_map = {
+            name: circle
+            for name, circle in circle_map.items()
+            if name in visible_circle_names
+        }
+
+    hidden_names = set(hidden_points)
+    visible_points = {
+        name: point
+        for name, point in point_map.items()
+        if name not in hidden_names
+    }
+    polygon_points: list[tuple[Point, ...]] = []
+    for polygon in polygons or ():
+        vertices = tuple(point_map[name] for name in polygon if name in point_map)
+        if len(vertices) == len(polygon) and len(vertices) >= 3:
+            polygon_points.append(vertices)
+
     coordinates: list[tuple[float, float]] = list(
-        (point.x, point.y) for point in point_map.values()
+        (point.x, point.y) for point in visible_points.values()
     )
     for segment in segment_map.values():
         coordinates.extend(((segment.start.x, segment.start.y), (segment.end.x, segment.end.y)))
@@ -146,6 +260,8 @@ def render_svg(
                 (circle.center.x + circle.radius, circle.center.y + circle.radius),
             )
         )
+    for polygon in polygon_points:
+        coordinates.extend((point.x, point.y) for point in polygon)
 
     if not coordinates:
         coordinates = [(0.0, 0.0), (1.0, 1.0)]
@@ -162,6 +278,15 @@ def render_svg(
     view_x = center_x - span / 2 - padding
     view_y = center_y - span / 2 - padding
     view_span = span + padding * 2
+    labels = _label_positions(
+        visible_points,
+        segment_map,
+        hidden_names,
+        label_offsets or {},
+        view_span,
+    )
+    stroke_width = view_span / 500
+    mark_width = view_span / 350
 
     lines_out: list[str] = [
         (
@@ -169,9 +294,24 @@ def render_svg(
             f'viewBox="{_fmt(view_x)} {_fmt(view_y)} {_fmt(view_span)} {_fmt(view_span)}" '
             'role="img">'
         ),
-        '  <g id="segments">',
+        '  <g id="polygons">',
     ]
-
+    for index, polygon in enumerate(polygon_points):
+        polygon_string = " ".join(
+            f"{_fmt(point.x)},{_fmt(point.y)}" for point in polygon
+        )
+        lines_out.append(
+            f'    <polygon id="poly-{index}" points="{polygon_string}" '
+            'fill="#dbeafe" fill-opacity="0.48" '
+            f'stroke="#64748b" stroke-width="{_fmt(stroke_width)}" '
+            'class="geometry-object"/>'
+        )
+    lines_out.extend(
+        [
+            "  </g>",
+            '  <g id="segments">',
+        ]
+    )
     sorted_segments: list[tuple[str, Segment]] = []
     for key, segment in segment_map.items():
         sorted_segments.append((key, segment))
@@ -182,7 +322,8 @@ def render_svg(
             f'    <line id="seg-{escape(key)}" '
             f'x1="{_fmt(segment.start.x)}" y1="{_fmt(segment.start.y)}" '
             f'x2="{_fmt(segment.end.x)}" y2="{_fmt(segment.end.y)}" '
-            'stroke="black" stroke-width="0.01"/>'
+            f'stroke="#475569" stroke-width="{_fmt(stroke_width)}" '
+            'class="geometry-object"/>'
         )
     lines_out.append("  </g>")
 
@@ -191,21 +332,27 @@ def render_svg(
         lines_out.append(
             f'    <circle id="circle-{escape(key)}" '
             f'cx="{_fmt(circle.center.x)}" cy="{_fmt(circle.center.y)}" '
-            f'r="{_fmt(circle.radius)}" fill="none" stroke="black" stroke-width="0.01"/>'
+            f'r="{_fmt(circle.radius)}" fill="none" stroke="#475569" '
+            f'stroke-width="{_fmt(stroke_width)}" class="geometry-object"/>'
         )
     lines_out.append("  </g>")
 
     lines_out.append('  <g id="points">')
-    for name, point in sorted(point_map.items()):
+    for name, point in sorted(visible_points.items()):
         lines_out.append(
             f'    <circle id="pt-{escape(name)}" '
-            f'cx="{_fmt(point.x)}" cy="{_fmt(point.y)}" r="{_fmt(view_span / 120)}" '
-            'fill="black"/>'
+            f'cx="{_fmt(point.x)}" cy="{_fmt(point.y)}" '
+            f'r="{_fmt(view_span / 150)}" fill="#17212b" '
+            f'stroke="white" stroke-width="{_fmt(view_span / 500)}" '
+            'class="geometry-object"/>'
         )
+        label_x, label_y = labels[name]
         lines_out.append(
             f'    <text id="label-{escape(name)}" '
-            f'x="{_fmt(point.x)}" y="{_fmt(point.y - view_span / 55)}" '
-            f'font-size="{_fmt(view_span / 36)}" text-anchor="middle">'
+            f'x="{_fmt(label_x)}" y="{_fmt(label_y)}" '
+            f'font-size="{_fmt(view_span / 36)}" text-anchor="middle" '
+            f'paint-order="stroke" stroke="white" stroke-width="{_fmt(stroke_width * 2)}" '
+            'stroke-linejoin="round" class="geometry-object">'
             f"{escape(name)}</text>"
         )
     lines_out.append("  </g>")
@@ -227,7 +374,7 @@ def render_svg(
                             f'    <circle id="mark-{op}-{index}-{escape(str(obj_id))}" '
                             f'cx="{_fmt(point.x)}" cy="{_fmt(point.y)}" '
                             f'r="{_fmt(view_span / 40)}" fill="none" '
-                            'stroke="red" stroke-width="0.02"/>'
+                            f'stroke="#c2410c" stroke-width="{_fmt(mark_width)}"/>'
                         )
                     else:
                         pair = _point_pair(str(obj_id), point_map, segment_map)
@@ -237,7 +384,7 @@ def render_svg(
                                 f'    <line id="mark-{op}-{index}-{escape(str(obj_id))}" '
                                 f'x1="{_fmt(first.x)}" y1="{_fmt(first.y)}" '
                                 f'x2="{_fmt(second.x)}" y2="{_fmt(second.y)}" '
-                                'stroke="red" stroke-width="0.03"/>'
+                                f'stroke="#c2410c" stroke-width="{_fmt(mark_width * 1.4)}"/>'
                             )
 
             if op == "add_line" and len(objs) >= 2:
@@ -254,6 +401,36 @@ def render_svg(
                         f'x2="{_fmt(second.x)}" y2="{_fmt(second.y)}" '
                         'stroke="blue" stroke-width="0.02"/>'
                     )
+
+            if op == "mark_angle" and objs:
+                angle_points = _angle_points(str(objs[0]), point_map, angle_map)
+                if angle_points is not None:
+                    first, vertex, third = angle_points
+                    first_length = vertex.distance_to(first)
+                    third_length = vertex.distance_to(third)
+                    radius = min(view_span / 24, first_length / 4, third_length / 4)
+                    if radius > 0:
+                        first_angle = math.atan2(first.y - vertex.y, first.x - vertex.x)
+                        third_angle = math.atan2(third.y - vertex.y, third.x - vertex.x)
+                        start = (
+                    vertex.x + radius * math.cos(first_angle),
+                    vertex.y + radius * math.sin(first_angle),
+                        )
+                        end = (
+                    vertex.x + radius * math.cos(third_angle),
+                    vertex.y + radius * math.sin(third_angle),
+                        )
+                        sweep = int(
+                    math.sin(third_angle - first_angle) < 0
+                        )
+                        lines_out.append(
+                    f'    <path id="mark-angle-{index}" '
+                    f'd="M {_fmt(start[0])} {_fmt(start[1])} '
+                    f'A {_fmt(radius)} {_fmt(radius)} 0 0 {sweep} '
+                    f'{_fmt(end[0])} {_fmt(end[1])}" '
+                    'fill="none" stroke="#7c3aed" '
+                    f'stroke-width="{_fmt(mark_width)}"/>'
+                        )
 
             if op == "mark_equal_len":
                 for pair_index, obj_id in enumerate(objs[:2]):
@@ -272,7 +449,8 @@ def render_svg(
                         f'    <line id="mark-equal_len-{index}-{pair_index}" '
                         f'x1="{_fmt(middle_x - nx)}" y1="{_fmt(middle_y - ny)}" '
                         f'x2="{_fmt(middle_x + nx)}" y2="{_fmt(middle_y + ny)}" '
-                        'stroke="purple" stroke-width="0.02"/>'
+                        'stroke="#7c3aed" '
+                        f'stroke-width="{_fmt(mark_width)}"/>'
                     )
 
             if op == "mark_parallel":
@@ -293,7 +471,8 @@ def render_svg(
                         f'd="M {_fmt(middle_x-nx)} {_fmt(middle_y-ny)} '
                         f'L {_fmt(middle_x)} {_fmt(middle_y)} '
                         f'L {_fmt(middle_x+nx)} {_fmt(middle_y+ny)}" '
-                        'fill="none" stroke="blue" stroke-width="0.02"/>'
+                        'fill="none" stroke="#0369a1" '
+                        f'stroke-width="{_fmt(mark_width)}"/>'
                     )
 
             if op == "mark_equal_angle":
@@ -302,7 +481,11 @@ def render_svg(
                     if angle_points is None:
                         continue
                     first, vertex, third = angle_points
-                    radius = view_span / 20
+                    radius = min(
+                        view_span / 24,
+                        first.distance_to(vertex) / 4,
+                        third.distance_to(vertex) / 4,
+                    )
                     start = (
                         vertex.x + (first.x - vertex.x) / max(first.distance_to(vertex), 1e-9) * radius
                     , vertex.y + (first.y - vertex.y) / max(first.distance_to(vertex), 1e-9) * radius
@@ -316,7 +499,8 @@ def render_svg(
                         f'd="M {_fmt(start[0])} {_fmt(start[1])} '
                         f'Q {_fmt(vertex.x)} {_fmt(vertex.y)} '
                         f'{_fmt(end[0])} {_fmt(end[1])}" '
-                        'fill="none" stroke="purple" stroke-width="0.02"/>'
+                        'fill="none" stroke="#7c3aed" '
+                        f'stroke-width="{_fmt(mark_width)}"/>'
                     )
 
             if op == "mark_right" and len(objs) >= 2:
@@ -333,12 +517,32 @@ def render_svg(
                         ),
                         first_start,
                     )
-                    size = view_span / 30
+                    first_other = (
+                        first_end if first_start == common else first_start
+                    )
+                    second_other = (
+                        second_end if second_start == common else second_start
+                    )
+                    first_length = common.distance_to(first_other)
+                    second_length = common.distance_to(second_other)
+                    size = min(view_span / 30, first_length / 4, second_length / 4)
+                    if size <= 0:
+                        continue
+                    first_x = (first_other.x - common.x) / first_length
+                    first_y = (first_other.y - common.y) / first_length
+                    second_x = (second_other.x - common.x) / second_length
+                    second_y = (second_other.y - common.y) / second_length
+                    corner_x = common.x + size * (first_x + second_x)
+                    corner_y = common.y + size * (first_y + second_y)
                     lines_out.append(
-                        f'    <rect id="mark-right-{index}" '
-                        f'x="{_fmt(common.x)}" y="{_fmt(common.y)}" '
-                        f'width="{_fmt(size)}" height="{_fmt(size)}" '
-                        'fill="none" stroke="purple" stroke-width="0.02"/>'
+                        f'    <path id="mark-right-{index}" '
+                        f'd="M {_fmt(common.x + size * first_x)} '
+                        f'{_fmt(common.y + size * first_y)} '
+                        f'L {_fmt(corner_x)} {_fmt(corner_y)} '
+                        f'L {_fmt(common.x + size * second_x)} '
+                        f'{_fmt(common.y + size * second_y)}" '
+                        'fill="none" stroke="#7c3aed" '
+                        f'stroke-width="{_fmt(mark_width)}"/>'
                     )
         lines_out.append("  </g>")
 

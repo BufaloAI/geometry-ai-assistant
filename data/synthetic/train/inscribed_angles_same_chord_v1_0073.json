@@ -1,4 +1,76 @@
 {
+  "display": {
+    "circles": [
+      "O"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "F",
+        "C",
+        "L"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "HL",
+        "points": [
+          "H",
+          "L"
+        ]
+      },
+      {
+        "name": "HZ",
+        "points": [
+          "H",
+          "Z"
+        ]
+      },
+      {
+        "name": "LQ",
+        "points": [
+          "L",
+          "Q"
+        ]
+      },
+      {
+        "name": "LY",
+        "points": [
+          "L",
+          "Y"
+        ]
+      },
+      {
+        "name": "LZ",
+        "points": [
+          "L",
+          "Z"
+        ]
+      },
+      {
+        "name": "PY",
+        "points": [
+          "P",
+          "Y"
+        ]
+      },
+      {
+        "name": "QZ",
+        "points": [
+          "Q",
+          "Z"
+        ]
+      },
+      {
+        "name": "SZ",
+        "points": [
+          "S",
+          "Z"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(H, Z, L, B)",
     "unit": "relation",
@@ -52,7 +124,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(Z, L, Z, Q)",
+      "claim": "concyclic(H, Z, L)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,36 +133,9 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(H, Z, L)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
       "claim": "concyclic(H, Z, B)",
       "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "perp(L, Y, Y, P)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(H, S, L)",
-      "draw": [],
-      "id": "s5",
+      "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
@@ -109,67 +154,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s6",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "angle_is(L, Y, P, 90.0)",
-      "draw": [
-        {
-          "objs": [
-            "LY",
-            "YP"
-          ],
-          "op": "mark_right"
-        }
-      ],
-      "id": "s7",
-      "kind": "derived",
-      "uses": [
-        "s4"
-      ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
-    },
-    {
-      "claim": "eq_angle(Z, L, Q, Z, Q, L)",
-      "draw": [
-        {
-          "objs": [
-            "ZLQ",
-            "ZQL"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s8",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
-    },
-    {
-      "claim": "eq_angle(H, Z, S, L, Z, S)",
-      "draw": [
-        {
-          "objs": [
-            "HZS",
-            "LZS"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s9",
-      "kind": "derived",
-      "uses": [
-        "s5"
-      ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
     }
   ]
 }

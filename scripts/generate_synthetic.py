@@ -11,7 +11,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from dsl.evaluate import evaluate_program
-from dsl.parser import parse_construction
+from dsl.parser import parse_construction, parse_program
 from errors import DegenerateGeometryError
 from scripts.program_hash import canonical_program_hash
 from scripts.sabotage import run_sabotage
@@ -273,6 +273,79 @@ def _proposed_draw(claim: str) -> list[dict[str, object]]:
     return [{"op": "add_point", "objs": [point_name]}]
 
 
+def _display_metadata(
+    program: str,
+    givens: list[str],
+    goal: str,
+    steps: list[dict[str, object]],
+) -> dict[str, object]:
+    """Describe a generated triangle, circles, and named proof segments."""
+    from verify.claims import parse_claim
+
+    constructions = parse_program(program)
+    point_names = [
+        construction.name
+        for construction in constructions
+        if construction.operation
+        not in {"circumcircle", "circle", "line", "segment"}
+    ]
+    free_names = [
+        construction.name
+        for construction in constructions
+        if construction.operation in {"free", "free_point"}
+    ]
+    triangle = free_names[:3] if len(free_names) >= 3 else point_names[:3]
+    circles = [
+        construction.name
+        for construction in constructions
+        if construction.operation in {"circumcircle", "circle"}
+    ]
+    claim_sources = [
+        *givens,
+        goal,
+        *[
+            str(step["claim"])
+            for step in steps
+            if isinstance(step.get("claim"), str)
+        ],
+    ]
+    segment_names: set[tuple[str, str]] = set()
+    for source in claim_sources:
+        claim = parse_claim(source)
+        names = list(claim.object_names)
+        if claim.predicate == "collinear":
+            pairs = [(names[0], names[-1])] if len(names) >= 2 else []
+        elif claim.predicate in {"parallel", "perp", "eq_len"}:
+            pairs = [(names[0], names[1]), (names[2], names[3])]
+        elif claim.predicate == "eq_angle":
+            pairs = [
+                (names[index], names[index + 1])
+                for start in (0, 3)
+                for index in (start, start + 1)
+            ]
+        elif claim.predicate in {"angle_is"}:
+            pairs = [(names[0], names[1]), (names[1], names[2])]
+        elif claim.predicate == "length_is":
+            pairs = [(names[0], names[1])]
+        else:
+            pairs = []
+        segment_names.update(
+            tuple(sorted(pair))
+            for pair in pairs
+            if len(pair) == 2 and pair[0] != pair[1]
+        )
+    return {
+        "polygons": [triangle] if len(triangle) >= 3 else [],
+        "segments": [
+            {"name": "".join(pair), "points": list(pair)}
+            for pair in sorted(segment_names)
+        ],
+        "circles": circles,
+        "hidden_points": [],
+        "label_offsets": {},
+    }
+
+
 def _problem_steps(
     rule_name: str,
     program: str,
@@ -362,9 +435,8 @@ def _problem_steps(
         raise RuntimeError("no certified rule derived a non-given scene claim")
 
     randomizer = random.Random(seed)
-    randomizer.shuffle(applications)
-    selected_count = randomizer.randint(1, min(4, len(applications)))
-    selected_applications = applications[:selected_count]
+    goal_application = randomizer.choice(applications)
+    selected_applications = [goal_application]
 
     steps_by_id = {step["id"]: step for step in steps}
     required_ids = {
@@ -411,7 +483,6 @@ def _problem_steps(
                 "draw": _draw_for_claim(application.claim),
             }
         )
-    goal_application = randomizer.choice(selected_applications)
     return (
         result_steps,
         givens,
@@ -491,6 +562,7 @@ def generate_problem(
         "shape": "general",
         "objects": list(objects),
         "program": program,
+        "display": _display_metadata(program, givens, goal, steps),
         "givens": givens,
         "goal": goal,
         "steps": steps,

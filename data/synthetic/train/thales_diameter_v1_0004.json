@@ -1,4 +1,105 @@
 {
+  "display": {
+    "circles": [
+      "B",
+      "X"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "I",
+        "R",
+        "P"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "CI",
+        "points": [
+          "C",
+          "I"
+        ]
+      },
+      {
+        "name": "CZ",
+        "points": [
+          "C",
+          "Z"
+        ]
+      },
+      {
+        "name": "DE",
+        "points": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "name": "DP",
+        "points": [
+          "D",
+          "P"
+        ]
+      },
+      {
+        "name": "DS",
+        "points": [
+          "D",
+          "S"
+        ]
+      },
+      {
+        "name": "DV",
+        "points": [
+          "D",
+          "V"
+        ]
+      },
+      {
+        "name": "EF",
+        "points": [
+          "E",
+          "F"
+        ]
+      },
+      {
+        "name": "EP",
+        "points": [
+          "E",
+          "P"
+        ]
+      },
+      {
+        "name": "ES",
+        "points": [
+          "E",
+          "S"
+        ]
+      },
+      {
+        "name": "FP",
+        "points": [
+          "F",
+          "P"
+        ]
+      },
+      {
+        "name": "FV",
+        "points": [
+          "F",
+          "V"
+        ]
+      },
+      {
+        "name": "PV",
+        "points": [
+          "P",
+          "V"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "parallel(F, V, E, D)",
     "unit": "relation",
@@ -52,7 +153,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "concyclic(I, J, C, Z)",
+      "claim": "collinear(P, V, D)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,7 +162,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, V, D)",
+      "claim": "eq_len(P, V, V, D)",
       "draw": [],
       "id": "s2",
       "kind": "given",
@@ -70,7 +171,7 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(P, V, V, D)",
+      "claim": "collinear(P, F, E)",
       "draw": [],
       "id": "s3",
       "kind": "given",
@@ -79,88 +180,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "collinear(P, F, E)",
+      "claim": "eq_len(P, F, F, E)",
       "draw": [],
       "id": "s4",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(P, F, F, E)",
-      "draw": [],
-      "id": "s5",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(D, E, D, S)",
-      "draw": [],
-      "id": "s6",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_angle(D, E, S, D, S, E)",
-      "draw": [
-        {
-          "objs": [
-            "DES",
-            "DSE"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s7",
-      "kind": "derived",
-      "uses": [
-        "s6"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
-    },
-    {
-      "claim": "angle_is(I, C, Z, 90.0)",
-      "draw": [
-        {
-          "objs": [
-            "IC",
-            "CZ"
-          ],
-          "op": "mark_right"
-        }
-      ],
-      "id": "s8",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: thales_diameter \u2014 An angle subtended by a diameter is a right angle."
-    },
-    {
-      "claim": "parallel(V, F, D, E)",
-      "draw": [
-        {
-          "objs": [
-            "VF",
-            "DE"
-          ],
-          "op": "mark_parallel"
-        }
-      ],
-      "id": "s9",
-      "kind": "derived",
-      "uses": [
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     },
     {
       "claim": "parallel(F, V, E, D)",
@@ -173,13 +199,13 @@
           "op": "mark_parallel"
         }
       ],
-      "id": "s10",
+      "id": "s5",
       "kind": "derived",
       "uses": [
+        "s3",
         "s4",
-        "s5",
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
     }

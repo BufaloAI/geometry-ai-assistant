@@ -1,4 +1,97 @@
 {
+  "display": {
+    "circles": [
+      "Y"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "Z",
+        "D",
+        "F"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "EG",
+        "points": [
+          "E",
+          "G"
+        ]
+      },
+      {
+        "name": "EK",
+        "points": [
+          "E",
+          "K"
+        ]
+      },
+      {
+        "name": "EN",
+        "points": [
+          "E",
+          "N"
+        ]
+      },
+      {
+        "name": "GN",
+        "points": [
+          "G",
+          "N"
+        ]
+      },
+      {
+        "name": "GO",
+        "points": [
+          "G",
+          "O"
+        ]
+      },
+      {
+        "name": "GV",
+        "points": [
+          "G",
+          "V"
+        ]
+      },
+      {
+        "name": "KN",
+        "points": [
+          "K",
+          "N"
+        ]
+      },
+      {
+        "name": "KV",
+        "points": [
+          "K",
+          "V"
+        ]
+      },
+      {
+        "name": "NV",
+        "points": [
+          "N",
+          "V"
+        ]
+      },
+      {
+        "name": "TU",
+        "points": [
+          "T",
+          "U"
+        ]
+      },
+      {
+        "name": "TV",
+        "points": [
+          "T",
+          "V"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(N, G, V, A)",
     "unit": "relation",
@@ -52,7 +145,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(N, E, G)",
+      "claim": "concyclic(N, G, V)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,103 +154,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(N, E, E, G)",
+      "claim": "concyclic(N, G, A)",
       "draw": [],
       "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(N, K, V)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(N, K, K, V)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(N, G, V)",
-      "draw": [],
-      "id": "s5",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(N, G, A)",
-      "draw": [],
-      "id": "s6",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "perp(V, T, T, U)",
-      "draw": [],
-      "id": "s7",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "collinear(N, O, V)",
-      "draw": [],
-      "id": "s8",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_angle(N, G, O, V, G, O)",
-      "draw": [
-        {
-          "objs": [
-            "NGO",
-            "VGO"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s9",
-      "kind": "derived",
-      "uses": [
-        "s8"
-      ],
-      "why": "rule: angle_bisector_equal_angles \u2014 An angle bisector creates two equal adjacent angles."
-    },
-    {
-      "claim": "angle_is(V, T, U, 90.0)",
-      "draw": [
-        {
-          "objs": [
-            "VT",
-            "TU"
-          ],
-          "op": "mark_right"
-        }
-      ],
-      "id": "s10",
-      "kind": "derived",
-      "uses": [
-        "s7"
-      ],
-      "why": "rule: perpendicular_right_angle \u2014 Perpendicular lines form a right angle."
     },
     {
       "claim": "concyclic(N, G, V, A)",
@@ -172,34 +175,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s11",
-      "kind": "derived",
-      "uses": [
-        "s5",
-        "s6"
-      ],
-      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "parallel(E, K, G, V)",
-      "draw": [
-        {
-          "objs": [
-            "EK",
-            "GV"
-          ],
-          "op": "mark_parallel"
-        }
-      ],
-      "id": "s12",
+      "id": "s3",
       "kind": "derived",
       "uses": [
         "s1",
-        "s2",
-        "s3",
-        "s4"
+        "s2"
       ],
-      "why": "rule: triangle_midsegment_parallel \u2014 The segment joining two triangle side midpoints is parallel to the third side."
+      "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }
   ]
 }

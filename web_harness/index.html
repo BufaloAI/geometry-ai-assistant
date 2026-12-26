@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Geometry proof harness</title>
+  <title>BufaloAI Turkish Mathematics Expert</title>
   <style>
     :root {
       color-scheme: light;
-      font: 16px/1.45 system-ui, sans-serif;
-      color: #17212b;
-      background: #f3f6f8;
+      font: 15px/1.5 system-ui, sans-serif;
+      color: #192633;
+      background: #f2f5f8;
     }
 
     * { box-sizing: border-box; }
@@ -18,12 +18,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: #16324f;
+      gap: 0.65rem;
+      padding: 0.85rem clamp(0.75rem, 3vw, 1.5rem);
+      background: #17324d;
       color: white;
     }
-    header h1 { margin: 0 auto 0 0; font-size: 1.25rem; }
+    header h1 { margin: 0 auto 0 0; font-size: 1.2rem; line-height: 1.2; }
     button, select {
       min-height: 2.5rem;
       border: 1px solid #8797a6;
@@ -38,39 +38,75 @@
       outline: 3px solid #f2b84b;
       outline-offset: 2px;
     }
-    .logging-choice { max-width: 22rem; font-size: 0.85rem; }
+    .logging-choice { max-width: 22rem; font-size: 0.8rem; }
     main {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 1fr);
-      gap: 1rem;
-      padding: 1rem;
+      grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.9fr);
+      gap: 0.9rem;
+      padding: clamp(0.65rem, 2vw, 1.25rem);
     }
+    .chat-panel { grid-column: 1 / -1; }
+    .chat-fields { display: grid; gap: 0.55rem; }
+    .chat-fields label { display: grid; gap: 0.2rem; font-weight: 650; }
+    .chat-fields textarea, .chat-fields input {
+      width: 100%;
+      min-height: 2.5rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.6rem;
+      font: inherit;
+    }
+    .chat-fields textarea { min-height: 4rem; resize: vertical; }
+    .chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+    #chat-confirmation { display: inline-flex; align-items: center; gap: 0.4rem; }
+    #chat-spec[hidden] { display: none; }
     section {
       min-width: 0;
-      padding: 1rem;
+      padding: clamp(0.75rem, 2vw, 1.1rem);
       border: 1px solid #cad4dd;
-      border-radius: 0.55rem;
+      border-radius: 0.75rem;
       background: white;
+      box-shadow: 0 2px 10px #17212b0b;
     }
-    h2 { margin: 0 0 0.65rem; font-size: 1.05rem; }
+    h2 { margin: 0 0 0.65rem; font-size: 1rem; }
     #problem-title { margin: 0 0 0.4rem; font-weight: 650; }
     #goal { margin: 0 0 0.8rem; }
     #figure {
-      min-height: 18rem;
+      min-height: 17rem;
       border: 1px solid #d5dde4;
-      border-radius: 0.35rem;
+      border-radius: 0.55rem;
       overflow: hidden;
       touch-action: none;
-      background: #fff;
+      background: radial-gradient(circle at 50% 45%, #fff, #f7fafc);
     }
-    #figure svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+    #figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      transform-origin: center;
+      transition: transform 0.04s linear;
+    }
     #figure circle[id^="pt-"] { cursor: grab; }
     #figure circle[id^="pt-"]:active { cursor: grabbing; }
-    #figure .is-highlighted { stroke: #f08c00 !important; stroke-width: 0.035 !important; }
-    #figure text.is-highlighted { fill: #b45309; font-weight: 700; }
+    #figure circle.circle-point-handle { fill: #fff !important; stroke: #0369a1 !important; stroke-width: 0.018 !important; }
+    #figure .is-highlighted { stroke: #c2410c !important; stroke-width: 0.018 !important; }
+    #figure text.is-highlighted { fill: #9a3412; font-weight: 750; }
+    #figure .is-dimmed { opacity: 0.17; }
+    #goal-status {
+      margin: 0 0 0.8rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-left: 0.3rem solid #64748b;
+      border-radius: 0.45rem;
+      background: #f8fafc;
+    }
+    #goal-status[data-status="verified"] { border-left-color: #15803d; background: #f0fdf4; }
+    #goal-status[data-status="broken"] { border-left-color: #b91c1c; background: #fef2f2; }
+    #goal-status[data-status="inconclusive"] { border-left-color: #a16207; background: #fffbeb; }
     .object-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
     .object-button { min-height: 2rem; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
-    .object-button[aria-pressed="true"] { outline: 2px solid #f08c00; }
+    .object-button[aria-pressed="true"] { outline: 2px solid #c2410c; }
     #steps { display: grid; gap: 0.5rem; padding: 0; list-style: none; }
     .step {
       display: block;
@@ -78,22 +114,31 @@
       min-height: 0;
       padding: 0.65rem;
       text-align: left;
-      border-left: 0.35rem solid #486581;
-      background: #f7f9fb;
+      border: 1px solid #dbe3ea;
+      border-left: 0.25rem solid #64748b;
+      border-radius: 0.5rem;
+      background: #fbfcfd;
     }
-    .step[data-kind="construction"] { border-left-style: double; border-left-color: #7651a8; }
-    .step[data-kind="derived"] { border-left-color: #217a62; }
-    .step[data-kind="proposed"] { border-left-style: dashed; border-left-color: #a45b18; }
-    .step.is-selected { box-shadow: inset 0 0 0 2px #f08c00; }
-    .step.uses-object { background: #fff3d6; }
+    .step[data-kind="construction"] { border-left-style: double; border-left-width: 0.4rem; }
+    .step[data-kind="derived"] { border-left-color: #0f766e; }
+    .step[data-kind="proposed"] { border-left-style: dashed; border-left-color: #a16207; }
+    .step.is-selected { box-shadow: inset 0 0 0 2px #c2410c; }
+    .step.uses-object { background: #fff7ed; }
     .kind-label {
       display: inline-block;
-      min-width: 7rem;
+      padding: 0.08rem 0.42rem;
       margin-right: 0.4rem;
-      font-size: 0.75rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.68rem;
       font-weight: 750;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.025em;
+      vertical-align: 0.08rem;
     }
+    .step[data-kind="given"] .kind-label { color: #334155; }
+    .step[data-kind="construction"] .kind-label { color: #6b21a8; border-style: double; }
+    .step[data-kind="derived"] .kind-label { color: #0f766e; }
+    .step[data-kind="proposed"] .kind-label { color: #92400e; border-style: dashed; }
     .step-text { display: block; margin-top: 0.3rem; overflow-wrap: anywhere; }
     .status { font-weight: 750; }
     .status-verified { color: #14532d; }
@@ -102,15 +147,30 @@
     #object-uses { padding-left: 1.2rem; }
     #solve-output { white-space: pre-wrap; overflow-wrap: anywhere; }
     #notice { min-height: 1.5rem; color: #8c2f00; }
-    @media (max-width: 850px) {
+    #unique-tools { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid #dbe3ea; border-radius: 0.5rem; background: #f8fafc; }
+    #unique-tools[hidden] { display: none; }
+    #unique-tools h3 { margin: 0 0 0.35rem; font-size: 0.85rem; }
+    #unique-tools p { margin: 0.2rem 0 0.65rem; color: #475569; font-size: 0.82rem; }
+    .parameter-list { display: grid; gap: 0.45rem; }
+    .parameter-row { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: center; gap: 0.5rem; font-size: 0.8rem; }
+    .parameter-row input { min-width: 0; width: 100%; min-height: 2rem; padding: 0.25rem 0.4rem; }
+    .ratio-inputs { display: flex; align-items: center; gap: 0.25rem; }
+    .ratio-inputs input { width: 3.1rem; }
+    @media (max-width: 900px) {
       main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      header { align-items: stretch; }
       header h1 { flex-basis: 100%; }
+      header select { flex: 1; min-width: 0; }
+      .logging-choice { flex-basis: 100%; max-width: none; }
+      #figure { min-height: 13rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Geometry proof harness</h1>
+    <h1 id="product-name">BufaloAI Turkish Mathematics Expert</h1>
     <label for="problem-select">Problem</label>
     <select id="problem-select" aria-label="Select problem"></select>
     <button id="solve-button" type="button">Solve with gold proof</button>
@@ -120,12 +180,54 @@
     </label>
   </header>
   <main>
+    <section class="chat-panel" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">Ask a geometry question</h2>
+      <label for="chat-description">Describe the problem</label>
+      <textarea id="chat-description" maxlength="5000" rows="3"></textarea>
+      <div class="chat-actions">
+        <button id="chat-parse" type="button">Parse problem</button>
+        <span id="chat-notice" role="status" aria-live="polite"></span>
+      </div>
+      <div id="chat-spec" hidden>
+        <h2>Review and edit the parsed problem</h2>
+        <div class="chat-fields">
+          <label>Objects (comma-separated)
+            <input id="chat-objects" type="text">
+          </label>
+          <label>Construction program
+            <textarea id="chat-program" rows="5"></textarea>
+          </label>
+          <label>Givens (one claim per line)
+            <textarea id="chat-givens" rows="3"></textarea>
+          </label>
+          <label>Goal
+            <input id="chat-goal" type="text">
+          </label>
+        </div>
+        <div class="chat-actions">
+          <label id="chat-confirmation">
+            <input id="chat-confirmed" type="checkbox">
+            I reviewed and confirm this problem spec.
+          </label>
+          <button id="chat-solve" type="button">Build figure and solve</button>
+        </div>
+      </div>
+    </section>
     <section aria-labelledby="figure-heading">
       <h2 id="figure-heading">Figure</h2>
       <p id="problem-title"></p>
       <p id="goal"></p>
       <div id="figure" aria-label="Interactive geometry figure"></div>
       <div id="objects" class="object-list" aria-label="Geometry objects"></div>
+      <div id="unique-tools" hidden>
+        <h3>Unique figure controls</h3>
+        <p>Drag the empty figure area to move it; use two fingers to rotate. Edit a numeric given to solve and recheck the figure.</p>
+        <label class="parameter-row" for="rotate-figure">
+          <span>Figure rotation</span>
+          <input id="rotate-figure" type="range" min="-180" max="180" value="0">
+        </label>
+        <div id="parameters" class="parameter-list"></div>
+      </div>
       <p id="notice" role="status" aria-live="polite"></p>
     </section>
     <section aria-labelledby="steps-heading">
@@ -147,8 +249,22 @@
     const stepsList = document.getElementById("steps");
     const objectList = document.getElementById("objects");
     const notice = document.getElementById("notice");
-    const state = { problemId: null, seed: 2026, positions: {}, result: null };
+    const state = {
+      problemId: null,
+      seed: 2026,
+      positions: {},
+      circlePoints: {},
+      parameters: {},
+      transform: { x: 0, y: 0, rotation: 0 },
+      result: null
+    };
+    document.getElementById("rotate-figure").addEventListener("input", (event) => {
+      state.transform.rotation = Number(event.target.value);
+      applyFigureTransform();
+    });
     let activeDrag = null;
+    const transformPointers = new Map();
+    let transformStart = null;
     let renderTimer = null;
     let requestNumber = 0;
     let activeController = null;
@@ -196,6 +312,9 @@
       figure.querySelectorAll(".is-highlighted").forEach((item) => {
         item.classList.remove("is-highlighted");
       });
+      figure.querySelectorAll(".is-dimmed").forEach((item) => {
+        item.classList.remove("is-dimmed");
+      });
       objectList.querySelectorAll('[aria-pressed="true"]').forEach((item) => {
         item.setAttribute("aria-pressed", "false");
       });
@@ -203,6 +322,7 @@
 
     function highlightObjects(names) {
       clearObjectHighlights();
+      const active = new Set(names);
       for (const name of names) {
         for (const prefix of ["pt-", "label-"]) {
           const element = document.getElementById(prefix + name);
@@ -212,6 +332,94 @@
           (item) => item.dataset.objectName === name
         );
         if (button) button.setAttribute("aria-pressed", "true");
+      }
+      const activeSegments = new Set();
+      const activeCircles = new Set();
+      for (const segment of state.result?.display?.segments || []) {
+        if (segment.points.every((name) => active.has(name))) {
+          activeSegments.add("seg-" + segment.name);
+        }
+      }
+      for (const object of state.result?.objects || []) {
+        if (object.kind === "circle" &&
+            (active.has(object.name) || active.has(object.center))) {
+          activeCircles.add("circle-" + object.name);
+        }
+      }
+      const activePolygons = new Set();
+      for (const [index, polygon] of
+        (state.result?.display?.polygons || []).entries()) {
+        if (polygon.every((name) => active.has(name))) {
+          activePolygons.add("poly-" + index);
+        }
+      }
+      figure.querySelectorAll(".geometry-object").forEach((element) => {
+        const pointName = element.id.startsWith("pt-")
+          ? element.id.slice(3)
+          : element.id.startsWith("label-")
+            ? element.id.slice(6)
+            : null;
+        const selected = pointName
+          ? active.has(pointName)
+          : activeSegments.has(element.id) ||
+            activeCircles.has(element.id) ||
+            activePolygons.has(element.id);
+        element.classList.toggle("is-dimmed", names.length > 0 && !selected);
+      });
+    }
+
+    function applyFigureTransform() {
+      const svg = figure.querySelector("svg");
+      if (svg) {
+        svg.style.transform =
+          `translate(${state.transform.x}px, ${state.transform.y}px) ` +
+          `rotate(${state.transform.rotation}deg)`;
+      }
+    }
+
+    function renderParameters(parameters) {
+      const controls = document.getElementById("unique-tools");
+      controls.hidden = !state.result.unique;
+      const container = document.getElementById("parameters");
+      container.replaceChildren();
+      if (!state.result.unique) return;
+      for (const parameter of parameters) {
+        const row = document.createElement("label");
+        row.className = "parameter-row";
+        row.textContent = parameter.label;
+        if (parameter.kind === "ratio") {
+          const values = state.parameters[parameter.id] || parameter.value;
+          const inputs = document.createElement("span");
+          inputs.className = "ratio-inputs";
+          for (const [index, value] of values.entries()) {
+            const input = document.createElement("input");
+            input.type = "number";
+            input.step = "any";
+            input.value = value;
+            input.setAttribute("aria-label", `${parameter.label} part ${index + 1}`);
+            input.addEventListener("change", () => {
+              const next = inputs.querySelectorAll("input");
+              state.parameters[parameter.id] =
+                Array.from(next, (item) => Number(item.value));
+              evaluateCurrent();
+            });
+            inputs.appendChild(input);
+          }
+          appendText(inputs, "span", "", ":");
+          row.appendChild(inputs);
+        } else {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.step = "any";
+          input.value = state.parameters[parameter.id] ?? parameter.value;
+          input.setAttribute("aria-label", parameter.label);
+          input.addEventListener("change", () => {
+            state.parameters[parameter.id] = Number(input.value);
+            evaluateCurrent();
+          });
+          row.appendChild(input);
+        }
+        container.appendChild(row);
       }
     }
 
@@ -235,12 +443,14 @@
     function renderResult(result) {
       state.result = result;
       figure.innerHTML = result.svg;
+      applyFigureTransform();
       document.getElementById("problem-title").textContent = result.name;
       document.getElementById("goal").textContent = `Goal: ${result.goal}`;
       document.getElementById("object-uses-label").textContent =
         "Select a point or object to find its steps.";
       document.getElementById("object-uses").replaceChildren();
       const goalStatus = document.getElementById("goal-status");
+      goalStatus.dataset.status = result.goal_status;
       goalStatus.replaceChildren();
       appendText(goalStatus, "strong", "status status-" + result.goal_status,
         `Goal ${statusLabel(result.goal_status)}: ${result.goal}`);
@@ -274,10 +484,17 @@
         button.className = "object-button";
         button.dataset.objectName = object.name;
         button.setAttribute("aria-pressed", "false");
-        button.textContent = `${object.name} (${object.kind}${object.draggable ? ", free" : ""})`;
+        button.textContent = `${object.name} (${object.kind}` +
+          `${object.drag_handle === "free-point" ? ", free" : ""}` +
+          `${object.drag_handle === "circle-point" ? ", on circle" : ""})`;
         button.addEventListener("click", () => showStepsUsing(object.name));
         objectList.appendChild(button);
       }
+      for (const pointName of result.circle_points || []) {
+        const circlePoint = document.getElementById("pt-" + pointName);
+        if (circlePoint) circlePoint.classList.add("circle-point-handle");
+      }
+      renderParameters(result.numeric_parameters || []);
       setNotice("");
     }
 
@@ -294,7 +511,9 @@
             headers: requestHeaders(),
             body: JSON.stringify({
               seed: state.seed,
-              positions: state.positions
+              positions: state.positions,
+              circle_points: state.circlePoints,
+              parameters: state.parameters
             }),
             signal: activeController.signal
           }
@@ -327,16 +546,56 @@
 
     figure.addEventListener("pointerdown", (event) => {
       const target = event.target.closest('[id^="pt-"], [id^="label-"]');
-      if (!target || !state.result) return;
-      const name = target.id.startsWith("pt-")
-        ? target.id.slice(3)
-        : target.id.slice(6);
-      showStepsUsing(name);
-      if (!state.result.free_points.includes(name)) return;
-      activeDrag = name;
+      if (!state.result) return;
+      if (target) {
+        const name = target.id.startsWith("pt-")
+          ? target.id.slice(3)
+          : target.id.slice(6);
+        showStepsUsing(name);
+        if (state.result.free_points.includes(name)) {
+          activeDrag = { kind: "free", name };
+        } else if (state.result.circle_points.includes(name)) {
+          activeDrag = { kind: "circle-point", name };
+        } else {
+          return;
+        }
+        figure.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+      if (!state.result.unique || !targetIsInFigure(event.target)) return;
+      transformPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       figure.setPointerCapture(event.pointerId);
+      resetTransformStart();
       event.preventDefault();
     });
+
+    function targetIsInFigure(target) {
+      return target instanceof Element &&
+        (target.closest("#figure svg") !== null || target === figure);
+    }
+
+    function resetTransformStart() {
+      const pointers = Array.from(transformPointers.values());
+      if (!pointers.length) {
+        transformStart = null;
+        return;
+      }
+      const center = pointers.reduce(
+        (sum, point) => ({ x: sum.x + point.x / pointers.length,
+          y: sum.y + point.y / pointers.length }),
+        { x: 0, y: 0 }
+      );
+      transformStart = {
+        center,
+        points: pointers,
+        transform: { ...state.transform },
+        angle: pointers.length > 1
+          ? Math.atan2(pointers[1].y - pointers[0].y,
+            pointers[1].x - pointers[0].x)
+          : 0
+      };
+    }
 
     figure.addEventListener("click", (event) => {
       const target = event.target.closest('[id^="pt-"], [id^="label-"]');
@@ -348,14 +607,47 @@
     });
 
     figure.addEventListener("pointermove", (event) => {
+      if (transformPointers.has(event.pointerId) && transformStart) {
+        transformPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        const pointers = Array.from(transformPointers.values());
+        const center = pointers.reduce(
+          (sum, point) => ({ x: sum.x + point.x / pointers.length,
+            y: sum.y + point.y / pointers.length }),
+          { x: 0, y: 0 }
+        );
+        state.transform.x = transformStart.transform.x +
+          center.x - transformStart.center.x;
+        state.transform.y = transformStart.transform.y +
+          center.y - transformStart.center.y;
+        if (pointers.length > 1) {
+          const angle = Math.atan2(pointers[1].y - pointers[0].y,
+            pointers[1].x - pointers[0].x);
+          state.transform.rotation = transformStart.transform.rotation +
+            (angle - transformStart.angle) * 180 / Math.PI;
+        }
+        applyFigureTransform();
+        return;
+      }
       if (!activeDrag) return;
       const location = pointFromEvent(event);
       if (!location) return;
-      state.positions[activeDrag] = { x: location.x, y: location.y };
+      if (activeDrag.kind === "free") {
+        state.positions[activeDrag.name] = { x: location.x, y: location.y };
+      } else {
+        state.circlePoints[activeDrag.name] = { x: location.x, y: location.y };
+      }
       scheduleEvaluation();
     });
 
     function finishDrag(event) {
+      if (transformPointers.has(event.pointerId)) {
+        transformPointers.delete(event.pointerId);
+        if (figure.hasPointerCapture(event.pointerId)) {
+          figure.releasePointerCapture(event.pointerId);
+        }
+        resetTransformStart();
+        return;
+      }
       if (!activeDrag) return;
       activeDrag = null;
       if (figure.hasPointerCapture(event.pointerId)) {
@@ -368,6 +660,9 @@
     figure.addEventListener("pointercancel", finishDrag);
 
     async function loadProblemList() {
+      const config = await requestJson("/api/config");
+      document.title = config.product_name;
+      document.getElementById("product-name").textContent = config.product_name;
       const response = await requestJson("/api/problems");
       problemSelect.replaceChildren();
       for (const problem of response.problems) {
@@ -385,9 +680,80 @@
       }
     }
 
+    function currentChatSpec() {
+      return {
+        objects: document.getElementById("chat-objects").value
+          .split(",").map((name) => name.trim()).filter(Boolean),
+        program: document.getElementById("chat-program").value,
+        givens: document.getElementById("chat-givens").value
+          .split("\n").map((claim) => claim.trim()).filter(Boolean),
+        goal: document.getElementById("chat-goal").value
+      };
+    }
+
+    document.getElementById("chat-parse").addEventListener("click", async () => {
+      const chatNotice = document.getElementById("chat-notice");
+      chatNotice.textContent = "Parsing problem…";
+      document.getElementById("chat-spec").hidden = true;
+      try {
+        const response = await requestJson("/api/chat/parse", {
+          description: document.getElementById("chat-description").value
+        });
+        const spec = response.spec;
+        document.getElementById("chat-objects").value = spec.objects.join(", ");
+        document.getElementById("chat-program").value = spec.program;
+        document.getElementById("chat-givens").value = spec.givens.join("\n");
+        document.getElementById("chat-goal").value = spec.goal;
+        document.getElementById("chat-confirmed").checked = false;
+        document.getElementById("chat-spec").hidden = false;
+        chatNotice.textContent = "Review or edit every field, then confirm before solving.";
+      } catch (error) {
+        chatNotice.textContent = error.message;
+      }
+    });
+
+    document.getElementById("chat-solve").addEventListener("click", async () => {
+      const output = document.getElementById("solve-output");
+      if (!document.getElementById("chat-confirmed").checked) {
+        output.textContent = "Confirm the edited problem spec before solving.";
+        return;
+      }
+      output.textContent = "Waiting for confirmation…";
+      try {
+        const result = await requestJson("/api/chat/solve", {
+          confirmed: document.getElementById("chat-confirmed").checked,
+          spec: currentChatSpec()
+        });
+        state.problemId = null;
+        renderResult(result.figure);
+        const verified = result.figure.steps.filter(
+          (step) => step.status === "verified"
+        );
+        const malformed = result.malformed_step_count
+          ? ` ${result.malformed_step_count} malformed step(s) were excluded from the figure.`
+          : "";
+        if (result.status === "solved") {
+          output.textContent = `SOLVED (${result.mode}; ${result.attempt_count} attempt)\n` +
+            JSON.stringify(result.final_steps, null, 2) + malformed;
+        } else {
+          output.textContent = `UNSOLVED (${result.status}; ${result.mode}). ` +
+            `${verified.length} verified partial step(s) are shown below.${malformed}\n` +
+            JSON.stringify(verified, null, 2);
+        }
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    });
+
     problemSelect.addEventListener("change", () => {
       state.problemId = problemSelect.value;
       state.positions = {};
+      state.circlePoints = {};
+      state.parameters = {};
+      state.transform = { x: 0, y: 0, rotation: 0 };
+      document.getElementById("rotate-figure").value = "0";
+      transformPointers.clear();
+      transformStart = null;
       activeDrag = null;
       document.getElementById("solve-output").textContent = "";
       evaluateCurrent();

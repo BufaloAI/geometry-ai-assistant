@@ -1,4 +1,41 @@
 {
+  "display": {
+    "circles": [
+      "O"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "L",
+        "R",
+        "I"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "PR",
+        "points": [
+          "P",
+          "R"
+        ]
+      },
+      {
+        "name": "RX",
+        "points": [
+          "R",
+          "X"
+        ]
+      },
+      {
+        "name": "RZ",
+        "points": [
+          "R",
+          "Z"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(R, P, Z, U)",
     "unit": "relation",
@@ -52,7 +89,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(R, G, P)",
+      "claim": "concyclic(R, P, Z)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,40 +98,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(R, P, Z)",
+      "claim": "concyclic(R, P, U)",
       "draw": [],
       "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(R, P, U)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(R, Z, R, X)",
-      "draw": [
-        {
-          "objs": [
-            "RZ",
-            "RX"
-          ],
-          "op": "mark_equal_len"
-        }
-      ],
-      "id": "s4",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
     },
     {
       "claim": "concyclic(R, P, Z, U)",
@@ -109,11 +119,11 @@
           "op": "highlight"
         }
       ],
-      "id": "s5",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }

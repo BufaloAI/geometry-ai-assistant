@@ -14,6 +14,23 @@ from scripts.program_hash import canonical_program_hash
 from scripts.sabotage import run_sabotage
 
 
+def _reachable_step_ids(problem: dict[str, object]) -> set[str]:
+    steps = problem["steps"]
+    assert isinstance(steps, list)
+    steps_by_id = {step["id"]: step for step in steps}
+    goal_steps = [step for step in steps if step["claim"] == problem["goal"]]
+    assert goal_steps
+    reachable: set[str] = set()
+    pending = [goal_steps[-1]["id"]]
+    while pending:
+        step_id = pending.pop()
+        if step_id in reachable:
+            continue
+        reachable.add(step_id)
+        pending.extend(steps_by_id[step_id]["uses"])
+    return reachable
+
+
 def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> None:
     problems, family_roles = generate_synthetic_dataset(
         1,
@@ -34,6 +51,13 @@ def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> No
 
     splits_per_family: dict[str, set[str]] = {}
     for problem in problems:
+        assert _reachable_step_ids(problem) == {
+            step["id"] for step in problem["steps"]
+        }
+        display = problem["display"]
+        assert display["polygons"]
+        assert "segments" in display
+        assert "circles" in display
         family = problem["metadata"]["family"]
         split = problem["metadata"]["split"]
         splits_per_family.setdefault(family, set()).add(split)
@@ -51,6 +75,20 @@ def test_v4_generation_has_diverse_train_in_family_and_held_out_examples() -> No
         assert splits_per_family[family] == {"train", "in_family_test"}
     for family in NEW_FAMILIES:
         assert splits_per_family[family] == {"held_out_test"}
+
+
+def test_checked_in_training_proofs_have_no_unreachable_steps() -> None:
+    root = Path(__file__).parents[1] / "data" / "synthetic"
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    train_entries = [
+        entry for entry in manifest["files"] if entry["split"] == "train"
+    ]
+    assert len(train_entries) == manifest["counts"]["train"]
+    for entry in train_entries:
+        problem = json.loads((root / entry["path"]).read_text(encoding="utf-8"))
+        assert _reachable_step_ids(problem) == {
+            step["id"] for step in problem["steps"]
+        }, entry["id"]
 
 
 def test_generator_labels_construction_facts_and_auxiliary_lines() -> None:

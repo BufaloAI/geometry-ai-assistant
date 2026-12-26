@@ -1,4 +1,62 @@
 {
+  "display": {
+    "circles": [
+      "O"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "G",
+        "M",
+        "Y"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "AG",
+        "points": [
+          "A",
+          "G"
+        ]
+      },
+      {
+        "name": "AH",
+        "points": [
+          "A",
+          "H"
+        ]
+      },
+      {
+        "name": "AP",
+        "points": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "name": "GH",
+        "points": [
+          "G",
+          "H"
+        ]
+      },
+      {
+        "name": "GP",
+        "points": [
+          "G",
+          "P"
+        ]
+      },
+      {
+        "name": "HP",
+        "points": [
+          "H",
+          "P"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(A, G, H, W)",
     "unit": "relation",
@@ -52,7 +110,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "collinear(A, B, G)",
+      "claim": "concyclic(A, G, H)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,67 +119,13 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "eq_len(G, H, G, P)",
+      "claim": "concyclic(A, G, W)",
       "draw": [],
       "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
       "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(A, G, H)",
-      "draw": [],
-      "id": "s3",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "concyclic(A, G, W)",
-      "draw": [],
-      "id": "s4",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
-      "claim": "eq_len(A, H, A, P)",
-      "draw": [
-        {
-          "objs": [
-            "AH",
-            "AP"
-          ],
-          "op": "mark_equal_len"
-        }
-      ],
-      "id": "s5",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: reflection_equal_distances \u2014 Reflection preserves distance from points on the mirror line."
-    },
-    {
-      "claim": "eq_angle(G, H, P, G, P, H)",
-      "draw": [
-        {
-          "objs": [
-            "GHP",
-            "GPH"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s6",
-      "kind": "derived",
-      "uses": [
-        "s2"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     },
     {
       "claim": "concyclic(A, G, H, W)",
@@ -136,11 +140,11 @@
           "op": "highlight"
         }
       ],
-      "id": "s7",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s3",
-        "s4"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
     }

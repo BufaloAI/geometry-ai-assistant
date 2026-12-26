@@ -1,4 +1,41 @@
 {
+  "display": {
+    "circles": [
+      "U"
+    ],
+    "hidden_points": [],
+    "label_offsets": {},
+    "polygons": [
+      [
+        "R",
+        "Y",
+        "I"
+      ]
+    ],
+    "segments": [
+      {
+        "name": "NO",
+        "points": [
+          "N",
+          "O"
+        ]
+      },
+      {
+        "name": "NQ",
+        "points": [
+          "N",
+          "Q"
+        ]
+      },
+      {
+        "name": "OQ",
+        "points": [
+          "O",
+          "Q"
+        ]
+      }
+    ]
+  },
   "expected_answer": {
     "expression": "concyclic(W, Q, N, L)",
     "unit": "relation",
@@ -52,7 +89,7 @@
   "shape": "general",
   "steps": [
     {
-      "claim": "eq_len(Q, N, Q, O)",
+      "claim": "concyclic(W, Q, N)",
       "draw": [],
       "id": "s1",
       "kind": "given",
@@ -61,18 +98,9 @@
       "why": "Verified from the construction."
     },
     {
-      "claim": "concyclic(W, Q, N)",
-      "draw": [],
-      "id": "s2",
-      "kind": "given",
-      "source": "construction",
-      "uses": [],
-      "why": "Verified from the construction."
-    },
-    {
       "claim": "concyclic(W, Q, L)",
       "draw": [],
-      "id": "s3",
+      "id": "s2",
       "kind": "given",
       "source": "construction",
       "uses": [],
@@ -91,31 +119,13 @@
           "op": "highlight"
         }
       ],
-      "id": "s4",
+      "id": "s3",
       "kind": "derived",
       "uses": [
-        "s2",
-        "s3"
+        "s1",
+        "s2"
       ],
       "why": "rule: cyclic_quadrilateral_closure \u2014 A fourth point on the circle through three vertices completes a cyclic quadrilateral."
-    },
-    {
-      "claim": "eq_angle(Q, N, O, Q, O, N)",
-      "draw": [
-        {
-          "objs": [
-            "QNO",
-            "QON"
-          ],
-          "op": "mark_equal_angle"
-        }
-      ],
-      "id": "s5",
-      "kind": "derived",
-      "uses": [
-        "s1"
-      ],
-      "why": "rule: isosceles_base_angles \u2014 Equal sides in a triangle subtend equal base angles."
     }
   ]
 }
