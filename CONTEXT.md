@@ -378,7 +378,7 @@ Credits are limited: do items in order, commit after each, no refactors.
    partial steps and say so. No chat storage unless logging is opted in.
 5. Tests: mock end to end, XSS, confirmation required before solving.
 
-   ## Run 16: dependency-pruned proofs
+### Run 16: dependency-pruned proofs
 1. Compute, for every generated proof, the steps reachable from the goal
    step via `uses`. Report the unreachable fraction per family and show 5
    examples of unreachable steps with their text.
