@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from threading import Lock
 from urllib.parse import urlsplit
+from urllib.error import URLError
 from uuid import uuid4
 
 from fastapi import Body, FastAPI, HTTPException, Request, Response
@@ -19,6 +20,7 @@ from dsl.parser import parse_program
 from errors import GeometryError
 from geometry.primitives import Circle, Point, Segment
 from render.svg import render_svg
+from scripts.problem_spec import ProblemSpec, ProblemSpecError
 from verify.claims import evaluate_claim_on_objects, parse_claim
 from verify.parameters import (
     _substitute_parameter,
@@ -26,6 +28,7 @@ from verify.parameters import (
     solve_parameter,
 )
 from verify.solve import ModelClient, OpenAICompatibleClient, solve_problem
+from web_harness.chat_provider import ChatProvider, create_chat_provider
 from web_harness.settings import load_settings
 
 
@@ -920,6 +923,7 @@ def create_app(
     *,
     log_path: str | Path | None = None,
     model_base_url: str | None = None,
+    chat_provider: ChatProvider | None = None,
 ) -> FastAPI:
     """Create the local harness app with testable paths and model settings."""
     settings = load_settings()
@@ -942,6 +946,7 @@ def create_app(
         if model_base_url is not None
         else os.getenv("GEOMETRY_MODEL_BASE_URL")
     )
+    configured_chat_provider = chat_provider or create_chat_provider(settings)
     log_lock = Lock()
     app = FastAPI(title=settings.product_name)
 
@@ -990,6 +995,117 @@ def create_app(
     @app.get("/api/config")
     def get_app_config() -> dict[str, str]:
         return {"product_name": settings.product_name}
+
+    @app.post("/api/chat/parse")
+    def parse_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
+        description = payload.get("description")
+        if not isinstance(description, str) or not description.strip():
+            raise HTTPException(
+                status_code=422,
+                detail="Describe a geometry problem before submitting.",
+            )
+        if len(description) > 5000:
+            raise HTTPException(
+                status_code=413,
+                detail="Problem descriptions must be at most 5000 characters.",
+            )
+        try:
+            spec = configured_chat_provider.parse_problem(description)
+        except ProblemSpecError as error:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Could not parse the problem; edit the description and try again: {error}",
+            ) from error
+        except (URLError, TimeoutError, ValueError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Problem parser failed: {error}",
+            ) from error
+        return {"spec": spec.to_dict()}
+
+    @app.post("/api/chat/solve")
+    def solve_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
+        if payload.get("confirmed") is not True:
+            raise HTTPException(
+                status_code=409,
+                detail="Confirm the edited problem spec before solving.",
+            )
+        try:
+            spec = ProblemSpec.from_dict(payload.get("spec"), source="edited spec")
+        except ProblemSpecError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        try:
+            objects = evaluate_program(spec.program, seed=0)
+        except (GeometryError, ValueError) as error:
+            raise HTTPException(status_code=422, detail=f"Invalid construction: {error}") from error
+        referenced_names = {
+            name
+            for claim in (*spec.givens, spec.goal)
+            for name in parse_claim(claim).object_names
+        }
+        unknown_names = referenced_names - set(objects)
+        if unknown_names:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "Claims reference objects not built by the construction: "
+                    + ", ".join(sorted(unknown_names))
+                ),
+            )
+        problem: dict[str, object] = {
+            "id": "chat",
+            "name": "Student geometry problem",
+            **spec.to_dict(),
+            "steps": [],
+        }
+        result = solve_problem(
+            problem,
+            configured_chat_provider,
+            retry_cap=1,
+            n=20,
+            seed=0,
+            log_path=None,
+        )
+        renderable_steps = [
+            step
+            for step in result.final_steps
+            if isinstance(step, dict)
+            and isinstance(step.get("claim"), str)
+            and isinstance(step.get("kind"), str)
+        ]
+        rendered_problem = {**problem, "steps": renderable_steps}
+        malformed_step_count = len(result.final_steps) - len(renderable_steps)
+        figure_result = _evaluate_problem(
+            "chat",
+            rendered_problem,
+            seed=0,
+            positions={},
+            circle_points={},
+            parameters={},
+        )
+        return {
+            "mode": configured_chat_provider.mode,
+            "status": result.status,
+            "attempt_count": len(result.attempts),
+            "final_steps": list(result.final_steps),
+            "malformed_step_count": malformed_step_count,
+            "attempts": [
+                {
+                    "attempt": attempt.attempt,
+                    "status": attempt.status,
+                    "score": attempt.score,
+                    "feedback": [
+                        {
+                            "step_id": feedback.step_id,
+                            "errors": list(feedback.errors),
+                        }
+                        for feedback in attempt.feedback
+                    ],
+                }
+                for attempt in result.attempts
+            ],
+            "figure": figure_result,
+        }
 
     @app.get("/api/problems")
     def list_problems() -> dict[str, object]:

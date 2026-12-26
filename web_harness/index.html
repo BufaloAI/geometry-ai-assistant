@@ -45,6 +45,21 @@
       gap: 0.9rem;
       padding: clamp(0.65rem, 2vw, 1.25rem);
     }
+    .chat-panel { grid-column: 1 / -1; }
+    .chat-fields { display: grid; gap: 0.55rem; }
+    .chat-fields label { display: grid; gap: 0.2rem; font-weight: 650; }
+    .chat-fields textarea, .chat-fields input {
+      width: 100%;
+      min-height: 2.5rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.6rem;
+      font: inherit;
+    }
+    .chat-fields textarea { min-height: 4rem; resize: vertical; }
+    .chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+    #chat-confirmation { display: inline-flex; align-items: center; gap: 0.4rem; }
+    #chat-spec[hidden] { display: none; }
     section {
       min-width: 0;
       padding: clamp(0.75rem, 2vw, 1.1rem);
@@ -165,6 +180,39 @@
     </label>
   </header>
   <main>
+    <section class="chat-panel" aria-labelledby="chat-heading">
+      <h2 id="chat-heading">Ask a geometry question</h2>
+      <label for="chat-description">Describe the problem</label>
+      <textarea id="chat-description" maxlength="5000" rows="3"></textarea>
+      <div class="chat-actions">
+        <button id="chat-parse" type="button">Parse problem</button>
+        <span id="chat-notice" role="status" aria-live="polite"></span>
+      </div>
+      <div id="chat-spec" hidden>
+        <h2>Review and edit the parsed problem</h2>
+        <div class="chat-fields">
+          <label>Objects (comma-separated)
+            <input id="chat-objects" type="text">
+          </label>
+          <label>Construction program
+            <textarea id="chat-program" rows="5"></textarea>
+          </label>
+          <label>Givens (one claim per line)
+            <textarea id="chat-givens" rows="3"></textarea>
+          </label>
+          <label>Goal
+            <input id="chat-goal" type="text">
+          </label>
+        </div>
+        <div class="chat-actions">
+          <label id="chat-confirmation">
+            <input id="chat-confirmed" type="checkbox">
+            I reviewed and confirm this problem spec.
+          </label>
+          <button id="chat-solve" type="button">Build figure and solve</button>
+        </div>
+      </div>
+    </section>
     <section aria-labelledby="figure-heading">
       <h2 id="figure-heading">Figure</h2>
       <p id="problem-title"></p>
@@ -631,6 +679,67 @@
         setNotice("No problem JSON files were found in the configured problem directory.");
       }
     }
+
+    function currentChatSpec() {
+      return {
+        objects: document.getElementById("chat-objects").value
+          .split(",").map((name) => name.trim()).filter(Boolean),
+        program: document.getElementById("chat-program").value,
+        givens: document.getElementById("chat-givens").value
+          .split("\n").map((claim) => claim.trim()).filter(Boolean),
+        goal: document.getElementById("chat-goal").value
+      };
+    }
+
+    document.getElementById("chat-parse").addEventListener("click", async () => {
+      const chatNotice = document.getElementById("chat-notice");
+      chatNotice.textContent = "Parsing problem…";
+      document.getElementById("chat-spec").hidden = true;
+      try {
+        const response = await requestJson("/api/chat/parse", {
+          description: document.getElementById("chat-description").value
+        });
+        const spec = response.spec;
+        document.getElementById("chat-objects").value = spec.objects.join(", ");
+        document.getElementById("chat-program").value = spec.program;
+        document.getElementById("chat-givens").value = spec.givens.join("\n");
+        document.getElementById("chat-goal").value = spec.goal;
+        document.getElementById("chat-confirmed").checked = false;
+        document.getElementById("chat-spec").hidden = false;
+        chatNotice.textContent = "Review or edit every field, then confirm before solving.";
+      } catch (error) {
+        chatNotice.textContent = error.message;
+      }
+    });
+
+    document.getElementById("chat-solve").addEventListener("click", async () => {
+      const output = document.getElementById("solve-output");
+      output.textContent = "Waiting for confirmation…";
+      try {
+        const result = await requestJson("/api/chat/solve", {
+          confirmed: document.getElementById("chat-confirmed").checked,
+          spec: currentChatSpec()
+        });
+        state.problemId = null;
+        renderResult(result.figure);
+        const verified = result.figure.steps.filter(
+          (step) => step.status === "verified"
+        );
+        const malformed = result.malformed_step_count
+          ? ` ${result.malformed_step_count} malformed step(s) were excluded from the figure.`
+          : "";
+        if (result.status === "solved") {
+          output.textContent = `SOLVED (${result.mode}; ${result.attempt_count} attempt)\n` +
+            JSON.stringify(result.final_steps, null, 2) + malformed;
+        } else {
+          output.textContent = `UNSOLVED (${result.status}; ${result.mode}). ` +
+            `${verified.length} verified partial step(s) are shown below.${malformed}\n` +
+            JSON.stringify(verified, null, 2);
+        }
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    });
 
     problemSelect.addEventListener("change", () => {
       state.problemId = problemSelect.value;

@@ -55,8 +55,11 @@ def load_settings(
         raise ValueError(
             "product_name, provider base_url, and provider model must be non-empty strings"
         )
+    normalized_base_url = provider_base_url.strip()
+    if normalized_base_url.startswith(("http://", "https://")):
+        normalized_base_url = normalized_base_url.rstrip("/")
     return AppSettings(
         product_name=product_name.strip(),
-        provider_base_url=provider_base_url.rstrip("/"),
+        provider_base_url=normalized_base_url,
         provider_model=provider_model.strip(),
     )

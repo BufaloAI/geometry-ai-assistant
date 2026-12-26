@@ -42,6 +42,12 @@ def test_load_settings_rejects_empty_provider_values(tmp_path: Path) -> None:
         load_settings(config, environ={})
 
 
+def test_load_settings_preserves_mock_provider_scheme() -> None:
+    settings = load_settings(environ={})
+
+    assert settings.provider_base_url == "mock://"
+
+
 def test_app_title_uses_configured_product_name(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
