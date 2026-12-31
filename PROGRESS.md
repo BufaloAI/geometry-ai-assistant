@@ -325,3 +325,49 @@
 - SFT export contains 2,998 deduplicated records, all from the training split.
 - `uv run pytest -q` passed (209 tests); Ruff passed; Pylance reported no
   diagnostics for the modified Python modules.
+
+## 2026-12-31 — Demo site: verified starting point
+
+- Read `CONTEXT.md` first, then checked the current branch history and source.
+  HEAD (`9369d60`) only adds conversation files to `.gitignore`; the worktree
+  was clean before this entry. This progress log stops at Run 11, although
+  source, tests, and README already contain the web harness, Run 15a chat, and
+  Run 16 proof pruning.
+- The existing web site has geometry problem browsing, editable parsed specs,
+  explicit confirmation, proof solving, claim statuses, and SVG figures.
+  It has no separate general-math page/route or unverified-answer labeling.
+- Scope for this demo: preserve the verified geometry flow and add an
+  independent general-math page backed by a llama.cpp OpenAI-compatible API;
+  clearly label all output there as unverified. Update setup/testing
+  documentation and report what cannot be exercised here.
+- Constraints: edit this repository only; do not read/write external project
+  files except for read-only setup inspection; do not start or use a GPU model
+  while GRPO is running. Any documented llama.cpp launch command will use
+  `-ngl 0`. No keys, textbook data, or model files belong in this repository.
+- Validation and implementation are pending.
+
+## 2026-12-31 — Demo site: geometry chat and general math
+
+- Kept the existing geometry chat flow and added in-site navigation to a
+  separate General math page. Geometry parsing still requires review and
+  confirmation before solving; verified proof steps and the figure remain in
+  the existing harness.
+- Added a distinct General math provider configuration and backend route for
+  the local llama.cpp OpenAI-compatible endpoint. Inputs are limited to 5,000
+  characters; outputs are explicitly marked `unverified`, are not saved, and
+  render as text. Credentials remain server-side environment variables.
+- Updated the global README and added/updated local READMEs for each
+  functional section with setup/test commands; server-backed sections include
+  the llama.cpp launch and health-check commands. The launch uses `-ngl 0`;
+  no model files or keys were added to the repository.
+- Added settings, request-validation, provider-prompt, browser navigation,
+  XSS, and unverified-label tests. Browser tests refreshed the existing
+  geometry review screenshots.
+- `uv run python -m pytest -q`: 250 passed. `uv run python -m ruff check .`
+  and `git diff --check` passed.
+- Could not run a live llama.cpp inference: GRPO is running and the demo tests
+  deliberately use mock clients to avoid interfering with training. The
+  documented CPU-only server command still needs manual validation after the
+  training run.
+- The environment's `uv run pytest` console script could not be spawned;
+  `uv run python -m pytest` succeeded with the same installed test package.

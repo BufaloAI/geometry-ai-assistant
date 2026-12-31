@@ -924,6 +924,7 @@ def create_app(
     log_path: str | Path | None = None,
     model_base_url: str | None = None,
     chat_provider: ChatProvider | None = None,
+    general_math_client: ModelClient | None = None,
 ) -> FastAPI:
     """Create the local harness app with testable paths and model settings."""
     settings = load_settings()
@@ -947,6 +948,18 @@ def create_app(
         else os.getenv("GEOMETRY_MODEL_BASE_URL")
     )
     configured_chat_provider = chat_provider or create_chat_provider(settings)
+    configured_general_math_client = (
+        general_math_client
+        if general_math_client is not None
+        else OpenAICompatibleClient(
+            base_url=settings.general_math_base_url,
+            api_key=os.getenv(
+                "GENERAL_MATH_API_KEY",
+                os.getenv("OPENAI_API_KEY"),
+            ),
+            model=settings.general_math_model,
+        )
+    )
     log_lock = Lock()
     app = FastAPI(title=settings.product_name)
 
@@ -995,6 +1008,58 @@ def create_app(
     @app.get("/api/config")
     def get_app_config() -> dict[str, str]:
         return {"product_name": settings.product_name}
+
+    @app.post("/api/general-math/solve")
+    def solve_general_math(
+        payload: dict[str, object] = Body(...),
+    ) -> dict[str, str]:
+        unknown_fields = set(payload) - {"question"}
+        if unknown_fields:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "Unsupported general-math fields: "
+                    + ", ".join(sorted(unknown_fields))
+                ),
+            )
+        question = payload.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise HTTPException(
+                status_code=422,
+                detail="Enter a general math question before submitting.",
+            )
+        if len(question) > 5000:
+            raise HTTPException(
+                status_code=413,
+                detail="General math questions must be at most 5000 characters.",
+            )
+        try:
+            answer = configured_general_math_client.complete(
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a helpful general mathematics tutor. "
+                            "Solve the student's question step by step and "
+                            "reply in the language they used. State any "
+                            "assumptions. Your answer is not independently "
+                            "verified; do not claim that it has been verified."
+                        ),
+                    },
+                    {"role": "user", "content": question.strip()},
+                ]
+            )
+        except (URLError, TimeoutError, ValueError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail=f"General math model request failed: {error}",
+            ) from error
+        if not answer.strip():
+            raise HTTPException(
+                status_code=502,
+                detail="General math model returned an empty answer.",
+            )
+        return {"answer": answer, "status": "unverified"}
 
     @app.post("/api/chat/parse")
     def parse_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:

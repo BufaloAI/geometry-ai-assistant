@@ -1,8 +1,10 @@
-# Verified step-by-step geometry tutor
+# BufaloAI Mathematics Demo
 
-A research prototype for producing and checking olympiad geometry proofs.
-The goal is to explain a proof one step at a time, verify geometric claims
-numerically, and eventually draw each step on a figure.
+A local demo with two separate experiences: a geometry chat that requires
+confirmation and checks proof steps against a numeric verifier, and a general
+math page backed by an OpenAI-compatible llama.cpp server. General math
+responses are always labelled **UNVERIFIED**. The geometry verifier does not
+check general-math answers.
 
 ## Current implementation
 
@@ -11,9 +13,10 @@ numerically, and eventually draw each step on a figure.
 - AST-only parser for multi-line construction programs
 - Seeded random free-point placement and evaluation of common constructions
 - pytest coverage for valid, invalid, degenerate, and near-tolerance cases
-
-Planned components include SVG rendering, synthetic problem generation,
-model fine-tuning, and a web UI.
+- A browser-based geometry harness with SVG figures, proof-step verification,
+  drag/recheck interactions, and a confirmation-based geometry chat
+- A separate general-math page that renders model responses as text and
+  explicitly marks them unverified
 
 ## Construction DSL
 
@@ -190,25 +193,58 @@ for unsupported derived claims.
 
 ## Local web harness
 
-From the repository root, install the optional dependencies once, then start:
+From the repository root, install the project and browser dependencies:
 
 ```bash
 uv sync --extra dev --extra web
+uv run python -m playwright install chromium
+```
+
+Start llama.cpp in CPU-only mode, using the local Qwen3 GGUF. `-ngl 0` keeps
+all model layers off the GPU; the server may be slow on CPU. Do not remove
+this option while GRPO is using VRAM.
+
+```bash
+/data/llama-install/llama.cpp/build-cuda/bin/llama-server \
+  -m /data/local-ai-models/Qwen3-4B-Q8_0.gguf \
+  -ngl 0 -c 8192 --jinja \
+  --chat-template-kwargs '{"enable_thinking": false}' \
+  --host 127.0.0.1 --port 8080
+```
+
+In another terminal, check the local server and start the site:
+
+```bash
+curl --fail http://127.0.0.1:8080/health
 uv run --extra web python -m web_harness
 ```
 
-Then open `http://127.0.0.1:8000`; press `Ctrl+C` to stop the server. It binds
-to localhost and loads problems from `problems/` by default. The page shows
-proofs and claim statuses, lets you inspect steps and objects, and updates
-when you drag free points.
+Open `http://127.0.0.1:8000`. Both servers bind to localhost. Press `Ctrl+C`
+in each terminal to stop them. The General math page uses the `general_math`
+settings in `config/app.toml` (`GENERAL_MATH_BASE_URL` and
+`GENERAL_MATH_MODEL` override the URL and model). The optional API key is read
+from `GENERAL_MATH_API_KEY` (or `OPENAI_API_KEY`) in the server process only.
+The browser never receives the key. The geometry chat stays on its mock
+provider by default; configure `GEOMETRY_MODEL_BASE_URL`,
+`GEOMETRY_MODEL_NAME`, and optionally `GEOMETRY_MODEL_API_KEY` to use an
+OpenAI-compatible geometry provider instead.
+
+The General math page is intentionally separate from verified geometry. Its
+answers are not independently checked and the UI says so before and after a
+response. For a deterministic geometry-chat demo with the default mock, ask:
+“Show that a midpoint divides a segment into equal halves.” Review the parsed
+objects, givens, construction, and goal; confirm the spec; then solve to show
+the verified proof steps and figure.
+
+The geometry harness loads problems from `problems/`, shows claim statuses,
+lets you inspect steps and objects, and rechecks claims when free points move.
+The anonymous-logging checkbox is off by default; opting in records only a
+random session ID, timestamp, route template, and response status. Requests,
+model answers, and problem text are not stored.
 
 `POST /solve` uses a local mock that returns the selected problem's gold proof
-by default. To use an OpenAI-compatible endpoint instead, configure
-`GEOMETRY_MODEL_BASE_URL`, and optionally `GEOMETRY_MODEL_NAME` and
-`GEOMETRY_MODEL_API_KEY`. The page's anonymous-logging checkbox is off by
-default; opting in writes only a random session ID, timestamp, route template,
-and response status to `data/web_sessions.jsonl`. The log file is ignored by
-git; request bodies, problem names, claims, and other free text are not logged.
+by default. See [web_harness/README.md](web_harness/README.md) for the API
+routes, local model-server setup, and demo-specific tests.
 
 The chat page reads `config/app.toml` for the product name, provider base URL,
 and model. `mock://` is the default provider and needs no credentials. For an
@@ -229,8 +265,8 @@ their circles when dragged.
 Run the headless browser checks and save review screenshots with:
 
 ```bash
-uv run playwright install chromium
-uv run pytest -q tests/test_web_harness_browser.py
+uv run python -m playwright install chromium
+uv run python -m pytest -q tests/test_web_harness_browser.py
 ```
 
 Screenshots are written to `docs/screens/`.
@@ -291,9 +327,21 @@ uv sync --extra dev
 ## Tests and lint
 
 ```bash
-uv run pytest -q
+uv run python -m pytest -q
 uv run ruff check .
 ```
+
+To test the server-backed web behavior without starting llama.cpp, run the
+mock-provider endpoint and browser tests:
+
+```bash
+uv run python -m pytest -q tests/test_app_settings.py tests/test_chat_provider.py tests/test_web_harness.py
+uv run python -m pytest -q tests/test_web_harness_browser.py
+```
+
+The full tests and Ruff checks do not require model weights or GPU access.
+Live llama.cpp inference was not run while GRPO was active; its CPU-only
+startup command is documented above and still needs a manual smoke test.
 
 ## Repository layout
 
@@ -302,11 +350,22 @@ geometry/  Immutable geometric primitives
 dsl/       Safe construction parser and evaluator
 verify/    Numeric predicates, claim verification, and step validation
 problems/  JSON problem definitions verified by tests
+render/    Deterministic SVG rendering
+scripts/   Generation, evaluation, export, and solve commands
+data/      Generated datasets and exports
+config/    Local app and model endpoint settings
 tests/     pytest coverage
 web_harness/ Local FastAPI proof viewer and solver UI
 CONTEXT.md Project rules and current task
 DECISIONS.md Numerical and parser design rationale
 ```
+
+Each functional section has a local README with its setup or test commands:
+[config](config/README.md), [data](data/README.md), [dsl](dsl/README.md),
+[geometry](geometry/README.md), [problems](problems/README.md),
+[render](render/README.md), [scripts](scripts/README.md),
+[tests](tests/README.md), [verify](verify/README.md), and
+[web_harness](web_harness/README.md).
 
 See [CONTEXT.md](CONTEXT.md) for the frozen proof-step schema and
 [DECISIONS.md](DECISIONS.md) for tolerance and parser rationale.

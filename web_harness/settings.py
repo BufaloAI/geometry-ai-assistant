@@ -14,6 +14,8 @@ class AppSettings:
     product_name: str
     provider_base_url: str
     provider_model: str
+    general_math_base_url: str
+    general_math_model: str
 
 
 def load_settings(
@@ -34,8 +36,13 @@ def load_settings(
 
     app = raw.get("app", {})
     provider = raw.get("provider", {})
-    if not isinstance(app, dict) or not isinstance(provider, dict):
-        raise ValueError("app config must contain [app] and [provider] tables")
+    general_math = raw.get("general_math", {})
+    if not all(
+        isinstance(table, dict) for table in (app, provider, general_math)
+    ):
+        raise ValueError(
+            "app config must contain [app], [provider], and [general_math] tables"
+        )
     product_name = env.get(
         "GEOMETRY_PRODUCT_NAME",
         app.get("product_name", "BufaloAI Turkish Mathematics Expert"),
@@ -48,18 +55,39 @@ def load_settings(
         "GEOMETRY_MODEL_NAME",
         provider.get("model", "geometry-assistant"),
     )
+    general_math_base_url = env.get(
+        "GENERAL_MATH_BASE_URL",
+        general_math.get("base_url", "http://127.0.0.1:8080/v1"),
+    )
+    general_math_model = env.get(
+        "GENERAL_MATH_MODEL",
+        general_math.get("model", "Qwen3-4B-Q8_0"),
+    )
     if not all(
         isinstance(value, str) and value.strip()
-        for value in (product_name, provider_base_url, provider_model)
+        for value in (
+            product_name,
+            provider_base_url,
+            provider_model,
+            general_math_base_url,
+            general_math_model,
+        )
     ):
         raise ValueError(
-            "product_name, provider base_url, and provider model must be non-empty strings"
+            "product_name and provider/general_math base_url and model values "
+            "must be non-empty strings"
         )
     normalized_base_url = provider_base_url.strip()
     if normalized_base_url.startswith(("http://", "https://")):
         normalized_base_url = normalized_base_url.rstrip("/")
+    normalized_general_math_base_url = general_math_base_url.strip()
+    if not normalized_general_math_base_url.startswith(("http://", "https://")):
+        raise ValueError("general_math base_url must use http(s)")
+    normalized_general_math_base_url = normalized_general_math_base_url.rstrip("/")
     return AppSettings(
         product_name=product_name.strip(),
         provider_base_url=normalized_base_url,
         provider_model=provider_model.strip(),
+        general_math_base_url=normalized_general_math_base_url,
+        general_math_model=general_math_model.strip(),
     )

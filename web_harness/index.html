@@ -34,6 +34,7 @@
       color: #17212b;
     }
     button { cursor: pointer; }
+    nav button[aria-pressed="true"] { border-color: #17324d; box-shadow: inset 0 -3px #17324d; }
     button:focus-visible, select:focus-visible, input:focus-visible {
       outline: 3px solid #f2b84b;
       outline-offset: 2px;
@@ -45,6 +46,7 @@
       gap: 0.9rem;
       padding: clamp(0.65rem, 2vw, 1.25rem);
     }
+    main[hidden] { display: none; }
     .chat-panel { grid-column: 1 / -1; }
     .chat-fields { display: grid; gap: 0.55rem; }
     .chat-fields label { display: grid; gap: 0.2rem; font-weight: 650; }
@@ -146,6 +148,26 @@
     .status-inconclusive { color: #713f12; }
     #object-uses { padding-left: 1.2rem; }
     #solve-output { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #general-math-answer { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 5rem; }
+    .unverified-banner {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #a16207;
+      border-left: 0.3rem solid #a16207;
+      border-radius: 0.45rem;
+      background: #fffbeb;
+      color: #713f12;
+      font-weight: 700;
+    }
+    #general-math-question {
+      display: block;
+      width: 100%;
+      min-height: 8rem;
+      margin: 0.35rem 0 0.6rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.55rem 0.65rem;
+      font: inherit;
+    }
     #notice { min-height: 1.5rem; color: #8c2f00; }
     #unique-tools { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid #dbe3ea; border-radius: 0.5rem; background: #f8fafc; }
     #unique-tools[hidden] { display: none; }
@@ -171,15 +193,21 @@
 <body>
   <header>
     <h1 id="product-name">BufaloAI Turkish Mathematics Expert</h1>
-    <label for="problem-select">Problem</label>
-    <select id="problem-select" aria-label="Select problem"></select>
-    <button id="solve-button" type="button">Solve with gold proof</button>
-    <label class="logging-choice">
-      <input id="logging-opt-in" type="checkbox">
-      Opt in to anonymous request logging (session ID, time, route, status only)
-    </label>
+    <nav aria-label="Math tools">
+      <button id="geometry-tab" type="button" aria-pressed="true">Geometry chat</button>
+      <button id="general-math-tab" type="button" aria-pressed="false">General math</button>
+    </nav>
+    <div id="geometry-controls">
+      <label for="problem-select">Problem</label>
+      <select id="problem-select" aria-label="Select problem"></select>
+      <button id="solve-button" type="button">Solve with gold proof</button>
+      <label class="logging-choice">
+        <input id="logging-opt-in" type="checkbox">
+        Opt in to anonymous request logging (session ID, time, route, status only)
+      </label>
+    </div>
   </header>
-  <main>
+  <main id="geometry-page">
     <section class="chat-panel" aria-labelledby="chat-heading">
       <h2 id="chat-heading">Ask a geometry question</h2>
       <label for="chat-description">Describe the problem</label>
@@ -241,8 +269,76 @@
       <pre id="solve-output" aria-live="polite"></pre>
     </section>
   </main>
+  <main id="general-math-page" hidden>
+    <section aria-labelledby="general-math-heading">
+      <h2 id="general-math-heading">General math</h2>
+      <p class="unverified-banner">
+        UNVERIFIED — This model answer is not checked by the geometry verifier
+        or another independent system. Check the reasoning before relying on it.
+      </p>
+      <label for="general-math-question">Ask a math question</label>
+      <textarea id="general-math-question" maxlength="5000" rows="5"></textarea>
+      <div class="chat-actions">
+        <button id="general-math-submit" type="button">Ask the model</button>
+        <span id="general-math-notice" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section aria-labelledby="general-math-answer-heading">
+      <h2 id="general-math-answer-heading">Model response</h2>
+      <p class="unverified-banner">UNVERIFIED RESPONSE</p>
+      <pre id="general-math-answer" aria-live="polite"></pre>
+    </section>
+  </main>
   <script>
     "use strict";
+
+    const geometryPage = document.getElementById("geometry-page");
+    const generalMathPage = document.getElementById("general-math-page");
+    function selectPage(page) {
+      const isGeneralMath = page === "general-math";
+      geometryPage.hidden = isGeneralMath;
+      generalMathPage.hidden = !isGeneralMath;
+      document.getElementById("geometry-controls").hidden = isGeneralMath;
+      document.getElementById("geometry-tab").setAttribute(
+        "aria-pressed",
+        String(!isGeneralMath)
+      );
+      document.getElementById("general-math-tab").setAttribute(
+        "aria-pressed",
+        String(isGeneralMath)
+      );
+    }
+    document.getElementById("geometry-tab").addEventListener(
+      "click",
+      () => selectPage("geometry")
+    );
+    document.getElementById("general-math-tab").addEventListener(
+      "click",
+      () => selectPage("general-math")
+    );
+
+    document.getElementById("general-math-submit").addEventListener(
+      "click",
+      async () => {
+        const submitButton = document.getElementById("general-math-submit");
+        const answer = document.getElementById("general-math-answer");
+        const notice = document.getElementById("general-math-notice");
+        answer.textContent = "";
+        notice.textContent = "Waiting for the model…";
+        submitButton.disabled = true;
+        try {
+          const response = await requestJson("/api/general-math/solve", {
+            question: document.getElementById("general-math-question").value
+          });
+          answer.textContent = response.answer;
+          notice.textContent = "Response received; it remains unverified.";
+        } catch (error) {
+          notice.textContent = error.message;
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+    );
 
     const problemSelect = document.getElementById("problem-select");
     const figure = document.getElementById("figure");

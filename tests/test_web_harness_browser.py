@@ -316,3 +316,38 @@ def test_chat_requires_confirmation_and_renders_model_text_without_html(
         "#solve-output"
     ).inner_text()
     assert not errors
+
+
+def test_general_math_page_marks_model_output_unverified_and_renders_text(
+    browser_page: tuple[Page, list[str]],
+) -> None:
+    page, errors = browser_page
+    injection = '<img src=x onerror="window.generalMathXss=1">'
+    captured_question: list[str] = []
+
+    def mock_general_math(route) -> None:
+        captured_question.append(route.request.post_data_json["question"])
+        route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps({"answer": injection, "status": "unverified"}),
+        )
+
+    page.route("**/api/general-math/solve", mock_general_math)
+    page.locator("#general-math-tab").click()
+    page.locator("#general-math-page").wait_for(state="visible")
+    assert "UNVERIFIED" in page.locator("#general-math-page").inner_text()
+    page.locator("#general-math-question").fill("Solve 2x + 3 = 11.")
+    page.locator("#general-math-submit").click()
+    page.wait_for_function(
+        "(expected) => document.querySelector('#general-math-answer').textContent === expected",
+        arg=injection,
+    )
+
+    assert captured_question == ["Solve 2x + 3 = 11."]
+    assert page.locator("#general-math-answer img").count() == 0
+    assert page.evaluate("window.generalMathXss") is None
+    page.locator("#geometry-tab").click()
+    page.locator("#geometry-page").wait_for(state="visible")
+    assert page.locator("#figure svg").count() == 1
+    assert not errors

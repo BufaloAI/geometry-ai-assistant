@@ -27,6 +27,8 @@ def test_load_settings_uses_app_config_defaults_and_environment_key_only(
     assert settings.product_name == "Local Tutor"
     assert settings.provider_base_url == "http://localhost:9000/v1"
     assert settings.provider_model == "env-model"
+    assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
+    assert settings.general_math_model == "Qwen3-4B-Q8_0"
     assert not hasattr(settings, "api_key")
 
 
@@ -46,6 +48,31 @@ def test_load_settings_preserves_mock_provider_scheme() -> None:
     settings = load_settings(environ={})
 
     assert settings.provider_base_url == "mock://"
+    assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
+
+
+def test_load_settings_reads_general_math_provider_overrides(
+    tmp_path: Path,
+) -> None:
+    config = tmp_path / "app.toml"
+    config.write_text(
+        '[app]\nproduct_name = "Tutor"\n'
+        '[provider]\nbase_url = "mock://"\nmodel = "geometry"\n'
+        '[general_math]\nbase_url = "http://localhost:9000/v1/"\n'
+        'model = "general-math"\n',
+        encoding="utf-8",
+    )
+
+    settings = load_settings(
+        config,
+        environ={
+            "GENERAL_MATH_BASE_URL": "http://127.0.0.1:8080/v1/",
+            "GENERAL_MATH_MODEL": "local-llama",
+        },
+    )
+
+    assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
+    assert settings.general_math_model == "local-llama"
 
 
 def test_app_title_uses_configured_product_name(

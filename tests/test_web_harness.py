@@ -467,6 +467,57 @@ def test_chat_parse_rejects_oversized_description(tmp_path: Path) -> None:
     assert captured.value.code == 413
 
 
+def test_general_math_endpoint_marks_answer_unverified_and_uses_model_prompt(
+    tmp_path: Path,
+) -> None:
+    class RecordingClient:
+        def __init__(self) -> None:
+            self.messages = None
+
+        def complete(self, messages) -> str:
+            self.messages = messages
+            return "First, isolate x. Therefore x = 4."
+
+    client = RecordingClient()
+    app = create_app(tmp_path, general_math_client=client)
+    with _serve(app) as (base_url, _):
+        response = _post_json(
+            f"{base_url}/api/general-math/solve",
+            {"question": "Solve 2x + 3 = 11."},
+        )
+        result = json.loads(response.read())
+
+    assert result == {
+        "answer": "First, isolate x. Therefore x = 4.",
+        "status": "unverified",
+    }
+    assert client.messages[0]["role"] == "system"
+    assert "not independently verified" in client.messages[0]["content"]
+    assert client.messages[1] == {
+        "role": "user",
+        "content": "Solve 2x + 3 = 11.",
+    }
+
+
+def test_general_math_endpoint_rejects_blank_and_oversized_questions(
+    tmp_path: Path,
+) -> None:
+    class UnusedClient:
+        def complete(self, messages) -> str:
+            _ = messages
+            raise AssertionError("invalid question reached the model")
+
+    app = create_app(tmp_path, general_math_client=UnusedClient())
+    with _serve(app) as (base_url, _):
+        for payload, expected_status in (
+            ({"question": "  "}, 422),
+            ({"question": "x" * 5001}, 413),
+        ):
+            with pytest.raises(HTTPError) as captured:
+                _post_json(f"{base_url}/api/general-math/solve", payload)
+            assert captured.value.code == expected_status
+
+
 def test_anonymous_logging_is_opt_in_and_excludes_problem_content(
     tmp_path: Path,
 ) -> None:
