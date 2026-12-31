@@ -40,7 +40,9 @@ uv run --extra web python -m web_harness
 ```
 
 Open `http://127.0.0.1:8000`. Both processes are localhost-only; stop each
-with `Ctrl+C`.
+with `Ctrl+C`. Use the language selector for English or Turkish; the choice
+persists in this browser. Geometry proof explanations follow the selected
+language when using a model provider.
 
 For image input, the site sends the image to a separate, OpenAI-compatible
 vision OCR endpoint. Once training is finished and resources are available,
@@ -72,6 +74,44 @@ they are never sent to the browser. Geometry chat defaults to `mock://`; its
 provider may be changed with `GEOMETRY_MODEL_BASE_URL`,
 `GEOMETRY_MODEL_NAME`, and `GEOMETRY_MODEL_API_KEY`.
 
+The General math model selector defaults to the open Qwen3-4B-Q8_0 baseline
+and reports the profile/model used for each answer. The GRPO profile is shown
+but unavailable until both environment variables are set and the endpoint is
+serving a completed checkpoint. It stays disabled during training and until
+you explicitly opt in after evaluation:
+
+```bash
+export GENERAL_MATH_GRPO_BASE_URL=http://127.0.0.1:8082/v1
+export GENERAL_MATH_GRPO_MODEL=your-served-model-id
+export GENERAL_MATH_GRPO_ENABLED=true
+```
+
+If the exported GRPO checkpoint is supported as GGUF by your local
+llama.cpp build, a CPU-only server can be started after training finishes
+(replace the model path with the actual exported file):
+
+```bash
+cd /data/llama-install/llama.cpp/build-cuda/bin
+./llama-server \
+  -m /path/to/exported-grpo-model.gguf \
+  -ngl 0 -c 8192 --jinja \
+  --host 127.0.0.1 --port 8082
+```
+
+Start the app with that endpoint configured in the same terminal:
+
+```bash
+GENERAL_MATH_GRPO_BASE_URL=http://127.0.0.1:8082/v1 \
+GENERAL_MATH_GRPO_MODEL=your-served-model-id \
+GENERAL_MATH_GRPO_ENABLED=true \
+uv run --extra web python -m web_harness
+```
+
+Do not serve or select a training checkpoint during GRPO. Compare the
+completed checkpoint with the open baseline on the same held-out data and
+decoding settings before using it in a survey; previous evaluation notes
+recorded an earlier adapter below the base model.
+
 The OCR provider uses `GEOMETRY_OCR_BASE_URL` and `GEOMETRY_OCR_MODEL`
 (defaults: `http://127.0.0.1:8081/v1` and
 `Gemma-4-E4B-PrismParse-Clean-Q8_0`). Its optional key is
@@ -79,6 +119,41 @@ The OCR provider uses `GEOMETRY_OCR_BASE_URL` and `GEOMETRY_OCR_MODEL`
 are separate model calls. With the default mock geometry provider, the page
 explicitly warns that it returns a fixed sample spec instead of interpreting
 the user's problem.
+
+OCR is already connected as a separate vision API stage, but live inference
+has not been tested. Fine-tuning is not needed merely to connect OCR to the
+parser. First measure transcription accuracy, point-label accuracy, explicit
+diagram-mark/relation accuracy, uncertainty handling, and downstream
+DSL-parse acceptance on held-out Turkish geometry images. Do not place
+textbook images or evaluation data in this public repository. A later OCR
+handoff should return structured fields with source/provenance and uncertainty
+instead of asking the parser to infer diagram facts from a prose description;
+keep student correction and confirmation before verification.
+
+A suitable first structured contract is deliberately evidence-only:
+
+```json
+{
+  "verbatim_text": "A ve B bir çapın uçlarıdır.",
+  "points": [
+    {"label": "A", "pixel_box": [120, 80, 24, 24], "confidence": 0.98}
+  ],
+  "explicit_marks": [
+    {
+      "kind": "diameter_mark",
+      "anchors": ["A", "B"],
+      "pixel_box": [100, 70, 180, 40],
+      "confidence": 0.91
+    }
+  ],
+  "uncertain": []
+}
+```
+
+Keep text givens distinct from visible diagram marks and do not infer a
+geometric relation from approximate drawing shape alone. Let the student
+correct this extraction; only then map it to DSL/claims and ask for
+confirmation.
 
 ## Demo flow
 

@@ -1,6 +1,7 @@
 """Local FastAPI harness for interactive geometry verification."""
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import math
@@ -46,6 +47,14 @@ _MAX_IMAGE_BYTES = 5 * 1024 * 1024
 _FINITE_NUMBER = re.compile(
     r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 )
+
+
+@dataclass(frozen=True)
+class _GeneralMathProfile:
+    base_url: str | None
+    model: str | None
+    api_key: str | None
+    enabled: bool
 
 
 class GoldProofClient:
@@ -1015,18 +1024,43 @@ def create_app(
             api_key=os.getenv("GEOMETRY_OCR_API_KEY"),
         )
     )
-    configured_general_math_client = (
-        general_math_client
-        if general_math_client is not None
-        else OpenAICompatibleClient(
+    general_math_profiles = {
+        "open": _GeneralMathProfile(
             base_url=settings.general_math_base_url,
+            model=settings.general_math_model,
             api_key=os.getenv(
                 "GENERAL_MATH_API_KEY",
                 os.getenv("OPENAI_API_KEY"),
             ),
-            model=settings.general_math_model,
+            enabled=True,
+        ),
+        "grpo": _GeneralMathProfile(
+            base_url=settings.general_math_grpo_base_url,
+            model=settings.general_math_grpo_model,
+            api_key=os.getenv(
+                "GENERAL_MATH_GRPO_API_KEY",
+                os.getenv("OPENAI_API_KEY"),
+            ),
+            enabled=settings.general_math_grpo_enabled,
+        ),
+    }
+    configured_general_math_clients: dict[str, ModelClient] = {}
+    for profile_id, profile in general_math_profiles.items():
+        if (
+            not profile.enabled
+            or profile.base_url is None
+            or profile.model is None
+        ):
+            continue
+        configured_general_math_clients[profile_id] = (
+            general_math_client
+            if general_math_client is not None
+            else OpenAICompatibleClient(
+                base_url=profile.base_url,
+                api_key=profile.api_key,
+                model=profile.model,
+            )
         )
-    )
     log_lock = Lock()
     app = FastAPI(title=settings.product_name)
 
@@ -1073,8 +1107,21 @@ def create_app(
         return HTMLResponse(page)
 
     @app.get("/api/config")
-    def get_app_config() -> dict[str, str]:
-        return {"product_name": settings.product_name}
+    def get_app_config() -> dict[str, object]:
+        return {
+            "product_name": settings.product_name,
+            "default_general_math_profile": "open",
+            "general_math_profiles": [
+                {
+                    "id": profile_id,
+                    "model": profile.model or "",
+                    "configured": profile.base_url is not None
+                    and profile.model is not None,
+                    "enabled": profile_id in configured_general_math_clients,
+                }
+                for profile_id, profile in general_math_profiles.items()
+            ],
+        }
 
     @app.post("/api/chat/ocr")
     async def transcribe_chat_image(request: Request) -> dict[str, str]:
@@ -1100,7 +1147,7 @@ def create_app(
     def solve_general_math(
         payload: dict[str, object] = Body(...),
     ) -> dict[str, str]:
-        unknown_fields = set(payload) - {"question"}
+        unknown_fields = set(payload) - {"question", "profile"}
         if unknown_fields:
             raise HTTPException(
                 status_code=422,
@@ -1120,8 +1167,26 @@ def create_app(
                 status_code=413,
                 detail="General math questions must be at most 5000 characters.",
             )
+        profile_id = payload.get("profile", "open")
+        if not isinstance(profile_id, str) or profile_id not in general_math_profiles:
+            raise HTTPException(
+                status_code=422,
+                detail="Choose a supported general-math model profile.",
+            )
+        profile = general_math_profiles[profile_id]
+        client = configured_general_math_clients.get(profile_id)
+        if client is None:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "The GRPO profile is disabled or not configured. After "
+                    "training, set GENERAL_MATH_GRPO_BASE_URL and "
+                    "GENERAL_MATH_GRPO_MODEL for its server, then explicitly "
+                    "set GENERAL_MATH_GRPO_ENABLED=true."
+                ),
+            )
         try:
-            answer = configured_general_math_client.complete(
+            answer = client.complete(
                 [
                     {
                         "role": "system",
@@ -1146,7 +1211,12 @@ def create_app(
                 status_code=502,
                 detail="General math model returned an empty answer.",
             )
-        return {"answer": answer, "status": "unverified"}
+        return {
+            "answer": answer,
+            "status": "unverified",
+            "profile": profile_id,
+            "model": profile.model or "",
+        }
 
     @app.post("/api/chat/parse")
     def parse_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
@@ -1186,7 +1256,7 @@ def create_app(
 
     @app.post("/api/chat/solve")
     def solve_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
-        unknown_fields = set(payload) - {"confirmed", "spec"}
+        unknown_fields = set(payload) - {"confirmed", "spec", "language"}
         if unknown_fields:
             raise HTTPException(
                 status_code=422,
@@ -1196,6 +1266,12 @@ def create_app(
             raise HTTPException(
                 status_code=409,
                 detail="Confirm the edited problem spec before solving.",
+            )
+        language = payload.get("language", "en")
+        if not isinstance(language, str) or language not in {"en", "tr"}:
+            raise HTTPException(
+                status_code=422,
+                detail="Language must be 'en' or 'tr'.",
             )
         try:
             spec = ProblemSpec.from_dict(payload.get("spec"), source="edited spec")
@@ -1227,6 +1303,7 @@ def create_app(
         problem: dict[str, object] = {
             "id": "chat",
             "name": "Student geometry problem",
+            "metadata": {"response_language": language},
             **spec.to_dict(),
             "steps": [],
         }

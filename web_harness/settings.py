@@ -16,6 +16,9 @@ class AppSettings:
     provider_model: str
     general_math_base_url: str
     general_math_model: str
+    general_math_grpo_base_url: str | None
+    general_math_grpo_model: str | None
+    general_math_grpo_enabled: bool
     geometry_ocr_base_url: str
     geometry_ocr_model: str
 
@@ -68,6 +71,18 @@ def load_settings(
         "GENERAL_MATH_MODEL",
         general_math.get("model", "Qwen3-4B-Q8_0"),
     )
+    general_math_grpo_base_url = env.get(
+        "GENERAL_MATH_GRPO_BASE_URL",
+        general_math.get("grpo_base_url", ""),
+    )
+    general_math_grpo_model = env.get(
+        "GENERAL_MATH_GRPO_MODEL",
+        general_math.get("grpo_model", ""),
+    )
+    general_math_grpo_enabled_value = env.get(
+        "GENERAL_MATH_GRPO_ENABLED",
+        general_math.get("grpo_enabled", False),
+    )
     geometry_ocr_base_url = env.get(
         "GEOMETRY_OCR_BASE_URL",
         geometry_ocr.get("base_url", "http://127.0.0.1:8081/v1"),
@@ -99,6 +114,42 @@ def load_settings(
     if not normalized_general_math_base_url.startswith(("http://", "https://")):
         raise ValueError("general_math base_url must use http(s)")
     normalized_general_math_base_url = normalized_general_math_base_url.rstrip("/")
+    if not isinstance(general_math_grpo_base_url, str) or not isinstance(
+        general_math_grpo_model, str
+    ):
+        raise ValueError("general_math GRPO base_url and model must be strings")
+    normalized_general_math_grpo_base_url = general_math_grpo_base_url.strip()
+    normalized_general_math_grpo_model = general_math_grpo_model.strip()
+    if isinstance(general_math_grpo_enabled_value, bool):
+        general_math_grpo_enabled = general_math_grpo_enabled_value
+    elif isinstance(general_math_grpo_enabled_value, str):
+        normalized_enabled = general_math_grpo_enabled_value.strip().lower()
+        if normalized_enabled not in {"true", "false"}:
+            raise ValueError("general_math GRPO enabled must be true or false")
+        general_math_grpo_enabled = normalized_enabled == "true"
+    else:
+        raise ValueError("general_math GRPO enabled must be a boolean")
+    if bool(normalized_general_math_grpo_base_url) != bool(
+        normalized_general_math_grpo_model
+    ):
+        raise ValueError(
+            "general_math GRPO base_url and model must be configured together"
+        )
+    if normalized_general_math_grpo_base_url:
+        if not normalized_general_math_grpo_base_url.startswith(
+            ("http://", "https://")
+        ):
+            raise ValueError("general_math GRPO base_url must use http(s)")
+        normalized_general_math_grpo_base_url = (
+            normalized_general_math_grpo_base_url.rstrip("/")
+        )
+    else:
+        normalized_general_math_grpo_base_url = None
+        normalized_general_math_grpo_model = None
+    if general_math_grpo_enabled and normalized_general_math_grpo_base_url is None:
+        raise ValueError(
+            "general_math GRPO cannot be enabled without its base_url and model"
+        )
     normalized_geometry_ocr_base_url = geometry_ocr_base_url.strip()
     if not normalized_geometry_ocr_base_url.startswith(("http://", "https://")):
         raise ValueError("geometry_ocr base_url must use http(s)")
@@ -109,6 +160,9 @@ def load_settings(
         provider_model=provider_model.strip(),
         general_math_base_url=normalized_general_math_base_url,
         general_math_model=general_math_model.strip(),
+        general_math_grpo_base_url=normalized_general_math_grpo_base_url,
+        general_math_grpo_model=normalized_general_math_grpo_model,
+        general_math_grpo_enabled=general_math_grpo_enabled,
         geometry_ocr_base_url=normalized_geometry_ocr_base_url,
         geometry_ocr_model=geometry_ocr_model.strip(),
     )

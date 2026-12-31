@@ -265,7 +265,14 @@ OpenAI-compatible geometry provider instead.
 
 The General math page is intentionally separate from verified geometry. Its
 answers are not independently checked and the UI says so before and after a
-response. For a deterministic geometry-chat demo with the default mock, ask:
+response. The page defaults to the open Qwen3-4B-Q8_0 model and displays the
+selected profile and model for each response. A separate GRPO profile appears
+but is unavailable until `GENERAL_MATH_GRPO_BASE_URL` and
+`GENERAL_MATH_GRPO_MODEL` point to a server for a completed checkpoint and
+`GENERAL_MATH_GRPO_ENABLED=true` is explicitly set. Keep the open model
+selected during training; do not serve or enable the GRPO checkpoint until
+training is finished and it has been evaluated against the baseline.
+For a deterministic geometry-chat demo with the default mock, ask:
 “Show that a midpoint divides a segment into equal halves.” Review the parsed
 objects, givens, construction, and goal; confirm the spec; then solve to show
 the verified proof steps and figure.
@@ -274,6 +281,10 @@ For optional image OCR, use the separate vision model endpoint on port 8081.
 Its local server command, including the multimodal projector's CPU-only flag,
 is in [web_harness/README.md](web_harness/README.md). Do not start inference
 while training if it would compete for system resources.
+The OCR API is wired into the chat, but does not require SFT merely to be
+usable as a pipeline stage. First evaluate the configured vision model on
+held-out Turkish geometry images; the web-harness README lists the metrics and
+recommends a structured, uncertainty-aware handoff to the spec parser.
 
 The geometry harness loads problems from `problems/`, shows claim statuses,
 lets you inspect steps and objects, and rechecks claims when free points move.
@@ -289,6 +300,9 @@ The chat page reads `config/app.toml` for the product name, provider base URL,
 and model. `mock://` is the default provider and needs no credentials. For an
 OpenAI-compatible provider, set `GEOMETRY_MODEL_BASE_URL` and
 `GEOMETRY_MODEL_NAME`; set `GEOMETRY_MODEL_API_KEY` in the environment only.
+Use the header selector to switch between English and Turkish; the choice is
+stored in this browser. Turkish geometry explanations are requested from a
+configured model provider in Turkish.
 Enter a text problem or attach a supported image. The separate OCR endpoint
 extracts text and diagram marks before the geometry parser runs. Its
 transcript is shown for correction; reparse after editing it, then review the

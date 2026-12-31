@@ -329,19 +329,32 @@ def test_general_math_page_marks_model_output_unverified_and_renders_text(
     page, errors = browser_page
     injection = '<img src=x onerror="window.generalMathXss=1">'
     captured_question: list[str] = []
+    captured_profiles: list[str] = []
 
     def mock_general_math(route) -> None:
         captured_question.append(route.request.post_data_json["question"])
+        captured_profiles.append(route.request.post_data_json["profile"])
         route.fulfill(
             status=200,
             content_type="application/json",
-            body=json.dumps({"answer": injection, "status": "unverified"}),
+            body=json.dumps(
+                {
+                    "answer": injection,
+                    "status": "unverified",
+                    "profile": "open",
+                    "model": "Qwen3-4B-Q8_0",
+                }
+            ),
         )
 
     page.route("**/api/general-math/solve", mock_general_math)
     page.locator("#general-math-tab").click()
     page.locator("#general-math-page").wait_for(state="visible")
     assert "UNVERIFIED" in page.locator("#general-math-page").inner_text()
+    assert "Qwen3-4B-Q8_0" in page.locator(
+        "#general-math-model-status"
+    ).inner_text()
+    assert page.locator("#general-math-model option[value=grpo]").count() == 1
     page.locator("#general-math-question").fill("Solve 2x + 3 = 11.")
     page.locator("#general-math-submit").click()
     page.wait_for_function(
@@ -350,6 +363,10 @@ def test_general_math_page_marks_model_output_unverified_and_renders_text(
     )
 
     assert captured_question == ["Solve 2x + 3 = 11."]
+    assert captured_profiles == ["open"]
+    assert "Qwen3-4B-Q8_0" in page.locator(
+        "#general-math-active-model"
+    ).inner_text()
     assert page.locator("#general-math-answer img").count() == 0
     assert page.evaluate("window.generalMathXss") is None
     page.locator("#geometry-tab").click()
@@ -358,10 +375,130 @@ def test_general_math_page_marks_model_output_unverified_and_renders_text(
     assert not errors
 
 
+def test_turkish_interface_translates_and_persists_language(
+    browser_page: tuple[Page, list[str]],
+) -> None:
+    page, errors = browser_page
+    page.locator("#geometry-tab").click()
+    page.locator("#language-select").select_option("en")
+    page.locator("#language-select").select_option("tr")
+
+    assert page.locator("html").get_attribute("lang") == "tr"
+    assert page.locator("#geometry-tab").inner_text() == "Geometri sohbeti"
+    assert page.locator("#chat-heading").inner_text() == "Geometri sorusu sorun"
+    page.locator("#problem-select").select_option("thales_right_angle")
+    assert page.locator("#problem-select option:checked").inner_text() == (
+        "Yarım çemberde çevre açı"
+    )
+    page.wait_for_function(
+        "() => document.querySelector('#problem-title').textContent === 'Yarım çemberde çevre açı'"
+    )
+    assert "AE çapını gören çevre açı diktir." in page.locator(
+        "#steps"
+    ).inner_text()
+    page.locator("#general-math-tab").click()
+    assert page.locator("#general-math-heading").inner_text() == "Genel matematik"
+    assert "DOĞRULANMADI" in page.locator(
+        "#general-math-page"
+    ).inner_text()
+    assert "GRPO" in page.locator(
+        "#general-math-model option[value=grpo]"
+    ).inner_text()
+    assert page.locator("#general-math-model-status").inner_text()
+
+    page.reload()
+    page.locator("#figure svg").wait_for()
+    assert page.locator("html").get_attribute("lang") == "tr"
+    assert page.locator("#geometry-tab").inner_text() == "Geometri sohbeti"
+    page.locator("#language-select").select_option("en")
+    assert page.locator("html").get_attribute("lang") == "en"
+    assert not errors
+
+
+def test_grpo_profile_stays_disabled_until_explicitly_enabled(
+    browser_page: tuple[Page, list[str]],
+) -> None:
+    page, errors = browser_page
+    grpo_enabled = [False]
+
+    def mock_config(route) -> None:
+        route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps(
+                {
+                    "product_name": "BufaloAI Turkish Mathematics Expert",
+                    "default_general_math_profile": "open",
+                    "general_math_profiles": [
+                        {
+                            "id": "open",
+                            "model": "Qwen3-4B-Q8_0",
+                            "configured": True,
+                            "enabled": True,
+                        },
+                        {
+                            "id": "grpo",
+                            "model": "training-checkpoint",
+                            "configured": True,
+                            "enabled": grpo_enabled[0],
+                        },
+                    ],
+                }
+            ),
+        )
+
+    page.route("**/api/config", mock_config)
+    page.reload()
+    page.locator("#figure svg").wait_for()
+    grpo_option = page.locator("#general-math-model option[value=grpo]")
+    assert grpo_option.evaluate("(option) => option.disabled"), grpo_option.inner_text()
+    assert "disabled while training" in grpo_option.inner_text()
+
+    page.locator("#language-select").select_option("tr")
+    assert "eğitim sırasında devre dışı" in grpo_option.inner_text()
+    grpo_enabled[0] = True
+    page.unroute("**/api/config", mock_config)
+    page.route("**/api/config", mock_config)
+    page.reload()
+    page.locator("#figure svg").wait_for()
+    grpo_option = page.locator("#general-math-model option[value=grpo]")
+    assert not grpo_option.evaluate("(option) => option.disabled")
+    submitted_profiles: list[str] = []
+
+    def mock_grpo_solve(route) -> None:
+        submitted_profiles.append(route.request.post_data_json["profile"])
+        route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps(
+                {
+                    "answer": "Mock GRPO response",
+                    "status": "unverified",
+                    "profile": "grpo",
+                    "model": "training-checkpoint",
+                }
+            ),
+        )
+
+    page.route("**/api/general-math/solve", mock_grpo_solve)
+    page.locator("#general-math-tab").click()
+    page.locator("#general-math-model").select_option("grpo")
+    page.locator("#general-math-question").fill("Solve x = 2.")
+    page.locator("#general-math-submit").click()
+    page.wait_for_function(
+        "() => document.querySelector('#general-math-active-model').textContent.includes('training-checkpoint')"
+    )
+    assert submitted_profiles == ["grpo"]
+    page.locator("#language-select").select_option("en")
+    assert not errors
+
+
 def test_image_ocr_transcript_flows_through_parse_and_confirmation(
     browser_page: tuple[Page, list[str]],
 ) -> None:
     page, errors = browser_page
+    page.locator("#geometry-tab").click()
+    page.locator("#language-select").select_option("en")
     transcription = (
         "ABC üçgeninde AB = 4, AC = 3. A açısı dik. "
         "D iç merkez; DB uzunluğunu bulun."

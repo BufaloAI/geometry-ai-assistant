@@ -412,3 +412,37 @@
 - Live OCR/model inference remains untested while training is active; only a
   mock OpenAI-compatible OCR endpoint and the existing mock geometry provider
   were used for tests.
+
+## 2026-12-31 — Survey localization and general-math model choice
+
+- OCR integration exists, but OCR inference has not yet been exercised. SFT
+  is not a prerequisite for wiring or evaluating OCR: first benchmark the
+  configured vision model on a small held-out set of Turkish problem images.
+  The current endpoint returns editable transcription text, not structured
+  point locations, relations, or confidence/provenance. A useful next stage
+  between OCR and the DSL parser is a reviewed structured extraction record
+  (verbatim text, labels, explicit diagram marks/relations, uncertainty),
+  not another solver LLM. Consider OCR/domain fine-tuning only if that
+  benchmark shows a consistent accuracy gap.
+- The open General math endpoint is configured for Qwen3-4B-Q8_0 on port
+  8080. The GRPO output is not currently configured as a serving endpoint;
+  older evaluation notes in `conversation2.md` report earlier adapters below
+  the base model, so the open model remains the default and no checkpoint is
+  assumed ready. Add a visible GRPO profile that stays disabled until a model
+  ID and OpenAI-compatible endpoint are supplied after training/export and a
+  separate enable flag is explicitly set.
+- Implemented the persistent English/Turkish UI selector and Turkish geometry
+  explanation prompts. General math now shows the active profile/model and
+  defaults to the open model; the GRPO option requires a configured endpoint,
+  model ID, and explicit `GENERAL_MATH_GRPO_ENABLED=true` opt-in. The server
+  rejects disabled/unconfigured GRPO requests rather than relying on the UI.
+- Documented CPU-only llama.cpp commands for the open model, OCR endpoint, and
+  optional post-training GRPO server. Added an evidence-only OCR extraction
+  contract example with text/diagram provenance and uncertainty. OCR still
+  needs held-out evaluation before deciding whether fine-tuning is warranted.
+- `uv run python -m pytest -q`: 262 passed. `uv run ruff check .`,
+  `git diff --check`, and Pylance diagnostics for the changed Python modules
+  passed. Browser checks cover Turkish persistence and both disabled and
+  enabled GRPO selection/routing.
+- No model inference was started and no VRAM was used. Live OCR and llama.cpp
+  inference remain untested while GRPO is running.
