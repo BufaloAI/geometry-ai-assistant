@@ -194,6 +194,11 @@ def _prompt(
     givens = problem.get("givens", [])
     metadata = problem.get("metadata")
     rule_name = metadata.get("rule") if isinstance(metadata, dict) else None
+    response_language = (
+        metadata.get("response_language")
+        if isinstance(metadata, dict)
+        else None
+    )
     seed = (
         metadata.get("instance_seed", 0)
         if isinstance(metadata, dict)
@@ -215,6 +220,16 @@ def _prompt(
         "Relevant certified rules (name: one-line statement):",
         *(f"- {description}" for description in rule_descriptions),
     ]
+    if response_language == "tr":
+        lines.append(
+            "Write natural-language explanations such as 'why' in Turkish. "
+            "Keep JSON keys, DSL code, and claim syntax unchanged."
+        )
+    else:
+        lines.append(
+            "Write natural-language explanations such as 'why' in English. "
+            "Keep JSON keys, DSL code, and claim syntax unchanged."
+        )
     if previous_feedback:
         lines.append(
             "Previous attempt failed with structured feedback:\n"

@@ -34,17 +34,26 @@
       color: #17212b;
     }
     button { cursor: pointer; }
+    nav button[aria-pressed="true"] { border-color: #17324d; box-shadow: inset 0 -3px #17324d; }
     button:focus-visible, select:focus-visible, input:focus-visible {
       outline: 3px solid #f2b84b;
       outline-offset: 2px;
     }
     .logging-choice { max-width: 22rem; font-size: 0.8rem; }
+    .toolbar-field, .model-choice {
+      display: grid;
+      gap: 0.2rem;
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+    .toolbar-field select { min-width: 8rem; }
     main {
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.9fr);
       gap: 0.9rem;
       padding: clamp(0.65rem, 2vw, 1.25rem);
     }
+    main[hidden] { display: none; }
     .chat-panel { grid-column: 1 / -1; }
     .chat-fields { display: grid; gap: 0.55rem; }
     .chat-fields label { display: grid; gap: 0.2rem; font-weight: 650; }
@@ -57,6 +66,17 @@
       font: inherit;
     }
     .chat-fields textarea { min-height: 4rem; resize: vertical; }
+    #chat-description, #chat-ocr-text {
+      display: block;
+      width: 100%;
+      margin: 0.3rem 0 0.55rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.6rem;
+      font: inherit;
+    }
+    #chat-description, #chat-ocr-text { min-height: 4rem; resize: vertical; }
+    #chat-image { display: block; margin: 0.3rem 0 0.7rem; }
     .chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
     #chat-confirmation { display: inline-flex; align-items: center; gap: 0.4rem; }
     #chat-spec[hidden] { display: none; }
@@ -146,6 +166,34 @@
     .status-inconclusive { color: #713f12; }
     #object-uses { padding-left: 1.2rem; }
     #solve-output { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #general-math-answer { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 5rem; }
+    .unverified-banner {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #a16207;
+      border-left: 0.3rem solid #a16207;
+      border-radius: 0.45rem;
+      background: #fffbeb;
+      color: #713f12;
+      font-weight: 700;
+    }
+    .model-choice {
+      margin: 0.7rem 0;
+      padding: 0.7rem;
+      border: 1px solid #cad4dd;
+      border-radius: 0.5rem;
+      background: #f8fafc;
+    }
+    #general-math-model-status { margin: 0.2rem 0 0.6rem; color: #475569; font-size: 0.85rem; }
+    #general-math-question {
+      display: block;
+      width: 100%;
+      min-height: 8rem;
+      margin: 0.35rem 0 0.6rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.55rem 0.65rem;
+      font: inherit;
+    }
     #notice { min-height: 1.5rem; color: #8c2f00; }
     #unique-tools { margin: 0.75rem 0; padding: 0.75rem; border: 1px solid #dbe3ea; border-radius: 0.5rem; background: #f8fafc; }
     #unique-tools[hidden] { display: none; }
@@ -171,59 +219,78 @@
 <body>
   <header>
     <h1 id="product-name">BufaloAI Turkish Mathematics Expert</h1>
-    <label for="problem-select">Problem</label>
-    <select id="problem-select" aria-label="Select problem"></select>
-    <button id="solve-button" type="button">Solve with gold proof</button>
-    <label class="logging-choice">
-      <input id="logging-opt-in" type="checkbox">
-      Opt in to anonymous request logging (session ID, time, route, status only)
+    <nav aria-label="Math tools" data-i18n-aria="mathTools">
+      <button id="geometry-tab" type="button" aria-pressed="true" data-i18n="geometryTab">Geometry chat</button>
+      <button id="general-math-tab" type="button" aria-pressed="false" data-i18n="generalMathTab">General math</button>
+    </nav>
+    <label class="toolbar-field" for="language-select">
+      <span data-i18n="languageLabel">Language</span>
+      <select id="language-select" aria-label="Language" data-i18n-aria="languageLabel">
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+      </select>
     </label>
+    <div id="geometry-controls">
+      <label for="problem-select" data-i18n="problemLabel">Problem</label>
+      <select id="problem-select" aria-label="Select problem" data-i18n-aria="selectProblem"></select>
+      <button id="solve-button" type="button" data-i18n="solveGold">Solve with gold proof</button>
+      <label class="logging-choice">
+        <input id="logging-opt-in" type="checkbox">
+        <span data-i18n="loggingChoice">Opt in to anonymous request logging (session ID, time, route, status only)</span>
+      </label>
+    </div>
   </header>
-  <main>
+  <main id="geometry-page">
     <section class="chat-panel" aria-labelledby="chat-heading">
-      <h2 id="chat-heading">Ask a geometry question</h2>
-      <label for="chat-description">Describe the problem</label>
+      <h2 id="chat-heading" data-i18n="chatHeading">Ask a geometry question</h2>
+      <label for="chat-description" data-i18n="describeProblem">Describe the problem</label>
       <textarea id="chat-description" maxlength="5000" rows="3"></textarea>
+      <label for="chat-image" data-i18n="imageLabel">Or add a problem image (PNG, JPEG, or WebP; max 5 MiB)</label>
+      <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp">
+      <div id="chat-ocr-result" hidden>
+        <label for="chat-ocr-text" data-i18n="ocrTranscription">OCR transcription; correct unclear labels or diagram marks before parsing</label>
+        <textarea id="chat-ocr-text" rows="4"></textarea>
+      </div>
       <div class="chat-actions">
-        <button id="chat-parse" type="button">Parse problem</button>
+        <button id="chat-parse" type="button" data-i18n="parseProblem">Parse problem</button>
         <span id="chat-notice" role="status" aria-live="polite"></span>
       </div>
       <div id="chat-spec" hidden>
-        <h2>Review and edit the parsed problem</h2>
+        <h2 data-i18n="reviewSpec">Review and edit the parsed problem</h2>
         <div class="chat-fields">
-          <label>Objects (comma-separated)
+          <label><span data-i18n="objectsLabel">Objects (comma-separated)</span>
             <input id="chat-objects" type="text">
           </label>
-          <label>Construction program
+          <label><span data-i18n="constructionLabel">Construction program</span>
             <textarea id="chat-program" rows="5"></textarea>
           </label>
-          <label>Givens (one claim per line)
+          <label><span data-i18n="givensLabel">Givens (one claim per line)</span>
             <textarea id="chat-givens" rows="3"></textarea>
           </label>
-          <label>Goal
+          <label><span data-i18n="goalLabel">Goal</span>
             <input id="chat-goal" type="text">
           </label>
         </div>
         <div class="chat-actions">
           <label id="chat-confirmation">
             <input id="chat-confirmed" type="checkbox">
-            I reviewed and confirm this problem spec.
+            <span data-i18n="confirmSpec">I reviewed and confirm this problem spec.</span>
           </label>
-          <button id="chat-solve" type="button">Build figure and solve</button>
+          <button id="chat-solve" type="button" data-i18n="buildAndSolve">Build figure and solve</button>
         </div>
       </div>
     </section>
     <section aria-labelledby="figure-heading">
-      <h2 id="figure-heading">Figure</h2>
+      <h2 id="figure-heading" data-i18n="figureHeading">Figure</h2>
       <p id="problem-title"></p>
       <p id="goal"></p>
-      <div id="figure" aria-label="Interactive geometry figure"></div>
-      <div id="objects" class="object-list" aria-label="Geometry objects"></div>
+      <div id="figure" aria-label="Interactive geometry figure" data-i18n-aria="interactiveFigure"></div>
+      <div id="objects" class="object-list" aria-label="Geometry objects" data-i18n-aria="geometryObjects"></div>
       <div id="unique-tools" hidden>
-        <h3>Unique figure controls</h3>
-        <p>Drag the empty figure area to move it; use two fingers to rotate. Edit a numeric given to solve and recheck the figure.</p>
+        <h3 data-i18n="uniqueFigure">Unique figure controls</h3>
+        <p data-i18n="uniqueFigureHelp">Drag the empty figure area to move it; use two fingers to rotate. Edit a numeric given to solve and recheck the figure.</p>
         <label class="parameter-row" for="rotate-figure">
-          <span>Figure rotation</span>
+          <span data-i18n="figureRotation">Figure rotation</span>
           <input id="rotate-figure" type="range" min="-180" max="180" value="0">
         </label>
         <div id="parameters" class="parameter-list"></div>
@@ -231,18 +298,479 @@
       <p id="notice" role="status" aria-live="polite"></p>
     </section>
     <section aria-labelledby="steps-heading">
-      <h2 id="steps-heading">Proof steps</h2>
+      <h2 id="steps-heading" data-i18n="proofSteps">Proof steps</h2>
       <p id="goal-status"></p>
       <ol id="steps"></ol>
-      <h2>Steps using selected object</h2>
-      <p id="object-uses-label">Select a point or object to find its steps.</p>
+      <h2 data-i18n="stepsUsingObject">Steps using selected object</h2>
+      <p id="object-uses-label" data-i18n="selectObjectHelp">Select a point or object to find its steps.</p>
       <ol id="object-uses"></ol>
-      <h2>Solver</h2>
+      <h2 data-i18n="solverHeading">Solver</h2>
       <pre id="solve-output" aria-live="polite"></pre>
+    </section>
+  </main>
+  <main id="general-math-page" hidden>
+    <section aria-labelledby="general-math-heading">
+      <h2 id="general-math-heading" data-i18n="generalMathHeading">General math</h2>
+      <p class="unverified-banner" data-i18n="unverifiedNotice">
+        UNVERIFIED — This model answer is not checked by the geometry verifier
+        or another independent system. Check the reasoning before relying on it.
+      </p>
+      <label for="general-math-question" data-i18n="askMathQuestion">Ask a math question</label>
+      <textarea id="general-math-question" maxlength="5000" rows="5"></textarea>
+      <label class="model-choice" for="general-math-model">
+        <span data-i18n="modelChoice">Model used for this answer</span>
+        <select id="general-math-model" aria-label="General math model" data-i18n-aria="generalMathModel"></select>
+      </label>
+      <p id="general-math-model-status" role="status" aria-live="polite"></p>
+      <div class="chat-actions">
+        <button id="general-math-submit" type="button" data-i18n="askModel" disabled>Ask the model</button>
+        <span id="general-math-notice" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section aria-labelledby="general-math-answer-heading">
+      <h2 id="general-math-answer-heading" data-i18n="modelResponse">Model response</h2>
+      <p class="unverified-banner" data-i18n="unverifiedResponse">UNVERIFIED RESPONSE</p>
+      <p id="general-math-active-model" role="status" aria-live="polite"></p>
+      <pre id="general-math-answer" aria-live="polite"></pre>
     </section>
   </main>
   <script>
     "use strict";
+
+    const messages = {
+      en: {
+        localizedProductName: "BufaloAI Turkish Mathematics Expert",
+        mathTools: "Math tools",
+        languageLabel: "Language",
+        geometryTab: "Geometry chat",
+        generalMathTab: "General math",
+        problemLabel: "Problem",
+        selectProblem: "Select problem",
+        solveGold: "Solve with gold proof",
+        loggingChoice: "Opt in to anonymous request logging (session ID, time, route, status only)",
+        chatHeading: "Ask a geometry question",
+        describeProblem: "Describe the problem",
+        imageLabel: "Or add a problem image (PNG, JPEG, or WebP; max 5 MiB)",
+        ocrTranscription: "OCR transcription; correct unclear labels or diagram marks before parsing",
+        parseProblem: "Parse problem",
+        reviewSpec: "Review and edit the parsed problem",
+        objectsLabel: "Objects (comma-separated)",
+        constructionLabel: "Construction program",
+        givensLabel: "Givens (one claim per line)",
+        goalLabel: "Goal",
+        confirmSpec: "I reviewed and confirm this problem spec.",
+        buildAndSolve: "Build figure and solve",
+        figureHeading: "Figure",
+        interactiveFigure: "Interactive geometry figure",
+        geometryObjects: "Geometry objects",
+        uniqueFigure: "Unique figure controls",
+        uniqueFigureHelp: "Drag the empty figure area to move it; use two fingers to rotate. Edit a numeric given to solve and recheck the figure.",
+        figureRotation: "Figure rotation",
+        proofSteps: "Proof steps",
+        stepsUsingObject: "Steps using selected object",
+        selectObjectHelp: "Select a point or object to find its steps.",
+        stepsUsingName: "Steps using {name}:",
+        noStepsUsingName: "No proof steps use {name}.",
+        solverHeading: "Solver",
+        generalMathHeading: "General math",
+        unverifiedNotice: "UNVERIFIED — This model answer is not checked by the geometry verifier or another independent system. Check the reasoning before relying on it.",
+        askMathQuestion: "Ask a math question",
+        modelChoice: "Model used for this answer",
+        generalMathModel: "General math model",
+        openModelLabel: "Open baseline model",
+        grpoModelLabel: "GRPO fine-tuned model",
+        modelNotConfigured: "not configured",
+        modelDisabled: "disabled while training",
+        openModelStatus: "Selected: open baseline — {model}.",
+        grpoModelStatus: "Selected: GRPO model — {model}.",
+        grpoUnavailable: "The GRPO model is not configured. Set GENERAL_MATH_GRPO_BASE_URL and GENERAL_MATH_GRPO_MODEL after the checkpoint is ready and being served.",
+        grpoDisabled: "The GRPO profile is configured but disabled. Keep it disabled during training; enable it only after training finishes and the checkpoint is evaluated.",
+        responseModelOpen: "Response generated with the open model: {model}.",
+        responseModelGrpo: "Response generated with the GRPO model: {model}.",
+        askModel: "Ask the model",
+        modelResponse: "Model response",
+        unverifiedResponse: "UNVERIFIED RESPONSE",
+        waitingModel: "Waiting for the model…",
+        responseUnverified: "Response received; it remains unverified.",
+        parsingProblem: "Parsing problem…",
+        readingImage: "Reading image text and diagram marks…",
+        parsingText: "Parsing the text and OCR transcription…",
+        mockSpecNotice: "Mock mode returned a fixed sample spec, not a reading of your problem. Review or edit every field, then confirm.",
+        reviewConfirm: "Review or edit every field, then confirm before solving.",
+        confirmBeforeSolve: "Confirm the edited problem spec before solving.",
+        waitingConfirmation: "Waiting for confirmation…",
+        solved: "SOLVED",
+        unsolved: "UNSOLVED",
+        solvedMessage: "SOLVED ({mode}; {count} attempt)",
+        unsolvedMessage: "UNSOLVED ({status}; {mode}).",
+        solving: "Solving…",
+        noProblems: "No problem JSON files were found in the configured problem directory.",
+        goalPrefix: "Goal",
+        statusVerified: "VERIFIED",
+        statusBroken: "BROKEN",
+        statusInconclusive: "INCONCLUSIVE",
+        stepGiven: "GIVEN",
+        stepDerived: "DERIVED",
+        stepProposed: "PROPOSED",
+        stepConstruction: "CONSTRUCTION",
+        selectedObjectSteps: "Select a point or object to find its steps.",
+        pointKind: "point",
+        circleKind: "circle",
+        freePoint: "free",
+        circlePoint: "on circle",
+        malformedSteps: "{count} malformed step(s) were excluded from the figure.",
+        verifiedPartial: "{count} verified partial step(s) are shown below.",
+        studentProblem: "Student geometry problem",
+        errorPrefix: "Request failed:",
+        imageTooLarge: "Problem images must be at most 5 MiB.",
+        invalidImageType: "Choose a PNG, JPEG, or WebP problem image.",
+        textTooLong: "Shorten the problem text or OCR transcription to at most 5000 characters.",
+        proofExplanations: {},
+        problemNames: {
+          centroid_midpoint_collinear: "Centroid lies on a median",
+          centroid_two_thirds: "Centroid median division",
+          ceva_concurrent_medians: "Ceva medians concur",
+          cevian_midpoint_ratio: "Ceva midpoint cevian ratio",
+          cyclic_opposite_angles: "Opposite angles of a cyclic quadrilateral",
+          incenter_equal_distances: "Incenter equal perpendicular distances",
+          inscribed_angle_same_chord: "Inscribed angles on the same chord",
+          inscribed_diameter_thales: "Thales diameter angle",
+          inscribed_right_triangle: "Right triangle from an inscribed diameter",
+          inscribed_square_opposite_angles: "Opposite angles in an inscribed square",
+          menelaus_collinear_midpoints: "Menelaus-style midpoint parallelism",
+          orthocenter_right_triangle: "Orthocenter Euler-line relation",
+          right_triangle_incenter: "Incenter distance in a 3-4-5 right triangle",
+          similar_triangle_aa: "Angle-angle similar triangles",
+          similar_triangle_altitude: "Altitude splits a right triangle",
+          similar_triangle_parallel: "Parallel line creates similar triangles",
+          similar_triangle_scale: "Uniformly scaled triangle",
+          tangent_equal_segments: "Equal tangent segments",
+          tangent_radius_perpendicular: "Tangent is perpendicular to the radius",
+          thales_midpoint_hypotenuse: "Hypotenuse midpoint equidistance",
+          thales_right_angle: "Angle on a semicircle",
+          whiteboard_40deg_bisector: "Whiteboard 40-degree bisector"
+        }
+      },
+      tr: {
+        localizedProductName: "BufaloAI Türk Matematik Uzmanı",
+        mathTools: "Matematik araçları",
+        languageLabel: "Dil",
+        geometryTab: "Geometri sohbeti",
+        generalMathTab: "Genel matematik",
+        problemLabel: "Problem",
+        selectProblem: "Problem seçin",
+        solveGold: "Referans kanıtla çöz",
+        loggingChoice: "Anonim istek kaydına katıl (yalnızca oturum kimliği, saat, rota ve durum)",
+        chatHeading: "Geometri sorusu sorun",
+        describeProblem: "Problemi açıklayın",
+        imageLabel: "Veya problem görseli ekleyin (PNG, JPEG veya WebP; en fazla 5 MiB)",
+        ocrTranscription: "OCR metni; ayrıştırmadan önce belirsiz etiketleri ve şekil işaretlerini düzeltin",
+        parseProblem: "Problemi ayrıştır",
+        reviewSpec: "Ayrıştırılan problemi gözden geçirip düzenleyin",
+        objectsLabel: "Nesneler (virgülle ayırın)",
+        constructionLabel: "Kuruluş programı",
+        givensLabel: "Verilenler (her satıra bir ifade)",
+        goalLabel: "Hedef",
+        confirmSpec: "Bu problem tanımını gözden geçirip onaylıyorum.",
+        buildAndSolve: "Şekli oluştur ve çöz",
+        figureHeading: "Şekil",
+        interactiveFigure: "Etkileşimli geometri şekli",
+        geometryObjects: "Geometri nesneleri",
+        uniqueFigure: "Tekil şekil kontrolleri",
+        uniqueFigureHelp: "Şekli taşımak için boş alanda sürükleyin; döndürmek için iki parmak kullanın. Çözümü bulup şekli yeniden denetlemek için sayısal bir veriyi düzenleyin.",
+        figureRotation: "Şeklin dönüşü",
+        proofSteps: "Kanıt adımları",
+        stepsUsingObject: "Seçili nesneyi kullanan adımlar",
+        selectObjectHelp: "İlgili adımları görmek için bir nokta veya nesne seçin.",
+        stepsUsingName: "{name} nesnesini kullanan adımlar:",
+        noStepsUsingName: "Hiçbir kanıt adımı {name} nesnesini kullanmıyor.",
+        solverHeading: "Çözücü",
+        generalMathHeading: "Genel matematik",
+        unverifiedNotice: "DOĞRULANMADI — Bu model yanıtı geometri doğrulayıcısı veya başka bir bağımsız sistem tarafından denetlenmez. Güvenmeden önce akıl yürütmeyi inceleyin.",
+        askMathQuestion: "Matematik sorusu sorun",
+        modelChoice: "Bu yanıtı üretecek model",
+        generalMathModel: "Genel matematik modeli",
+        openModelLabel: "Açık temel model",
+        grpoModelLabel: "GRPO ile ince ayarlanmış model",
+        modelNotConfigured: "yapılandırılmadı",
+        modelDisabled: "eğitim sırasında devre dışı",
+        openModelStatus: "Seçili: açık temel model — {model}.",
+        grpoModelStatus: "Seçili: GRPO modeli — {model}.",
+        grpoUnavailable: "GRPO modeli yapılandırılmadı. Kontrol noktası hazır olup sunulduktan sonra GENERAL_MATH_GRPO_BASE_URL ve GENERAL_MATH_GRPO_MODEL değişkenlerini ayarlayın.",
+        grpoDisabled: "GRPO profili yapılandırılmış ancak devre dışı. Eğitim sırasında devre dışı tutun; yalnızca eğitim bittikten ve kontrol noktası değerlendirildikten sonra etkinleştirin.",
+        responseModelOpen: "Yanıtı oluşturan açık model: {model}.",
+        responseModelGrpo: "Yanıtı oluşturan GRPO modeli: {model}.",
+        askModel: "Modele sor",
+        modelResponse: "Model yanıtı",
+        unverifiedResponse: "DOĞRULANMAMIŞ YANIT",
+        waitingModel: "Model yanıtı bekleniyor…",
+        responseUnverified: "Yanıt alındı; doğrulanmamış olarak kalır.",
+        parsingProblem: "Problem ayrıştırılıyor…",
+        readingImage: "Görseldeki metin ve şekil işaretleri okunuyor…",
+        parsingText: "Metin ve OCR dökümü ayrıştırılıyor…",
+        mockSpecNotice: "Sahte sağlayıcı, probleminizi okumak yerine sabit bir örnek tanım döndürdü. Her alanı gözden geçirip düzenleyin ve onaylayın.",
+        reviewConfirm: "Çözmeden önce tüm alanları gözden geçirip onaylayın.",
+        confirmBeforeSolve: "Çözmeden önce düzenlenmiş problem tanımını onaylayın.",
+        waitingConfirmation: "Onay bekleniyor…",
+        solved: "ÇÖZÜLDÜ",
+        unsolved: "ÇÖZÜLEMEDİ",
+        solvedMessage: "ÇÖZÜLDÜ ({mode}; {count} deneme)",
+        unsolvedMessage: "ÇÖZÜLEMEDİ ({status}; {mode}).",
+        solving: "Çözülüyor…",
+        noProblems: "Yapılandırılmış problem klasöründe JSON dosyası bulunamadı.",
+        goalPrefix: "Hedef",
+        statusVerified: "DOĞRULANDI",
+        statusBroken: "YANLIŞ",
+        statusInconclusive: "BELİRSİZ",
+        stepGiven: "VERİLEN",
+        stepDerived: "ÇIKARIM",
+        stepProposed: "ÖNERİ",
+        stepConstruction: "KURULUŞ",
+        selectedObjectSteps: "İlgili adımları görmek için bir nokta veya nesne seçin.",
+        pointKind: "nokta",
+        circleKind: "çember",
+        freePoint: "serbest",
+        circlePoint: "çember üzerinde",
+        malformedSteps: "Şekilden {count} hatalı adım çıkarıldı.",
+        verifiedPartial: "{count} doğrulanmış kısmi adım aşağıda gösteriliyor.",
+        studentProblem: "Öğrenci geometri problemi",
+        errorPrefix: "İstek başarısız:",
+        imageTooLarge: "Problem görselleri en fazla 5 MiB olabilir.",
+        invalidImageType: "PNG, JPEG veya WebP biçiminde bir problem görseli seçin.",
+        textTooLong: "Problem metnini veya OCR dökümünü 5000 karakterin altına kısaltın.",
+        proofExplanations: {
+          "An incenter is equidistant from the triangle sides.": "İç merkez, üçgenin kenarlarına eşit uzaklıktadır.",
+          "Reflection across OT makes tangent segments TA and TB symmetric.": "OT doğrusuna göre yansıma, TA ve TB teğet parçalarını simetrik yapar.",
+          "The circumcenter, centroid, and orthocenter lie on the Euler line.": "Çevrel çember merkezi, ağırlık merkezi ve diklik merkezi Euler doğrusu üzerindedir.",
+          "An angle spanning the diameter AE is right.": "AE çapını gören çevre açı diktir.",
+          "All four vertices are constructed on the same circle.": "Dört köşe de aynı çember üzerinde oluşturulmuştur.",
+          "The four vertices are cyclic, generalizing the inscribed-square relation.": "Dört köşe çemberseldir; bu, çembere içte çizilmiş kare ilişkisinin genellemesidir.",
+          "The medians meet at the centroid in a Ceva configuration.": "Ceva düzeninde kenarortaylar ağırlık merkezinde kesişir.",
+          "The angle at C stands on diameter AE.": "C köşesindeki açı AE çapını görür.",
+          "The midpoint segment joining AB to BC is parallel to AC.": "AB ve BC kenarlarındaki orta noktaları birleştiren parça AC'ye paraleldir.",
+          "The generated diameter endpoint remains on the circumcircle.": "Oluşturulan çapın diğer ucu çevrel çember üzerinde kalır.",
+          "C subtends the diameter AE.": "C noktası AE çapını görür.",
+          "The foot construction makes CH perpendicular to AB.": "İzdüşüm ayağı CH'yi AB'ye dik yapar.",
+          "One-third points on two sides determine a parallel segment.": "İki kenardaki üçte bir noktalar paralel bir parça belirler.",
+          "The construction places E on the same circle as A, B, and C.": "Kuruluş, E noktasını A, B ve C ile aynı çember üzerine yerleştirir.",
+          "Uniform scaling from A preserves the base direction.": "A merkezli düzgün ölçekleme tabanın doğrultusunu korur.",
+          "The tangent line CT is perpendicular to radius OC.": "CT teğet doğrusu OC yarıçapına diktir.",
+          "The centroid lies on the median AM.": "Ağırlık merkezi AM kenarortayı üzerindedir.",
+          "Corresponding points at equal fractions give a parallel segment.": "Eş oranlı karşılık gelen noktalar paralel bir parça oluşturur.",
+          "A midpoint cevian passes through the centroid.": "Orta noktadan çizilen cevian ağırlık merkezinden geçer.",
+          "BE bisects B": "BE, B açısını iki eş parçaya böler.",
+          "F is the midpoint of BE": "F, BE'nin orta noktasıdır.",
+          "The construction has F on AD": "Kuruluş F noktasını AD üzerinde verir.",
+          "Menelaus on triangle BEC gives E as the midpoint of AC": "BEC üçgeninde Menelaus teoremi E'nin AC'nin orta noktası olduğunu verir.",
+          "The parameter constraint gives AB = BC": "Parametre kısıtı AB = BC eşitliğini verir.",
+          "Equal sides AB and BC give equal base angles": "AB ve BC eşit kenarları taban açılarını eşit yapar.",
+          "The isosceles triangle has the requested alpha angle": "İkizkenar üçgende istenen alfa açısı elde edilir.",
+          "The centroid is on the median from A.": "Ağırlık merkezi A'dan çizilen kenarortay üzerindedir.",
+          "The triangle is right-angled at A": "Üçgenin A açısı diktir.",
+          "The incenter-to-vertex distance is sqrt(10)": "İç merkez ile köşe arasındaki uzaklık √10'dur.",
+          "Given": "Verilen"
+        },
+        problemNames: {
+          centroid_midpoint_collinear: "Ağırlık merkezi bir kenarortay üzerindedir",
+          centroid_two_thirds: "Ağırlık merkezinin kenarortay oranı",
+          ceva_concurrent_medians: "Ceva: Kenarortaylar eşzamanlıdır",
+          cevian_midpoint_ratio: "Ceva: Orta nokta cevian oranı",
+          cyclic_opposite_angles: "Çevrel dörtgende karşılıklı açılar",
+          incenter_equal_distances: "İç merkezden kenarlara eşit uzaklıklar",
+          inscribed_angle_same_chord: "Aynı kirişi gören çevre açılar",
+          inscribed_diameter_thales: "Thales teoremi: Çapın gördüğü açı",
+          inscribed_right_triangle: "Çapın gördüğü açıyla dik üçgen",
+          inscribed_square_opposite_angles: "Çembere içte çizilmiş karede karşı açılar",
+          menelaus_collinear_midpoints: "Menelaus düzeni: Orta noktaların doğrudaşlığı",
+          orthocenter_right_triangle: "Diklik merkezi ve Euler doğrusu ilişkisi",
+          right_triangle_incenter: "3-4-5 dik üçgeninde iç merkez uzaklığı",
+          similar_triangle_aa: "Açı-açı benzer üçgenler",
+          similar_triangle_altitude: "Yükseklik dik üçgeni böler",
+          similar_triangle_parallel: "Paralel doğru benzer üçgenler oluşturur",
+          similar_triangle_scale: "Benzer üçgenin ölçeklenmesi",
+          tangent_equal_segments: "Eş teğet parçalar",
+          tangent_radius_perpendicular: "Teğet yarıçapa diktir",
+          thales_midpoint_hypotenuse: "Hipotenüs orta noktasının eşit uzaklığı",
+          thales_right_angle: "Yarım çemberde çevre açı",
+          whiteboard_40deg_bisector: "Tahta sorusu: 40° açıortay"
+        }
+      }
+    };
+    const supportedLanguages = new Set(["en", "tr"]);
+    const savedLanguage = localStorage.getItem("geometry-locale");
+    let language = supportedLanguages.has(savedLanguage) ? savedLanguage : "en";
+    let configuredProductName = "BufaloAI Turkish Mathematics Expert";
+    let availableProblems = [];
+
+    function text(key, variables = {}) {
+      const template = messages[language][key] || messages.en[key] || key;
+      return template.replace(/\{(\w+)\}/g, (_, name) => variables[name] ?? "");
+    }
+
+    function applyStaticTranslations() {
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = text(element.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        element.setAttribute("aria-label", text(element.dataset.i18nAria));
+      });
+      const productName = configuredProductName === "BufaloAI Turkish Mathematics Expert"
+        ? text("localizedProductName")
+        : configuredProductName;
+      document.title = productName;
+      document.getElementById("product-name").textContent = productName;
+    }
+
+    function problemName(problemId, fallback) {
+      return messages[language].problemNames[problemId] || fallback;
+    }
+
+    function displayError(error) {
+      return language === "tr"
+        ? `${text("errorPrefix")} ${error.message}`
+        : error.message;
+    }
+
+    applyStaticTranslations();
+    const languageSelect = document.getElementById("language-select");
+    languageSelect.value = language;
+
+    const geometryPage = document.getElementById("geometry-page");
+    const generalMathPage = document.getElementById("general-math-page");
+    function selectPage(page) {
+      const isGeneralMath = page === "general-math";
+      geometryPage.hidden = isGeneralMath;
+      generalMathPage.hidden = !isGeneralMath;
+      document.getElementById("geometry-controls").hidden = isGeneralMath;
+      document.getElementById("geometry-tab").setAttribute(
+        "aria-pressed",
+        String(!isGeneralMath)
+      );
+      document.getElementById("general-math-tab").setAttribute(
+        "aria-pressed",
+        String(isGeneralMath)
+      );
+    }
+
+    let generalMathProfiles = [];
+    let defaultGeneralMathProfile = "open";
+    let lastGeneralMathResponseModel = null;
+    let lastGeneralMathResponseProfile = null;
+    const generalMathModelSelect = document.getElementById("general-math-model");
+
+    function profileLabel(profile) {
+      const labelKey = profile.id === "grpo" ? "grpoModelLabel" : "openModelLabel";
+      const model = profile.model ? ` — ${profile.model}` : "";
+      const availability = profile.enabled
+        ? ""
+        : profile.configured
+          ? ` — ${text("modelDisabled")}`
+          : ` — ${text("modelNotConfigured")}`;
+      return `${text(labelKey)}${model}${availability}`;
+    }
+
+    function populateGeneralMathProfiles(selectedProfile = defaultGeneralMathProfile) {
+      generalMathModelSelect.replaceChildren();
+      for (const profile of generalMathProfiles) {
+        const option = document.createElement("option");
+        option.value = profile.id;
+        option.textContent = profileLabel(profile);
+        option.disabled = !profile.enabled;
+        generalMathModelSelect.appendChild(option);
+      }
+      generalMathModelSelect.value = generalMathProfiles.some(
+        (profile) => profile.id === selectedProfile
+      ) ? selectedProfile : defaultGeneralMathProfile;
+      updateGeneralMathModelStatus();
+    }
+
+    function updateGeneralMathModelStatus() {
+      const profile = generalMathProfiles.find(
+        (item) => item.id === generalMathModelSelect.value
+      );
+      const status = document.getElementById("general-math-model-status");
+      const submit = document.getElementById("general-math-submit");
+      if (!profile) {
+        status.textContent = "";
+        submit.disabled = true;
+        return;
+      }
+      submit.disabled = !profile.enabled;
+      if (!profile.enabled) {
+        status.textContent = profile.configured
+          ? text("grpoDisabled")
+          : text("grpoUnavailable");
+        return;
+      }
+      const statusKey = profile.id === "grpo" ? "grpoModelStatus" : "openModelStatus";
+      status.textContent = text(statusKey, { model: profile.model });
+    }
+
+    function updateGeneralMathResponseModel() {
+      const label = document.getElementById("general-math-active-model");
+      if (!lastGeneralMathResponseModel || !lastGeneralMathResponseProfile) {
+        label.textContent = "";
+        return;
+      }
+      const key = lastGeneralMathResponseProfile === "grpo"
+        ? "responseModelGrpo"
+        : "responseModelOpen";
+      label.textContent = text(key, { model: lastGeneralMathResponseModel });
+    }
+
+    function updateLanguage(nextLanguage) {
+      if (!supportedLanguages.has(nextLanguage)) return;
+      language = nextLanguage;
+      localStorage.setItem("geometry-locale", language);
+      languageSelect.value = language;
+      applyStaticTranslations();
+      populateGeneralMathProfiles(generalMathModelSelect.value);
+      updateGeneralMathResponseModel();
+      populateProblemSelect(problemSelect.value);
+      if (state.result) renderResult(state.result);
+    }
+
+    languageSelect.addEventListener("change", () => {
+      updateLanguage(languageSelect.value);
+    });
+    generalMathModelSelect.addEventListener("change", updateGeneralMathModelStatus);
+
+    document.getElementById("geometry-tab").addEventListener(
+      "click",
+      () => selectPage("geometry")
+    );
+    document.getElementById("general-math-tab").addEventListener(
+      "click",
+      () => selectPage("general-math")
+    );
+
+    document.getElementById("general-math-submit").addEventListener(
+      "click",
+      async () => {
+        const submitButton = document.getElementById("general-math-submit");
+        const answer = document.getElementById("general-math-answer");
+        const notice = document.getElementById("general-math-notice");
+        answer.textContent = "";
+        notice.textContent = text("waitingModel");
+        submitButton.disabled = true;
+        try {
+          const response = await requestJson("/api/general-math/solve", {
+            question: document.getElementById("general-math-question").value,
+            profile: generalMathModelSelect.value
+          });
+          answer.textContent = response.answer;
+          lastGeneralMathResponseModel = response.model;
+          lastGeneralMathResponseProfile = response.profile;
+          updateGeneralMathResponseModel();
+          notice.textContent = text("responseUnverified");
+        } catch (error) {
+          notice.textContent = displayError(error);
+        } finally {
+          updateGeneralMathModelStatus();
+        }
+      }
+    );
 
     const problemSelect = document.getElementById("problem-select");
     const figure = document.getElementById("figure");
@@ -258,6 +786,21 @@
       transform: { x: 0, y: 0, rotation: 0 },
       result: null
     };
+
+    function populateProblemSelect(selectedId) {
+      problemSelect.replaceChildren();
+      for (const problem of availableProblems) {
+        const option = document.createElement("option");
+        option.value = problem.id;
+        option.textContent = problemName(problem.id, problem.name);
+        problemSelect.appendChild(option);
+      }
+      if (availableProblems.some((problem) => problem.id === selectedId)) {
+        problemSelect.value = selectedId;
+      } else if (availableProblems.length) {
+        problemSelect.value = availableProblems[0].id;
+      }
+    }
     document.getElementById("rotate-figure").addEventListener("input", (event) => {
       state.transform.rotation = Number(event.target.value);
       applyFigureTransform();
@@ -290,6 +833,23 @@
       return result;
     }
 
+    async function requestImage(file) {
+      const headers = { "Content-Type": file.type || "application/octet-stream" };
+      if (document.getElementById("logging-opt-in").checked) {
+        headers["X-Geometry-Logging"] = "opt-in";
+      }
+      const response = await fetch("/api/chat/ocr", {
+        method: "POST",
+        headers,
+        body: file
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(typeof result.detail === "string" ? result.detail : "OCR request failed");
+      }
+      return result;
+    }
+
     function setNotice(message) {
       notice.textContent = message;
     }
@@ -302,10 +862,34 @@
       return node;
     }
 
+    function localizeExplanation(explanation) {
+      if (language !== "tr") return explanation;
+      return messages.tr.proofExplanations[explanation] || explanation;
+    }
+
+    function localizeSteps(steps) {
+      return steps.map((step) => {
+        if (!step || typeof step !== "object" || typeof step.why !== "string") {
+          return step;
+        }
+        return { ...step, why: localizeExplanation(step.why) };
+      });
+    }
+
     function statusLabel(status) {
-      if (status === "verified") return "VERIFIED";
-      if (status === "broken") return "BROKEN";
-      return "INCONCLUSIVE";
+      if (status === "verified") return text("statusVerified");
+      if (status === "broken") return text("statusBroken");
+      return text("statusInconclusive");
+    }
+
+    function stepKindLabel(kind) {
+      const keys = {
+        given: "stepGiven",
+        derived: "stepDerived",
+        proposed: "stepProposed",
+        construction: "stepConstruction"
+      };
+      return text(keys[kind] || "stepDerived");
     }
 
     function clearObjectHighlights() {
@@ -318,6 +902,16 @@
       objectList.querySelectorAll('[aria-pressed="true"]').forEach((item) => {
         item.setAttribute("aria-pressed", "false");
       });
+    }
+
+    function clearSelection() {
+      clearObjectHighlights();
+      stepsList.querySelectorAll(".step").forEach((item) => {
+        item.classList.remove("is-selected", "uses-object");
+      });
+      document.getElementById("object-uses-label").textContent =
+        text("selectedObjectSteps");
+      document.getElementById("object-uses").replaceChildren();
     }
 
     function highlightObjects(names) {
@@ -426,11 +1020,18 @@
     function showStepsUsing(name) {
       const usedBy = state.result.steps.filter((step) => step.objects.includes(name));
       document.getElementById("object-uses-label").textContent =
-        usedBy.length ? `Steps using ${name}:` : `No proof steps use ${name}.`;
+        usedBy.length
+          ? text("stepsUsingName", { name })
+          : text("noStepsUsingName", { name });
       const list = document.getElementById("object-uses");
       list.replaceChildren();
       for (const step of usedBy) {
-        appendText(list, "li", "", `${step.id} (${step.display_kind}): ${step.claim}`);
+        appendText(
+          list,
+          "li",
+          "",
+          `${step.id} (${stepKindLabel(step.display_kind)}): ${step.claim}`
+        );
       }
       highlightObjects([name]);
       stepsList.querySelectorAll(".step").forEach((button) => {
@@ -444,16 +1045,19 @@
       state.result = result;
       figure.innerHTML = result.svg;
       applyFigureTransform();
-      document.getElementById("problem-title").textContent = result.name;
-      document.getElementById("goal").textContent = `Goal: ${result.goal}`;
+      document.getElementById("problem-title").textContent = state.problemId
+        ? problemName(state.problemId, result.name)
+        : text("studentProblem");
+      document.getElementById("goal").textContent =
+        `${text("goalPrefix")}: ${result.goal}`;
       document.getElementById("object-uses-label").textContent =
-        "Select a point or object to find its steps.";
+        text("selectedObjectSteps");
       document.getElementById("object-uses").replaceChildren();
       const goalStatus = document.getElementById("goal-status");
       goalStatus.dataset.status = result.goal_status;
       goalStatus.replaceChildren();
       appendText(goalStatus, "strong", "status status-" + result.goal_status,
-        `Goal ${statusLabel(result.goal_status)}: ${result.goal}`);
+        `${text("goalPrefix")} ${statusLabel(result.goal_status)}: ${result.goal}`);
 
       stepsList.replaceChildren();
       for (const step of result.steps) {
@@ -463,10 +1067,21 @@
         button.className = "step";
         button.dataset.kind = step.display_kind;
         button.dataset.stepId = step.id;
-        appendText(button, "span", "kind-label",
-          `${step.display_kind.toUpperCase()} [${statusLabel(step.status)}]`);
+        appendText(
+          button,
+          "span",
+          "kind-label",
+          `${stepKindLabel(step.display_kind)} [${statusLabel(step.status)}]`
+        );
         appendText(button, "span", "step-text", `${step.id}: ${step.claim}`);
-        if (step.why) appendText(button, "span", "step-text", step.why);
+        if (step.why) {
+          appendText(
+            button,
+            "span",
+            "step-text",
+            localizeExplanation(step.why)
+          );
+        }
         button.addEventListener("click", () => {
           stepsList.querySelectorAll(".step").forEach((otherButton) => {
             otherButton.classList.toggle("is-selected", otherButton === button);
@@ -484,9 +1099,14 @@
         button.className = "object-button";
         button.dataset.objectName = object.name;
         button.setAttribute("aria-pressed", "false");
-        button.textContent = `${object.name} (${object.kind}` +
-          `${object.drag_handle === "free-point" ? ", free" : ""}` +
-          `${object.drag_handle === "circle-point" ? ", on circle" : ""})`;
+        const kindLabel = object.kind === "point"
+          ? text("pointKind")
+          : object.kind === "circle"
+            ? text("circleKind")
+            : object.kind;
+        button.textContent = `${object.name} (${kindLabel}` +
+          `${object.drag_handle === "free-point" ? `, ${text("freePoint")}` : ""}` +
+          `${object.drag_handle === "circle-point" ? `, ${text("circlePoint")}` : ""})`;
         button.addEventListener("click", () => showStepsUsing(object.name));
         objectList.appendChild(button);
       }
@@ -525,7 +1145,7 @@
         if (currentRequest === requestNumber) renderResult(result);
       } catch (error) {
         if (error.name !== "AbortError" && currentRequest === requestNumber) {
-          setNotice(error.message);
+          setNotice(displayError(error));
         }
       }
     }
@@ -598,12 +1218,26 @@
     }
 
     figure.addEventListener("click", (event) => {
-      const target = event.target.closest('[id^="pt-"], [id^="label-"]');
-      if (!target || !state.result) return;
+      const target = event.target instanceof Element
+        ? event.target.closest('[id^="pt-"], [id^="label-"]')
+        : null;
+      if (!state.result) return;
+      if (!target) {
+        clearSelection();
+        return;
+      }
       const name = target.id.startsWith("pt-")
         ? target.id.slice(3)
         : target.id.slice(6);
       showStepsUsing(name);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("#figure, #steps .step, #objects .object-button")) {
+        return;
+      }
+      clearSelection();
     });
 
     figure.addEventListener("pointermove", (event) => {
@@ -661,22 +1295,19 @@
 
     async function loadProblemList() {
       const config = await requestJson("/api/config");
-      document.title = config.product_name;
-      document.getElementById("product-name").textContent = config.product_name;
+      configuredProductName = config.product_name;
+      applyStaticTranslations();
+      generalMathProfiles = config.general_math_profiles;
+      defaultGeneralMathProfile = config.default_general_math_profile;
+      populateGeneralMathProfiles();
       const response = await requestJson("/api/problems");
-      problemSelect.replaceChildren();
-      for (const problem of response.problems) {
-        const option = document.createElement("option");
-        option.value = problem.id;
-        option.textContent = problem.name;
-        problemSelect.appendChild(option);
-      }
-      if (response.problems.length) {
-        state.problemId = response.problems[0].id;
-        problemSelect.value = state.problemId;
+      availableProblems = response.problems;
+      if (availableProblems.length) {
+        state.problemId = availableProblems[0].id;
+        populateProblemSelect(state.problemId);
         await evaluateCurrent();
       } else {
-        setNotice("No problem JSON files were found in the configured problem directory.");
+        setNotice(text("noProblems"));
       }
     }
 
@@ -691,13 +1322,60 @@
       };
     }
 
+    const chatImageInput = document.getElementById("chat-image");
+    const ocrResult = document.getElementById("chat-ocr-result");
+    const ocrText = document.getElementById("chat-ocr-text");
+    chatImageInput.addEventListener("change", () => {
+      document.getElementById("chat-confirmed").checked = false;
+      ocrText.value = "";
+      ocrResult.hidden = true;
+      document.getElementById("chat-spec").hidden = true;
+    });
+    for (const id of [
+      "chat-description",
+      "chat-objects",
+      "chat-program",
+      "chat-givens",
+      "chat-goal",
+      "chat-ocr-text"
+    ]) {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("chat-confirmed").checked = false;
+      });
+    }
+
     document.getElementById("chat-parse").addEventListener("click", async () => {
       const chatNotice = document.getElementById("chat-notice");
-      chatNotice.textContent = "Parsing problem…";
+      chatNotice.textContent = text("parsingProblem");
       document.getElementById("chat-spec").hidden = true;
       try {
+        const file = chatImageInput.files[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+          throw new Error(text("imageTooLarge"));
+        }
+        if (file && !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+          throw new Error(text("invalidImageType"));
+        }
+        if (file && !ocrText.value.trim()) {
+          chatNotice.textContent = text("readingImage");
+          const ocr = await requestImage(file);
+          ocrText.value = ocr.transcription;
+          ocrResult.hidden = false;
+        }
+        const description = document.getElementById("chat-description").value.trim();
+        const transcription = ocrText.value.trim();
+        const combinedDescription = [
+          description,
+          transcription
+            ? `Image transcription (check against the image):\n${transcription}`
+            : ""
+        ].filter(Boolean).join("\n\n");
+        if (combinedDescription.length > 5000) {
+          throw new Error(text("textTooLong"));
+        }
+        chatNotice.textContent = text("parsingText");
         const response = await requestJson("/api/chat/parse", {
-          description: document.getElementById("chat-description").value
+          description: combinedDescription
         });
         const spec = response.spec;
         document.getElementById("chat-objects").value = spec.objects.join(", ");
@@ -706,22 +1384,25 @@
         document.getElementById("chat-goal").value = spec.goal;
         document.getElementById("chat-confirmed").checked = false;
         document.getElementById("chat-spec").hidden = false;
-        chatNotice.textContent = "Review or edit every field, then confirm before solving.";
+        chatNotice.textContent = response.mode === "mock"
+          ? text("mockSpecNotice")
+          : text("reviewConfirm");
       } catch (error) {
-        chatNotice.textContent = error.message;
+        chatNotice.textContent = displayError(error);
       }
     });
 
     document.getElementById("chat-solve").addEventListener("click", async () => {
       const output = document.getElementById("solve-output");
       if (!document.getElementById("chat-confirmed").checked) {
-        output.textContent = "Confirm the edited problem spec before solving.";
+        output.textContent = text("confirmBeforeSolve");
         return;
       }
-      output.textContent = "Waiting for confirmation…";
+      output.textContent = text("waitingConfirmation");
       try {
         const result = await requestJson("/api/chat/solve", {
           confirmed: document.getElementById("chat-confirmed").checked,
+          language,
           spec: currentChatSpec()
         });
         state.problemId = null;
@@ -730,18 +1411,24 @@
           (step) => step.status === "verified"
         );
         const malformed = result.malformed_step_count
-          ? ` ${result.malformed_step_count} malformed step(s) were excluded from the figure.`
+          ? ` ${text("malformedSteps", { count: result.malformed_step_count })}`
           : "";
         if (result.status === "solved") {
-          output.textContent = `SOLVED (${result.mode}; ${result.attempt_count} attempt)\n` +
-            JSON.stringify(result.final_steps, null, 2) + malformed;
+          output.textContent = `${text("solvedMessage", {
+            mode: result.mode,
+            count: result.attempt_count
+          })}\n` +
+            JSON.stringify(localizeSteps(result.final_steps), null, 2) + malformed;
         } else {
-          output.textContent = `UNSOLVED (${result.status}; ${result.mode}). ` +
-            `${verified.length} verified partial step(s) are shown below.${malformed}\n` +
-            JSON.stringify(verified, null, 2);
+          output.textContent = `${text("unsolvedMessage", {
+            status: result.status,
+            mode: result.mode
+          })} ` +
+            `${text("verifiedPartial", { count: verified.length })}${malformed}\n` +
+            JSON.stringify(localizeSteps(verified), null, 2);
         }
       } catch (error) {
-        output.textContent = error.message;
+        output.textContent = displayError(error);
       }
     });
 
@@ -762,7 +1449,7 @@
     document.getElementById("solve-button").addEventListener("click", async () => {
       if (!state.problemId) return;
       const output = document.getElementById("solve-output");
-      output.textContent = "Solving…";
+      output.textContent = text("solving");
       try {
         const result = await requestJson("/solve", {
           problem_id: state.problemId,
@@ -771,13 +1458,13 @@
           seed: state.seed
         });
         output.textContent = `${result.status.toUpperCase()} (${result.mode})\n` +
-          JSON.stringify(result.final_steps, null, 2);
+          JSON.stringify(localizeSteps(result.final_steps), null, 2);
       } catch (error) {
-        output.textContent = error.message;
+        output.textContent = displayError(error);
       }
     });
 
-    loadProblemList().catch((error) => setNotice(error.message));
+    loadProblemList().catch((error) => setNotice(displayError(error)));
   </script>
 </body>
 </html>

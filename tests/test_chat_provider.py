@@ -1,4 +1,5 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from base64 import b64encode
 import json
 import threading
 
@@ -6,6 +7,7 @@ from scripts.problem_spec import ProblemSpecError
 from web_harness.chat_provider import (
     MockChatProvider,
     OpenAICompatibleChatProvider,
+    OpenAICompatibleVisionOCRProvider,
 )
 
 
@@ -84,3 +86,58 @@ def test_openai_compatible_provider_rejects_invalid_spec_json() -> None:
         assert "invalid problem-spec JSON" in str(error)
     else:
         raise AssertionError("invalid provider JSON was accepted")
+
+
+def test_openai_compatible_vision_ocr_sends_image_and_returns_transcription() -> None:
+    requests: list[dict[str, object]] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers["Content-Length"])
+            requests.append(json.loads(self.rfile.read(length)))
+            body = json.dumps(
+                {
+                    "choices": [
+                        {"message": {"content": "ABC üçgeninde AB = 4, AC = 3."}}
+                    ]
+                }
+            ).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            _ = format, args
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    image = b"\x89PNG\r\n\x1a\nexample"
+    try:
+        provider = OpenAICompatibleVisionOCRProvider(
+            base_url=f"http://127.0.0.1:{server.server_port}/v1",
+            model="test-vision-model",
+            api_key=None,
+        )
+        transcription = provider.transcribe(image, "image/png")
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+    assert not thread.is_alive()
+    assert transcription == "ABC üçgeninde AB = 4, AC = 3."
+    assert requests[0]["model"] == "test-vision-model"
+    messages = requests[0]["messages"]
+    assert isinstance(messages, list)
+    user_message = messages[1]
+    assert isinstance(user_message, dict)
+    content = user_message["content"]
+    assert isinstance(content, list)
+    image_part = content[1]
+    assert isinstance(image_part, dict)
+    assert image_part["image_url"] == {
+        "url": f"data:image/png;base64,{b64encode(image).decode('ascii')}"
+    }

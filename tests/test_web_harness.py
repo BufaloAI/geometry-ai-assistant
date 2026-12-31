@@ -190,6 +190,25 @@ def _post_json(url: str, payload: dict[str, object], headers=None):
     return build_opener().open(request, timeout=5)
 
 
+def _post_bytes(
+    url: str,
+    payload: bytes,
+    content_type: str,
+    *,
+    chunked: bool = False,
+):
+    headers = {"Content-Type": content_type}
+    if chunked:
+        headers["Transfer-Encoding"] = "chunked"
+    request = Request(
+        url,
+        data=payload,
+        headers=headers,
+        method="POST",
+    )
+    return build_opener().open(request, timeout=5)
+
+
 def test_evaluate_endpoint_reruns_claims_and_returns_svg(tmp_path: Path) -> None:
     _write_problem(
         tmp_path,
@@ -413,9 +432,11 @@ def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text
     class TrackingMockProvider(MockChatProvider):
         def __init__(self) -> None:
             self.completion_count = 0
+            self.messages = None
 
         def complete(self, messages) -> str:
             self.completion_count += 1
+            self.messages = messages
             return super().complete(messages)
 
     provider = TrackingMockProvider()
@@ -427,6 +448,7 @@ def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text
             {"description": "Show that a midpoint divides a segment equally."},
         )
         parsed = json.loads(parsed_response.read())
+        assert parsed["mode"] == "mock"
         spec = parsed["spec"]
 
         with pytest.raises(HTTPError) as captured:
@@ -440,7 +462,7 @@ def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text
 
         solved_response = _post_json(
             f"{base_url}/api/chat/solve",
-            {"confirmed": True, "spec": spec},
+            {"confirmed": True, "language": "tr", "spec": spec},
         )
         solved = json.loads(solved_response.read())
 
@@ -452,6 +474,7 @@ def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text
         "verified",
     ]
     assert provider.completion_count == 1
+    assert "in Turkish" in provider.messages[1]["content"]
     assert not log_path.exists()
 
 
@@ -465,6 +488,235 @@ def test_chat_parse_rejects_oversized_description(tmp_path: Path) -> None:
             )
 
     assert captured.value.code == 413
+
+
+def test_chat_ocr_endpoint_transcribes_image_without_saving_it(
+    tmp_path: Path,
+) -> None:
+    class RecordingOCR:
+        def __init__(self) -> None:
+            self.image = None
+            self.media_type = None
+
+        def transcribe(self, image: bytes, media_type: str) -> str:
+            self.image = image
+            self.media_type = media_type
+            return "ABC üçgeninde AB = 4, AC = 3."
+
+    provider = RecordingOCR()
+    app = create_app(tmp_path, vision_ocr_provider=provider)
+    image = b"\x89PNG\r\n\x1a\nimage-data"
+    with _serve(app) as (base_url, _):
+        result = json.loads(
+            _post_bytes(
+                f"{base_url}/api/chat/ocr",
+                image,
+                "image/png",
+            ).read()
+        )
+
+    assert result == {"transcription": "ABC üçgeninde AB = 4, AC = 3."}
+    assert provider.image == image
+    assert provider.media_type == "image/png"
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_chat_ocr_endpoint_rejects_oversized_or_misidentified_images(
+    tmp_path: Path,
+) -> None:
+    class UnusedOCR:
+        def transcribe(self, image: bytes, media_type: str) -> str:
+            _ = image, media_type
+            raise AssertionError("invalid image reached OCR")
+
+    app = create_app(tmp_path, vision_ocr_provider=UnusedOCR())
+    requests = (
+        (b"not an image", "application/octet-stream", 415, False),
+        (
+            b"\x89PNG\r\n\x1a\n" + b"x" * (5 * 1024 * 1024),
+            "image/png",
+            413,
+            True,
+        ),
+        (b"\x89PNG\r\n\x1a\n", "image/jpeg", 415, False),
+    )
+    with _serve(app) as (base_url, _):
+        for body, media_type, expected_status, chunked in requests:
+            with pytest.raises(HTTPError) as captured:
+                _post_bytes(
+                    f"{base_url}/api/chat/ocr",
+                    body,
+                    media_type,
+                    chunked=chunked,
+                )
+            assert captured.value.code == expected_status
+
+
+def test_general_math_endpoint_marks_answer_unverified_and_uses_model_prompt(
+    tmp_path: Path,
+) -> None:
+    class RecordingClient:
+        def __init__(self) -> None:
+            self.messages = None
+
+        def complete(self, messages) -> str:
+            self.messages = messages
+            return "First, isolate x. Therefore x = 4."
+
+    client = RecordingClient()
+    app = create_app(tmp_path, general_math_client=client)
+    with _serve(app) as (base_url, _):
+        response = _post_json(
+            f"{base_url}/api/general-math/solve",
+            {"question": "Solve 2x + 3 = 11.", "profile": "open"},
+        )
+        result = json.loads(response.read())
+
+    assert result == {
+        "answer": "First, isolate x. Therefore x = 4.",
+        "status": "unverified",
+        "profile": "open",
+        "model": "Qwen3-4B-Q8_0",
+    }
+    assert client.messages[0]["role"] == "system"
+    assert "not independently verified" in client.messages[0]["content"]
+    assert client.messages[1] == {
+        "role": "user",
+        "content": "Solve 2x + 3 = 11.",
+    }
+
+
+def test_general_math_grpo_profile_uses_its_configured_endpoint(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GENERAL_MATH_GRPO_API_KEY", "grpo-key")
+    monkeypatch.setenv("GENERAL_MATH_GRPO_ENABLED", "true")
+    with _serve_model([]) as (model_url, model_requests):
+        monkeypatch.setenv("GENERAL_MATH_GRPO_BASE_URL", model_url)
+        monkeypatch.setenv("GENERAL_MATH_GRPO_MODEL", "trained-grpo-model")
+        app = create_app(tmp_path)
+        with _serve(app) as (base_url, _):
+            config = json.loads(
+                build_opener().open(
+                    f"{base_url}/api/config",
+                    timeout=5,
+                ).read()
+            )
+            response = _post_json(
+                f"{base_url}/api/general-math/solve",
+                {"question": "Solve x = 2.", "profile": "grpo"},
+            )
+            result = json.loads(response.read())
+
+    assert config["default_general_math_profile"] == "open"
+    profiles = {item["id"]: item for item in config["general_math_profiles"]}
+    assert profiles["open"]["configured"] is True
+    assert profiles["grpo"] == {
+        "id": "grpo",
+        "model": "trained-grpo-model",
+        "configured": True,
+        "enabled": True,
+    }
+    assert result == {
+        "answer": "[]",
+        "status": "unverified",
+        "profile": "grpo",
+        "model": "trained-grpo-model",
+    }
+    assert len(model_requests) == 1
+    assert model_requests[0]["authorization"] == "Bearer grpo-key"
+    request_body = model_requests[0]["body"]
+    assert isinstance(request_body, dict)
+    assert request_body["model"] == "trained-grpo-model"
+
+
+def test_general_math_rejects_unconfigured_grpo_profile(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("GENERAL_MATH_GRPO_BASE_URL", raising=False)
+    monkeypatch.delenv("GENERAL_MATH_GRPO_MODEL", raising=False)
+    monkeypatch.delenv("GENERAL_MATH_GRPO_ENABLED", raising=False)
+
+    class UnusedClient:
+        def complete(self, messages) -> str:
+            _ = messages
+            raise AssertionError("unconfigured GRPO profile reached a model")
+
+    app = create_app(tmp_path, general_math_client=UnusedClient())
+    with _serve(app) as (base_url, _):
+        config = json.loads(
+            build_opener().open(f"{base_url}/api/config", timeout=5).read()
+        )
+        with pytest.raises(HTTPError) as captured:
+            _post_json(
+                f"{base_url}/api/general-math/solve",
+                {"question": "Solve x = 2.", "profile": "grpo"},
+            )
+
+    assert captured.value.code == 503
+    profiles = {item["id"]: item for item in config["general_math_profiles"]}
+    assert profiles["grpo"] == {
+        "id": "grpo",
+        "model": "",
+        "configured": False,
+        "enabled": False,
+    }
+
+
+def test_general_math_keeps_configured_grpo_disabled_until_opted_in(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GENERAL_MATH_GRPO_BASE_URL", "http://127.0.0.1:8999/v1")
+    monkeypatch.setenv("GENERAL_MATH_GRPO_MODEL", "training-checkpoint")
+    monkeypatch.setenv("GENERAL_MATH_GRPO_ENABLED", "false")
+
+    class UnusedClient:
+        def complete(self, messages) -> str:
+            _ = messages
+            raise AssertionError("disabled GRPO profile reached a model")
+
+    app = create_app(tmp_path, general_math_client=UnusedClient())
+    with _serve(app) as (base_url, _):
+        config = json.loads(
+            build_opener().open(f"{base_url}/api/config", timeout=5).read()
+        )
+        with pytest.raises(HTTPError) as captured:
+            _post_json(
+                f"{base_url}/api/general-math/solve",
+                {"question": "Solve x = 2.", "profile": "grpo"},
+            )
+
+    assert captured.value.code == 503
+    profiles = {item["id"]: item for item in config["general_math_profiles"]}
+    assert profiles["grpo"] == {
+        "id": "grpo",
+        "model": "training-checkpoint",
+        "configured": True,
+        "enabled": False,
+    }
+
+
+def test_general_math_endpoint_rejects_blank_and_oversized_questions(
+    tmp_path: Path,
+) -> None:
+    class UnusedClient:
+        def complete(self, messages) -> str:
+            _ = messages
+            raise AssertionError("invalid question reached the model")
+
+    app = create_app(tmp_path, general_math_client=UnusedClient())
+    with _serve(app) as (base_url, _):
+        for payload, expected_status in (
+            ({"question": "  "}, 422),
+            ({"question": "Solve x = 2.", "profile": "arbitrary"}, 422),
+            ({"question": "x" * 5001}, 413),
+        ):
+            with pytest.raises(HTTPError) as captured:
+                _post_json(f"{base_url}/api/general-math/solve", payload)
+            assert captured.value.code == expected_status
 
 
 def test_anonymous_logging_is_opt_in_and_excludes_problem_content(

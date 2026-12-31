@@ -325,3 +325,124 @@
 - SFT export contains 2,998 deduplicated records, all from the training split.
 - `uv run pytest -q` passed (209 tests); Ruff passed; Pylance reported no
   diagnostics for the modified Python modules.
+
+## 2026-12-31 — Demo site: verified starting point
+
+- Read `CONTEXT.md` first, then checked the current branch history and source.
+  HEAD (`9369d60`) only adds conversation files to `.gitignore`; the worktree
+  was clean before this entry. This progress log stops at Run 11, although
+  source, tests, and README already contain the web harness, Run 15a chat, and
+  Run 16 proof pruning.
+- The existing web site has geometry problem browsing, editable parsed specs,
+  explicit confirmation, proof solving, claim statuses, and SVG figures.
+  It has no separate general-math page/route or unverified-answer labeling.
+- Scope for this demo: preserve the verified geometry flow and add an
+  independent general-math page backed by a llama.cpp OpenAI-compatible API;
+  clearly label all output there as unverified. Update setup/testing
+  documentation and report what cannot be exercised here.
+- Constraints: edit this repository only; do not read/write external project
+  files except for read-only setup inspection; do not start or use a GPU model
+  while GRPO is running. Any documented llama.cpp launch command will use
+  `-ngl 0`. No keys, textbook data, or model files belong in this repository.
+- Validation and implementation are pending.
+
+## 2026-12-31 — Demo site: geometry chat and general math
+
+- Kept the existing geometry chat flow and added in-site navigation to a
+  separate General math page. Geometry parsing still requires review and
+  confirmation before solving; verified proof steps and the figure remain in
+  the existing harness.
+- Added a distinct General math provider configuration and backend route for
+  the local llama.cpp OpenAI-compatible endpoint. Inputs are limited to 5,000
+  characters; outputs are explicitly marked `unverified`, are not saved, and
+  render as text. Credentials remain server-side environment variables.
+- Updated the global README and added/updated local READMEs for each
+  functional section with setup/test commands; server-backed sections include
+  the llama.cpp launch and health-check commands. The launch uses `-ngl 0`;
+  no model files or keys were added to the repository.
+- Added settings, request-validation, provider-prompt, browser navigation,
+  XSS, and unverified-label tests. Browser tests refreshed the existing
+  geometry review screenshots.
+- `uv run python -m pytest -q`: 250 passed. `uv run python -m ruff check .`
+  and `git diff --check` passed.
+- Could not run a live llama.cpp inference: GRPO is running and the demo tests
+  deliberately use mock clients to avoid interfering with training. The
+  documented CPU-only server command still needs manual validation after the
+  training run.
+- The environment's `uv run pytest` console script could not be spawned;
+  `uv run python -m pytest` succeeded with the same installed test package.
+
+## 2026-12-31 — Pipeline alignment and harness interaction
+
+- Compared the planned stages in `conversation1.md:606-613` with the current
+  code. The confirmed text spec already flows through DSL parsing/evaluation,
+  the geometry solve/retry loop, numeric claim/step verification, SVG drawing,
+  and drag/re-evaluation. Proof/data generation and reward tooling also exist.
+- Gaps found: chat input is text-only; no vision/OCR stage feeds the spec
+  parser. The parser currently asks one configured provider for both parsing
+  and proof completions. The DSL evaluates a supplied construction but does
+  not synthesize a general construction from arbitrary givens; the parameter
+  solver supports only its constrained one-parameter form. Free-form answer
+  matching and an opted-in student-rollout pipeline are also not implemented.
+- The harness starts with a full figure, but selecting a proof step or object
+  dims unrelated geometry and there is no blank-canvas action to clear that
+  selection.
+- Planned immediate fixes: a bounded, no-storage image OCR endpoint using a
+  separately configured OpenAI-compatible vision service, passing its
+  transcription through the existing text-to-spec parser and confirmation
+  flow; add blank-canvas deselection. Do not start any model or use VRAM.
+- Added `/api/chat/ocr` and a separate `geometry_ocr` endpoint/model config.
+  It streams at most 5 MiB, accepts only PNG/JPEG/WebP with matching file
+  signatures, calls an OpenAI-compatible vision endpoint, and stores no image.
+  The OCR transcript is editable and combined with typed text for the existing
+  spec parser. Parsing stays behind the same student-confirmation gate.
+- Added a local Gemma PrismParse server command using `-ngl 0` and
+  `--no-mmproj-offload`; confirmed these flags and the configured model and
+  projector files exist. No model was started or called. The default geometry
+  mock now explicitly warns that it returns a fixed example rather than
+  interpreting the submitted problem.
+- Added click-outside deselection to restore the full figure and reset object
+  and proof selection. Editing any parsed field invalidates prior confirmation.
+- Documented how the current components map to the planned stages and the
+  remaining limits: no general arbitrary-givens construction solver, no
+  original-image coordinate overlay, no general free-form answer matcher,
+  and no automatic persistence/curation of student rollouts.
+- `uv run python -m pytest -q`: 254 passed. Ruff and `git diff --check` passed.
+  Targeted browser checks confirmed blank-canvas deselection clears all dimming.
+- Live OCR/model inference remains untested while training is active; only a
+  mock OpenAI-compatible OCR endpoint and the existing mock geometry provider
+  were used for tests.
+
+## 2026-12-31 — Survey localization and general-math model choice
+
+- OCR integration exists, but OCR inference has not yet been exercised. SFT
+  is not a prerequisite for wiring or evaluating OCR: first benchmark the
+  configured vision model on a small held-out set of Turkish problem images.
+  The current endpoint returns editable transcription text, not structured
+  point locations, relations, or confidence/provenance. A useful next stage
+  between OCR and the DSL parser is a reviewed structured extraction record
+  (verbatim text, labels, explicit diagram marks/relations, uncertainty),
+  not another solver LLM. Consider OCR/domain fine-tuning only if that
+  benchmark shows a consistent accuracy gap.
+- The open General math endpoint is configured for Qwen3-4B-Q8_0 on port
+  8080. The GRPO output is not currently configured as a serving endpoint;
+  older evaluation notes in `conversation2.md` report earlier adapters below
+  the base model, so the open model remains the default and no checkpoint is
+  assumed ready. Add a visible GRPO profile that stays disabled until a model
+  ID and OpenAI-compatible endpoint are supplied after training/export and a
+  separate enable flag is explicitly set.
+- Implemented the persistent English/Turkish UI selector and Turkish geometry
+  explanation prompts. General math now shows the active profile/model and
+  defaults to the open model; the GRPO option requires a configured endpoint,
+  model ID, and explicit `GENERAL_MATH_GRPO_ENABLED=true` opt-in. The server
+  rejects disabled/unconfigured GRPO requests rather than relying on the UI.
+- Documented CPU-only llama.cpp commands for the open model, OCR endpoint, and
+  optional post-training GRPO server. Added an evidence-only OCR extraction
+  contract example with text/diagram provenance and uncertainty. OCR still
+  needs held-out evaluation before deciding whether fine-tuning is warranted.
+- `uv run python -m pytest -q`: 262 passed. `uv run ruff check .`,
+  `git diff --check`, and Pylance diagnostics for the changed Python modules
+  passed. Browser checks cover Turkish persistence and both disabled and
+  enabled GRPO selection/routing.
+- No model inference was started and no VRAM was used. Live OCR and llama.cpp
+  inference remain untested while GRPO is running.

@@ -1,6 +1,7 @@
 """Local FastAPI harness for interactive geometry verification."""
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 import math
@@ -28,7 +29,12 @@ from verify.parameters import (
     solve_parameter,
 )
 from verify.solve import ModelClient, OpenAICompatibleClient, solve_problem
-from web_harness.chat_provider import ChatProvider, create_chat_provider
+from web_harness.chat_provider import (
+    ChatProvider,
+    OpenAICompatibleVisionOCRProvider,
+    VisionOCRProvider,
+    create_chat_provider,
+)
 from web_harness.settings import load_settings
 
 
@@ -37,9 +43,18 @@ _INDEX_PATH = Path(__file__).with_name("index.html")
 _SESSION_COOKIE = "geometry_anonymous_session"
 _LOGGING_HEADER = "x-geometry-logging"
 _SESSION_ID_PATTERN = re.compile(r"[0-9a-f]{32}\Z")
+_MAX_IMAGE_BYTES = 5 * 1024 * 1024
 _FINITE_NUMBER = re.compile(
     r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 )
+
+
+@dataclass(frozen=True)
+class _GeneralMathProfile:
+    base_url: str | None
+    model: str | None
+    api_key: str | None
+    enabled: bool
 
 
 class GoldProofClient:
@@ -51,6 +66,57 @@ class GoldProofClient:
     def complete(self, messages: Sequence[dict[str, str]]) -> str:
         _ = messages
         return json.dumps(self._steps)
+
+
+def _sniff_image_type(image: bytes | bytearray) -> str | None:
+    if image.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if image.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if len(image) >= 12 and image.startswith(b"RIFF") and image[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+async def _read_image_upload(request: Request) -> tuple[bytes, str]:
+    declared_type = (
+        request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    )
+    if declared_type not in {"image/png", "image/jpeg", "image/webp"}:
+        raise HTTPException(
+            status_code=415,
+            detail="Upload a PNG, JPEG, or WebP image.",
+        )
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            if int(content_length) > _MAX_IMAGE_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail="Problem images must be at most 5 MiB.",
+                )
+        except ValueError as error:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid image content length.",
+            ) from error
+
+    image = bytearray()
+    async for chunk in request.stream():
+        if len(image) + len(chunk) > _MAX_IMAGE_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail="Problem images must be at most 5 MiB.",
+            )
+        image.extend(chunk)
+    image_bytes = bytes(image)
+    detected_type = _sniff_image_type(image_bytes)
+    if detected_type != declared_type:
+        raise HTTPException(
+            status_code=415,
+            detail="Image content does not match its declared PNG, JPEG, or WebP type.",
+        )
+    return image_bytes, declared_type
 
 
 def _read_problem(root: Path, problem_id: str) -> dict[str, object]:
@@ -924,6 +990,8 @@ def create_app(
     log_path: str | Path | None = None,
     model_base_url: str | None = None,
     chat_provider: ChatProvider | None = None,
+    general_math_client: ModelClient | None = None,
+    vision_ocr_provider: VisionOCRProvider | None = None,
 ) -> FastAPI:
     """Create the local harness app with testable paths and model settings."""
     settings = load_settings()
@@ -947,6 +1015,52 @@ def create_app(
         else os.getenv("GEOMETRY_MODEL_BASE_URL")
     )
     configured_chat_provider = chat_provider or create_chat_provider(settings)
+    configured_vision_ocr_provider = (
+        vision_ocr_provider
+        if vision_ocr_provider is not None
+        else OpenAICompatibleVisionOCRProvider(
+            base_url=settings.geometry_ocr_base_url,
+            model=settings.geometry_ocr_model,
+            api_key=os.getenv("GEOMETRY_OCR_API_KEY"),
+        )
+    )
+    general_math_profiles = {
+        "open": _GeneralMathProfile(
+            base_url=settings.general_math_base_url,
+            model=settings.general_math_model,
+            api_key=os.getenv(
+                "GENERAL_MATH_API_KEY",
+                os.getenv("OPENAI_API_KEY"),
+            ),
+            enabled=True,
+        ),
+        "grpo": _GeneralMathProfile(
+            base_url=settings.general_math_grpo_base_url,
+            model=settings.general_math_grpo_model,
+            api_key=os.getenv(
+                "GENERAL_MATH_GRPO_API_KEY",
+                os.getenv("OPENAI_API_KEY"),
+            ),
+            enabled=settings.general_math_grpo_enabled,
+        ),
+    }
+    configured_general_math_clients: dict[str, ModelClient] = {}
+    for profile_id, profile in general_math_profiles.items():
+        if (
+            not profile.enabled
+            or profile.base_url is None
+            or profile.model is None
+        ):
+            continue
+        configured_general_math_clients[profile_id] = (
+            general_math_client
+            if general_math_client is not None
+            else OpenAICompatibleClient(
+                base_url=profile.base_url,
+                api_key=profile.api_key,
+                model=profile.model,
+            )
+        )
     log_lock = Lock()
     app = FastAPI(title=settings.product_name)
 
@@ -993,8 +1107,116 @@ def create_app(
         return HTMLResponse(page)
 
     @app.get("/api/config")
-    def get_app_config() -> dict[str, str]:
-        return {"product_name": settings.product_name}
+    def get_app_config() -> dict[str, object]:
+        return {
+            "product_name": settings.product_name,
+            "default_general_math_profile": "open",
+            "general_math_profiles": [
+                {
+                    "id": profile_id,
+                    "model": profile.model or "",
+                    "configured": profile.base_url is not None
+                    and profile.model is not None,
+                    "enabled": profile_id in configured_general_math_clients,
+                }
+                for profile_id, profile in general_math_profiles.items()
+            ],
+        }
+
+    @app.post("/api/chat/ocr")
+    async def transcribe_chat_image(request: Request) -> dict[str, str]:
+        image, media_type = await _read_image_upload(request)
+        try:
+            transcription = configured_vision_ocr_provider.transcribe(
+                image,
+                media_type,
+            )
+        except (URLError, TimeoutError, ValueError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Problem image OCR failed: {error}",
+            ) from error
+        if not transcription.strip():
+            raise HTTPException(
+                status_code=502,
+                detail="Problem image OCR returned an empty transcription.",
+            )
+        return {"transcription": transcription}
+
+    @app.post("/api/general-math/solve")
+    def solve_general_math(
+        payload: dict[str, object] = Body(...),
+    ) -> dict[str, str]:
+        unknown_fields = set(payload) - {"question", "profile"}
+        if unknown_fields:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "Unsupported general-math fields: "
+                    + ", ".join(sorted(unknown_fields))
+                ),
+            )
+        question = payload.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise HTTPException(
+                status_code=422,
+                detail="Enter a general math question before submitting.",
+            )
+        if len(question) > 5000:
+            raise HTTPException(
+                status_code=413,
+                detail="General math questions must be at most 5000 characters.",
+            )
+        profile_id = payload.get("profile", "open")
+        if not isinstance(profile_id, str) or profile_id not in general_math_profiles:
+            raise HTTPException(
+                status_code=422,
+                detail="Choose a supported general-math model profile.",
+            )
+        profile = general_math_profiles[profile_id]
+        client = configured_general_math_clients.get(profile_id)
+        if client is None:
+            raise HTTPException(
+                status_code=503,
+                detail=(
+                    "The GRPO profile is disabled or not configured. After "
+                    "training, set GENERAL_MATH_GRPO_BASE_URL and "
+                    "GENERAL_MATH_GRPO_MODEL for its server, then explicitly "
+                    "set GENERAL_MATH_GRPO_ENABLED=true."
+                ),
+            )
+        try:
+            answer = client.complete(
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a helpful general mathematics tutor. "
+                            "Solve the student's question step by step and "
+                            "reply in the language they used. State any "
+                            "assumptions. Your answer is not independently "
+                            "verified; do not claim that it has been verified."
+                        ),
+                    },
+                    {"role": "user", "content": question.strip()},
+                ]
+            )
+        except (URLError, TimeoutError, ValueError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail=f"General math model request failed: {error}",
+            ) from error
+        if not answer.strip():
+            raise HTTPException(
+                status_code=502,
+                detail="General math model returned an empty answer.",
+            )
+        return {
+            "answer": answer,
+            "status": "unverified",
+            "profile": profile_id,
+            "model": profile.model or "",
+        }
 
     @app.post("/api/chat/parse")
     def parse_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
@@ -1027,11 +1249,14 @@ def create_app(
                 status_code=502,
                 detail=f"Problem parser failed: {error}",
             ) from error
-        return {"spec": spec.to_dict()}
+        return {
+            "mode": configured_chat_provider.mode,
+            "spec": spec.to_dict(),
+        }
 
     @app.post("/api/chat/solve")
     def solve_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:
-        unknown_fields = set(payload) - {"confirmed", "spec"}
+        unknown_fields = set(payload) - {"confirmed", "spec", "language"}
         if unknown_fields:
             raise HTTPException(
                 status_code=422,
@@ -1041,6 +1266,12 @@ def create_app(
             raise HTTPException(
                 status_code=409,
                 detail="Confirm the edited problem spec before solving.",
+            )
+        language = payload.get("language", "en")
+        if not isinstance(language, str) or language not in {"en", "tr"}:
+            raise HTTPException(
+                status_code=422,
+                detail="Language must be 'en' or 'tr'.",
             )
         try:
             spec = ProblemSpec.from_dict(payload.get("spec"), source="edited spec")
@@ -1072,6 +1303,7 @@ def create_app(
         problem: dict[str, object] = {
             "id": "chat",
             "name": "Student geometry problem",
+            "metadata": {"response_language": language},
             **spec.to_dict(),
             "steps": [],
         }
