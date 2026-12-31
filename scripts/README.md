@@ -50,7 +50,8 @@ For model evaluation or the solve loop, first start an OpenAI-compatible
 server. Keep `-ngl 0` when GRPO is using the GPU:
 
 ```bash
-/data/llama-install/llama.cpp/build-cuda/bin/llama-server \
+cd /data/llama-install/llama.cpp/build-cuda/bin
+./llama-server \
   -m /data/local-ai-models/Qwen3-4B-Q8_0.gguf \
   -ngl 0 -c 8192 --jinja \
   --chat-template-kwargs '{"enable_thinking": false}' \

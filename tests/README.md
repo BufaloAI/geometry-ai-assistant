@@ -20,6 +20,10 @@ uv run python -m playwright install chromium
 uv run python -m pytest -q tests/test_web_harness_browser.py
 ```
 
+OCR tests mock the vision endpoint and verify upload size/type checks and that
+the transcription reaches the existing problem parser. No model inference is
+used by the test suite.
+
 For local model-server setup and the one command that starts the demo site,
 see [web_harness/README.md](../web_harness/README.md). Keep llama.cpp at
 `-ngl 0` while GRPO is using VRAM.

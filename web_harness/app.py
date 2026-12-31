@@ -28,7 +28,12 @@ from verify.parameters import (
     solve_parameter,
 )
 from verify.solve import ModelClient, OpenAICompatibleClient, solve_problem
-from web_harness.chat_provider import ChatProvider, create_chat_provider
+from web_harness.chat_provider import (
+    ChatProvider,
+    OpenAICompatibleVisionOCRProvider,
+    VisionOCRProvider,
+    create_chat_provider,
+)
 from web_harness.settings import load_settings
 
 
@@ -37,6 +42,7 @@ _INDEX_PATH = Path(__file__).with_name("index.html")
 _SESSION_COOKIE = "geometry_anonymous_session"
 _LOGGING_HEADER = "x-geometry-logging"
 _SESSION_ID_PATTERN = re.compile(r"[0-9a-f]{32}\Z")
+_MAX_IMAGE_BYTES = 5 * 1024 * 1024
 _FINITE_NUMBER = re.compile(
     r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 )
@@ -51,6 +57,57 @@ class GoldProofClient:
     def complete(self, messages: Sequence[dict[str, str]]) -> str:
         _ = messages
         return json.dumps(self._steps)
+
+
+def _sniff_image_type(image: bytes | bytearray) -> str | None:
+    if image.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if image.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if len(image) >= 12 and image.startswith(b"RIFF") and image[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+async def _read_image_upload(request: Request) -> tuple[bytes, str]:
+    declared_type = (
+        request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    )
+    if declared_type not in {"image/png", "image/jpeg", "image/webp"}:
+        raise HTTPException(
+            status_code=415,
+            detail="Upload a PNG, JPEG, or WebP image.",
+        )
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            if int(content_length) > _MAX_IMAGE_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail="Problem images must be at most 5 MiB.",
+                )
+        except ValueError as error:
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid image content length.",
+            ) from error
+
+    image = bytearray()
+    async for chunk in request.stream():
+        if len(image) + len(chunk) > _MAX_IMAGE_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail="Problem images must be at most 5 MiB.",
+            )
+        image.extend(chunk)
+    image_bytes = bytes(image)
+    detected_type = _sniff_image_type(image_bytes)
+    if detected_type != declared_type:
+        raise HTTPException(
+            status_code=415,
+            detail="Image content does not match its declared PNG, JPEG, or WebP type.",
+        )
+    return image_bytes, declared_type
 
 
 def _read_problem(root: Path, problem_id: str) -> dict[str, object]:
@@ -925,6 +982,7 @@ def create_app(
     model_base_url: str | None = None,
     chat_provider: ChatProvider | None = None,
     general_math_client: ModelClient | None = None,
+    vision_ocr_provider: VisionOCRProvider | None = None,
 ) -> FastAPI:
     """Create the local harness app with testable paths and model settings."""
     settings = load_settings()
@@ -948,6 +1006,15 @@ def create_app(
         else os.getenv("GEOMETRY_MODEL_BASE_URL")
     )
     configured_chat_provider = chat_provider or create_chat_provider(settings)
+    configured_vision_ocr_provider = (
+        vision_ocr_provider
+        if vision_ocr_provider is not None
+        else OpenAICompatibleVisionOCRProvider(
+            base_url=settings.geometry_ocr_base_url,
+            model=settings.geometry_ocr_model,
+            api_key=os.getenv("GEOMETRY_OCR_API_KEY"),
+        )
+    )
     configured_general_math_client = (
         general_math_client
         if general_math_client is not None
@@ -1008,6 +1075,26 @@ def create_app(
     @app.get("/api/config")
     def get_app_config() -> dict[str, str]:
         return {"product_name": settings.product_name}
+
+    @app.post("/api/chat/ocr")
+    async def transcribe_chat_image(request: Request) -> dict[str, str]:
+        image, media_type = await _read_image_upload(request)
+        try:
+            transcription = configured_vision_ocr_provider.transcribe(
+                image,
+                media_type,
+            )
+        except (URLError, TimeoutError, ValueError) as error:
+            raise HTTPException(
+                status_code=502,
+                detail=f"Problem image OCR failed: {error}",
+            ) from error
+        if not transcription.strip():
+            raise HTTPException(
+                status_code=502,
+                detail="Problem image OCR returned an empty transcription.",
+            )
+        return {"transcription": transcription}
 
     @app.post("/api/general-math/solve")
     def solve_general_math(
@@ -1092,7 +1179,10 @@ def create_app(
                 status_code=502,
                 detail=f"Problem parser failed: {error}",
             ) from error
-        return {"spec": spec.to_dict()}
+        return {
+            "mode": configured_chat_provider.mode,
+            "spec": spec.to_dict(),
+        }
 
     @app.post("/api/chat/solve")
     def solve_chat_problem(payload: dict[str, object] = Body(...)) -> dict[str, object]:

@@ -371,3 +371,44 @@
   training run.
 - The environment's `uv run pytest` console script could not be spawned;
   `uv run python -m pytest` succeeded with the same installed test package.
+
+## 2026-12-31 — Pipeline alignment and harness interaction
+
+- Compared the planned stages in `conversation1.md:606-613` with the current
+  code. The confirmed text spec already flows through DSL parsing/evaluation,
+  the geometry solve/retry loop, numeric claim/step verification, SVG drawing,
+  and drag/re-evaluation. Proof/data generation and reward tooling also exist.
+- Gaps found: chat input is text-only; no vision/OCR stage feeds the spec
+  parser. The parser currently asks one configured provider for both parsing
+  and proof completions. The DSL evaluates a supplied construction but does
+  not synthesize a general construction from arbitrary givens; the parameter
+  solver supports only its constrained one-parameter form. Free-form answer
+  matching and an opted-in student-rollout pipeline are also not implemented.
+- The harness starts with a full figure, but selecting a proof step or object
+  dims unrelated geometry and there is no blank-canvas action to clear that
+  selection.
+- Planned immediate fixes: a bounded, no-storage image OCR endpoint using a
+  separately configured OpenAI-compatible vision service, passing its
+  transcription through the existing text-to-spec parser and confirmation
+  flow; add blank-canvas deselection. Do not start any model or use VRAM.
+- Added `/api/chat/ocr` and a separate `geometry_ocr` endpoint/model config.
+  It streams at most 5 MiB, accepts only PNG/JPEG/WebP with matching file
+  signatures, calls an OpenAI-compatible vision endpoint, and stores no image.
+  The OCR transcript is editable and combined with typed text for the existing
+  spec parser. Parsing stays behind the same student-confirmation gate.
+- Added a local Gemma PrismParse server command using `-ngl 0` and
+  `--no-mmproj-offload`; confirmed these flags and the configured model and
+  projector files exist. No model was started or called. The default geometry
+  mock now explicitly warns that it returns a fixed example rather than
+  interpreting the submitted problem.
+- Added click-outside deselection to restore the full figure and reset object
+  and proof selection. Editing any parsed field invalidates prior confirmation.
+- Documented how the current components map to the planned stages and the
+  remaining limits: no general arbitrary-givens construction solver, no
+  original-image coordinate overlay, no general free-form answer matcher,
+  and no automatic persistence/curation of student rollouts.
+- `uv run python -m pytest -q`: 254 passed. Ruff and `git diff --check` passed.
+  Targeted browser checks confirmed blank-canvas deselection clears all dimming.
+- Live OCR/model inference remains untested while training is active; only a
+  mock OpenAI-compatible OCR endpoint and the existing mock geometry provider
+  were used for tests.

@@ -15,8 +15,41 @@ check general-math answers.
 - pytest coverage for valid, invalid, degenerate, and near-tolerance cases
 - A browser-based geometry harness with SVG figures, proof-step verification,
   drag/recheck interactions, and a confirmation-based geometry chat
+- A configurable, bounded vision OCR step for image input; its transcription
+  is editable and flows into the existing problem-spec parser
 - A separate general-math page that renders model responses as text and
   explicitly marks them unverified
+
+## Geometry pipeline and current limits
+
+1. **Input and recognition:** student text is combined with an optional
+   PNG/JPEG/WebP image. A separately configured vision endpoint extracts
+   Turkish text, point labels, values, and diagram marks. The transcript is
+   shown for correction and passed to the geometry spec parser. Images are
+   limited to 5 MiB, signature-checked, and not saved.
+2. **Confirmation and figure construction:** the parser returns objects,
+   givens, goal, and a DSL construction program. The student must review and
+   confirm it; the DSL evaluator then builds the coordinates.
+3. **Proof and checking:** the geometry provider proposes proof steps. The
+   solve loop checks the frozen schema and numerical claims, returns failure
+   feedback, and retries. The final goal and steps are reported as verified
+   only when the checks pass.
+4. **Harness:** SVG rendering uses the DSL-built figure; dragging free points
+   re-evaluates claims. Clicking blank canvas or elsewhere clears selection
+   and restores the complete figure.
+5. **Training assets:** synthetic generation, proof rewards, SFT export, and
+   evaluation exist. Student submissions are not currently saved as rollouts
+   or automatically added to a lemma library.
+
+The main remaining geometry gap is a general figure builder that solves
+arbitrary metric constraints. The current DSL evaluates explicit
+constructions, while its parameter solver handles a constrained
+single-parameter case. General construction synthesis and an image overlay
+anchored to the student's original pixels are not implemented. A numeric
+answer must be represented by the goal claim; there is no general
+free-form-answer matcher. The default geometry provider is a fixed mock and
+says so; real OCR-to-spec and proof generation require separately configured
+model endpoints.
 
 ## Construction DSL
 
@@ -205,7 +238,8 @@ all model layers off the GPU; the server may be slow on CPU. Do not remove
 this option while GRPO is using VRAM.
 
 ```bash
-/data/llama-install/llama.cpp/build-cuda/bin/llama-server \
+cd /data/llama-install/llama.cpp/build-cuda/bin
+./llama-server \
   -m /data/local-ai-models/Qwen3-4B-Q8_0.gguf \
   -ngl 0 -c 8192 --jinja \
   --chat-template-kwargs '{"enable_thinking": false}' \
@@ -236,6 +270,11 @@ response. For a deterministic geometry-chat demo with the default mock, ask:
 objects, givens, construction, and goal; confirm the spec; then solve to show
 the verified proof steps and figure.
 
+For optional image OCR, use the separate vision model endpoint on port 8081.
+Its local server command, including the multimodal projector's CPU-only flag,
+is in [web_harness/README.md](web_harness/README.md). Do not start inference
+while training if it would compete for system resources.
+
 The geometry harness loads problems from `problems/`, shows claim statuses,
 lets you inspect steps and objects, and rechecks claims when free points move.
 The anonymous-logging checkbox is off by default; opting in records only a
@@ -250,10 +289,12 @@ The chat page reads `config/app.toml` for the product name, provider base URL,
 and model. `mock://` is the default provider and needs no credentials. For an
 OpenAI-compatible provider, set `GEOMETRY_MODEL_BASE_URL` and
 `GEOMETRY_MODEL_NAME`; set `GEOMETRY_MODEL_API_KEY` in the environment only.
-Enter a text problem, review/edit the parsed construction, givens, and goal,
-then check the confirmation box before solving. The verified figure and proof
-appear in the existing harness. Chat prompts and results are not saved; only
-the existing metadata-only logging opt-in applies.
+Enter a text problem or attach a supported image. The separate OCR endpoint
+extracts text and diagram marks before the geometry parser runs. Its
+transcript is shown for correction; reparse after editing it, then review the
+construction, givens, and goal and confirm before solving. The verified
+figure and proof appear in the existing harness. Text, OCR output, and images
+are not saved; only the existing metadata-only logging opt-in applies.
 
 Problems may include a `display` object with `polygons` (point-name lists),
 `segments` (`name` and two `points`), circle object names, `hidden_points`,

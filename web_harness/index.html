@@ -59,6 +59,17 @@
       font: inherit;
     }
     .chat-fields textarea { min-height: 4rem; resize: vertical; }
+    #chat-description, #chat-ocr-text {
+      display: block;
+      width: 100%;
+      margin: 0.3rem 0 0.55rem;
+      border: 1px solid #8797a6;
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.6rem;
+      font: inherit;
+    }
+    #chat-description, #chat-ocr-text { min-height: 4rem; resize: vertical; }
+    #chat-image { display: block; margin: 0.3rem 0 0.7rem; }
     .chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
     #chat-confirmation { display: inline-flex; align-items: center; gap: 0.4rem; }
     #chat-spec[hidden] { display: none; }
@@ -212,6 +223,14 @@
       <h2 id="chat-heading">Ask a geometry question</h2>
       <label for="chat-description">Describe the problem</label>
       <textarea id="chat-description" maxlength="5000" rows="3"></textarea>
+      <label for="chat-image">Or add a problem image (PNG, JPEG, or WebP; max 5 MiB)</label>
+      <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp">
+      <div id="chat-ocr-result" hidden>
+        <label for="chat-ocr-text">
+          OCR transcription; correct unclear labels or diagram marks before parsing
+        </label>
+        <textarea id="chat-ocr-text" rows="4"></textarea>
+      </div>
       <div class="chat-actions">
         <button id="chat-parse" type="button">Parse problem</button>
         <span id="chat-notice" role="status" aria-live="polite"></span>
@@ -386,6 +405,23 @@
       return result;
     }
 
+    async function requestImage(file) {
+      const headers = { "Content-Type": file.type || "application/octet-stream" };
+      if (document.getElementById("logging-opt-in").checked) {
+        headers["X-Geometry-Logging"] = "opt-in";
+      }
+      const response = await fetch("/api/chat/ocr", {
+        method: "POST",
+        headers,
+        body: file
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(typeof result.detail === "string" ? result.detail : "OCR request failed");
+      }
+      return result;
+    }
+
     function setNotice(message) {
       notice.textContent = message;
     }
@@ -414,6 +450,16 @@
       objectList.querySelectorAll('[aria-pressed="true"]').forEach((item) => {
         item.setAttribute("aria-pressed", "false");
       });
+    }
+
+    function clearSelection() {
+      clearObjectHighlights();
+      stepsList.querySelectorAll(".step").forEach((item) => {
+        item.classList.remove("is-selected", "uses-object");
+      });
+      document.getElementById("object-uses-label").textContent =
+        "Select a point or object to find its steps.";
+      document.getElementById("object-uses").replaceChildren();
     }
 
     function highlightObjects(names) {
@@ -694,12 +740,26 @@
     }
 
     figure.addEventListener("click", (event) => {
-      const target = event.target.closest('[id^="pt-"], [id^="label-"]');
-      if (!target || !state.result) return;
+      const target = event.target instanceof Element
+        ? event.target.closest('[id^="pt-"], [id^="label-"]')
+        : null;
+      if (!state.result) return;
+      if (!target) {
+        clearSelection();
+        return;
+      }
       const name = target.id.startsWith("pt-")
         ? target.id.slice(3)
         : target.id.slice(6);
       showStepsUsing(name);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("#figure, #steps .step, #objects .object-button")) {
+        return;
+      }
+      clearSelection();
     });
 
     figure.addEventListener("pointermove", (event) => {
@@ -787,13 +847,60 @@
       };
     }
 
+    const chatImageInput = document.getElementById("chat-image");
+    const ocrResult = document.getElementById("chat-ocr-result");
+    const ocrText = document.getElementById("chat-ocr-text");
+    chatImageInput.addEventListener("change", () => {
+      document.getElementById("chat-confirmed").checked = false;
+      ocrText.value = "";
+      ocrResult.hidden = true;
+      document.getElementById("chat-spec").hidden = true;
+    });
+    for (const id of [
+      "chat-description",
+      "chat-objects",
+      "chat-program",
+      "chat-givens",
+      "chat-goal",
+      "chat-ocr-text"
+    ]) {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("chat-confirmed").checked = false;
+      });
+    }
+
     document.getElementById("chat-parse").addEventListener("click", async () => {
       const chatNotice = document.getElementById("chat-notice");
       chatNotice.textContent = "Parsing problem…";
       document.getElementById("chat-spec").hidden = true;
       try {
+        const file = chatImageInput.files[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+          throw new Error("Problem images must be at most 5 MiB.");
+        }
+        if (file && !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+          throw new Error("Choose a PNG, JPEG, or WebP problem image.");
+        }
+        if (file && !ocrText.value.trim()) {
+          chatNotice.textContent = "Reading image text and diagram marks…";
+          const ocr = await requestImage(file);
+          ocrText.value = ocr.transcription;
+          ocrResult.hidden = false;
+        }
+        const description = document.getElementById("chat-description").value.trim();
+        const transcription = ocrText.value.trim();
+        const combinedDescription = [
+          description,
+          transcription
+            ? `Image transcription (check against the image):\n${transcription}`
+            : ""
+        ].filter(Boolean).join("\n\n");
+        if (combinedDescription.length > 5000) {
+          throw new Error("Shorten the problem text or OCR transcription to at most 5000 characters.");
+        }
+        chatNotice.textContent = "Parsing the text and OCR transcription…";
         const response = await requestJson("/api/chat/parse", {
-          description: document.getElementById("chat-description").value
+          description: combinedDescription
         });
         const spec = response.spec;
         document.getElementById("chat-objects").value = spec.objects.join(", ");
@@ -802,7 +909,9 @@
         document.getElementById("chat-goal").value = spec.goal;
         document.getElementById("chat-confirmed").checked = false;
         document.getElementById("chat-spec").hidden = false;
-        chatNotice.textContent = "Review or edit every field, then confirm before solving.";
+        chatNotice.textContent = response.mode === "mock"
+          ? "Mock mode returned a fixed sample spec, not a reading of your problem. Review or edit every field, then confirm."
+          : "Review or edit every field, then confirm before solving.";
       } catch (error) {
         chatNotice.textContent = error.message;
       }

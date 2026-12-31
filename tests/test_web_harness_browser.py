@@ -130,6 +130,10 @@ def test_point_and_circle_drags_recheck_claims_and_unique_controls_work(
     page.locator(".step").first.click()
     assert "is-dimmed" in (page.locator("#pt-B").get_attribute("class") or "")
     assert "is-dimmed" not in (page.locator("#pt-A").get_attribute("class") or "")
+    page.locator("#figure").click(position={"x": 8, "y": 8})
+    assert page.locator("#figure .is-dimmed").count() == 0
+    assert page.locator(".step.is-selected").count() == 0
+    page.locator(".step").first.click()
     point = page.locator("#pt-A")
     before = point.get_attribute("cx")
     box = point.bounding_box()
@@ -315,6 +319,7 @@ def test_chat_requires_confirmation_and_renders_model_text_without_html(
     assert "1 verified partial step(s) are shown below." in page.locator(
         "#solve-output"
     ).inner_text()
+    page.unroute("**/api/chat/solve", inject_model_text)
     assert not errors
 
 
@@ -350,4 +355,76 @@ def test_general_math_page_marks_model_output_unverified_and_renders_text(
     page.locator("#geometry-tab").click()
     page.locator("#geometry-page").wait_for(state="visible")
     assert page.locator("#figure svg").count() == 1
+    assert not errors
+
+
+def test_image_ocr_transcript_flows_through_parse_and_confirmation(
+    browser_page: tuple[Page, list[str]],
+) -> None:
+    page, errors = browser_page
+    transcription = (
+        "ABC üçgeninde AB = 4, AC = 3. A açısı dik. "
+        "D iç merkez; DB uzunluğunu bulun."
+    )
+    ocr_requests: list[str] = []
+    parsed_descriptions: list[str] = []
+
+    def mock_ocr(route) -> None:
+        ocr_requests.append(route.request.headers.get("content-type", ""))
+        route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps({"transcription": transcription}),
+        )
+
+    def capture_parse_request(route) -> None:
+        parsed_descriptions.append(route.request.post_data_json["description"])
+        route.continue_()
+
+    page.route("**/api/chat/ocr", mock_ocr)
+    page.route("**/api/chat/parse", capture_parse_request)
+    page.locator("#chat-description").fill("Find DB.")
+    page.locator("#chat-image").set_input_files(
+        {
+            "name": "problem.png",
+            "mimeType": "image/png",
+            "buffer": b"\x89PNG\r\n\x1a\nexample",
+        }
+    )
+    page.locator("#chat-parse").click()
+    page.locator("#chat-spec:not([hidden])").wait_for()
+
+    assert ocr_requests == ["image/png"]
+    assert len(parsed_descriptions) == 1
+    assert "Find DB." in parsed_descriptions[0]
+    assert transcription in parsed_descriptions[0]
+    assert "fixed sample spec" in page.locator("#chat-notice").inner_text()
+    assert page.locator("#chat-ocr-result").is_visible()
+    assert page.locator("#chat-ocr-text").input_value() == transcription
+    assert page.locator("#chat-confirmed").is_checked() is False
+    corrected_transcription = transcription + " Cevap DB uzunluğu."
+    page.locator("#chat-ocr-text").fill(corrected_transcription)
+    page.locator("#chat-parse").click()
+    page.wait_for_function(
+        "() => document.querySelector('#chat-spec').hidden === false"
+    )
+    assert ocr_requests == ["image/png"]
+    assert len(parsed_descriptions) == 2
+    assert corrected_transcription in parsed_descriptions[1]
+    assert page.locator("#chat-confirmed").is_checked() is False
+    page.locator("#chat-confirmed").check()
+    page.locator("#chat-goal").fill(page.locator("#chat-goal").input_value())
+    assert page.locator("#chat-confirmed").is_checked() is False
+    page.locator("#chat-solve").click()
+    page.wait_for_function(
+        "() => document.querySelector('#solve-output').textContent.includes('Confirm the edited problem spec')"
+    )
+    page.locator("#chat-confirmed").check()
+    page.locator("#chat-solve").click()
+    page.wait_for_function(
+        "() => document.querySelector('#solve-output').textContent.includes('SOLVED (mock; 1 attempt)')"
+    )
+    assert "Goal VERIFIED" in page.locator("#goal-status").inner_text()
+    page.unroute("**/api/chat/ocr", mock_ocr)
+    page.unroute("**/api/chat/parse", capture_parse_request)
     assert not errors

@@ -29,6 +29,8 @@ def test_load_settings_uses_app_config_defaults_and_environment_key_only(
     assert settings.provider_model == "env-model"
     assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
     assert settings.general_math_model == "Qwen3-4B-Q8_0"
+    assert settings.geometry_ocr_base_url == "http://127.0.0.1:8081/v1"
+    assert settings.geometry_ocr_model == "Gemma-4-E4B-PrismParse-Clean-Q8_0"
     assert not hasattr(settings, "api_key")
 
 
@@ -49,6 +51,7 @@ def test_load_settings_preserves_mock_provider_scheme() -> None:
 
     assert settings.provider_base_url == "mock://"
     assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
+    assert settings.geometry_ocr_base_url == "http://127.0.0.1:8081/v1"
 
 
 def test_load_settings_reads_general_math_provider_overrides(
@@ -59,7 +62,9 @@ def test_load_settings_reads_general_math_provider_overrides(
         '[app]\nproduct_name = "Tutor"\n'
         '[provider]\nbase_url = "mock://"\nmodel = "geometry"\n'
         '[general_math]\nbase_url = "http://localhost:9000/v1/"\n'
-        'model = "general-math"\n',
+        'model = "general-math"\n'
+        '[geometry_ocr]\nbase_url = "http://localhost:9001/v1"\n'
+        'model = "vision-model"\n',
         encoding="utf-8",
     )
 
@@ -68,11 +73,15 @@ def test_load_settings_reads_general_math_provider_overrides(
         environ={
             "GENERAL_MATH_BASE_URL": "http://127.0.0.1:8080/v1/",
             "GENERAL_MATH_MODEL": "local-llama",
+            "GEOMETRY_OCR_BASE_URL": "http://127.0.0.1:8081/v1/",
+            "GEOMETRY_OCR_MODEL": "local-vision",
         },
     )
 
     assert settings.general_math_base_url == "http://127.0.0.1:8080/v1"
     assert settings.general_math_model == "local-llama"
+    assert settings.geometry_ocr_base_url == "http://127.0.0.1:8081/v1"
+    assert settings.geometry_ocr_model == "local-vision"
 
 
 def test_app_title_uses_configured_product_name(

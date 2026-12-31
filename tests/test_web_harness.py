@@ -190,6 +190,25 @@ def _post_json(url: str, payload: dict[str, object], headers=None):
     return build_opener().open(request, timeout=5)
 
 
+def _post_bytes(
+    url: str,
+    payload: bytes,
+    content_type: str,
+    *,
+    chunked: bool = False,
+):
+    headers = {"Content-Type": content_type}
+    if chunked:
+        headers["Transfer-Encoding"] = "chunked"
+    request = Request(
+        url,
+        data=payload,
+        headers=headers,
+        method="POST",
+    )
+    return build_opener().open(request, timeout=5)
+
+
 def test_evaluate_endpoint_reruns_claims_and_returns_svg(tmp_path: Path) -> None:
     _write_problem(
         tmp_path,
@@ -427,6 +446,7 @@ def test_chat_parse_requires_confirmation_before_solving_and_does_not_store_text
             {"description": "Show that a midpoint divides a segment equally."},
         )
         parsed = json.loads(parsed_response.read())
+        assert parsed["mode"] == "mock"
         spec = parsed["spec"]
 
         with pytest.raises(HTTPError) as captured:
@@ -465,6 +485,68 @@ def test_chat_parse_rejects_oversized_description(tmp_path: Path) -> None:
             )
 
     assert captured.value.code == 413
+
+
+def test_chat_ocr_endpoint_transcribes_image_without_saving_it(
+    tmp_path: Path,
+) -> None:
+    class RecordingOCR:
+        def __init__(self) -> None:
+            self.image = None
+            self.media_type = None
+
+        def transcribe(self, image: bytes, media_type: str) -> str:
+            self.image = image
+            self.media_type = media_type
+            return "ABC üçgeninde AB = 4, AC = 3."
+
+    provider = RecordingOCR()
+    app = create_app(tmp_path, vision_ocr_provider=provider)
+    image = b"\x89PNG\r\n\x1a\nimage-data"
+    with _serve(app) as (base_url, _):
+        result = json.loads(
+            _post_bytes(
+                f"{base_url}/api/chat/ocr",
+                image,
+                "image/png",
+            ).read()
+        )
+
+    assert result == {"transcription": "ABC üçgeninde AB = 4, AC = 3."}
+    assert provider.image == image
+    assert provider.media_type == "image/png"
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_chat_ocr_endpoint_rejects_oversized_or_misidentified_images(
+    tmp_path: Path,
+) -> None:
+    class UnusedOCR:
+        def transcribe(self, image: bytes, media_type: str) -> str:
+            _ = image, media_type
+            raise AssertionError("invalid image reached OCR")
+
+    app = create_app(tmp_path, vision_ocr_provider=UnusedOCR())
+    requests = (
+        (b"not an image", "application/octet-stream", 415, False),
+        (
+            b"\x89PNG\r\n\x1a\n" + b"x" * (5 * 1024 * 1024),
+            "image/png",
+            413,
+            True,
+        ),
+        (b"\x89PNG\r\n\x1a\n", "image/jpeg", 415, False),
+    )
+    with _serve(app) as (base_url, _):
+        for body, media_type, expected_status, chunked in requests:
+            with pytest.raises(HTTPError) as captured:
+                _post_bytes(
+                    f"{base_url}/api/chat/ocr",
+                    body,
+                    media_type,
+                    chunked=chunked,
+                )
+            assert captured.value.code == expected_status
 
 
 def test_general_math_endpoint_marks_answer_unverified_and_uses_model_prompt(

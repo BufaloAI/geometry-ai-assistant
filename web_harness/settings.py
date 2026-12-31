@@ -16,6 +16,8 @@ class AppSettings:
     provider_model: str
     general_math_base_url: str
     general_math_model: str
+    geometry_ocr_base_url: str
+    geometry_ocr_model: str
 
 
 def load_settings(
@@ -37,11 +39,14 @@ def load_settings(
     app = raw.get("app", {})
     provider = raw.get("provider", {})
     general_math = raw.get("general_math", {})
+    geometry_ocr = raw.get("geometry_ocr", {})
     if not all(
-        isinstance(table, dict) for table in (app, provider, general_math)
+        isinstance(table, dict)
+        for table in (app, provider, general_math, geometry_ocr)
     ):
         raise ValueError(
-            "app config must contain [app], [provider], and [general_math] tables"
+            "app config tables must be valid [app], [provider], [general_math], "
+            "and [geometry_ocr] tables"
         )
     product_name = env.get(
         "GEOMETRY_PRODUCT_NAME",
@@ -63,6 +68,14 @@ def load_settings(
         "GENERAL_MATH_MODEL",
         general_math.get("model", "Qwen3-4B-Q8_0"),
     )
+    geometry_ocr_base_url = env.get(
+        "GEOMETRY_OCR_BASE_URL",
+        geometry_ocr.get("base_url", "http://127.0.0.1:8081/v1"),
+    )
+    geometry_ocr_model = env.get(
+        "GEOMETRY_OCR_MODEL",
+        geometry_ocr.get("model", "Gemma-4-E4B-PrismParse-Clean-Q8_0"),
+    )
     if not all(
         isinstance(value, str) and value.strip()
         for value in (
@@ -71,11 +84,13 @@ def load_settings(
             provider_model,
             general_math_base_url,
             general_math_model,
+            geometry_ocr_base_url,
+            geometry_ocr_model,
         )
     ):
         raise ValueError(
-            "product_name and provider/general_math base_url and model values "
-            "must be non-empty strings"
+            "product_name and provider/general_math/geometry_ocr base_url and "
+            "model values must be non-empty strings"
         )
     normalized_base_url = provider_base_url.strip()
     if normalized_base_url.startswith(("http://", "https://")):
@@ -84,10 +99,16 @@ def load_settings(
     if not normalized_general_math_base_url.startswith(("http://", "https://")):
         raise ValueError("general_math base_url must use http(s)")
     normalized_general_math_base_url = normalized_general_math_base_url.rstrip("/")
+    normalized_geometry_ocr_base_url = geometry_ocr_base_url.strip()
+    if not normalized_geometry_ocr_base_url.startswith(("http://", "https://")):
+        raise ValueError("geometry_ocr base_url must use http(s)")
+    normalized_geometry_ocr_base_url = normalized_geometry_ocr_base_url.rstrip("/")
     return AppSettings(
         product_name=product_name.strip(),
         provider_base_url=normalized_base_url,
         provider_model=provider_model.strip(),
         general_math_base_url=normalized_general_math_base_url,
         general_math_model=general_math_model.strip(),
+        geometry_ocr_base_url=normalized_geometry_ocr_base_url,
+        geometry_ocr_model=geometry_ocr_model.strip(),
     )
